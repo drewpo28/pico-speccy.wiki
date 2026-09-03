@@ -1,8 +1,9 @@
 **[pico-speccy](Home)**
 
-Меню настроек
+<details open>
+<summary><b>Русский</b></summary>
 
-- [Обзор и навигация](Menu)
+- [Обзор](Menu)
 - [Machine](Menu-Machine)
 - [Snapshots](Menu-Snapshots)
 - [Devices](Menu-Devices)
@@ -15,11 +16,12 @@
 - [Debug](Menu-Debug)
 - [Reset](Menu-Reset)
 - [Help](Menu-Help)
-
 - [Сеть (ESP-01S)](Network)
 - [MIDI](MIDI)
 - [Горячие клавиши](Hot-keys)
 - [История изменений](Change-History)
+
+</details>
 
 <details>
 <summary><b>English</b></summary>
