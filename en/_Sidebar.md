@@ -1,3 +1,28 @@
-**SIDEBAR-MARKER-EN-DIR**
+**[pico-speccy](Home)**
 
-- [Overview](Menu)
+Settings menu
+
+- [Overview](EN-Menu)
+- [Machine](EN-Menu-Machine)
+- [Snapshots](EN-Menu-Snapshots)
+- [Devices](EN-Menu-Devices)
+- [Video](EN-Menu-Video)
+- [Audio](EN-Menu-Audio)
+- [Joystick](EN-Menu-Joystick)
+- [Options](EN-Menu-Options)
+- [Interface](EN-Menu-Interface)
+- [Network](EN-Menu-Network)
+- [Debug](EN-Menu-Debug)
+- [Reset](EN-Menu-Reset)
+- [Help](EN-Menu-Help)
+
+Topics
+
+- [Networking (ESP-01S)](EN-Network)
+- [MIDI](EN-MIDI)
+- [Hot keys](EN-Hot-keys)
+- [Change history](EN-Change-History)
+
+---
+
+[Русский](Menu)
