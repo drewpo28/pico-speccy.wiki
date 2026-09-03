@@ -16,6 +16,7 @@
 - [Reset](Menu-Reset)
 - [Help](Menu-Help)
 
+- [Сеть (ESP-01S)](Network)
 - [Горячие клавиши](Hot-keys)
 - [История изменений](Change-History)
 
@@ -35,6 +36,7 @@
 - [Debug](EN-Menu-Debug)
 - [Reset](EN-Menu-Reset)
 - [Help](EN-Menu-Help)
+- [Networking (ESP-01S)](EN-Network)
 - [Hot keys](EN-Hot-keys)
 - [Change history](EN-Change-History)
 
