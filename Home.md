@@ -15,6 +15,7 @@ Pico PC, Pico DV, RP2350-PiZero).
 | Меню настроек: экран, навигация, как применяются настройки | [Menu](Menu) | [EN-Menu](EN-Menu) |
 | Горячие клавиши | [Hot-keys](Hot-keys) | [EN-Hot-keys](EN-Hot-keys) |
 | Сеть: ESP-01S, распайка, пины по платам, FTP/SFTP, Web Archives | [Network](Network) | [EN-Network](EN-Network) |
+| MIDI: внешний вывод и банк GM.DLS | [MIDI](MIDI) | [EN-MIDI](EN-MIDI) |
 | История изменений по версиям | [Change-History](Change-History) | [EN-Change-History](EN-Change-History) |
 
 ### Разделы меню

@@ -17,6 +17,7 @@
 - [Help](Menu-Help)
 
 - [Сеть (ESP-01S)](Network)
+- [MIDI](MIDI)
 - [Горячие клавиши](Hot-keys)
 - [История изменений](Change-History)
 
@@ -37,6 +38,7 @@
 - [Reset](EN-Menu-Reset)
 - [Help](EN-Menu-Help)
 - [Networking (ESP-01S)](EN-Network)
+- [MIDI](EN-MIDI)
 - [Hot keys](EN-Hot-keys)
 - [Change history](EN-Change-History)
 
