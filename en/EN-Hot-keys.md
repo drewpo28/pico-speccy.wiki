@@ -72,8 +72,8 @@ Available on the Profi/Karabas machine only, and also not remappable.
 ## About turbo and max speed
 
 * **Alt+F2** cycles the emulated Z80 speed: 3.5 / 7 / 14 / 28 MHz, remembered
-  across reboots. Machines with their own turbo control (Pentagon 1024SL via port
-  `#EFF7`, Scorpion GMX via `#7EFD`) can switch it from software **while turbo is
+  across reboots. Machines with their own turbo control ([Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29) 1024SL via port
+  `#EFF7`, Scorpion [GMX](https://speccy.info/GMX) via `#7EFD`) can switch it from software **while turbo is
   enabled by the user**.
 * **`** (tilde) is "max speed": the firmware stops pacing frames to real time.
   Handy on long loads.

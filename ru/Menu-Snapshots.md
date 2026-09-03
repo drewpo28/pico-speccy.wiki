@@ -33,11 +33,11 @@
 
 * **Сохранение** — во внутренние именованные слоты.
 * **Загрузка** — как слоты, так и файлы `.SNA` и `.Z80` (в т.ч. v3 с полями
-  машин Pentagon/Scorpion), а также `.P` для ZX81+.
+  машин [Pentagon](https://speccy.info/Pentagon)/[Scorpion](https://speccy.info/Scorpion)), а также `.P` для [ZX81+](https://speccy.info/Sinclair_ZX81).
 * Лента сохраняется отдельно: запись `.TAP` на SD-карту.
 
-Что **не** попадает в снимок (осознанно): состояние FM-чипов (TSFM, OPL3, OPLL),
-GMX и NeoGS.
+Что **не** попадает в снимок (осознанно): состояние FM-чипов ([TSFM](https://speccy.info/TurboSound_FM), OPL3, OPLL),
+[GMX](https://speccy.info/GMX) и [NeoGS](https://speccy.info/NeoGS).
 
 Если снимок не подходит текущей машине, появится сообщение
 «Cannot load the snapshot».

@@ -45,8 +45,8 @@ still navigate the menu.
 ### About the Kempston port
 
 Port `0x1F` (the standard one) overlaps other decodes on some machines: on
-Scorpion it is open to the FDC under SYSEN/DOSEN, and on Byte `#1F`/`#9F` toggles
-the ROM test. If Kempston gets in the way, try `0x37` or `0x5F`.
+[Scorpion](https://en.wikipedia.org/wiki/Scorpion_ZS-256) it is open to the FDC under SYSEN/DOSEN, and on [Byte](https://speccy.info/%D0%91%D0%B0%D0%B9%D1%82) `#1F`/`#9F` toggles
+the ROM test. If [Kempston](https://en.wikipedia.org/wiki/Kempston_Micro_Electronics) gets in the way, try `0x37` or `0x5F`.
 
 ---
 

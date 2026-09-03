@@ -8,11 +8,11 @@ Three modes in *Audio → MIDI* (see [EN-Menu-Audio](EN-Menu-Audio)):
 |---|---|
 | `AY` | MIDI out through the AY port (bit-bang) to the hardware UART |
 | `ShamaZX` | the ShamaZX scheme, also an external output |
-| `DLS Wavetable` | the built-in wavetable synth: plays a real General MIDI bank on the board itself |
+| `DLS Wavetable` | the built-in wavetable synth: plays a real [General MIDI](https://en.wikipedia.org/wiki/General_MIDI) bank on the board itself |
 
 ## External output: the TX pin per board
 
-`AY` and `ShamaZX` send standard MIDI (31250 baud) to the hardware UART. The pin
+`AY` and `ShamaZX` send standard [MIDI](https://en.wikipedia.org/wiki/MIDI) (31250 baud) to the hardware UART. The pin
 is set at build time through `MIDI_TX_PIN` in `CMakeLists.txt`:
 
 | Board | Pin |

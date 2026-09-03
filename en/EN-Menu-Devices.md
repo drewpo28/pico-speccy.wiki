@@ -44,7 +44,7 @@ greyed and inert while the feature is off — so you can see what depends on wha
 
 ## Betadisk
 
-Beta Disk (WD1793) emulation with four drives. Formats: **TRD, SCL, UDI, FDI**
+[Beta Disk](https://en.wikipedia.org/wiki/Beta_Disk_Interface) (WD1793) emulation with four drives. Formats: **TRD, SCL, UDI, FDI**
 (read and write) and **TD0** (Teledisk, read-only).
 
 **Drives A-D** is a level listing the drives. On a drive row:
@@ -61,12 +61,12 @@ when an image is mounted from the file browser (F5).
 * **Fast mode** — fast FDC instead of realtime.
 * **Sound and LED** — drive indication: the corner LED, mechanical head
   click/seek sound, or both.
-* **TR-DOS ROM** — which TR-DOS version to page in. `Custom` comes from the
+* **TR-DOS ROM** — which [TR-DOS](https://en.wikipedia.org/wiki/TR-DOS) version to page in. `Custom` comes from the
   flashed slot (*Options → Replace ZX rom → TR-DOS*).
 * **Auto-boot** — if a TRD/SCL image has no boot loader, one is injected so that
   downloaded disks start by themselves.
 
-For Byte 48K the interface is switched off automatically — that machine has none.
+For [Byte](https://speccy.info/%D0%91%D0%B0%D0%B9%D1%82) 48K the interface is switched off automatically — that machine has none.
 
 ## esxDOS
 
@@ -98,7 +98,7 @@ MB-02+ — the menu resolves that itself.
 
 ## IDE / HDD
 
-Two schemes: **NEMO** and **PROFI**. Images: `HDF`, raw `.hdd`, Fixed VHD.
+Two schemes: **[NEMO](https://speccy.info/Nemo_IDE)** and **PROFI**. Images: `HDF`, raw `.hdd`, Fixed VHD.
 
 On an image row:
 
@@ -115,7 +115,7 @@ write-latch decode — while the NEMO scheme is selected, NEMO wins.
 
 ## RTC + NVRAM
 
-An MC146818 clock (Pentagon "Mr Gluk" TimeKeeper) on ports `#DFF7` (register) and
+An MC146818 clock (Pentagon "[Mr Gluk](https://speccy.info/Mr_Gluk)" TimeKeeper) on ports `#DFF7` (register) and
 `#BFF7` (data), plus 240 NVRAM cells persisted to `cmos.nvr` in the config
 directory.
 

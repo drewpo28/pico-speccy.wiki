@@ -33,11 +33,11 @@ once at start.
 
 ## AY and TurboSound
 
-* **AY-3-8912** — the AY chip itself. 128K/Pentagon always need it; the row
+* **AY-3-8912** — the [AY chip](https://en.wikipedia.org/wiki/General_Instrument_AY-3-8910) itself. 128K/Pentagon always need it; the row
   mostly matters for 48K.
 * **AY stereo mode** — channel panning: `ABC`, `ACB` or mono.
-* **TurboSound** — a second AY (two chips, selected through `#FFFD`).
-* **TurboSound FM** — the TSFM board: **two YM2203**, i.e. two "AY + FM" pairs.
+* **TurboSound** — [a second AY](https://speccy.info/Turbo_Sound) (two chips, selected through `#FFFD`).
+* **TurboSound FM** — the [TSFM board](https://speccy.info/TurboSound_FM): **two [YM2203](https://en.wikipedia.org/wiki/Yamaha_YM2203)**, i.e. two "AY + FM" pairs.
   Chip and mode selection go through the NedoPC `%11111frc` pseudo-registers
   (`#F8`…`#FF`), plus `#F0`/`#F1`, the scheme the VGM plugin uses.
 
@@ -49,7 +49,7 @@ once at start.
 
 ## SAA1099
 
-The single SAA1099 chip (port `#FF`, as on Karabas). If the **CMS** pair is
+The single [SAA1099 chip](https://en.wikipedia.org/wiki/Philips_SAA1099) (port `#FF`, as on Karabas). If the **CMS** pair is
 enabled at the same time, the pair owns the `#FF` ports — one card at a time, as
 on real hardware.
 
@@ -62,8 +62,8 @@ not clutter the native-Spectrum rows.
 | Row | Chip | Ports |
 |---|---|---|
 | **All** | flips the whole card family at once | — |
-| **YMF262 (OPL3)** | YMF262 | `#C4`/`#C5` (set 1), `#C6`/`#C7` (set 2) |
-| **YM2413 (OPLL)** | YM2413 (SMS-FM / MSX-MUSIC) | address `#C0`, data `#C1` |
+| **YMF262 (OPL3)** | [YMF262](https://en.wikipedia.org/wiki/Yamaha_OPL) | `#C4`/`#C5` (set 1), `#C6`/`#C7` (set 2) |
+| **YM2413 (OPLL)** | [YM2413](https://en.wikipedia.org/wiki/Yamaha_YM2413) (SMS-FM / MSX-MUSIC) | address `#C0`, data `#C1` |
 | **2x SAA1099 (CMS)** | CMS / Game Blaster, 2×SAA1099 @ 7.159 MHz | chip 1 on `#00FF`/`#01FF`, chip 2 on `#02FF`/`#03FF` |
 | **2x SN76489** | the SN76489 pair (Sega arcades) | `#C3` (chip 1, `#C9` alias), `#C2` (chip 2) |
 | ↳ **Clock** | master clock of the SN pair | `3.58 MHz`, `2 MHz`, `4 MHz` |
@@ -82,8 +82,8 @@ them with esxDOS already off is fine and is never reverted.
 
 ## Covox and SounDrive
 
-* **Covox port** — an 8-bit DAC on port `#FB` or `#DD`.
-* **SounDrive** — an 8-bit stereo DAC: left channel on `#0F`/`#1F`/`#3F`, right
+* **Covox port** — an 8-bit [Covox DAC](https://speccy.info/Covox) on port `#FB` or `#DD`.
+* **SounDrive** — an 8-bit [SounDrive stereo DAC](https://speccy.info/SounDrive): left channel on `#0F`/`#1F`/`#3F`, right
   on `#4F`/`#5F`, both on `#FB`. `Auto` enables it on Profi only, where CP/M games
   really do stream PCM there.
 
@@ -97,7 +97,7 @@ reconcile the audio subsystems as a whole.
 | `Off` | disabled |
 | `AY` | MIDI out through the AY port (bit-bang) to an external UART |
 | `ShamaZX` | the ShamaZX scheme |
-| `DLS Wavetable` | the built-in wavetable synth playing a real General MIDI bank (`GM.DLS`) from the SD card |
+| `DLS Wavetable` | the built-in wavetable synth playing a real [General MIDI](https://en.wikipedia.org/wiki/General_MIDI) bank (`GM.DLS`) from the SD card |
 
 The rows below apply to `DLS Wavetable` only:
 
@@ -114,8 +114,8 @@ The rows below apply to `DLS Wavetable` only:
 | Variant | What it is |
 |---|---|
 | `Off` | disabled |
-| `General Sound` | the classic GS: its own Z80 on core1, 2 MB of sample RAM, a ring-buffered DAC, a host→GS FIFO for no-handshake loaders |
-| `NeoGS` | the NedoPC card with its original firmware 1.11: SD access through the card's own SPI ports, VS1011-style MP3 decoding (Neo Player Light, Z-Player), ZX-DMA transfers |
+| `General Sound` | the classic [GS](https://speccy.info/General_Sound): its own Z80 on core1, 2 MB of sample RAM, a ring-buffered DAC, a host→GS FIFO for no-handshake loaders |
+| `NeoGS` | the [NedoPC card](https://speccy.info/NeoGS) with its original firmware 1.11: SD access through the card's own SPI ports, VS1011-style MP3 decoding (Neo Player Light, Z-Player), ZX-DMA transfers |
 
 PSRAM is required (the row is absent without it). **NeoGS is offered only on
 boards with QSPI (butter) PSRAM**: the card firmware *executes* from its physical

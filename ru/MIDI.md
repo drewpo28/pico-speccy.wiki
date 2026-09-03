@@ -8,11 +8,11 @@
 |---|---|
 | `AY` | вывод MIDI наружу через порт AY (bit-bang) на аппаратный UART |
 | `ShamaZX` | схема ShamaZX, тоже внешний вывод |
-| `DLS Wavetable` | встроенный wavetable-синтезатор: играет настоящий банк General MIDI прямо на плате |
+| `DLS Wavetable` | встроенный wavetable-синтезатор: играет настоящий банк [General MIDI](https://ru.wikipedia.org/wiki/General_MIDI) прямо на плате |
 
 ## Внешний вывод: вывод TX по платам
 
-Режимы `AY` и `ShamaZX` шлют стандартный MIDI (31250 бод) на аппаратный UART.
+Режимы `AY` и `ShamaZX` шлют стандартный [MIDI](https://ru.wikipedia.org/wiki/MIDI) (31250 бод) на аппаратный UART.
 Вывод задаётся при сборке через `MIDI_TX_PIN` в `CMakeLists.txt`:
 
 | Плата | Вывод |

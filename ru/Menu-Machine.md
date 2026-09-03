@@ -11,25 +11,25 @@
 
 | Строка | Варианты ROM | Примечание |
 |---|---|---|
-| **Spectrum 48K** | `48K`, `48K Spanish`, `Custom` | Sinclair 48K |
-| **Spectrum 128K** | `128K`, `128K Spanish`, `+2`, `+2 Spanish`, `ZX81+`, `Custom` | `ZX81+` — IF2-ROM Пола Фэрроу, грузит файлы `.P` |
-| **Pentagon 128K** | `128K`, `128K + Mr Gluk`, `Custom` | без контенции, 71680 такт/кадр |
+| **Spectrum 48K** | `48K`, `48K Spanish`, `Custom` | [Sinclair 48K](https://speccy.info/ZX_Spectrum) |
+| **Spectrum 128K** | `128K`, `128K Spanish`, `+2`, `+2 Spanish`, `ZX81+`, `Custom` | [Sinclair 128K](https://speccy.info/ZX_Spectrum_128K); `ZX81+` — IF2-ROM Пола Фэрроу для [ZX81](https://speccy.info/Sinclair_ZX81), грузит файлы `.P` |
+| **Pentagon 128K** | `128K`, `128K + Mr Gluk`, `Custom` | [Pentagon](https://speccy.info/Pentagon): без контенции, 71680 такт/кадр |
 | **Pentagon 512K** | то же | нужна PSRAM или SD (страницы сверх 128K) |
 | **Pentagon 1024K** | то же | нужна PSRAM или SD; порт `#EFF7` (16 цветов, cache, turbo) |
 | ↳ **Murmuzavr mode** | см. ниже | только для Pentagon и только при наличии SD |
-| **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+` | ROM v2.94; нужна PSRAM или SD |
-| **Byte** | `48K`, `128K`, `128K + Mr Gluk` | Byte — это не отдельная архитектура, а набор ROM поверх 48K/128K |
+| **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+` | [Scorpion ZS-256](https://speccy.info/Scorpion): ROM v2.94; нужна PSRAM или SD |
+| **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [Byte](https://speccy.info/%D0%91%D0%B0%D0%B9%D1%82) — это не отдельная архитектура, а набор ROM поверх 48K/128K |
 | ↳ **COBMECT. mode** | `Yes` / `No` | видна, когда выбран Byte |
-| **Profi** | `Original` | нужна PSRAM **и** сборка VGA/HDMI (режим DS80) |
+| **Profi** | `Original` | [Profi](https://speccy.info/Profi): нужна PSRAM **и** сборка VGA/HDMI (режим DS80) |
 | **Karabas** | `ROMain`, `PQDOS`, `Flash Tool`, `FDImage` | то же железо Profi, но четыре ROMSET-слота реальной платы Karabas-Pro |
-| **ALF TV GAME** | `ALF cartridge` | картриджи до 1 МБ грузятся с SD во flash |
+| **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): картриджи до 1 МБ грузятся с SD во flash |
 | **Pico-Scwong** | — | встроенная игра, машина не нужна |
 
 ## Варианты ROM
 
 * **`Custom`** — ваш собственный ROM-файл. Прошивается с SD через
   *Options → Replace ZX rom* (см. [Menu-Options](Menu-Options)).
-* **`128K + Mr Gluk`** — 128K с сервисным ROM Mr Gluk Reset Service; вместе с ним
+* **`128K + Mr Gluk`** — 128K с сервисным ROM [Mr Gluk Reset Service](https://speccy.info/Mr_Gluk_Reset_Service); вместе с ним
   работает RTC/NVRAM (порты `#DFF7`/`#BFF7`), см. *Devices → RTC + NVRAM*.
 * **Spanish**-варианты могут отсутствовать: они исключаются на этапе сборки.
 
@@ -71,7 +71,7 @@ ZX Spectrum 48/128 (ROM-накладка DD71 поверх базового Sinc
 | `ZS-256 Turbo (Yellow)` | 312 строк (69888 T) | выравнивание even-M1 |
 | `ZS-256 Turbo+ (Green)` | 316 строк (70784 T) | even-M1 нет |
 | `ZS-1024 Turbo+` | как Green | 1 МБ RAM (`#1FFD` D7/D6 — старшие биты страницы) |
-| `ZS-256 Turbo+ & GMX` | как Green | прошивка GMX: 2 МБ RAM, плоскости ProfROM, графика 640×200×16 |
+| `ZS-256 Turbo+ & GMX` | как Green | прошивка [GMX](https://speccy.info/GMX): 2 МБ RAM, плоскости ProfROM, графика 640×200×16 |
 
 GMX требует модуль Pico 2 **с QSPI (butter) PSRAM**. Если её нет, меню
 переведёт выбор на Yellow с пояснением «GMX needs QSPI PSRAM». На GMX **F11**

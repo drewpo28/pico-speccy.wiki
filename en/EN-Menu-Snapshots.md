@@ -31,11 +31,11 @@ The verb list is always visible in the right pane while the cursor is on a slot.
 
 * **Saving** goes to the internal named slots.
 * **Loading** accepts both slots and `.SNA` / `.Z80` files (including v3 with the
-  Pentagon/Scorpion machine fields), plus `.P` for ZX81+.
+  [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29)/[Scorpion](https://en.wikipedia.org/wiki/Scorpion_ZS-256) machine fields), plus `.P` for the [ZX81+](https://en.wikipedia.org/wiki/ZX81).
 * Tape is separate: `.TAP` recording to the SD card.
 
-Deliberately **not** part of a snapshot: FM chip state (TSFM, OPL3, OPLL), GMX
-and NeoGS.
+Deliberately **not** part of a snapshot: FM chip state ([TSFM](https://speccy.info/TurboSound_FM), OPL3, OPLL), [GMX](https://speccy.info/GMX)
+and [NeoGS](https://speccy.info/NeoGS).
 
 If a snapshot does not suit the current machine, you get "Cannot load the
 snapshot".

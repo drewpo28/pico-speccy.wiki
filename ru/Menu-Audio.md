@@ -33,11 +33,11 @@ PiZero). `Auto` выбирает лучший доступный вариант,
 
 ## AY и TurboSound
 
-* **AY-3-8912** — сам чип AY. На 128K/Pentagon он нужен всегда; пункт имеет смысл
+* **AY-3-8912** — сам [чип AY](https://speccy.info/AY-3-8910). На 128K/Pentagon он нужен всегда; пункт имеет смысл
   прежде всего для 48K.
 * **AY stereo mode** — панорама каналов: `ABC`, `ACB` или моно.
-* **TurboSound** — второй AY (два чипа, выбор через `#FFFD`).
-* **TurboSound FM** — плата TSFM: **два YM2203**, то есть две пары «AY + FM».
+* **TurboSound** — [второй AY](https://speccy.info/Turbo_Sound) (два чипа, выбор через `#FFFD`).
+* **TurboSound FM** — [плата TSFM](https://speccy.info/TurboSound_FM): **два [YM2203](https://ru.wikipedia.org/wiki/Yamaha_YM2203)**, то есть две пары «AY + FM».
   Выбор чипа и режима идёт через псевдорегистры NedoPC `%11111frc` (`#F8`…`#FF`),
   плюс `#F0`/`#F1` — схема выбора, которую использует VGM-плагин.
 
@@ -48,7 +48,7 @@ PiZero). `Auto` выбирает лучший доступный вариант,
 
 ## SAA1099
 
-Одиночный чип SAA1099 (порт `#FF`, как на Karabas). Если одновременно включена
+Одиночный [чип SAA1099](https://speccy.info/Philips_SAA_1099) (порт `#FF`, как на Karabas). Если одновременно включена
 пара **CMS**, порты `#FF` забирает она — по одной карте за раз, как на реальном
 железе.
 
@@ -61,8 +61,8 @@ PiZero). `Auto` выбирает лучший доступный вариант,
 | Строка | Чип | Порты |
 |---|---|---|
 | **All** | включить/выключить всё семейство сразу | — |
-| **YMF262 (OPL3)** | YMF262 | `#C4`/`#C5` (набор 1), `#C6`/`#C7` (набор 2) |
-| **YM2413 (OPLL)** | YM2413 (SMS-FM / MSX-MUSIC) | адрес `#C0`, данные `#C1` |
+| **YMF262 (OPL3)** | [YMF262](https://ru.wikipedia.org/wiki/Yamaha_YMF262) | `#C4`/`#C5` (набор 1), `#C6`/`#C7` (набор 2) |
+| **YM2413 (OPLL)** | [YM2413](https://ru.wikipedia.org/wiki/Yamaha_YM2413) (SMS-FM / MSX-MUSIC) | адрес `#C0`, данные `#C1` |
 | **2x SAA1099 (CMS)** | CMS / Game Blaster, 2×SAA1099 @ 7.159 МГц | чип 1 — `#00FF`/`#01FF`, чип 2 — `#02FF`/`#03FF` |
 | **2x SN76489** | пара SN76489 (Sega-аркады) | `#C3` (чип 1, алиас `#C9`), `#C2` (чип 2) |
 | ↳ **Clock** | тактовая частота пары SN | `3.58 MHz`, `2 MHz`, `4 MHz` |
@@ -81,8 +81,8 @@ PiZero). `Auto` выбирает лучший доступный вариант,
 
 ## Covox и SounDrive
 
-* **Covox port** — 8-битный ЦАП на порт `#FB` или `#DD`.
-* **SounDrive** — 8-битный стереоЦАП: левый канал на `#0F`/`#1F`/`#3F`, правый на
+* **Covox port** — 8-битный [ЦАП Covox](https://speccy.info/Covox) на порт `#FB` или `#DD`.
+* **SounDrive** — 8-битный [стереоЦАП SounDrive](https://speccy.info/SounDrive): левый канал на `#0F`/`#1F`/`#3F`, правый на
   `#4F`/`#5F`, оба на `#FB`. Вариант `Auto` включает его только на Profi, где
   CP/M-игры действительно льют туда PCM.
 
@@ -96,7 +96,7 @@ Covox и SounDrive используют один общий буфер, поэт
 | `Off` | выключено |
 | `AY` | вывод MIDI через порт AY (bit-bang) на внешний UART |
 | `ShamaZX` | схема ShamaZX |
-| `DLS Wavetable` | встроенный wavetable-синтезатор, играющий настоящий банк General MIDI (`GM.DLS`) с SD-карты |
+| `DLS Wavetable` | встроенный wavetable-синтезатор, играющий настоящий банк [General MIDI](https://ru.wikipedia.org/wiki/General_MIDI) (`GM.DLS`) с SD-карты |
 
 Строки ниже относятся только к `DLS Wavetable`:
 
@@ -114,8 +114,8 @@ Covox и SounDrive используют один общий буфер, поэт
 | Вариант | Что это |
 |---|---|
 | `Off` | выключено |
-| `General Sound` | «классический» GS: собственный Z80 на core1, 2 МБ сэмплов, кольцевой буфер ЦАП, FIFO хост→GS для загрузчиков без хендшейка |
-| `NeoGS` | карта NedoPC с её родной прошивкой 1.11: доступ к SD через собственные SPI-порты карты, декодирование MP3 в стиле VS1011 (Neo Player Light, Z-Player), передачи ZX-DMA |
+| `General Sound` | «классический» [GS](https://speccy.info/General_Sound): собственный Z80 на core1, 2 МБ сэмплов, кольцевой буфер ЦАП, FIFO хост→GS для загрузчиков без хендшейка |
+| `NeoGS` | [карта NedoPC](https://speccy.info/NeoGS) с её родной прошивкой 1.11: доступ к SD через собственные SPI-порты карты, декодирование MP3 в стиле VS1011 (Neo Player Light, Z-Player), передачи ZX-DMA |
 
 Требуется PSRAM (пункт не показывается, если её нет). **NeoGS предлагается только
 на платах с QSPI (butter) PSRAM**: её страницы 0 и 1 прошивка карты *исполняет*,

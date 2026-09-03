@@ -63,7 +63,7 @@ Two independent effects; together they make a full dot mask.
 
 ## Gigascreen
 
-Blends two alternating screens (more colours at the cost of flicker).
+[Blends two alternating screens](https://speccy.info/Gigascreen) (more colours at the cost of flicker).
 
 | Value | Behaviour |
 |---|---|
@@ -82,7 +82,7 @@ Bayer-look palette dithering applied in the ISR; it smooths ULA+ gradients.
 
 ## Timex Gfx mode
 
-Timex SCLD video modes: hi-res 512→256 (OR-merge), hi-colour, dual screen.
+[Timex SCLD](https://en.wikipedia.org/wiki/Timex_Sinclair_2068) video modes: hi-res 512→256 (OR-merge), hi-colour, dual screen.
 
 **Not available on Profi/Karabas and Byte**: there port `#FF` is already taken
 (the Beta-128 SYS register, the Karabas RTC latch, the SAA1099 select), and an
@@ -96,7 +96,7 @@ Z80 DMA / zxnDMA emulation on a selectable port: `#0B` (as in MB-02+) or `#6B`
 
 ## 16col (Pentagon)
 
-Pentagon's per-pixel 16-colour attribute mode. On Pentagon 1024SL bit D0 of port
+[Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29)'s per-pixel 16-colour attribute mode. On Pentagon 1024SL bit D0 of port
 `#EFF7` enables it unconditionally; on the other Pentagons this menu row is in
 charge.
 

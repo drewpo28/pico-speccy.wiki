@@ -11,25 +11,25 @@ Changing the machine restarts the emulated computer, like a power cycle.
 
 | Row | ROM options | Notes |
 |---|---|---|
-| **Spectrum 48K** | `48K`, `48K Spanish`, `Custom` | Sinclair 48K |
-| **Spectrum 128K** | `128K`, `128K Spanish`, `+2`, `+2 Spanish`, `ZX81+`, `Custom` | `ZX81+` is Paul Farrow's IF2 ROM, loads `.P` files |
-| **Pentagon 128K** | `128K`, `128K + Mr Gluk`, `Custom` | no contention, 71680 T/frame |
+| **Spectrum 48K** | `48K`, `48K Spanish`, `Custom` | [Sinclair 48K](https://en.wikipedia.org/wiki/ZX_Spectrum) |
+| **Spectrum 128K** | `128K`, `128K Spanish`, `+2`, `+2 Spanish`, `ZX81+`, `Custom` | [Sinclair 128K](https://en.wikipedia.org/wiki/ZX_Spectrum#ZX_Spectrum_128); `ZX81+` is Paul Farrow's IF2 ROM for the [ZX81](https://en.wikipedia.org/wiki/ZX81), loads `.P` files |
+| **Pentagon 128K** | `128K`, `128K + Mr Gluk`, `Custom` | [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29): no contention, 71680 T/frame |
 | **Pentagon 512K** | same | needs PSRAM or an SD card (pages above 128K) |
 | **Pentagon 1024K** | same | needs PSRAM or SD; port `#EFF7` (16 colours, cache, turbo) |
 | ↳ **Murmuzavr mode** | see below | Pentagon family only, and only with an SD card |
-| **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+` | v2.94 ROM; needs PSRAM or SD |
-| **Byte** | `48K`, `128K`, `128K + Mr Gluk` | Byte is not an architecture of its own — it is a ROM set over 48K/128K |
+| **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+` | [Scorpion ZS-256](https://en.wikipedia.org/wiki/Scorpion_ZS-256): v2.94 ROM; needs PSRAM or SD |
+| **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [Byte](https://speccy.info/%D0%91%D0%B0%D0%B9%D1%82) is not an architecture of its own — it is a ROM set over 48K/128K |
 | ↳ **COBMECT. mode** | `Yes` / `No` | shown while Byte is selected |
-| **Profi** | `Original` | needs PSRAM **and** a VGA/HDMI build (DS80 mode) |
+| **Profi** | `Original` | [Profi](https://speccy.info/Profi): needs PSRAM **and** a VGA/HDMI build (DS80 mode) |
 | **Karabas** | `ROMain`, `PQDOS`, `Flash Tool`, `FDImage` | same Profi hardware, but the four ROMSET slots of the real Karabas-Pro board |
-| **ALF TV GAME** | `ALF cartridge` | cartridges up to 1 MB are loaded from SD into flash |
+| **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): cartridges up to 1 MB are loaded from SD into flash |
 | **Pico-Scwong** | — | the built-in game; no machine needed |
 
 ## ROM options
 
 * **`Custom`** — your own ROM file, flashed from SD via
   *Options → Replace ZX rom* (see [EN-Menu-Options](EN-Menu-Options)).
-* **`128K + Mr Gluk`** — 128K with the Mr Gluk Reset Service ROM; the RTC/NVRAM
+* **`128K + Mr Gluk`** — 128K with the [Mr Gluk Reset Service](https://speccy.info/Mr_Gluk_Reset_Service) ROM; the RTC/NVRAM
   (ports `#DFF7`/`#BFF7`) goes with it, see *Devices → RTC + NVRAM*.
 * The **Spanish** variants may be absent — they are excluded at build time.
 
@@ -69,7 +69,7 @@ With COBMECT **off**, Byte's built-in ROM memory test is reachable: hold
 | `ZS-256 Turbo (Yellow)` | 312 lines (69888 T) | even-M1 alignment |
 | `ZS-256 Turbo+ (Green)` | 316 lines (70784 T) | no even-M1 |
 | `ZS-1024 Turbo+` | as Green | 1 MB RAM (`#1FFD` D7/D6 as the top page bits) |
-| `ZS-256 Turbo+ & GMX` | as Green | the GMX firmware: 2 MB RAM, ProfROM planes, 640×200×16 graphics |
+| `ZS-256 Turbo+ & GMX` | as Green | the [GMX](https://speccy.info/GMX) firmware: 2 MB RAM, ProfROM planes, 640×200×16 graphics |
 
 GMX needs a Pico 2 module **with QSPI (butter) PSRAM**. Without it the menu
 retargets the pick to Yellow with a "GMX needs QSPI PSRAM" note. On GMX, **F11**

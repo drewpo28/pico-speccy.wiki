@@ -26,18 +26,18 @@ reboot?".
 | **F11** | Hard ZX reset |
 | **F12** | reboot the RP2350 |
 | **Alt+F11** | Reset to… (a chooser: TR-DOS, 128K, 48K, service monitor — depends on the machine) |
-| **Alt+F10** | NMI (the "magic button") |
+| **Alt+F10** | NMI (the "[magic button](https://en.wikipedia.org/wiki/Multiface)") |
 | **Alt+F12** | reboot into USB firmware update mode |
 
 ## Machine-specific notes
 
-* **Scorpion**: *Reset to…* offers the service monitor and TR-DOS. Entering
+* **Scorpion**: *Reset to…* offers the service monitor and [TR-DOS](https://en.wikipedia.org/wiki/TR-DOS). Entering
   TR-DOS with a disk mounted can pause for up to ~3 s — that is the drive motor
   spin-down, exactly as on real hardware and in ZXMAK2.
 * **Scorpion GMX**: **F11** performs a full cold boot with guest RAM zeroed —
-  otherwise the GMX firmware takes its warm path and does not come up. This is a
+  otherwise the [GMX](https://speccy.info/GMX) firmware takes its warm path and does not come up. This is a
   deliberate deviation from real hardware and applies to GMX only.
-* **NeoGS**: a ZX reset does not reset it (nor does it on the real card) — only
+* **NeoGS**: a ZX reset does not reset it (nor does it on the [real card](https://speccy.info/NeoGS)) — only
   the host FIFOs are flushed. **F11** resets the card fully.
 * **Byte**: the built-in ROM memory test is started by holding **Ы+В+А** (S+D+F)
   through **F11** with COBMECT mode off. F12 will not do: a USB keyboard cannot
