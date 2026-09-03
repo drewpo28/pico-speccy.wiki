@@ -1,0 +1,128 @@
+# Video
+
+← [EN-Menu](EN-Menu)
+
+| Row | Values | Applied |
+|---|---|---|
+| **Mode** | `640x480 @60`, `640x480 @50`, `720x480 @60`, `720x576 @50` | reboot |
+| **Palette** | `Pulsar`, `Alone`, `Grayscale`, `Mars`, `Ocean` | live, with preview |
+| **Render type** | `Standard`, `Snow effect` | live |
+| **Scanlines** | `Off`, `1 Darkest` … `4 Lightest` | live, with preview |
+| **CRT filter** | `Off`, `Soft`, `Medium`, `Strong`, `Grille soft`, `Grille med`, `Grille hard` | live, with preview |
+| **V-Sync** | `Yes` / `No` | persist only |
+| **Gigascreen** | `Off`, `On`, `Auto` | needs memory |
+| **ULA+** | `Yes` / `No` | live |
+| **Timex Gfx mode** | `Yes` / `No` | live |
+| **DMA** | `Off`, `#0B MB-02+`, `#6B DATA-GEAR` | needs memory |
+| **HDMI dither** | `Yes` / `No` | live, with preview |
+| **16col (Pentagon)** | `Yes` / `No` | live |
+| **TFT panel** › | submenu (TFT builds only) | reboot |
+
+## Mode
+
+Four VGA/HDMI output modes. The mode is read once at start, so the menu asks for
+a reboot.
+
+Two safety nets:
+
+* **Black-screen rollback.** A rollback record is written before the change: if
+  the new mode produces no picture, the firmware reverts to the previous one.
+* **Memory check.** The main framebuffer of `720x576` is 104,040 bytes **in one
+  contiguous block** (against 77,120 for `640x480`). If that does not fit, the
+  menu first offers to give up Gigascreen (which frees its previous-frame buffer),
+  and if that is still not enough it reverts the mode with a "Not enough RAM for
+  720x576" note. Should such a mode have been persisted earlier and fail to come
+  up, the firmware downgrades it to the `640x480` sibling of the same refresh at
+  boot and says so.
+
+The hot keys **Alt+Ctrl+Home / Alt+Ctrl+End** switch the output to `640x480 @60`
+/ `@50` without a reboot.
+
+## Palette
+
+Unreal Speccy format palettes. You can also drop a `/palette.nvs` file on the SD
+card — up to 11 custom palettes (a 3×3 RGB transform matrix).
+
+## Render type
+
+`Snow effect` emulates the "snow" the real machine shows in certain bus states
+(the model described by Weiv and MartianGirl).
+
+## Scanlines and CRT filter
+
+Two independent effects; together they make a full dot mask.
+
+* **Scanlines** — horizontal raster lines, four brightness levels.
+* **CRT filter** — gamma correction, phosphor tint, black lift and a vertical
+  aperture-grille mask:
+  * `Soft` / `Medium` / `Strong` — a soft profile with a 4-pixel pitch;
+  * `Grille soft` / `med` / `hard` — a hard 2-pixel grille. It beats harder
+    against a display's own upscaler, and that slow horizontal moire is what a
+    real tube's phosphor pitch produces — so on a monitor with non-integer
+    scaling this often looks more natural than the softer profile.
+
+## Gigascreen
+
+Blends two alternating screens (more colours at the cost of flicker).
+
+| Value | Behaviour |
+|---|---|
+| `Off` | disabled, the previous-frame buffer is freed |
+| `On` | always on |
+| `Auto` | turns itself on while software really alternates screens: every screen-page write (`#7FFD` D3) keeps it alive for 3 more frames |
+
+It needs memory for the previous-frame buffer. This is the only feature the menu
+may switch off **by itself** when another feature is short of memory — it is
+purely cosmetic, frees live and comes back with one key, **Alt+PgUp**.
+
+## ULA+ and HDMI dither
+
+**ULA+** is the extended palette (64 colours out of 256). **HDMI dither** is a
+Bayer-look palette dithering applied in the ISR; it smooths ULA+ gradients.
+
+## Timex Gfx mode
+
+Timex SCLD video modes: hi-res 512→256 (OR-merge), hi-colour, dual screen.
+
+**Not available on Profi/Karabas and Byte**: there port `#FF` is already taken
+(the Beta-128 SYS register, the Karabas RTC latch, the SAA1099 select), and an
+enabled Timex mode would steal those writes. The firmware switches it off
+automatically, and the menu says so if you stage it together with Profi.
+
+## DMA
+
+Z80 DMA / zxnDMA emulation on a selectable port: `#0B` (as in MB-02+) or `#6B`
+(DATA-GEAR).
+
+## 16col (Pentagon)
+
+Pentagon's per-pixel 16-colour attribute mode. On Pentagon 1024SL bit D0 of port
+`#EFF7` enables it unconditionally; on the other Pentagons this menu row is in
+charge.
+
+## TFT panel
+
+TFT (ST7789) builds only. All four values are read once by the display init, so
+the rows are reboot-class.
+
+| Row | What it does |
+|---|---|
+| **Inversion** | panel colour inversion |
+| **RGB / BGR order** | colour component order |
+| **Flip X** | mirror horizontally |
+| **Flip Y** | mirror vertically |
+| **Restore defaults** | the driver's own starting point: landscape, BGR, no flips |
+
+Every setter re-asserts landscape orientation, which makes "Restore defaults" a
+guaranteed way back from a panel that came up mirrored or with inverted colours.
+
+---
+
+## Links
+
+- [ULAplus](https://sinclair.wiki.zxnet.co.uk/wiki/ULAplus) — the extended palette specification
+- [Snow effect](https://spectrumcomputing.co.uk/forums/viewtopic.php?t=8240) — the effect described by Weiv and MartianGirl
+
+<!-- Add links for this section here. One line each:
+     - [Title](URL) — what it is, briefly.
+     Order: hardware docs and descriptions first, then software and images. -->

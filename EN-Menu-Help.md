@@ -1,0 +1,56 @@
+# Help
+
+← [EN-Menu](EN-Menu)
+
+A read-only branch: help pages and diagnostics. **F1** opens the menu, **Alt+F1**
+jumps straight to the hardware information.
+
+Any page closes with **Enter**, **Esc**, **F1** or **←**.
+
+| Row | What it shows |
+|---|---|
+| **Hot keys** | the current hot key bindings — see [EN-Hot-keys](EN-Hot-keys) |
+| **Remap hot keys** | how remapping works (the editing itself is in [EN-Menu-Interface](EN-Menu-Interface)) |
+| **ZX keyboard** | a full-screen bitmap of the Spectrum keyboard as a reference |
+| **About** | version, authors, components used |
+| **Chip info** | chip model, cores, frequency, VREG voltage, die temperature (live, 1 Hz) |
+| **Board info** | flash, PSRAM, SDK version |
+| **Memory info** | live SRAM/PSRAM/flash occupancy and the Buffer tier pools |
+| **Emulator info** | the current configuration: machine, video, sound, input, storage |
+| **HID devices** | attached USB/PS-2 devices |
+| **Speed test** › | benchmarks, see below |
+
+## Speed test
+
+A menu level rather than a popup. `All tests` comes first so it is the easiest to
+reach.
+
+| Row | What it measures |
+|---|---|
+| **All tests** | everything in sequence |
+| **CPU MIPS** | core throughput |
+| **SRAM R/W** | internal memory read/write |
+| **PSRAM** | PSRAM throughput |
+| **SD card** | card throughput |
+| **USB drive** | USB stick throughput |
+| **Network** | the network (in builds with the network client) |
+
+The SD/USB test **writes** to the medium — it is the one non-read-only page in
+this branch, and it lives here because it explains the same numbers Memory info
+and Board info do.
+
+## About the die temperature
+
+The RP2350 sensor is uncalibrated and the spread between individual chips is real.
+The per-chip offset is set in *Debug → Temp offset* (see
+[EN-Menu-Debug](EN-Menu-Debug)) and is added to the reading at display time.
+
+---
+
+## Links
+
+_Empty for now — documentation and software for this section go here._
+
+<!-- Add links for this section here. One line each:
+     - [Title](URL) — what it is, briefly.
+     Order: hardware docs and descriptions first, then software and images. -->

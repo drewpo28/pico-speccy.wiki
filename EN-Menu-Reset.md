@@ -1,0 +1,63 @@
+# Reset
+
+← [EN-Menu](EN-Menu)
+
+Actions only — they take effect immediately by definition, and three of them
+reboot.
+
+| Row | What it does |
+|---|---|
+| **Soft ZX reset** | a warm reset of the emulated machine |
+| **Hard ZX reset** | a full machine reset (like a power cycle) |
+| **Hard RP2350 reset** | reboots the board itself (through the watchdog) |
+| **MurmulatorOS** | remove MurmulatorOS and reboot (the row exists only when MOS is found) |
+| **Reset to defaults** | reset all settings and reboot |
+| **Save my settings** | store the current settings as your custom configuration |
+| **Load my settings** | load your custom configuration and reboot |
+
+Each destructive action asks first: "Reboot the board?", "Reset all settings and
+reboot?", "Remove MurmulatorOS and reboot?", "Load your custom configuration and
+reboot?".
+
+## Hot keys
+
+| Keys | Action |
+|---|---|
+| **F11** | Hard ZX reset |
+| **F12** | reboot the RP2350 |
+| **Alt+F11** | Reset to… (a chooser: TR-DOS, 128K, 48K, service monitor — depends on the machine) |
+| **Alt+F10** | NMI (the "magic button") |
+| **Alt+F12** | reboot into USB firmware update mode |
+
+## Machine-specific notes
+
+* **Scorpion**: *Reset to…* offers the service monitor and TR-DOS. Entering
+  TR-DOS with a disk mounted can pause for up to ~3 s — that is the drive motor
+  spin-down, exactly as on real hardware and in ZXMAK2.
+* **Scorpion GMX**: **F11** performs a full cold boot with guest RAM zeroed —
+  otherwise the GMX firmware takes its warm path and does not come up. This is a
+  deliberate deviation from real hardware and applies to GMX only.
+* **NeoGS**: a ZX reset does not reset it (nor does it on the real card) — only
+  the host FIFOs are flushed. **F11** resets the card fully.
+* **Byte**: the built-in ROM memory test is started by holding **Ы+В+А** (S+D+F)
+  through **F11** with COBMECT mode off. F12 will not do: a USB keyboard cannot
+  finish enumeration before the ROM samples the matrix.
+
+## Factory reset without the menu
+
+Hold **R** while powering the board up — all settings are wiped and replaced with
+the defaults. An on-screen prompt guides the hold window; it works with both PS/2
+and USB keyboards and asks for confirmation.
+
+Holding **S** in the same window starts the built-in game (see
+[EN-Menu-Machine](EN-Menu-Machine)).
+
+---
+
+## Links
+
+_Empty for now — documentation and software for this section go here._
+
+<!-- Add links for this section here. One line each:
+     - [Title](URL) — what it is, briefly.
+     Order: hardware docs and descriptions first, then software and images. -->

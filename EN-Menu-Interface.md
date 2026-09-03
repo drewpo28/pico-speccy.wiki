@@ -1,0 +1,90 @@
+# Interface
+
+← [EN-Menu](EN-Menu)
+
+Everything about the firmware's own UI: menu look, hot keys, indication. These
+rows used to live in Options, mixed in with machine preferences.
+
+| Row | Values | Applied |
+|---|---|---|
+| **Theme** | `Slate`, `ZX Spectrum` | live, visible on the spot |
+| ↳ **VGA colors** | `Solid 2:2:2`, `Dithered` | live, visible on the spot |
+| **Corners** | `Rounded`, `Square` | live, visible on the spot |
+| **Remap hot keys** | action list | live |
+| **LED indicators** | `Yes` / `No` | live |
+| ↳ **LED legend** | reference page | — |
+| ↳ **Board LED on SD access** | `Yes` / `No` | live |
+
+All three look settings apply **instantly, without leaving the menu**: the
+framebuffer stores palette indices, so re-installing the palette recolours the
+open menu, and the corner switch simply redraws the chrome.
+
+## Theme
+
+| Theme | What it is |
+|---|---|
+| `Slate` | the cool neutral dark scheme (default) |
+| `ZX Spectrum` | the classic pico-spec menu colours: black ink on white paper, a bright cyan selection band |
+
+Worth knowing: `ZX Spectrum` is a **light** scheme, so its colour roles are
+inverted (the "bright ink" role becomes black). Every channel of that theme sits
+on the {00,AA,FF} grid — which is exactly the VGA DAC grid — so on VGA it is
+always solid and the *VGA colors* setting does not apply (the row greys out).
+
+## VGA colors
+
+The row is shown **only while the VGA output is live** (on HDMI the menu is
+always drawn at full colour depth) and is active only with the `Slate` theme.
+
+| Variant | What it is |
+|---|---|
+| `Solid 2:2:2` | the palette snapped to the VGA DAC grid: solid fills with no dither texture, but coarser colours |
+| `Dithered` | the full-depth scheme through a Bayer dither |
+
+## Corners
+
+Rounded or square window and dialog corners.
+
+## Remap hot keys
+
+Hot key rebinding. In the list:
+
+| Key | Action |
+|---|---|
+| Enter | assign a new key to this action |
+| F6 | restore all default bindings |
+| F8 | clear the selected binding |
+| Esc | leave and keep the changes |
+
+While assigning, press the combination to bind, or **Esc** to cancel.
+
+Rules:
+
+* greyed rows are fixed and cannot be rebound (**F1** always opens the menu,
+  **Alt+F1** the hardware info);
+* **Alt** and **Ctrl** may be combined with a key;
+* a combination already used by another action is rejected — clear that one
+  first;
+* a cleared action stays available from the menu, it just has no shortcut.
+
+The full list of actions and defaults: [EN-Hot-keys](EN-Hot-keys).
+
+## LED indicators
+
+An on-screen overlay of hardware state: FDD activity, SD card, IDE/HDD, MIDI TX,
+tape, network (ZiFi TX/RX), sound chips and so on. Also toggled by **Alt+F8**.
+
+* **LED legend** — what the glyphs mean. Always available, including while the
+  indicators are off: it is reference material, as useful before you turn them on
+  as after.
+* **Board LED on SD access** — blink the board's own LED on card access.
+
+---
+
+## Links
+
+_Empty for now — documentation and software for this section go here._
+
+<!-- Add links for this section here. One line each:
+     - [Title](URL) — what it is, briefly.
+     Order: hardware docs and descriptions first, then software and images. -->

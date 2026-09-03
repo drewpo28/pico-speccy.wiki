@@ -1,0 +1,113 @@
+# Settings menu
+
+**F1** opens the menu and stops the emulation completely: while it is open the
+machine is frozen, which is what makes every change atomic.
+
+Pages by section:
+
+| Section | Page |
+|---|---|
+| Help | [EN-Menu-Help](EN-Menu-Help) |
+| Machine | [EN-Menu-Machine](EN-Menu-Machine) |
+| Save / Load snapshot | [EN-Menu-Snapshots](EN-Menu-Snapshots) |
+| Devices | [EN-Menu-Devices](EN-Menu-Devices) |
+| Video | [EN-Menu-Video](EN-Menu-Video) |
+| Audio | [EN-Menu-Audio](EN-Menu-Audio) |
+| Joystick | [EN-Menu-Joystick](EN-Menu-Joystick) |
+| Options | [EN-Menu-Options](EN-Menu-Options) |
+| Interface | [EN-Menu-Interface](EN-Menu-Interface) |
+| Network | [EN-Menu-Network](EN-Menu-Network) |
+| Debug | [EN-Menu-Debug](EN-Menu-Debug) |
+| Reset | [EN-Menu-Reset](EN-Menu-Reset) |
+| Hot keys | [EN-Hot-keys](EN-Hot-keys) |
+| Per-version change history | [EN-Change-History](EN-Change-History) |
+
+## The screen
+
+```
+┌──────────────────────────────────────────────┐
+│ ▌▌▌ Pico-Speccy        12:34         v1.x.x  │  header: rainbow, RTC clock, version
+├──────────────────────────────────────────────┤
+│ Settings › Audio            Machine: Pentagon│  breadcrumb + running machine
+├───────────────────────┬──────────────────────┤
+│ Audio driver      Auto│ Value / option list  │  left pane — rows,
+│ AY-3-8912          Yes│ / verb hints         │  right pane — values and hints
+│ …                     │                      │
+└───────────────────────┴──────────────────────┘
+```
+
+* **The header turns red** as soon as there are uncommitted edits (`Settings` is
+  highlighted, version and clock go brighter). Red means "there is something to
+  apply".
+* The subheader always shows **which machine** is running (plus a `+ MZ[8MB]` tag
+  when Murmuzavr mode is on).
+* A focused label too long for its column **scrolls by itself** (marquee after
+  about a second of idle).
+
+## Navigation
+
+| Key | Action |
+|---|---|
+| ↑ / ↓ | Previous / next row |
+| → | Enter the right pane (option list) or a submenu |
+| ← | Back to the left pane / up one level |
+| Enter | Open a submenu, run an action, pick an option |
+| Esc | Close the menu (edits are committed) |
+| F1 | Same as Esc — close the menu |
+| PgUp / PgDn, Home / End | Fast scrolling in long lists |
+| A letter | In the **file browser** (F5) — jump to the next entry starting with it. The menu itself has no letter jump |
+
+Joystick and gamepad work as first-class input: D-pad = arrows, Fire = Enter.
+The **Volume** row is deliberately last in the root menu, so it is reachable by
+just holding "down".
+
+Rows come in three flavours:
+
+* **normal** — the value is edited in the right pane;
+* **greyed** — visible but inert: the setting belongs to a feature that is
+  switched off. `Drives A-D` is greyed while `Betadisk = No`. This is deliberate —
+  you can see the setting exists and what it depends on;
+* **hidden** — not applicable to this board or machine at all (`TFT panel` only
+  exists in TFT builds, `Pentagon 512K` only with PSRAM or an SD card present).
+
+## How settings are applied
+
+The menu **never writes Config while it is open**. Every edit lands in a staging
+overlay; on exit one ordered commit persists once, applies the live hooks in
+dependency order and asks at most one "reboot?" question.
+
+| Class | What happens | Examples |
+|---|---|---|
+| Persist only | The value is read by code later, nothing to apply | `48K Issue 2`, `Frameskip`, `AY stereo mode` |
+| Live | Applied on leaving the menu | `Betadisk`, `Palette`, `Joystick type`, `Volume` |
+| Live with preview | Visible immediately, without leaving the menu | `Palette`, `Scanlines`, `CRT filter`, `Theme`, `Corners`, `Volume` |
+| Needs memory | Rebuilds a subsystem (audio/video buffers) | `Gigascreen`, `TurboSound`, `Covox`, the VGM chips, `MB-02+` |
+| Machine | Restarts the emulated machine | the `Machine` rows |
+| Needs a reboot | Read once at firmware start | `Mode` (video mode), `Audio driver`, `Overclock`, `esxDOS`, `General Sound`, `Extra RAM`, `TFT panel` |
+
+What follows from that:
+
+* If at least one edit is reboot-class, leaving the menu asks once:
+  **"Some changes need a reboot. Apply and reboot now?"**. Decline and the value
+  is still saved — it takes effect at the next power-up.
+* If a newly enabled feature **does not fit in memory**, the menu says so and
+  offers a free-list; `Gigascreen` it can sacrifice on its own (it frees live and
+  comes back with one key, Alt+PgUp), with a note in the status line.
+* A video mode change is protected by a rollback record: a mode that comes up
+  with a black screen is reverted automatically.
+* Mutually exclusive combinations are resolved by the menu itself, with a note:
+  Timex mode is not available on Profi, Murmuzavr is Pentagon-only, turning esxDOS
+  off also disables the VGM chips (they exist for its player plugin).
+
+---
+
+## Links
+
+- [Releases](https://github.com/drewpo28/pico-speccy/releases) — firmware for every version
+- [Project README](https://github.com/drewpo28/pico-speccy#readme) — feature list, building, wiring
+- [EN-Network](EN-Network) — wiki page: ESP-01S, per-board wiring, FTP/SFTP, Web Archives
+- [EN-MIDI](EN-MIDI) — wiki page: the GM.DLS bank and its conversion
+
+<!-- Add links for this section here. One line each:
+     - [Title](URL) — what it is, briefly.
+     Order: hardware docs and descriptions first, then software and images. -->

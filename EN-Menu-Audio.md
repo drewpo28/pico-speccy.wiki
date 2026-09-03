@@ -1,0 +1,159 @@
+# Audio
+
+← [EN-Menu](EN-Menu)
+
+| Row | Values | Applied |
+|---|---|---|
+| **Audio driver** | `Auto`, `PWM`, `I2S`, `AY 595`, `HDMI`, `PCM5122` | reboot |
+| **AY-3-8912** | `Yes` / `No` | live |
+| **AY stereo mode** | `ABC`, `ACB`, `Mono` | persist only |
+| **TurboSound** | `Off`, `On` | needs memory |
+| **TurboSound FM** | `Yes` / `No` | needs memory |
+| **SAA1099** | `Yes` / `No` | needs memory |
+| **VGM chips** › | submenu | needs memory |
+| **Covox port** | `Off`, `#FB`, `#DD` | needs memory |
+| **SounDrive** | `Auto (Profi only)`, `On`, `Off` | needs memory |
+| **MIDI** | `Off`, `AY`, `ShamaZX`, `DLS Wavetable` | live |
+| ↳ Bank storage | `PSRAM`, `Flash` | live |
+| ↳ Bank set | bank list | live |
+| **General Sound** | `Off`, `General Sound`, `NeoGS` | reboot |
+| ↳ Clock | depends on the mode | live |
+| ↳ RAM | `512 KB`, `2 MB`, `4 MB` | reboot |
+| **Volume boost** | `+0` … `+64` | persist only |
+
+Master volume is the **Volume** row in the root menu (range −16…0) or the
+**F9 / F10** keys.
+
+## Audio driver
+
+Where sound goes. The list is per board: `HDMI` exists only in VGA/HDMI builds,
+`PCM5122` only where that I2S DAC is wired (Waveshare PiZero boards). `Auto`
+picks the best available, `AY 595` outputs through a 595 shift register. Read
+once at start.
+
+## AY and TurboSound
+
+* **AY-3-8912** — the AY chip itself. 128K/Pentagon always need it; the row
+  mostly matters for 48K.
+* **AY stereo mode** — channel panning: `ABC`, `ACB` or mono.
+* **TurboSound** — a second AY (two chips, selected through `#FFFD`).
+* **TurboSound FM** — the TSFM board: **two YM2203**, i.e. two "AY + FM" pairs.
+  Chip and mode selection go through the NedoPC `%11111frc` pseudo-registers
+  (`#F8`…`#FF`), plus `#F0`/`#F1`, the scheme the VGM plugin uses.
+
+  Worth knowing: **on the real board the FM output powers up muted**, and
+  ordinary TurboSound software (which only ever writes `#FF`/`#FE`) never
+  un-mutes it — that is not an emulation bug. And with the option off, a
+  TSFM-targeting demo hangs exactly as it would on a real machine without the
+  card.
+
+## SAA1099
+
+The single SAA1099 chip (port `#FF`, as on Karabas). If the **CMS** pair is
+enabled at the same time, the pair owns the `#FF` ports — one card at a time, as
+on real hardware.
+
+## VGM chips
+
+The chips only the **VGM player plugin** for the esxDOS NMI browser drives (see
+[EN-Menu-Devices](EN-Menu-Devices)). Grouped into their own submenu so they do
+not clutter the native-Spectrum rows.
+
+| Row | Chip | Ports |
+|---|---|---|
+| **All** | flips the whole card family at once | — |
+| **YMF262 (OPL3)** | YMF262 | `#C4`/`#C5` (set 1), `#C6`/`#C7` (set 2) |
+| **YM2413 (OPLL)** | YM2413 (SMS-FM / MSX-MUSIC) | address `#C0`, data `#C1` |
+| **2x SAA1099 (CMS)** | CMS / Game Blaster, 2×SAA1099 @ 7.159 MHz | chip 1 on `#00FF`/`#01FF`, chip 2 on `#02FF`/`#03FF` |
+| **2x SN76489** | the SN76489 pair (Sega arcades) | `#C3` (chip 1, `#C9` alias), `#C2` (chip 2) |
+| ↳ **Clock** | master clock of the SN pair | `3.58 MHz`, `2 MHz`, `4 MHz` |
+
+`All` reads `Yes` only when **every** chip is on; the individual rows reconcile
+with it automatically.
+
+About the SN clock: every known dual-chip arcade rip runs at 2 MHz (Sega
+System 1/2) or 4 MHz (Super Locomotive), not at the SMS-standard 3.579545 MHz.
+The plugin streams raw register writes and cannot rescale the clock upwards, so
+the choice has to live here.
+
+Turning esxDOS off disables all of these automatically (enabled and unreachable
+they would only cost memory — about 27 KB with everything on). Enabling any of
+them with esxDOS already off is fine and is never reverted.
+
+## Covox and SounDrive
+
+* **Covox port** — an 8-bit DAC on port `#FB` or `#DD`.
+* **SounDrive** — an 8-bit stereo DAC: left channel on `#0F`/`#1F`/`#3F`, right
+  on `#4F`/`#5F`, both on `#FB`. `Auto` enables it on Profi only, where CP/M games
+  really do stream PCM there.
+
+Covox and SounDrive share one buffer, which is why changing either makes the menu
+reconcile the audio subsystems as a whole.
+
+## MIDI
+
+| Variant | What it is |
+|---|---|
+| `Off` | disabled |
+| `AY` | MIDI out through the AY port (bit-bang) to an external UART |
+| `ShamaZX` | the ShamaZX scheme |
+| `DLS Wavetable` | the built-in wavetable synth playing a real General MIDI bank (`GM.DLS`) from the SD card |
+
+The rows below apply to `DLS Wavetable` only:
+
+* **Bank storage** — where the ~1.6 MB bank lives. `PSRAM` is reloaded from SD at
+  every boot but a bank swap applies live; `Flash` survives reboots and a missing
+  card but is written only in early boot — so moving to `Flash` costs one reboot.
+  Only boards with QSPI (butter) PSRAM have a choice; elsewhere the flash
+  partition is the only home and the row is not shown.
+* **Bank set** — the bank list plus on-device `.dls` conversion
+  (**Enter** — select / install).
+
+## General Sound
+
+| Variant | What it is |
+|---|---|
+| `Off` | disabled |
+| `General Sound` | the classic GS: its own Z80 on core1, 2 MB of sample RAM, a ring-buffered DAC, a host→GS FIFO for no-handshake loaders |
+| `NeoGS` | the NedoPC card with its original firmware 1.11: SD access through the card's own SPI ports, VS1011-style MP3 decoding (Neo Player Light, Z-Player), ZX-DMA transfers |
+
+PSRAM is required (the row is absent without it). **NeoGS is offered only on
+boards with QSPI (butter) PSRAM**: the card firmware *executes* from its physical
+pages 0 and 1, which needs real pointers — something SPI PSRAM cannot hand out.
+
+* **Clock** — two different rows sharing one label, mutually exclusive by
+  visibility:
+  * classic GS: `12`, `13`, `14`, `20`, `24 MHz`;
+  * NeoGS: `Auto (fw)`, `24`, `20`, `12`, `10 MHz`. `Auto` is the real behaviour —
+    the card's own firmware picks the clock. Forcing a lower one emulates a card
+    clocked down: the 37.5 kHz DAC tick is a divider of the clock, so **pitch and
+    tempo do not move**, only the firmware's T-state budget per sample. That is
+    genuinely useful: the emulated GS-Z80 needs the whole of core1 to sustain
+    24 MHz at a 504 MHz system clock and cannot reach it at 378 — a starved
+    producer crackles, a slower card does not.
+* **RAM** (NeoGS only) — `512 KB` / `2 MB` / `4 MB`; firmware 1.11 auto-detects
+  the size.
+
+Like the real card, NeoGS is **not reset by a ZX reset** (only the host FIFOs are
+flushed); **F11** resets the card fully.
+
+## Volume boost
+
+Extra amplification, 0…64, for quiet output configurations.
+
+---
+
+## Links
+
+- [Philips SAA1099](https://en.wikipedia.org/wiki/Philips_SAA1099) — the chip
+- [TurboSound FM (NedoPC)](http://nedopc.com/TURBOSOUND/ts-fm.php) — manual, schematic, CPLD firmware; the site has a self-signed certificate
+- [NeoGS (tslabs mirror)](https://github.com/tslabs/neogs) — the NedoPC card's sources and documentation
+- [VGM Player plugin](https://github.com/Alex-Zor/VGM-Plugin-for-DivMMC) — the plugin the VGM chips exist for
+- [VGMRips](https://vgmrips.net/) — .vgm packs
+- [embedded-midi-synth](https://github.com/xrip/embedded-midi-synth) — the wavetable engine and bank conversion tools
+- [PCM5122 Audio Board](https://www.waveshare.com/wiki/PCM5122-Audio-Board-A) — the DAC board, an Audio driver option
+- [EN-MIDI](EN-MIDI) — wiki page: the GM.DLS bank and its conversion
+
+<!-- Add links for this section here. One line each:
+     - [Title](URL) — what it is, briefly.
+     Order: hardware docs and descriptions first, then software and images. -->

@@ -1,0 +1,133 @@
+# Change History
+
+← [EN-Menu](EN-Menu)
+
+Release notes for every published version, newest first. Binaries are attached to
+each [release](https://github.com/drewpo28/pico-speccy/releases).
+
+| Version | Date | |
+|---|---|---|
+| [1.0.4](#v104) | 3 Sep 2026 | pre-release |
+| [1.0.3](#v103) | 31 Aug 2026 | |
+| [1.0.2](#v102) | 14 Aug 2026 | |
+| [1.0.1](#v101) | 5 Aug 2026 | |
+| [1.0.0](#v100) | 30 Jul 2026 | first release |
+
+---
+
+## v1.0.4
+
+**3 September 2026** · pre-release · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.0.4)
+
+- **Added Scorpion ZS-256 machine** — a new Machine entry with the v2.94 ROM (BASIC-128/48, service monitor, on-board TR-DOS), 256K RAM via port #1FFD, the "magic button" NMI into the service monitor, .z80/.sna snapshot support and a Reset-to menu (Service monitor / TR-DOS / 128K / 48K).
+- **Added Scorpion PCB variants** — pick between ZS-256 Turbo (Yellow PCB, 312-line frame with even-M1 alignment), ZS-256 Turbo+ (Green PCB, 316-line frame) and ZS-1024 Turbo+ (1 MB RAM) in the Scorpion machine radio and the preferred-ROM list.
+- **Added Scorpion GMX** — the GMX firmware romset with 2 MB RAM, ProfROM planes and the 640x200x16 graphics mode; the boot ROM ships in flash on every board and requires a Pico 2 module with QSPI PSRAM (the pick falls back to the Yellow PCB otherwise). F11 performs a full cold boot so the firmware's memory test and 128 menu always come up.
+- **Added VGM sound cards for the DivMMC VGM Player plugin** — YMF262 (OPL3) on #C4-#C7, YM2413 (OPLL) on #C0/#C1, a 2x SAA1099 (CMS) pair on the #FF family and 2x SN76489 on #C3/#C2 with a selectable master clock (3.58/2/4 MHz), plus the plugin's #F0/#F1 TurboSound FM chip selects; all grouped in a new Audio → VGM chips submenu with an "All" master toggle. Turning esxDOS off disables the VGM chips automatically.
+- **Added VGMRips catalog playback** — the Web Archives catalog lists vgmrips.net packs and downloaded .vgz tracks are unpacked in place to .vgm, ready for the plugin.
+- **Added live WiFi and SNTP log** — connecting to WiFi shows the SSID list in the left pane and the live, scrollable ESP AT dialog (password masked) in the right pane; Sync time shows its exchange the same way.
+- **Added CPU frequency toast** — switching turbo now shows the selected clock (3.5/7/14/28 MHz) in the top-border notification.
+- **Improved FM synthesis performance** — the OPL3/OPN/OPLL cores keep their tables on the heap instead of flash and their hot code in RAM, with envelope skipping and half-rate OPL3 synthesis below 450 MHz, so dense scores (Doom II rips, PC-88 YM2203 rips) play without frame drops or clicks at 378 MHz.
+- **Improved FM mixer levels** — an enabled but idle OPL3 no longer adds a constant offset that crushed AY/beeper and TSFM music, and every FM chip now runs through a DC blocker so a stopped track leaves no residual level or pop.
+- **Improved LED indicators** — the music-note glyph lights during OPL3/OPLL/SN76489 playback and the SAA glyph appears when the CMS pair is enabled.
+- **Improved screenshots in 640-pixel modes** — BMP capture of Profi DS80 and Scorpion GMX screens now decodes the packed framebuffer correctly and writes a full-resolution image.
+- **Fixed GS audio dropouts on late frames** — a frame overrun no longer punches a hole in General Sound output, which was chronic with GMX or other heavy machines at 7 MHz.
+- **Fixed hang on Hard RP2350 reset on some Pico 2 boards** — flash timing is now valid on both sides of every system-clock switch, so a warm reboot no longer needs a power cycle.
+- **Fixed FTP server failing to start a second time** — session buffers no longer leak and are all released when the server stops.
+- **Fixed catalog folder downloads** — downloading a whole catalog directory with a real pack name (colons, long titles, FAT-illegal characters) no longer fails before the first byte.
+- **Fixed FTP uploads with stock ESP-AT firmware** — both dialects of the +CIPRECVDATA header are accepted, so passive-mode pulls no longer arrive as garbage.
+
+---
+
+## v1.0.3
+
+**31 August 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.0.3)
+
+- **Added Pico-Scwong** — a built-in native squash/pong game that runs on the RP2350 itself with no emulated machine and no SD card: last row of the Machine menu or hold S in the boot-time factory-reset window, with Solo squash, Pong vs CPU (three difficulty levels), an options page for field/paddle/ball colours and sizes, and a CPU-vs-CPU attract mode that starts after ten idle seconds.
+- **Added Interface menu** — UI preferences (theme, menu look, hot keys, LED indicators) moved out of Options into their own top-level menu, leaving Options for machine preferences.
+- **Added Interface > Theme** — pick between the Slate scheme and the classic ZX Spectrum menu colours; the new theme applies instantly to the open menu.
+- **Added VGA menu palette and corner style** — Interface now offers a solid on-grid VGA palette (no Bayer texture in the menu) and rounded or square window corners, both applied live.
+- **Added Debug > Paper** — turn off paper rendering so the border state machine paints straight through the middle rows, showing what the raster carries under the screen; a border-timing debugging aid.
+- **Improved hotkey notifications** — Gigascreen, max speed, LED, tape flashload and write-protect messages now appear as a non-blocking toast in the top border instead of a box that froze the machine for the duration.
+- **Improved HDMI colour fidelity** — the menu palette is snapped to values that survive USB HDMI capture cards, which used to split every solid colour into two alternating colours; game colours now follow the active theme so nothing is drawn black on black.
+- **Improved download progress** — chunked HTTPS downloads without a content length now show meaningful progress instead of a stalled bar.
+- **Fixed silent beeper and tape audio at 14/28 MHz turbo** — selecting the higher turbo speeds no longer mutes beeper and tape sound.
+- **Fixed keyboard repeating '7' on some USB keyboards** — the stuck-key resync now has to prove the keyboard answers the standard boot report before its replies are trusted, so holding a key no longer types garbage.
+- **Fixed letter 'a' swapping in text fields** — with "WASD as Kempston" enabled, typing letters in the WiFi password box, the debugger address field or browser search works correctly again, and a space no longer confirms the field half-typed.
+- **Fixed spurious border repaints on beeper writes** — every beeper bit change used to trigger a full border repaint with no visual effect.
+- **Fixed the Byte built-in memory test** — genuine ROM dumps plus the DD71 additional-ROM switch, correct BCD timer counting for the melody phase, fully decoded output ports, and keys held through reset are preserved, so the test (Ы+В+А held through F11) now runs to completion.
+
+---
+
+## v1.0.2
+
+**14 August 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.0.2)
+
+- **Added NeoGS sound card emulation** — the modern General Sound successor with its own SD card interface, selectable 512K/2M/4M card RAM, an optional clock override and a working firmware boot.
+- **Added NeoGS MP3 playback** — MP3 streams sent to the card are really decoded and mixed with its sample channels, with players correctly reporting bitrate, sample rate and play time.
+- **Added MP3 tone controls** — the card's bass/treble and differential-output settings now affect the sound instead of being ignored.
+- **Added NeoGS ZX-DMA transfers** — bulk block moves between ZX memory and card RAM, in both directions, as used by demos such as TheLink.
+- **Fixed NeoGS software compatibility** — Neo Player Light (including track switching), Z-Player 4, Z-Player 5, FH1, COMTR4GS, Neo8Tracker and TheLink now start, load and play instead of hanging or falling silent.
+- **Improved NeoGS startup** — the card is detected immediately after power-on and after a machine reset, without the long wait it used to need.
+- **Improved NeoGS MP3 playback** — the decoder now takes its memory only when a track actually starts, keeps its working state in fast RAM and gives it back when idle or on reset, removing the stuttering at 720x576.
+- **Added TurboSound FM** — two YM2203 FM chips alongside the AY pair, giving six FM channels for TFM music, selectable in the Audio menu.
+- **Added Pentagon 1024SL software turbo control (#EFF7 bit 4)** — programs now switch the CPU between 3.5 MHz and the turbo clock themselves, exactly like on real hardware; fixes the multicolor stripes TheLink showed in turbo mode.
+- **Added persistent CPU turbo selection** — the speed chosen with the turbo hotkey is saved and restored on the next boot.
+- **Improved Pentagon 16col video mode** — software can enable it via #EFF7 on Pentagon 1024 directly, without turning on the "16 colours" menu option first.
+- **Improved NeoGS demo pacing** — effects that wait for the card (TheLink's tunnel) no longer drop frames or drag the music tempo; the card now gets the same response window as on real hardware.
+- **Fixed HDMI output on Murmulator 1** — HDMI no longer collides with the SPI PSRAM for PIO resources, so boards that showed no picture at all since v1.0.1 output video again.
+- **Improved HDMI picture quality** — each doubled pixel is now sent as a DC-balanced character pair, removing coloured streaks and edge columns on strict monitors.
+- **Fixed HDMI sound and picture dropouts** — audio no longer breaks up when General Sound/NeoGS or Gigascreen is enabled, and clock regeneration now uses the values strict HDMI displays expect.
+- **Fixed 720x576 and 720x480 boot failures** — the framebuffer is claimed first at startup and a new video mode is checked against free memory before it is applied, so a mode that does not fit reverts with a message instead of hanging on every boot.
+- **Added Gigascreen auto-yield** — enabling a feature that needs more memory now switches Gigascreen off automatically and says so, instead of silently refusing to apply.
+- **Added boot notices** — features that fail to start during boot (General Sound, Gigascreen, video mode) now report the reason on screen instead of failing silently.
+- **Added PCM5122 audio board support on ZERO2** — the DAC is detected at boot and the PS/2 keyboard moves to its alternate pins automatically, so both work together.
+- **Fixed PS/2 keyboard going dead** — the keyboard now attaches only between key frames and resynchronises itself after a bad frame, fixing the unresponsive keyboard after F12 or an occasional cold boot.
+- **Fixed Timex video mode on Profi/Karabas** — Timex is excluded on these machines, where its port collided with the real-time clock and hung Karabas ROMain at boot.
+- **Fixed launching several files in a row from the Web catalog** — a mounted image is no longer deleted while still open, which used to make the second launch start the previous file and corrupt the catalog listing.
+- **Fixed garbage file names in the browser** — a short read of the file index now gives empty rows instead of random text, and oversized SCL images are clamped safely.
+- **Fixed the corner FDD lamp leaving a grey square** — the lamp draws only while the drive is active and lets the border repaint itself when idle.
+- **Improved SD activity indicator** — it also lights up for NeoGS card SD access, and the General Sound indicator now reacts to real sound rather than staying lit.
+- **Improved free memory** — reclaimed several kilobytes of RAM from the video palette, USB serial buffers and ZIP extraction, leaving more headroom for large machine configurations.
+- **Improved ZERO2 firmware builds** — PIO-USB support ships as a separate firmware image, and the on-screen firmware name matches the running build.
+- **Added on-chip temperature readout** — Hardware Info now shows the RP2350 die temperature from the internal sensor.
+- **Added temperature sensor calibration** — a per-chip offset in the Debug menu adjusts the on-chip temperature reading and is remembered across reboots.
+- **Fixed ZERO2 temperature readings** — the HDMI monitor's signal lines no longer leak into the internal sensor, which used to read tens of degrees too low depending on the boot.
+
+---
+
+## v1.0.1
+
+**5 August 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.0.1)
+
+- **Added CRT filter** — new Video menu option with 7 levels (Off, Soft, Medium, Strong, Grille soft/med/hard) applying gamma correction, phosphor tint, black lift and a vertical aperture-grille mask on VGA and HDMI output.
+- **Added dual USB host on RP2350-PiZero** — the second USB Type-C port (J2) now works as an extra USB host via PIO-USB, so two USB devices (e.g. keyboard + gamepad) can be connected without a hub.
+- **Improved default settings** — fresh installs now start with Covox (#FB), TR-DOS fast mode, TR-DOS 5.04T BIOS, FDD activity LED, Z-Controller, Gigascreen Auto, ULA+ and Timex video enabled out of the box.
+- **Improved OSD menus** — left/right navigation wraps around at list edges, dialogs keep a consistent height, and the "Additional hardware" menu is now called "Devices".
+- **Improved overclock stability** — default core regulator voltage raised to 1.50 V.
+- **Improved HDMI stability** — TMDS channel levels are kept inside a safe range and the clock pair is driven more gently, so marginal HDMI links stay locked.
+- **Improved tape auto-start** — RAM-based custom loaders (Bleepload and similar) are no longer stopped mid-pilot, so they lock on and load automatically.
+- **Fixed menu navigation** — Left/Backspace at the top level no longer closes the menu, and the "Back" hint is shown only where it actually applies.
+- **Fixed Internet catalog browsing** — multi-release directories with spaces, parentheses or Cyrillic in their names now open instead of failing.
+
+---
+
+## v1.0.0
+
+**30 July 2026** · first release · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.0.0)
+
+- **Improved MIDI** — the procedural Software synth mode was removed; the DLS wavetable bank can now be pinned to the flash partition instead of being reloaded from SD every boot, and Memory Info reports where the bank actually landed.
+- **Added GM System On** — the MIDI synth resets to its power-on state when a General MIDI System On message is received.
+- **Added automatic karabas_boot.$c** — the FATALL file manager is written to the SD card root by itself when a Karabas romset is used, so ROMain's "Loading boot from SD" works without copying files by hand; an existing file is never overwritten.
+- **Improved menu header** — settings that still need to be applied are now marked as pending in the header.
+- **Fixed joystick defaults** — the second joystick no longer defaults to cursor-key emulation.
+- **Fixed OSD info page close** — closing the LED legend or ZX keyboard help page with Left no longer also backs out of the enclosing menu level; leftover key events from the same press are discarded instead of leaking into the menu.
+
+---
+
+## Links
+
+_Empty for now — documentation and software for this section go here._
+
+<!-- Add links for this section here. One line each:
+     - [Title](URL) — what it is, briefly.
+     Order: hardware docs and descriptions first, then software and images. -->
