@@ -78,6 +78,9 @@ performs a full cold boot (guest RAM is zeroed) — its firmware requires that.
 The Scorpion service monitor is reached from *Reset → Reset to…* or the NMI hot
 key.
 
+Software for GMX and the rest of this section's material are under [Links](#links)
+at the bottom of the page.
+
 ## Pico-Scwong
 
 A built-in game (squash/pong, a tribute to andykarpov's Skvosh console) that runs
@@ -94,6 +97,7 @@ Second entrance: hold **S** during the boot-time R/M probe window.
 - [ZX Byte](https://zxbyte.org/) — the machine described
 - [Byte ROM test](https://zxbyte.org/test.htm) — the built-in memory test and how to start it
 - [TheLink](https://www.pouet.net/prod.php?which=53778) — a Pentagon 1024SL + NeoGS + TSFM demo
+- [Scorpion GMX software](https://drive.google.com/drive/folders/19-O-MY2XkgRUmUUZ98xZ83juCuaBe32I) — a Google Drive folder of programs and images for GMX
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

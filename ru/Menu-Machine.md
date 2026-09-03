@@ -80,6 +80,9 @@ GMX требует модуль Pico 2 **с QSPI (butter) PSRAM**. Если её
 
 Вход в сервис-монитор Scorpion — *Reset → Reset to…* / горячая клавиша NMI.
 
+Софт для GMX и остальные материалы по этому разделу — в [Ссылках](#ссылки)
+внизу страницы.
+
 ## Pico-Scwong
 
 Встроенная игра (сквош/понг, дань консоли Skvosh от andykarpov), выполняется
@@ -96,6 +99,7 @@ GMX требует модуль Pico 2 **с QSPI (butter) PSRAM**. Если её
 - [ZX Byte](https://zxbyte.org/) — описание машины
 - [Byte ROM test](https://zxbyte.org/test.htm) — встроенный тест памяти и как его запускать
 - [TheLink](https://www.pouet.net/prod.php?which=53778) — демо для Pentagon 1024SL + NeoGS + TSFM
+- [Софт для Scorpion GMX](https://drive.google.com/drive/folders/19-O-MY2XkgRUmUUZ98xZ83juCuaBe32I) — подборка программ и образов для GMX (Google Drive)
 
 <!-- Добавляйте сюда ссылки по этому разделу. Формат строки:
      - [Название](URL) — коротко, что это.
