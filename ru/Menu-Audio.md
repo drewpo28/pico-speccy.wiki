@@ -79,6 +79,44 @@ PiZero). `Auto` выбирает лучший доступный вариант,
 они только заняли бы память, ~27 КБ на все). Включить любой из них при
 выключенном esxDOS можно, и это не отменяется.
 
+### Плагин
+
+Сами по себе чипы бесполезны — их гоняет плагин **VGM Player** для NMI-браузера
+esxDOS.
+
+| Версия | Репозиторий |
+|---|---|
+| 0.61 | [Alex-Zor/VGM-Plugin-for-DivMMC](https://github.com/Alex-Zor/VGM-Plugin-for-DivMMC) — оригинал |
+| 0.63 | [drewpo28/VGM-Plugin-for-DivMMC](https://github.com/drewpo28/VGM-Plugin-for-DivMMC) — форк с дополнениями и фиксами, пул-реквест автору отправлен |
+
+Собранный плагин лежит в папке
+[`compiled`](https://github.com/drewpo28/VGM-Plugin-for-DivMMC/tree/main/compiled)
+(файл `VGM`). Его надо положить на SD-карту или в образ DivMMC/DivIDE в папку
+`\BIN\BPLUGINS`, после чего `.vgm` играются прямо из NMI-браузера.
+
+Что появилось поверх 0.61:
+
+* **0.62** (azesmbog) — SAA1099 / 2×SAA1099, YM2413 и SN76489 / 2×SN76489, плюс
+  новый заголовок плагина «PLUG». Именно эти чипы и добавлены в эмулятор.
+* **0.63** — выход из плеера глушит **все** чипы, объявленные в `chips_mask`
+  заголовка VGM, а не только показанный в строке «Chip:»: многочиповые файлы
+  (Robocop — YM2203 + YM3812) больше не оставляют висящую ноту.
+* **0.63** — выбор чипа YM2203 для FPGA-реализаций: команды `0x55`/`0xA5` сначала
+  пишут канонический выбор в `#FFFD` (`$FB` — чип 1, `$FA` — чип 2, `f=0` снимает
+  `FM_DIS`), и только потом «плагинные» `#F0`/`#F1` — так 2×YM2203 адресуются
+  правильно и на FPGA, и на железе, знающем только `#F0`/`#F1`. Учтите: бит 0 в
+  этих двух схемах означает противоположное.
+* **0.63** — пересчёт тактовой для YM2203 и AY-3-8910. Аркадные рипы пишутся под
+  свой клок (1943 — 1.5 МГц, Amstrad CPC — 1 МГц, Atari ST — 2 МГц, Vectrex —
+  1.5 МГц) и на TSFM/ZX играли на 10–15 полутонов выше. Теперь, если клок в
+  заголовке расходится с целевым больше чем на ~3 %, F-num/block и периоды
+  SSG пересчитываются на лету. Родные рипы (TSFM 3.5/3.58 МГц,
+  ZX/Pentagon/MSX 1.7734 МГц) идут как есть.
+
+Мелодии: паки `.vgm` с [VGMRips](https://vgmrips.net/) — их можно тянуть прямо из
+[Web Archives](Network), `.vgz` распаковывается при скачивании, — либо готовая
+подборка [flash_pentadiv.rar](https://zxaaa.net/ARHIVE/flash_pentadiv.rar).
+
 ## Covox и SounDrive
 
 * **Covox port** — 8-битный [ЦАП Covox](https://speccy.info/Covox) на порт `#FB` или `#DD`.
@@ -148,8 +186,10 @@ NeoGS, как и настоящая карта, **не сбрасывается 
 - [Philips SAA1099](https://en.wikipedia.org/wiki/Philips_SAA1099) — описание чипа
 - [TurboSound FM (NedoPC)](http://nedopc.com/TURBOSOUND/ts-fm.php) — руководство, схема, прошивка CPLD; сайт с самоподписанным сертификатом
 - [NeoGS (зеркало tslabs)](https://github.com/tslabs/neogs) — исходники и документация карты NedoPC
-- [VGM Player plugin](https://github.com/Alex-Zor/VGM-Plugin-for-DivMMC) — плагин, для которого существуют чипы VGM
+- [VGM Player plugin](https://github.com/Alex-Zor/VGM-Plugin-for-DivMMC) — плагин, для которого существуют чипы VGM (оригинал, 0.61)
+- [VGM Player plugin — форк](https://github.com/drewpo28/VGM-Plugin-for-DivMMC) — 0.63, дополнения и фиксы; собранный плагин в папке [compiled](https://github.com/drewpo28/VGM-Plugin-for-DivMMC/tree/main/compiled)
 - [VGMRips](https://vgmrips.net/) — паки .vgm
+- [flash_pentadiv.rar](https://zxaaa.net/ARHIVE/flash_pentadiv.rar) — готовая подборка мелодий .vgm
 - [embedded-midi-synth](https://github.com/xrip/embedded-midi-synth) — движок wavetable и инструменты конвертации банков
 - [PCM5122 Audio Board](https://www.waveshare.com/wiki/PCM5122-Audio-Board-A) — плата ЦАП, вариант Audio driver
 - [MIDI](MIDI) — страница вики: банк GM.DLS и его конвертация

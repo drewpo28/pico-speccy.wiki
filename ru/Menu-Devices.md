@@ -81,11 +81,12 @@ UDI, FDI** (чтение и запись), **TD0** (Teledisk, только чт�
 серой. Требует перезагрузки.
 
 esxDOS также нужен для **плагина VGM-плеера** (NMI-браузер): плагин копируется в
-`/BIN/BPLUGINS` на карте, после чего играются `.vgm` (AY / YM2203 / OPL2 / OPL3 /
-OPLL / CMS / SN76489). Именно поэтому выключение esxDOS гасит и VGM-чипы в
-[Menu-Audio](Menu-Audio) — включёнными и недостижимыми они только заняли бы
-память. Обратное не действует: включить любой чип при выключенном esxDOS можно,
-и это не отменяется.
+`\BIN\BPLUGINS` на карте или в образе, после чего играются `.vgm`
+(AY / YM2203 / OPL2 / OPL3 / OPLL / CMS / SN76489). Где его скачать и что нового
+в версии 0.63 — раздел «VGM chips» в [Menu-Audio](Menu-Audio). Там же и сами
+чипы: именно поэтому выключение esxDOS их гасит — включёнными и недостижимыми
+они только заняли бы память. Обратное не действует: включить любой чип при
+выключенном esxDOS можно, и это не отменяется.
 
 ## MB-02+
 
@@ -134,7 +135,9 @@ UIP/флагов читаются нулями, чтобы загрузка Kara
 ## Ссылки
 
 - [esxDOS](https://esxdos.org/index.html) — официальный сайт и загрузки
-- [VGM Player plugin](https://github.com/Alex-Zor/VGM-Plugin-for-DivMMC) — плагин для NMI-браузера esxDOS
+- [VGM Player plugin](https://github.com/Alex-Zor/VGM-Plugin-for-DivMMC) — плагин для NMI-браузера esxDOS (оригинал, 0.61)
+- [VGM Player plugin — форк](https://github.com/drewpo28/VGM-Plugin-for-DivMMC) — 0.63, дополнения и фиксы; собранный плагин в папке [compiled](https://github.com/drewpo28/VGM-Plugin-for-DivMMC/tree/main/compiled)
+- [flash_pentadiv.rar](https://zxaaa.net/ARHIVE/flash_pentadiv.rar) — готовая подборка мелодий .vgm
 
 <!-- Добавляйте сюда ссылки по этому разделу. Формат строки:
      - [Название](URL) — коротко, что это.

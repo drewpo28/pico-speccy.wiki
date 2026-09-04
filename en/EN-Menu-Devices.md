@@ -80,11 +80,13 @@ For [Byte](https://speccy.info/%D0%91%D0%B0%D0%B9%D1%82) 48K the interface is sw
 `DivSD` uses no images, so *Images hd0 / hd1* stays greyed there. Reboot-class.
 
 esxDOS is also what the **VGM player plugin** needs (the NMI browser): copy the
-plugin to `/BIN/BPLUGINS` on the card and `.vgm` files play from there
-(AY / YM2203 / OPL2 / OPL3 / OPLL / CMS / SN76489). That is why turning esxDOS off
-also disables the VGM chips in [EN-Menu-Audio](EN-Menu-Audio) — enabled and
-unreachable, they would only cost memory. It does not work the other way round:
-you may enable any chip with esxDOS already off and nothing reverts it.
+plugin to `\BIN\BPLUGINS` on the card or in the image and `.vgm` files play from
+there (AY / YM2203 / OPL2 / OPL3 / OPLL / CMS / SN76489). Where to get it and
+what is new in 0.63 — the "VGM chips" section of [EN-Menu-Audio](EN-Menu-Audio),
+which is where the chips themselves live too. That is why turning esxDOS off
+disables them — enabled and unreachable, they would only cost memory. It does
+not work the other way round: you may enable any chip with esxDOS already off
+and nothing reverts it.
 
 ## MB-02+
 
@@ -131,7 +133,9 @@ Time is synchronised over WiFi by SNTP: *Network → Sync time*, see
 ## Links
 
 - [esxDOS](https://esxdos.org/index.html) — official site and downloads
-- [VGM Player plugin](https://github.com/Alex-Zor/VGM-Plugin-for-DivMMC) — the plugin for the esxDOS NMI browser
+- [VGM Player plugin](https://github.com/Alex-Zor/VGM-Plugin-for-DivMMC) — the plugin for the esxDOS NMI browser (the original, 0.61)
+- [VGM Player plugin — fork](https://github.com/drewpo28/VGM-Plugin-for-DivMMC) — 0.63, additions and fixes; the built plugin is in [compiled](https://github.com/drewpo28/VGM-Plugin-for-DivMMC/tree/main/compiled)
+- [flash_pentadiv.rar](https://zxaaa.net/ARHIVE/flash_pentadiv.rar) — a ready-made collection of .vgm tunes
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

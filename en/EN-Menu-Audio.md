@@ -80,6 +80,46 @@ Turning esxDOS off disables all of these automatically (enabled and unreachable
 they would only cost memory — about 27 KB with everything on). Enabling any of
 them with esxDOS already off is fine and is never reverted.
 
+### The plugin
+
+The chips are useless on their own — what drives them is the **VGM Player**
+plugin for the esxDOS NMI browser.
+
+| Version | Repository |
+|---|---|
+| 0.61 | [Alex-Zor/VGM-Plugin-for-DivMMC](https://github.com/Alex-Zor/VGM-Plugin-for-DivMMC) — the original |
+| 0.63 | [drewpo28/VGM-Plugin-for-DivMMC](https://github.com/drewpo28/VGM-Plugin-for-DivMMC) — a fork with additions and fixes; a pull request has been sent to the author |
+
+The built plugin lives in the
+[`compiled`](https://github.com/drewpo28/VGM-Plugin-for-DivMMC/tree/main/compiled)
+folder (the `VGM` file). Put it on the SD card, or into the DivMMC/DivIDE image,
+under `\BIN\BPLUGINS`, and `.vgm` files then play straight from the NMI browser.
+
+What came after 0.61:
+
+* **0.62** (azesmbog) — SAA1099 / 2×SAA1099, YM2413 and SN76489 / 2×SN76489,
+  plus the new "PLUG" plugin header. Those are exactly the chips added to the
+  emulator.
+* **0.63** — leaving the player now mutes **every** chip declared in the VGM
+  header's `chips_mask`, not only the one shown on the "Chip:" line:
+  multi-chip files (Robocop — YM2203 + YM3812) no longer leave a hanging note.
+* **0.63** — YM2203 chip select for FPGA implementations: commands `0x55`/`0xA5`
+  first write the canonical select to `#FFFD` (`$FB` = chip 1, `$FA` = chip 2,
+  `f=0` clears `FM_DIS`) and only then the plugin-style `#F0`/`#F1`, so
+  2×YM2203 files address both chips correctly on either kind of hardware. Note
+  that bit 0 means the opposite thing in the two schemes.
+* **0.63** — clock conversion for YM2203 and AY-3-8910. Arcade rips are logged
+  at their own clock (1943 — 1.5 MHz, Amstrad CPC — 1 MHz, Atari ST — 2 MHz,
+  Vectrex — 1.5 MHz) and used to play 10–15 semitones too high on TSFM/ZX. Now,
+  when the header clock differs from the target by more than ~3%, F-num/block
+  values and SSG periods are rescaled on the fly. Native rips (TSFM
+  3.5/3.58 MHz, ZX/Pentagon/MSX 1.7734 MHz) pass through untouched.
+
+Music: `.vgm` packs from [VGMRips](https://vgmrips.net/) — downloadable straight
+from [EN-Network](EN-Network), where `.vgz` is unpacked on the way in — or the
+ready-made [flash_pentadiv.rar](https://zxaaa.net/ARHIVE/flash_pentadiv.rar)
+collection.
+
 ## Covox and SounDrive
 
 * **Covox port** — an 8-bit [Covox DAC](https://speccy.info/Covox) on port `#FB` or `#DD`.
@@ -148,8 +188,10 @@ Extra amplification, 0…64, for quiet output configurations.
 - [Philips SAA1099](https://en.wikipedia.org/wiki/Philips_SAA1099) — the chip
 - [TurboSound FM (NedoPC)](http://nedopc.com/TURBOSOUND/ts-fm.php) — manual, schematic, CPLD firmware; the site has a self-signed certificate
 - [NeoGS (tslabs mirror)](https://github.com/tslabs/neogs) — the NedoPC card's sources and documentation
-- [VGM Player plugin](https://github.com/Alex-Zor/VGM-Plugin-for-DivMMC) — the plugin the VGM chips exist for
+- [VGM Player plugin](https://github.com/Alex-Zor/VGM-Plugin-for-DivMMC) — the plugin the VGM chips exist for (the original, 0.61)
+- [VGM Player plugin — fork](https://github.com/drewpo28/VGM-Plugin-for-DivMMC) — 0.63, additions and fixes; the built plugin is in [compiled](https://github.com/drewpo28/VGM-Plugin-for-DivMMC/tree/main/compiled)
 - [VGMRips](https://vgmrips.net/) — .vgm packs
+- [flash_pentadiv.rar](https://zxaaa.net/ARHIVE/flash_pentadiv.rar) — a ready-made collection of .vgm tunes
 - [embedded-midi-synth](https://github.com/xrip/embedded-midi-synth) — the wavetable engine and bank conversion tools
 - [PCM5122 Audio Board](https://www.waveshare.com/wiki/PCM5122-Audio-Board-A) — the DAC board, an Audio driver option
 - [EN-MIDI](EN-MIDI) — wiki page: the GM.DLS bank and its conversion
