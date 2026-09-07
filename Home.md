@@ -1,7 +1,10 @@
 # pico-speccy
 
-Эмулятор компьютеров семейства ZX Spectrum для плат на RP2350 (Murmulator,
-Pico PC, Pico DV, RP2350-PiZero).
+Эмулятор компьютеров семейства ZX Spectrum для плат на RP2350 (Murmulator 1.x
+и 2.0 — с Pico 2 или с модулем Waveshare RP2350B-Plus-W, Olimex Pico PC,
+Pimoroni Pico DV, Waveshare RP2350-PiZero). Машины: Spectrum 48K/128K/+2/+3/+3e,
+Pentagon 128/512/1024, Scorpion ZS-256/ZS-1024/GMX/ProfROM, Profi, Karabas-Pro,
+Byte, ALF TV Game.
 Исходники и прошивки — [drewpo28/pico-speccy](https://github.com/drewpo28/pico-speccy),
 готовые сборки — на странице [Releases](https://github.com/drewpo28/pico-speccy/releases).
 
@@ -18,7 +21,8 @@ Pico PC, Pico DV, RP2350-PiZero).
 |---|---|---|
 | Меню настроек: экран, навигация, как применяются настройки | [Menu](Menu) | [EN-Menu](EN-Menu) |
 | Горячие клавиши | [Hot-keys](Hot-keys) | [EN-Hot-keys](EN-Hot-keys) |
-| Сеть: ESP-01S, распайка, пины по платам, FTP/SFTP, Web Archives | [Network](Network) | [EN-Network](EN-Network) |
+| Сеть: ESP-01S или встроенный WiFi, распайка, пины по платам, FTP/SFTP | [Network](Network) | [EN-Network](EN-Network) |
+| Web Archives: онлайн-каталоги, что внутри и как собираются | [Web-Archives](Web-Archives) | [EN-Web-Archives](EN-Web-Archives) |
 | MIDI: внешний вывод и банк GM.DLS | [MIDI](MIDI) | [EN-MIDI](EN-MIDI) |
 
 ### Разделы меню

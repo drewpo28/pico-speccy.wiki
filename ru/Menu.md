@@ -20,6 +20,7 @@
 | Debug | [Menu-Debug](Menu-Debug) |
 | Reset | [Menu-Reset](Menu-Reset) |
 | Горячие клавиши | [Hot-keys](Hot-keys) |
+| Web Archives — онлайн-каталоги | [Web-Archives](Web-Archives) |
 | История изменений по версиям | [Change-History](Change-History) |
 
 ## Как устроен экран
@@ -83,7 +84,7 @@ Fire = Enter. Строка **Volume** намеренно стоит послед
 | С предпросмотром | Видно сразу, не выходя из меню | `Palette`, `Scanlines`, `CRT filter`, `Theme`, `Corners`, `Volume` |
 | Требует памяти | Пересобирает подсистему (буферы звука/видео) | `Gigascreen`, `TurboSound`, `Covox`, VGM-чипы, `MB-02+` |
 | Машина | Перезапуск эмулируемой машины | строки `Machine` |
-| Требует перезагрузки | Читается один раз при старте прошивки | `Mode` (видеорежим), `Audio driver`, `Overclock`, `esxDOS`, `General Sound`, `Extra RAM`, `TFT panel` |
+| Требует перезагрузки | Читается один раз при старте прошивки | `Mode` (видеорежим), `Audio driver`, `Overclock`, `esxDOS`, `General Sound`, `Extra RAM`, `TFT panel`, `UART console` |
 
 Практические следствия:
 
@@ -98,7 +99,9 @@ Fire = Enter. Строка **Volume** намеренно стоит послед
   чёрным, режим автоматически вернётся на прежний.
 * Взаимоисключающие вещи меню разруливает само и пишет об этом: например
   Timex-режим недоступен на Profi, Murmuzavr — только на Pentagon,
-  выключение esxDOS гасит VGM-чипы (они нужны только его плагину-плееру).
+  выключение esxDOS гасит VGM-чипы (они нужны только его плагину-плееру),
+  на Spectrum +3 выключаются Betadisk, MB-02+, Timex, esxDOS и Z-Controller,
+  а `+3 (IDEDOS)` переводит IDE в схему `IDEDOS` и гасит ZiFi NIC.
 
 ---
 
@@ -106,7 +109,8 @@ Fire = Enter. Строка **Volume** намеренно стоит послед
 
 - [Releases](https://github.com/drewpo28/pico-speccy/releases) — прошивки всех версий
 - [README проекта](https://github.com/drewpo28/pico-speccy#readme) — список возможностей, сборка, распайка
-- [Network](Network) — страница вики: ESP-01S, распайка по платам, FTP/SFTP, Web Archives
+- [Network](Network) — страница вики: ESP-01S и встроенный WiFi, распайка по платам, FTP/SFTP
+- [Web-Archives](Web-Archives) — страница вики: онлайн-каталоги и как они собираются
 - [MIDI](MIDI) — страница вики: банк GM.DLS и его конвертация
 
 <!-- Добавляйте сюда ссылки по этому разделу. Формат строки:

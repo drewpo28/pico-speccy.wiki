@@ -18,7 +18,8 @@
 
 Разделы
 
-- [Сеть (ESP-01S)](Network)
+- [Сеть (ESP-01S / WiFi)](Network)
+- [Web Archives](Web-Archives)
 - [MIDI](MIDI)
 - [Горячие клавиши](Hot-keys)
 - [История изменений](Change-History)

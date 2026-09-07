@@ -20,6 +20,7 @@ Pages by section:
 | Debug | [EN-Menu-Debug](EN-Menu-Debug) |
 | Reset | [EN-Menu-Reset](EN-Menu-Reset) |
 | Hot keys | [EN-Hot-keys](EN-Hot-keys) |
+| Web Archives — online catalogs | [EN-Web-Archives](EN-Web-Archives) |
 | Per-version change history | [EN-Change-History](EN-Change-History) |
 
 ## The screen
@@ -83,7 +84,7 @@ dependency order and asks at most one "reboot?" question.
 | Live with preview | Visible immediately, without leaving the menu | `Palette`, `Scanlines`, `CRT filter`, `Theme`, `Corners`, `Volume` |
 | Needs memory | Rebuilds a subsystem (audio/video buffers) | `Gigascreen`, `TurboSound`, `Covox`, the VGM chips, `MB-02+` |
 | Machine | Restarts the emulated machine | the `Machine` rows |
-| Needs a reboot | Read once at firmware start | `Mode` (video mode), `Audio driver`, `Overclock`, `esxDOS`, `General Sound`, `Extra RAM`, `TFT panel` |
+| Needs a reboot | Read once at firmware start | `Mode` (video mode), `Audio driver`, `Overclock`, `esxDOS`, `General Sound`, `Extra RAM`, `TFT panel`, `UART console` |
 
 What follows from that:
 
@@ -97,7 +98,9 @@ What follows from that:
   with a black screen is reverted automatically.
 * Mutually exclusive combinations are resolved by the menu itself, with a note:
   Timex mode is not available on Profi, Murmuzavr is Pentagon-only, turning esxDOS
-  off also disables the VGM chips (they exist for its player plugin).
+  off also disables the VGM chips (they exist for its player plugin), a Spectrum +3
+  switches off Betadisk, MB-02+, Timex, esxDOS and Z-Controller, and `+3 (IDEDOS)`
+  sets the IDE scheme to `IDEDOS` and turns ZiFi NIC off.
 
 ---
 
@@ -105,7 +108,8 @@ What follows from that:
 
 - [Releases](https://github.com/drewpo28/pico-speccy/releases) — firmware for every version
 - [Project README](https://github.com/drewpo28/pico-speccy#readme) — feature list, building, wiring
-- [EN-Network](EN-Network) — wiki page: ESP-01S, per-board wiring, FTP/SFTP, Web Archives
+- [EN-Network](EN-Network) — wiki page: ESP-01S and on-chip WiFi, per-board wiring, FTP/SFTP
+- [EN-Web-Archives](EN-Web-Archives) — wiki page: the online catalogs and how they are built
 - [EN-MIDI](EN-MIDI) — wiki page: the GM.DLS bank and its conversion
 - [Sinclair Wiki](https://sinclair.wiki.zxnet.co.uk/wiki/Main_Page) — English-language ZX Spectrum wiki: hardware, ULA, file formats, ROMs; linked from the section pages
 

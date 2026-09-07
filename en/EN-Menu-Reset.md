@@ -25,12 +25,27 @@ reboot?".
 |---|---|
 | **F11** | Hard ZX reset |
 | **F12** | reboot the RP2350 |
-| **Alt+F11** | Reset to… (a chooser: TR-DOS, 128K, 48K, service monitor — depends on the machine) |
+| **Alt+F11** | Reset to… (a chooser: TR-DOS, 128K, 48K, service monitor, `+3` / `48 BASIC` on the +3 — depends on the machine) |
 | **Alt+F10** | NMI (the "[magic button](https://en.wikipedia.org/wiki/Multiface)") |
 | **Alt+F12** | reboot into USB firmware update mode |
 
+## What F11 resets, and what it keeps
+
+**F11** (Hard ZX reset) behaves like the reset button of a real machine: RAM is
+**kept**. The power-on screen garbage — the real DRAM wake-up checkerboard
+(КР565РУ5/4164) that the ROM then clears — appears only on a cold start, i.e.
+power-on or a board reboot (F12, *Hard RP2350 reset*). The one exception is GMX,
+see below.
+
+**Hard RP2350 reset** / **F12** now return the clock and core voltage to their boot
+values before rebooting — otherwise the bootrom did not come up on some
+Murmulator 1 + Pico 2 boards and the board needed a power cycle.
+
 ## Machine-specific notes
 
+* **Spectrum +3**: *Reset to…* offers `+3` (the 128 menu with `Loader`) and
+  `48 BASIC`. The disk in A: stays mounted across the reset; pick `Loader` in the
+  menu to boot it.
 * **Scorpion**: *Reset to…* offers the service monitor and [TR-DOS](https://en.wikipedia.org/wiki/TR-DOS). Entering
   TR-DOS with a disk mounted can pause for up to ~3 s — that is the drive motor
   spin-down, exactly as on real hardware and in ZXMAK2.

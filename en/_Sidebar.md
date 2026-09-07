@@ -18,7 +18,8 @@ Settings menu
 
 Topics
 
-- [Networking (ESP-01S)](EN-Network)
+- [Networking (ESP-01S / WiFi)](EN-Network)
+- [Web Archives](EN-Web-Archives)
 - [MIDI](EN-MIDI)
 - [Hot keys](EN-Hot-keys)
 - [Change history](EN-Change-History)

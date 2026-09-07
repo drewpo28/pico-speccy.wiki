@@ -32,7 +32,12 @@ The verb list is always visible in the right pane while the cursor is on a slot.
 * **Saving** goes to the internal named slots.
 * **Loading** accepts both slots and [`.SNA`](https://sinclair.wiki.zxnet.co.uk/wiki/SNA_format) / [`.Z80`](https://sinclair.wiki.zxnet.co.uk/wiki/Z80_format) files (including v3 with the
   [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29)/[Scorpion](https://en.wikipedia.org/wiki/Scorpion_ZS-256) machine fields), plus `.P` for the [ZX81+](https://en.wikipedia.org/wiki/ZX81).
-* Tape is separate: `.TAP` recording to the SD card.
+* A `.Z80` with hardware mode 7 (Spectrum +3) or 13 (+2A) switches the machine
+  to the `+3` romset by itself; port `#1FFD` is read from the v3 header. A running
+  `+3 (IDEDOS)` keeps its own ROM.
+* Tape is separate: `.TAP` recording to the SD card. Disks (TR-DOS, MB-02+, the
+  +3's `.dsk`, IDE images) are not part of a snapshot — they are remembered
+  separately and survive a reboot.
 
 Deliberately **not** part of a snapshot: FM chip state ([TSFM](https://speccy.info/TurboSound_FM), OPL3, OPLL), [GMX](https://speccy.info/GMX)
 and [NeoGS](https://speccy.info/NeoGS).

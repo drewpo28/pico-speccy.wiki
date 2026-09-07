@@ -43,7 +43,8 @@
 недоступен.
 
 **Preferred rom** — отдельный уровень: свой ROM по умолчанию для каждой машины
-(48K, 128K, Pentagon 128/512/1024, Scorpion).
+(48K, 128K, Pentagon 128/512/1024, Scorpion). В списке 128K есть `+3` и
+`+3 (IDEDOS)`, в списке Scorpion — `ZS-1024 + ProfROM`.
 
 ## ALU timing, 48K Issue 2, Frameskip
 

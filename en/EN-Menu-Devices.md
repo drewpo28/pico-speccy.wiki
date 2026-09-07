@@ -24,8 +24,11 @@ greyed and inert while the feature is off — so you can see what depends on wha
 | **MB-02+** | `Yes` / `No` |
 | ↳ Drives 1-4 | drive list |
 | ↳ Sound and LED | as Betadisk |
+| **+3DOS** | drives `A:` / `B:` (Spectrum +3 only) |
+| ↳ Fast disk | `Yes` / `No` |
+| ↳ Speedlock protection | `Yes` / `No` |
 | **Z-Controller** | `Yes` / `No` |
-| **IDE / HDD** | `Off`, `NEMO`, `PROFI` |
+| **IDE / HDD** | `Off`, `NEMO`, `PROFI`, `SMUC`, `IDEDOS` |
 | ↳ Images hd0 / hd1 | images |
 | ↳ Create image | create an empty image |
 | **RTC + NVRAM** | `Yes` / `No` |
@@ -38,9 +41,21 @@ greyed and inert while the feature is off — so you can see what depends on wha
 | **Play / Stop** | start/stop the tape (same as F6) |
 | **Tape browser** | block list with jump-to-block (F7) |
 | **Player mode** | `Emulated` — normal operation; `Player` — tape-player mode: AY and SAA are disabled and the volume is forced to maximum |
+| **Real sound input (GPxx)** | load from a real tape recorder or any audio source through the board's audio input; the pin number is in the row label |
 | **Fast tape load** | flashload of standard loaders |
 | **R.G. ROM timings** | Rodolfo Guerra's fast ROM routines, with on-the-fly translation of standard-speed blocks |
 | **Auto-start** | start the tape automatically after loading a file |
+
+### Real sound input
+
+The signal goes to the **board's audio input** — the pin is named in the menu row:
+Murmulator 1.x and 2.0 `GP22`, Olimex PICO-PC `GP5`, Pico DV `GP20`,
+RP2350-PiZero `GP17`. Switching it on forces the volume to maximum (like
+`Player`), and a tape file that was loading at that moment is stopped: either the
+file or the pin owns the EAR bit. The F8 stats show the source as `REAL AUDIO`.
+The row is greyed while ZiFi owns that pin (*Network → Transport*); on Pico DV
+*Debug → UART console* takes the same pin. External MIDI shares the pin on some
+boards — the menu warns and undoes nothing.
 
 ## Betadisk
 
@@ -116,6 +131,37 @@ esxDOS already off and nothing reverts it.
 The MB-02+ interface: WD2797 FDC, Z80-DMA, 512 KB paged SRAM, BS-DOS 308, **MBD**
 images, four drives, its own NMI menu. Mutually exclusive with Z-Controller.
 
+## +3DOS (the Spectrum +3 disk drive)
+
+The **uPD765A** controller of the [Spectrum +3](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum_%2B3) —
+the rows appear while the `+3` or `+3 (IDEDOS)` romset is selected (see
+[EN-Menu-Machine](EN-Menu-Machine)) and have no on/off switch: the drive is part
+of the machine. Two drives, **A:** and **B:** (the +3 decodes US0 only). Images are
+**`.dsk`** — CPCEMU and Extended, read, write and `FORMAT "a:"`; weak sectors and
+Speedlock/Alkatraz protections replay what the dump recorded.
+
+On a drive row the verbs are Betadisk's: **Enter** mounts, **F2** toggles write
+protect, **F8** ejects. Mounted images are remembered and come back after a reboot;
+the same drive picker pops up when a `.dsk` is mounted from the browser (F5), and
+**Enter on a `.dsk` in the browser** switches the machine to the +3 straight away
+and starts the disk through `Loader`.
+
+* **Fast disk** — drop the real 32 µs per transferred byte. Off by default: the
+  real speed is what lights the drive lamp and keeps timed loaders honest.
+* **Speedlock protection** — the Speedlock scheme reads one sector twice and
+  expects the data to differ; dumps carry a single copy, so the difference is
+  manufactured. On by default (matching Fuse), and it stands down on a dump that
+  records the variation for real.
+
+The corner drive lamp and the SD indicator light up for the +3 controller just as
+for the WD1793; **F8** (stats) in disk mode shows its state
+(`ST:READ TR:#27/SEC:#C9`; `ST:STOP` means the motor is off via `#1FFD`).
+
+A `.dsk` is labelled "+3 disk" in the browser, and the right pane shows the image
+kind (Standard/Extended DSK), cylinders and sides, and the layout of track 0. The
+menu has no "create blank disk" yet — format any image from +3 BASIC with
+`FORMAT "a:"`, or use a ready-made `.dsk`.
+
 ## Z-Controller
 
 Raw SD card access through ports `#57`/`#77`. Mutually exclusive with esxDOS and
@@ -123,7 +169,29 @@ MB-02+ — the menu resolves that itself.
 
 ## IDE / HDD
 
-Two schemes: **[NEMO](https://speccy.info/Nemo_IDE)** and **PROFI**. Images: [`HDF`](https://sinclair.wiki.zxnet.co.uk/wiki/HDF_format), raw `.hdd`, Fixed VHD.
+Four schemes. Images: [`HDF`](https://sinclair.wiki.zxnet.co.uk/wiki/HDF_format), raw `.hdd`, Fixed VHD.
+
+| Scheme | What it is |
+|---|---|
+| `NEMO` | [NEMO IDE](https://speccy.info/Nemo_IDE) — the classic controller for the Pentagon and friends |
+| `PROFI` | the Profi / Karabas controller |
+| `SMUC` | **SMUC** — the HDD/NVRAM/RTC controller for the **Scorpion**: IDE disks on `#xxBE`, a 24LC16 NVRAM (2 KB, port `#FFBA`), an MC146818 clock on `#DFBA`. Scorpion only — on another machine the menu notes "SMUC is a Scorpion card" |
+| `IDEDOS` | the 8-bit IDE interface of the **+3e**. Not picked by hand: the scheme is set on entering `+3 (IDEDOS)` and cleared on any other machine; on a +3e NEMO/PROFI are unreachable and become IDEDOS. `Off` is allowed there and sticks |
+
+**SMUC** is what the **ProfROM** and **GMX** firmware drive (see
+[EN-Menu-Machine](EN-Menu-Machine)): their service monitor detects the card,
+partitions the disk (one global MFS partition of up to 32 MB, with local TR-DOS
+partitions inside it as collections of pseudo-floppies) and mounts a pseudo-disk
+in two picks — the collection, then the disk. A fresh pseudo-disk is **blank and
+needs `Quick format`** in the monitor's Disk Utility — until then TR-DOS honestly
+reports no disk. The card's NVRAM image is kept per romset as
+`nvram_<romset>.bin` beside the CMOS. The stock Scorpion 2.94 ROM knows nothing
+about SMUC.
+
+Large images (hundreds of megabytes) seek without walking the FAT — a cluster map
+is built at mount (capped at 4096 fragments on boards without PSRAM; a heavily
+fragmented image is best copied to the card afresh). A read past the end of the
+disk reports an error like a real drive — that is how software sizes the disk.
 
 On an image row:
 
@@ -141,8 +209,11 @@ write-latch decode — while the NEMO scheme is selected, NEMO wins.
 ## RTC + NVRAM
 
 An MC146818 clock (Pentagon "[Mr Gluk](https://speccy.info/Mr_Gluk)" TimeKeeper) on ports `#DFF7` (register) and
-`#BFF7` (data), plus 240 NVRAM cells persisted to `cmos.nvr` in the config
-directory.
+`#BFF7` (data), plus NVRAM persisted in the config directory **per romset** —
+`cmos_<romset>.nvr` (the old shared `cmos.nvr` is adopted as the starting
+contents). This is deliberate: Mr Gluk, ProfROM and GMX sign and checksum the same
+chip differently, and one shared file produced "CMOS checksum error" on every
+machine switch.
 
 **Off by default.** Note that even when off the ports still answer statically:
 reads float `0xFF` (Mr Gluk shows "NO CMOS"), but the status registers read UIP

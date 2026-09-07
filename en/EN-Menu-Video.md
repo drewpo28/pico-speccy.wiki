@@ -5,6 +5,7 @@
 | Row | Values | Applied |
 |---|---|---|
 | **Mode** | `640x480 @60`, `640x480 @50`, `720x480 @60`, `720x576 @50` | reboot |
+| **HDMI** › | submenu (only while the output is HDMI) | live, with preview |
 | **Palette** | `Pulsar`, `Alone`, `Grayscale`, `Mars`, `Ocean` | live, with preview |
 | **Render type** | `Standard`, `Snow effect` | live |
 | **Scanlines** | `Off`, `1 Darkest` … `4 Lightest` | live, with preview |
@@ -14,7 +15,6 @@
 | **ULA+** | `Yes` / `No` | live |
 | **Timex Gfx mode** | `Yes` / `No` | live |
 | **DMA** | `Off`, `#0B MB-02+`, `#6B DATA-GEAR` | needs memory |
-| **HDMI dither** | `Yes` / `No` | live, with preview |
 | **16col (Pentagon)** | `Yes` / `No` | live |
 | **TFT panel** › | submenu (TFT builds only) | reboot |
 
@@ -75,10 +75,27 @@ It needs memory for the previous-frame buffer. This is the only feature the menu
 may switch off **by itself** when another feature is short of memory — it is
 purely cosmetic, frees live and comes back with one key, **Alt+PgUp**.
 
-## ULA+ and HDMI dither
+## HDMI
 
-**[ULA+](https://sinclair.wiki.zxnet.co.uk/wiki/ULAplus)** is the extended palette (64 colours out of 256). **HDMI dither** is a
-Bayer-look palette dithering applied in the ISR; it smooths ULA+ gradients.
+A submenu with the HDMI link's own settings. It is shown only while the picture
+goes out over HDMI: on VGA and in the TV and TFT builds there is no link, so no row.
+
+| Row | Values | What it does |
+|---|---|---|
+| **Dithering** | `Yes` / `No` | Bayer-look palette dithering applied in the ISR; smooths ULA+ gradients (the former "HDMI dither" row) |
+| **Clock drive** | `Normal (12 mA, fast edge)`, `Soft (8 mA, slow edge)` | drive strength and slew of the TMDS clock pair |
+
+**Clock drive** touches pad registers only, so it applies instantly and reverts
+just as instantly. `Normal` is the usual setting. `Soft` gives a gentler edge and
+less crosstalk into the neighbouring pair; it helps monitors that lose sync on the
+margin (the option was born for a Murmulator 1 with a Samsung S27AG300N). This used
+to be the `HDMI_SOFT_CLK` build flag; the flag now only sets the default, the pick
+is in the menu.
+
+## ULA+
+
+**[ULA+](https://sinclair.wiki.zxnet.co.uk/wiki/ULAplus)** is the extended palette (64 colours out of 256); the dithering
+for its gradients is in *HDMI → Dithering* above.
 
 ## Timex Gfx mode
 

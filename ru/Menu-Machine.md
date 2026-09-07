@@ -12,12 +12,12 @@
 | Строка | Варианты ROM | Примечание |
 |---|---|---|
 | **Spectrum 48K** | `48K`, `48K Spanish`, `Custom` | [Sinclair 48K](https://speccy.info/ZX_Spectrum) |
-| **Spectrum 128K** | `128K`, `128K Spanish`, `+2`, `+2 Spanish`, `ZX81+`, `Custom` | [Sinclair 128K](https://speccy.info/ZX_Spectrum_128K); `ZX81+` — IF2-ROM Пола Фэрроу для [ZX81](https://speccy.info/Sinclair_ZX81), грузит файлы `.P` |
+| **Spectrum 128K** | `128K`, `128K Spanish`, `+2`, `+2 Spanish`, `ZX81+`, `+3`, `+3 (IDEDOS)`, `Custom` | [Sinclair 128K](https://speccy.info/ZX_Spectrum_128K); `ZX81+` — IF2-ROM Пола Фэрроу для [ZX81](https://speccy.info/Sinclair_ZX81), грузит файлы `.P`; `+3` и `+3 (IDEDOS)` — [Spectrum +3](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum_%2B3) с дисководом и его вариант +3e, см. ниже |
 | **Pentagon 128K** | `128K`, `128K + Mr Gluk`, `Custom` | [Pentagon](https://speccy.info/Pentagon): без контенции, 71680 такт/кадр |
 | **Pentagon 512K** | то же | нужна PSRAM или SD (страницы сверх 128K) |
 | **Pentagon 1024K** | то же | нужна PSRAM или SD; порт `#EFF7` (16 цветов, cache, turbo) |
 | ↳ **Murmuzavr mode** | см. ниже | только для Pentagon и только при наличии SD |
-| **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+` | [Scorpion ZS-256](https://speccy.info/Scorpion): ROM v2.94; нужна PSRAM или SD |
+| **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://speccy.info/Scorpion): ROM v2.94 либо прошивка ProfROM; нужна PSRAM или SD |
 | **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [Byte](https://speccy.info/%D0%91%D0%B0%D0%B9%D1%82) — это не отдельная архитектура, а набор ROM поверх 48K/128K |
 | ↳ **COBMECT. mode** | `Yes` / `No` | видна, когда выбран Byte |
 | **Profi** | `Original` | [Profi](https://speccy.info/Profi): нужна PSRAM **и** сборка VGA/HDMI (режим DS80) |
@@ -32,6 +32,48 @@
 * **`128K + Mr Gluk`** — 128K с сервисным ROM [Mr Gluk Reset Service](https://speccy.info/Mr_Gluk_Reset_Service); вместе с ним
   работает RTC/NVRAM (порты `#DFF7`/`#BFF7`), см. *Devices → RTC + NVRAM*.
 * **Spanish**-варианты могут отсутствовать: они исключаются на этапе сборки.
+
+## Spectrum +3 и +3 (IDEDOS)
+
+**`+3`** — это не отдельная машина, а romset машины 128K, как и `+2`: четыре ROM
+[Spectrum +3](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum_%2B3) v4.0 (редактор 128, синтаксис,
++3DOS, 48 BASIC), порт `#1FFD` (старший бит выбора ROM, четыре конфигурации
+«всё ОЗУ», мотор дисковода), контенция +2A/+3 — без плавающей шины и «снега».
+Тактирование кадра — как у 128K.
+
+Дисковод — контроллер **uPD765A** с приводами **A:** и **B:**, образы **`.dsk`**
+(CPCEMU и Extended) с чтением, записью и `FORMAT`, включая «слабые» и защищённые
+сектора (Speedlock, Alkatraz). Строки приводов и две настройки контроллера — в
+*Devices → +3DOS* (см. [Menu-Devices](Menu-Devices)); они показываются, пока
+выбран +3, и не выключаются: дисковод — часть машины.
+
+Что при этом меняется:
+
+* **Betadisk, MB-02+, Timex, esxDOS и Z-Controller на +3 выключаются** — первые
+  три пересекаются с +3 по портам, последние два подменяют страницу по адресам
+  внутри собственных ROM +3. Меню сообщит об этом при выходе.
+* **Reset to…** (Alt+F11) предлагает `+3` (загрузка в меню 128) и `48 BASIC`.
+* **Снимки** `.z80` с аппаратным режимом 7 (+3) или 13 (+2A) сами переключают
+  машину на romset +3; порт `#1FFD` берётся из заголовка v3. Состояние дисков в
+  снимок не входит — смонтированные образы запоминаются отдельно и переживают
+  перезагрузку.
+* **`.dsk` из файлового браузера** (F5, в том числе из Web Archives) монтируется
+  в A:, машина переключается на +3, а после сброса прошивка сама выбирает
+  `Loader` в меню 128 — ROM +3 диск без этого не грузит.
+
+**`+3 (IDEDOS)`** — тот же +3 с ROM **+3e v1.4** Гарри Ланкастера (сборка `sm8`,
+простой 8-битный IDE-интерфейс на портах `#xxEF`). Его жёсткий диск — образы
+IDEDOS **`.hdf`** в *Devices → IDE / HDD*: при выборе +3e схема сама становится
+`IDEDOS`, образы монтируются в `hd0` / `hd1` (или из браузера: `.hdf` → `hd0`);
+интерфейс можно и выключить — это карта, а не часть машины, и `Off` сохраняется.
+«Полусекторные» HDF (256 байт на сектор — так пишет 8-битный интерфейс)
+поддерживаются; `CAT TAB` показывает разделы. Поскольку интерфейс сидит на
+`#xxEF`, **ZiFi NIC на +3e выключается** — WiFi, каталог и FTP при этом работают.
+
+Готовые сборники игр в `.hdf` лежат на [spectrum3.es](https://spectrum3.es/), но
+**они полны авторских ошибок** (пункты меню без программы, недокопированные
+файлы, переполненный каталог) — что именно и как проверить образ заранее, см.
+раздел «Образы HDF со spectrum3.es» на странице [Web-Archives](Web-Archives).
 
 ## Murmuzavr mode → Extra RAM
 
@@ -71,6 +113,7 @@ ZX Spectrum 48/128 (ROM-накладка DD71 поверх базового Sinc
 | `ZS-256 Turbo (Yellow)` | 312 строк (69888 T) | выравнивание even-M1 |
 | `ZS-256 Turbo+ (Green)` | 316 строк (70784 T) | even-M1 нет |
 | `ZS-1024 Turbo+` | как Green | 1 МБ RAM (`#1FFD` D7/D6 — старшие биты страницы) |
+| `ZS-1024 + ProfROM` | как Green | 1 МБ RAM и прошивка Scorpion **PROF-ROM 4.xx.015** вместо ROM 2.94: меню `HDD boot` / `Monitor` / `Navigator`, сервис-монитор Shadow со своим менеджером разделов, четыре плоскости ROM по 64 КБ |
 | `ZS-256 Turbo+ & GMX` | как Green | прошивка [GMX](https://speccy.info/GMX): 2 МБ RAM, плоскости ProfROM, графика 640×200×16 |
 
 GMX требует модуль Pico 2 **с QSPI (butter) PSRAM**. Если её нет, меню
@@ -79,6 +122,17 @@ GMX требует модуль Pico 2 **с QSPI (butter) PSRAM**. Если её
 прошивка.
 
 Вход в сервис-монитор Scorpion — *Reset → Reset to…* / горячая клавиша NMI.
+
+**ProfROM** — прошивка, с которой реально поставлялся ZS-1024 Turbo+; именно в ней
+(и в GMX) есть драйвер контроллера **SMUC** — жёсткий диск, NVRAM и часы для
+Scorpion. Включается в *Devices → IDE / HDD → SMUC* (см.
+[Menu-Devices](Menu-Devices)): монитор находит карту, размечает диск и монтирует
+на нём псевдодиски TR-DOS. Стоковый ROM 2.94 о SMUC не знает.
+
+У каждого romset **свой образ CMOS/NVRAM** (файлы `cmos_<romset>.nvr` и
+`nvram_<romset>.bin` в каталоге настроек), поэтому переключение между
+Mr Gluk, ProfROM и GMX больше не заканчивается «CMOS checksum error» — прошивки
+по-разному подписывают одну и ту же микросхему.
 
 Софт для GMX и остальные материалы по этому разделу — в [Ссылках](#ссылки)
 внизу страницы.
@@ -100,6 +154,10 @@ GMX требует модуль Pico 2 **с QSPI (butter) PSRAM**. Если её
 - [Byte ROM test](https://zxbyte.org/test.htm) — встроенный тест памяти и как его запускать
 - [TheLink](https://www.pouet.net/prod.php?which=53778) — демо для Pentagon 1024SL + NeoGS + TSFM
 - [Софт для Scorpion GMX](https://drive.google.com/drive/folders/19-O-MY2XkgRUmUUZ98xZ83juCuaBe32I) — подборка программ и образов для GMX (Google Drive)
+- [ZX Spectrum +3e](https://worldofspectrum.org/zxplus3e/) — ROM +3e Гарри Ланкастера, IDE-интерфейсы и спецификация IDEDOS
+- [+3DOS](https://sinclair.wiki.zxnet.co.uk/wiki/%2B3DOS) — дисковая ОС +3: формат диска, API
+- [IDEDOS](https://sinclair.wiki.zxnet.co.uk/wiki/IDEDOS) — разметка жёстких дисков для +3e
+- [spectrum3.es](https://spectrum3.es/) — софт для +3: конверсии `.dsk` и сборники `.hdf` для +3e; есть и в Web Archives (см. [Web-Archives](Web-Archives))
 
 <!-- Добавляйте сюда ссылки по этому разделу. Формат строки:
      - [Название](URL) — коротко, что это.

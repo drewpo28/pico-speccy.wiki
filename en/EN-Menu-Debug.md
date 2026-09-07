@@ -10,6 +10,7 @@
 | **PSRAM** | `Yes` / `No` | reboot |
 | **Paper** | `Yes` / `No` | live |
 | **Temp offset** | `-60 C` … `+75 C` | persist only |
+| **UART console** | `Yes` / `No` | reboot |
 
 Breakpoints, jump-to and [NMI](https://sinclair.wiki.zxnet.co.uk/wiki/Non_Maskable_Interrupt) are deliberately not menu rows: they live **inside
 the debugger** (F7 / F8 / Alt+F9 there), where they act on a visible code cursor
@@ -58,6 +59,36 @@ reading at display time. The silicon is uncalibrated and the spread is real: one
 unit can read 55–60 °C low with a verified-good reference voltage.
 
 Readings live in *Help → Chip info* (see [EN-Menu-Help](EN-Menu-Help)).
+
+## UART console
+
+The firmware's debug log over a serial port — **TX only, 115200 8N1**: everything
+`Debug::log` writes and every `printf`. This used to need a separate build with a
+`<BOARD>_DBG_UART` flag; now it is a menu row on every board. Read it with any
+USB-UART dongle (the dongle's RX to the board pin, common ground).
+
+| Board | Pin | What steps aside |
+|---|---|---|
+| Murmulator 1.x + Pico 2 | `GP0` (UART0) | GP0 is the PS/2 clock, so the keyboard moves to `GP16/17` and the NESPAD (same pins) does not initialise |
+| Murmulator 2.0 | `GP0` (UART0) | — |
+| Olimex PICO-PC | `GP0` (UART0, DBG1 header) | the PS/2 keyboard moves to `GP10/11` |
+| Pico DV | `GP20` (UART1) | the WAV input (*Tape → Real sound input*) |
+| RP2350-PiZero | `GP0` (UART0) | — |
+
+Rules:
+
+* **Reboot-class** — the displaced peripherals yield their pins only at boot.
+* **ZiFi wins.** If the pair chosen in *Network → Transport* uses the same UART,
+  the same pin, or the pair the keyboard moved onto, the console quietly steps
+  aside at boot; the menu warns about it on exit ("UART console yields to ZiFi")
+  and *Help → Emulator info* shows `Dbg UART TX: off (ZiFi)`.
+* **The early boot is logged on a warm reboot** (F12, Hard RP2350 reset, a
+  watchdog reboot): the setting is mirrored into a scratch register and the console
+  starts at the first instruction of `main()` — chip reset, flash timing, PSRAM,
+  video init. On a cold power-up the lines before the configuration is read are
+  lost: "just press F12".
+* An idle console costs nothing; an enabled one takes 4 KB of heap for its ring
+  buffer and never blocks the emulation.
 
 ---
 
