@@ -18,7 +18,7 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | **Pentagon 1024K** | same | needs PSRAM or SD; port `#EFF7` (16 colours, cache, turbo) |
 | ↳ **Murmuzavr mode** | see below | Pentagon family only, and only with an SD card |
 | **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://en.wikipedia.org/wiki/Scorpion_ZS-256): v2.94 ROM or the ProfROM firmware; needs PSRAM or SD |
-| **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [Byte](https://speccy.info/%D0%91%D0%B0%D0%B9%D1%82) is not an architecture of its own — it is a ROM set over 48K/128K |
+| **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [Byte («Байт»)](https://zxbyte.org/) (BEMZ, Brest) is not an architecture of its own — a ROM set and port quirks over 48K/128K, see below |
 | ↳ **COBMECT. mode** | `Yes` / `No` | shown while Byte is selected |
 | **Profi** | `Original` | [Profi](https://speccy.info/Profi): needs PSRAM **and** a VGA/HDMI build (DS80 mode) |
 | **Karabas** | `ROMain`, `PQDOS`, `Flash Tool`, `FDImage` | same Profi hardware, but the four ROMSET slots of the real Karabas-Pro board |
@@ -99,13 +99,98 @@ own level.
   it (slower).
 * Reboot-class. While the mode is on, the menu subheader shows a `+ MZ[8MB]` tag.
 
-## COBMECT. mode (Byte)
+## Byte («Байт»)
 
-The real Byte machine's "СОВМЕСТ." mode — a closer match to a plain ZX Spectrum
-48/128 (the DD71 ROM overlay over the Sinclair 48K base). Applied live.
+[Byte](https://zxbyte.org/) is a Spectrum-compatible computer from the Brest
+Electromechanical Plant (BEMZ / BPO SVT, Belarus): designed in 1989, produced
+from late 1989 to 1995, over 63,000 units — one of the most mass-produced Soviet
+clones. The whole computer is one eight-layer board inside the keyboard: a Z80A
+(or KR1858VM1 / U880) at 3.5 MHz, 48 KB RAM, 16 KB ROM, the ULA replaced by
+discrete logic with KR556RT5 PROM state machines (DD10/DD11), a SECAM encoder
+with an RF modulator, and an RGB output. The frame is 69888 T like a 48K, but
+with its own RAM delay map, which the firmware takes from dumps of those very
+DD10/DD11 PROMs.
 
-With COBMECT **off**, Byte's built-in ROM memory test is reachable: hold
-**Ы+В+А** (S+D+F) through **F11**.
+What sets the Byte apart from a Sinclair 48K, and what is emulated:
+
+* **The ROM** (DD72 + DD73) is its own: a Cyrillic font and an extended keyboard
+  with Cyrillic keys. The firmware ships the genuine dumps.
+* **The "СОВМЕСТ." (compat) button.** Instead of a second ROM the board carries a
+  2 KB KR556RT7 (DD71), and an RT5 state machine (DD66) substitutes it for blocks
+  of the main ROM, bringing it closer to Sinclair's; the match is still not
+  complete. The mode engages only after **a read of port `#1F`** (Kempston) —
+  after a reset it is off even with the button pressed. In the menu it is the
+  **COBMECT. mode** row (`Yes`/`No`), applied live.
+* **Ports are fully decoded.** The ULA settles for A0 = 0, but the Byte answers
+  writes only on `#FE` (border/tape/beeper) and `#8E`/`#AE`/`#CE`/`#EE` (the
+  synthesizer) — so a write to any other even port leaves the border alone.
+* **Betadisk is switched off on Byte 48K** — the machine had none; on Byte 128K it
+  stays. **Timex** is unavailable (port `#FF`).
+
+### The KR580VI53 music synthesizer
+
+Besides the beeper the Byte has a three-channel **KR580VI53** timer (an Intel 8253
+clone) working as a music synthesizer: three square waves mixed into one mono
+signal, fed to the built-in speaker and the RGB connector. It is clocked by the
+CPU clock, 3.5 MHz.
+
+| Port | What |
+|---|---|
+| `#EE` | control register: channel (bits 7-6), counter load mode (bits 5-4: LSB / MSB / LSB+MSB), timer mode, BCD bit |
+| `#8E` | channel 0 counter (the frequency divisor, one or two bytes) |
+| `#AE` | channel 1 counter |
+| `#CE` | channel 2 counter |
+
+A note is a divisor: in mode 3 the output toggles every `N/2` clocks, so the
+frequency is 3,500,000 / N. At power-on all three channels of a real VI53 come up
+in mode 3 with divisor 5602 — that is the 624.7 Hz squeal a Byte makes when
+switched on, which the ROM mutes at once with three writes to `#EE` (the short
+speaker hum at start-up is exactly that). Music for the VI53 is scarce: the intro
+of the "Художник" (Painter) program, the built-in memory test's tune, the `ww`
+program and the test for the Byte-01, and the listings from the article
+"A three-voice sound synthesizer in the Byte" in the magazine *Радиолюбитель.
+Ваш компьютер*.
+
+In the emulator the synthesizer is on whenever a Byte is selected: the load
+modes, **binary and BCD counting** (the memory test programs its notes in BCD;
+without it the Dog Waltz played two octaves low), a counter-latch command that
+does not disturb the note, and mixing into the common audio with the AY and
+beeper. Counter read-back is not implemented (IN `#8E` reads the keyboard).
+
+### COBMECT. mode
+
+The real machine's "СОВМЕСТ." mode — the DD71 overlay over the Byte ROM, a closer
+match to a plain ZX Spectrum 48/128. The row is shown while Byte is selected and
+applies live. For the built-in test the mode must be **off**.
+
+### The built-in memory test
+
+As on the real machine: hold **Ы+В+А** (S+D+F) and press **F11** (reset). F11
+only — after F12 a USB keyboard cannot finish enumeration before the ROM samples
+the matrix. The sequence:
+
+1. The border cycles through black, white, cyan, yellow, green, magenta, red,
+   blue. Then the ROM checksum is taken: a **yellow** border means the ROM is
+   fine, blue is a DD72 error, magenta a DD73 error.
+2. RAM `#4000-#5AFF` (the screen) is tested with `#17`, `#0F`, `#F0`, `#00`; on
+   an error the test simply stops.
+3. RAM `#5B00-#FFFF`: 16 cyan squares on a blue background, one per RAM chip; a
+   faulty chip changes its square's colour. The coloured field afterwards shows
+   colours, brightness and flash working.
+4. The keyboard test from DD71: a pressed key blackens the square where its
+   address and data lines cross. With nothing pressed, the Dog Waltz plays on
+   the three VI53 channels.
+
+The test runs to the end on the genuine DD72/DD73/DD71 dumps with the
+additional-ROM switch, as on the board.
+
+### Byte 128K and 128K + Mr Gluk
+
+A factory Byte has 48 KB. The `128K` and `128K + Mr Gluk` options correspond to
+the common 128K upgrade with a ROM replacement (described on zxbyte.org): `#7FFD`
+paging, an AY and, optionally, the Mr Gluk service ROM with its RTC (*Devices →
+RTC + NVRAM*). The VI53 synthesizer and the full port decode stay; Betadisk is
+available.
 
 ## Scorpion: what each revision means
 
@@ -152,8 +237,12 @@ Second entrance: hold **S** during the boot-time R/M probe window.
 
 ## Links
 
-- [ZX Byte](https://zxbyte.org/) — the machine described
+- [zxbyte.org](https://zxbyte.org/) — the site about the Byte computer (Russian): [FAQ](https://zxbyte.org/byte_faq.htm), [the board](https://zxbyte.org/byte_mainboard.htm), [ROM and the compat mode](https://zxbyte.org/byte_rom.htm), [the manufacturer](https://zxbyte.org/bpo_svt_manufacturer_of_computer_byte.htm)
+- [Byte sound](https://zxbyte.org/byte_sound_output.htm) — the KR580VI53 synthesizer and how the ROM mutes it
+- [Byte port map](https://zxbyte.org/ports_map_of_computer_byte.htm) — the synthesizer ports, `#1F`, `#FE`
 - [Byte ROM test](https://zxbyte.org/test.htm) — the built-in memory test and how to start it
+- [Byte 128K upgrade](https://zxbyte.org/byte_128k.htm) — the modification the Byte 128K romset corresponds to
+- [Byte software](https://zxbyte.org/byte_software_download.htm) — programs and games from the Byte tapes
 - [TheLink](https://www.pouet.net/prod.php?which=53778) — a Pentagon 1024SL + NeoGS + TSFM demo
 - [Scorpion GMX software](https://drive.google.com/drive/folders/19-O-MY2XkgRUmUUZ98xZ83juCuaBe32I) — a Google Drive folder of programs and images for GMX
 - [ZX Spectrum +3e](https://worldofspectrum.org/zxplus3e/) — Garry Lancaster's +3e ROMs, the IDE interfaces and the IDEDOS specification
