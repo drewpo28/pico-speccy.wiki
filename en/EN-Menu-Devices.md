@@ -89,7 +89,7 @@ neither its commands nor the browser.
 The esxDOS file browser is entered via NMI — **Alt+F10** (see
 [EN-Hot-keys](EN-Hot-keys)); on Profi/Karabas **Menu+F12** works as well. The
 stock browser is worth swapping for [Bob Fossil](http://www.thefossilrecord.co.uk/)'s
-[LFN Browser](https://zxart.ee/prod/353268) — it shows long file names and
+[LFN Browser](http://www.thefossilrecord.co.uk/wp-content/uploads/zx/BROWSE_latest.zip) — it shows long file names and
 goes into `\BIN\SYS`.
 
 For **MIDI files** there is the **PLAYMID** dot command: put the `PLAYMID` file
@@ -156,7 +156,7 @@ Time is synchronised over WiFi by SNTP: *Network → Sync time*, see
 ## Links
 
 - [esxDOS](https://esxdos.org/index.html) — official site and downloads
-- [LFN Browser](https://zxart.ee/prod/353268) — Bob Fossil's long-file-name browser, a replacement for the stock esxDOS NMI browser
+- [LFN Browser](http://www.thefossilrecord.co.uk/wp-content/uploads/zx/BROWSE_latest.zip) — Bob Fossil's long-file-name browser (BROWSE_latest.zip), a replacement for the stock esxDOS NMI browser; also on [zxart.ee](https://zxart.ee/prod/353268)
 - [PLAYMID](https://github.com/mcleod-ideafix/playmid) — esxDOS dot command that plays MIDI files (the original, MID type 0)
 - [PLAYMID — fork](https://github.com/drewpo28/playmid) — the updated version, MID type 0 and 1
 - [VGM Player plugin](https://github.com/Alex-Zor/VGM-Plugin-for-DivMMC) — the plugin for the esxDOS NMI browser (the original, 0.61)
