@@ -88,8 +88,15 @@ UDI, FDI** (чтение и запись), **TD0** (Teledisk, только чт�
 
 В файловый браузер esxDOS входят по NMI — **Alt+F10** (см. [Hot-keys](Hot-keys));
 на Profi/Karabas сработает и **Menu+F12**. Штатный браузер удобно заменить на
-[LFN Browser](https://zxart.ee/prod/353268) от Bob Fossil — он показывает длинные
+[LFN Browser](https://zxart.ee/prod/353268) от [Bob Fossil](http://www.thefossilrecord.co.uk/) — он показывает длинные
 имена файлов и ставится в `\BIN\SYS`.
+
+Для **MIDI-файлов** есть dot-команда **PLAYMID**: файл `PLAYMID` кладут в `\BIN`
+и запускают `.playmid tune.mid` (или из браузера по расширению). Оригинал
+[mcleod-ideafix/playmid](https://github.com/mcleod-ideafix/playmid) играет MID
+type 0; обновлённый [drewpo28/playmid](https://github.com/drewpo28/playmid) —
+type 0 и 1, файл любого размера потоком с карты. Нужна машина с 128К-страницами;
+куда идёт звук, выбирается в *Audio → MIDI* (см. [MIDI](MIDI)).
 
 esxDOS также нужен для **плагина VGM-плеера** (NMI-браузер): плагин копируется в
 `\BIN\BPLUGINS` на карте или в образе, после чего играются `.vgm`
@@ -148,6 +155,8 @@ UIP/флагов читаются нулями, чтобы загрузка Kara
 
 - [esxDOS](https://esxdos.org/index.html) — официальный сайт и загрузки
 - [LFN Browser](https://zxart.ee/prod/353268) — браузер с длинными именами файлов от Bob Fossil, замена штатному NMI-браузеру esxDOS
+- [PLAYMID](https://github.com/mcleod-ideafix/playmid) — dot-команда esxDOS для проигрывания MIDI (оригинал, MID type 0)
+- [PLAYMID — форк](https://github.com/drewpo28/playmid) — обновлённая версия, MID type 0 и 1
 - [VGM Player plugin](https://github.com/Alex-Zor/VGM-Plugin-for-DivMMC) — плагин для NMI-браузера esxDOS (оригинал, 0.61)
 - [VGM Player plugin — форк](https://github.com/drewpo28/VGM-Plugin-for-DivMMC) — 0.63, дополнения и фиксы; собранный плагин в папке [compiled](https://github.com/drewpo28/VGM-Plugin-for-DivMMC/tree/main/compiled)
 - [flash_pentadiv.rar](https://zxaaa.net/ARHIVE/flash_pentadiv.rar) — готовая подборка мелодий .vgm

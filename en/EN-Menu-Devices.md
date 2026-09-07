@@ -88,9 +88,18 @@ neither its commands nor the browser.
 
 The esxDOS file browser is entered via NMI — **Alt+F10** (see
 [EN-Hot-keys](EN-Hot-keys)); on Profi/Karabas **Menu+F12** works as well. The
-stock browser is worth swapping for Bob Fossil's
+stock browser is worth swapping for [Bob Fossil](http://www.thefossilrecord.co.uk/)'s
 [LFN Browser](https://zxart.ee/prod/353268) — it shows long file names and
 goes into `\BIN\SYS`.
+
+For **MIDI files** there is the **PLAYMID** dot command: put the `PLAYMID` file
+into `\BIN` and run `.playmid tune.mid` (or launch it from the browser via an
+extension mapping). The original
+[mcleod-ideafix/playmid](https://github.com/mcleod-ideafix/playmid) plays MID
+type 0; the updated [drewpo28/playmid](https://github.com/drewpo28/playmid)
+plays type 0 and 1 and streams files of any size from the card. It needs a
+machine with 128K paging; where the sound goes is chosen in *Audio → MIDI* (see
+[EN-MIDI](EN-MIDI)).
 
 esxDOS is also what the **VGM player plugin** needs (the NMI browser): copy the
 plugin to `\BIN\BPLUGINS` on the card or in the image and `.vgm` files play from
@@ -148,6 +157,8 @@ Time is synchronised over WiFi by SNTP: *Network → Sync time*, see
 
 - [esxDOS](https://esxdos.org/index.html) — official site and downloads
 - [LFN Browser](https://zxart.ee/prod/353268) — Bob Fossil's long-file-name browser, a replacement for the stock esxDOS NMI browser
+- [PLAYMID](https://github.com/mcleod-ideafix/playmid) — esxDOS dot command that plays MIDI files (the original, MID type 0)
+- [PLAYMID — fork](https://github.com/drewpo28/playmid) — the updated version, MID type 0 and 1
 - [VGM Player plugin](https://github.com/Alex-Zor/VGM-Plugin-for-DivMMC) — the plugin for the esxDOS NMI browser (the original, 0.61)
 - [VGM Player plugin — fork](https://github.com/drewpo28/VGM-Plugin-for-DivMMC) — 0.63, additions and fixes; the built plugin is in [compiled](https://github.com/drewpo28/VGM-Plugin-for-DivMMC/tree/main/compiled)
 - [flash_pentadiv.rar](https://zxaaa.net/ARHIVE/flash_pentadiv.rar) — a ready-made collection of .vgm tunes
