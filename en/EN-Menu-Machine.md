@@ -13,7 +13,7 @@ Changing the machine restarts the emulated computer, like a power cycle.
 |---|---|---|
 | **Spectrum 48K** | `48K`, `48K Spanish`, `Custom` | [Sinclair 48K](https://en.wikipedia.org/wiki/ZX_Spectrum) |
 | **Spectrum 128K** | `128K`, `128K Spanish`, `+2`, `+2 Spanish`, `ZX81+`, `Custom` | [Sinclair 128K](https://en.wikipedia.org/wiki/ZX_Spectrum#ZX_Spectrum_128); `ZX81+` is Paul Farrow's IF2 ROM for the [ZX81](https://en.wikipedia.org/wiki/ZX81), loads `.P` files |
-| **Pentagon 128K** | `128K`, `128K + Mr Gluk`, `Custom` | [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29): no contention, 71680 T/frame |
+| **Pentagon 128K** | `128K`, `128K + Mr Gluk`, `Custom` | [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29): no [contention](https://sinclair.wiki.zxnet.co.uk/wiki/Contended_memory), 71680 T/frame |
 | **Pentagon 512K** | same | needs PSRAM or an SD card (pages above 128K) |
 | **Pentagon 1024K** | same | needs PSRAM or SD; port `#EFF7` (16 colours, cache, turbo) |
 | ↳ **Murmuzavr mode** | see below | Pentagon family only, and only with an SD card |
@@ -98,6 +98,10 @@ Second entrance: hold **S** during the boot-time R/M probe window.
 - [Byte ROM test](https://zxbyte.org/test.htm) — the built-in memory test and how to start it
 - [TheLink](https://www.pouet.net/prod.php?which=53778) — a Pentagon 1024SL + NeoGS + TSFM demo
 - [Scorpion GMX software](https://drive.google.com/drive/folders/19-O-MY2XkgRUmUUZ98xZ83juCuaBe32I) — a Google Drive folder of programs and images for GMX
+- [ZX Spectrum 16K/48K](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum_16K/48K) — the original machine in detail (Sinclair Wiki)
+- [ZX Spectrum 128](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum_128) — the 128K model: paging, AY, the second ROM
+- [Memory paging](https://sinclair.wiki.zxnet.co.uk/wiki/Memory_paging) — how `#7FFD` and the other latches page memory, model by model
+- [Contended memory](https://sinclair.wiki.zxnet.co.uk/wiki/Contended_memory) — ULA contention, the thing the Pentagon does without
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

@@ -107,6 +107,7 @@ What follows from that:
 - [Project README](https://github.com/drewpo28/pico-speccy#readme) — feature list, building, wiring
 - [EN-Network](EN-Network) — wiki page: ESP-01S, per-board wiring, FTP/SFTP, Web Archives
 - [EN-MIDI](EN-MIDI) — wiki page: the GM.DLS bank and its conversion
+- [Sinclair Wiki](https://sinclair.wiki.zxnet.co.uk/wiki/Main_Page) — English-language ZX Spectrum wiki: hardware, ULA, file formats, ROMs; linked from the section pages
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

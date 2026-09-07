@@ -30,7 +30,7 @@ The verb list is always visible in the right pane while the cursor is on a slot.
 ## Formats
 
 * **Saving** goes to the internal named slots.
-* **Loading** accepts both slots and `.SNA` / `.Z80` files (including v3 with the
+* **Loading** accepts both slots and [`.SNA`](https://sinclair.wiki.zxnet.co.uk/wiki/SNA_format) / [`.Z80`](https://sinclair.wiki.zxnet.co.uk/wiki/Z80_format) files (including v3 with the
   [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29)/[Scorpion](https://en.wikipedia.org/wiki/Scorpion_ZS-256) machine fields), plus `.P` for the [ZX81+](https://en.wikipedia.org/wiki/ZX81).
 * Tape is separate: `.TAP` recording to the SD card.
 
@@ -44,7 +44,9 @@ snapshot".
 
 ## Links
 
-_Empty for now — documentation and software for this section go here._
+- [SNA format](https://sinclair.wiki.zxnet.co.uk/wiki/SNA_format) — the 48K/128K snapshot layout
+- [Z80 format](https://sinclair.wiki.zxnet.co.uk/wiki/Z80_format) — all three versions of the .z80 snapshot, including the machine fields
+- [TAP format](https://sinclair.wiki.zxnet.co.uk/wiki/TAP_format) — the tape container `.TAP` recording writes
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

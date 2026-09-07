@@ -34,7 +34,7 @@ greyed and inert while the feature is off — so you can see what depends on wha
 
 | Row | What it does |
 |---|---|
-| **Select file** | pick a `.tap` / `.tzx` / `.pzx` |
+| **Select file** | pick a [`.tap`](https://sinclair.wiki.zxnet.co.uk/wiki/TAP_format) / [`.tzx`](https://sinclair.wiki.zxnet.co.uk/wiki/TZX_format) / [`.pzx`](https://sinclair.wiki.zxnet.co.uk/wiki/PZX_format) |
 | **Play / Stop** | start/stop the tape (same as F6) |
 | **Tape browser** | block list with jump-to-block (F7) |
 | **Player mode** | `Emulated` — normal operation; `Player` — tape-player mode: AY and SAA are disabled and the volume is forced to maximum |
@@ -44,7 +44,7 @@ greyed and inert while the feature is off — so you can see what depends on wha
 
 ## Betadisk
 
-[Beta Disk](https://en.wikipedia.org/wiki/Beta_Disk_Interface) (WD1793) emulation with four drives. Formats: **TRD, SCL, UDI, FDI**
+[Beta Disk](https://en.wikipedia.org/wiki/Beta_Disk_Interface) (WD1793) emulation with four drives. Formats: **[TRD](https://sinclair.wiki.zxnet.co.uk/wiki/TRD_format), [SCL](https://sinclair.wiki.zxnet.co.uk/wiki/SCL_format), [UDI](https://sinclair.wiki.zxnet.co.uk/wiki/UDI_format), FDI**
 (read and write) and **TD0** (Teledisk, read-only).
 
 **Drives A-D** is a level listing the drives. On a drive row:
@@ -79,14 +79,28 @@ For [Byte](https://speccy.info/%D0%91%D0%B0%D0%B9%D1%82) 48K the interface is sw
 
 `DivSD` uses no images, so *Images hd0 / hd1* stays greyed there. Reboot-class.
 
+Emulating the interface loads nothing by itself: esxDOS needs its system files
+from the official site, [esxdos.org](https://esxdos.org/index.html) — the `BIN`
+and `SYS` folders from the distribution archive. For `DivMMC` / `DivIDE` save
+them into the MMC / IDE image (hd0); for `DivSD` put them straight into the root
+of the SD card. Without them esxDOS starts but reports an error and offers
+neither its commands nor the browser.
+
+The esxDOS file browser is entered via NMI — **Alt+F10** (see
+[EN-Hot-keys](EN-Hot-keys)); on Profi/Karabas **Menu+F12** works as well. The
+stock browser is worth swapping for Bob Fossil's
+[LFN Browser](https://zxart.ee/prod/353268) — it shows long file names and
+goes into `\BIN\SYS`.
+
 esxDOS is also what the **VGM player plugin** needs (the NMI browser): copy the
 plugin to `\BIN\BPLUGINS` on the card or in the image and `.vgm` files play from
-there (AY / YM2203 / OPL2 / OPL3 / OPLL / CMS / SN76489). Where to get it and
-what is new in 0.63 — the "VGM chips" section of [EN-Menu-Audio](EN-Menu-Audio),
-which is where the chips themselves live too. That is why turning esxDOS off
-disables them — enabled and unreachable, they would only cost memory. It does
-not work the other way round: you may enable any chip with esxDOS already off
-and nothing reverts it.
+there (AY / YM2203 / OPL2 / OPL3 / OPLL / CMS / SN76489). To actually hear the
+tunes, enable the sound chips they need in *Audio → VGM chips* — see the
+"VGM chips" section of [EN-Menu-Audio](EN-Menu-Audio), which also says where to
+get the plugin and what is new in 0.63. Since the chips serve only the plugin,
+turning esxDOS off disables them — enabled and unreachable, they would only cost
+memory. It does not work the other way round: you may enable any chip with
+esxDOS already off and nothing reverts it.
 
 ## MB-02+
 
@@ -100,7 +114,7 @@ MB-02+ — the menu resolves that itself.
 
 ## IDE / HDD
 
-Two schemes: **[NEMO](https://speccy.info/Nemo_IDE)** and **PROFI**. Images: `HDF`, raw `.hdd`, Fixed VHD.
+Two schemes: **[NEMO](https://speccy.info/Nemo_IDE)** and **PROFI**. Images: [`HDF`](https://sinclair.wiki.zxnet.co.uk/wiki/HDF_format), raw `.hdd`, Fixed VHD.
 
 On an image row:
 
@@ -133,9 +147,14 @@ Time is synchronised over WiFi by SNTP: *Network → Sync time*, see
 ## Links
 
 - [esxDOS](https://esxdos.org/index.html) — official site and downloads
+- [LFN Browser](https://zxart.ee/prod/353268) — Bob Fossil's long-file-name browser, a replacement for the stock esxDOS NMI browser
 - [VGM Player plugin](https://github.com/Alex-Zor/VGM-Plugin-for-DivMMC) — the plugin for the esxDOS NMI browser (the original, 0.61)
 - [VGM Player plugin — fork](https://github.com/drewpo28/VGM-Plugin-for-DivMMC) — 0.63, additions and fixes; the built plugin is in [compiled](https://github.com/drewpo28/VGM-Plugin-for-DivMMC/tree/main/compiled)
 - [flash_pentadiv.rar](https://zxaaa.net/ARHIVE/flash_pentadiv.rar) — a ready-made collection of .vgm tunes
+- [TR-DOS filesystem](https://sinclair.wiki.zxnet.co.uk/wiki/TR-DOS_filesystem) — the on-disk layout behind TRD/SCL images
+- [DivIDE](https://sinclair.wiki.zxnet.co.uk/wiki/DivIDE) — the interface the esxDOS `DivIDE` mode emulates
+- [IDEDOS](https://sinclair.wiki.zxnet.co.uk/wiki/IDEDOS) — the partitioning scheme used on Spectrum hard disks
+- [Spectrum tape interface](https://sinclair.wiki.zxnet.co.uk/wiki/Spectrum_tape_interface) — the ROM save/load pulse format
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

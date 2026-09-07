@@ -77,7 +77,7 @@ purely cosmetic, frees live and comes back with one key, **Alt+PgUp**.
 
 ## ULA+ and HDMI dither
 
-**ULA+** is the extended palette (64 colours out of 256). **HDMI dither** is a
+**[ULA+](https://sinclair.wiki.zxnet.co.uk/wiki/ULAplus)** is the extended palette (64 colours out of 256). **HDMI dither** is a
 Bayer-look palette dithering applied in the ISR; it smooths ULA+ gradients.
 
 ## Timex Gfx mode
@@ -122,6 +122,9 @@ guaranteed way back from a panel that came up mirrored or with inverted colours.
 
 - [ULAplus](https://sinclair.wiki.zxnet.co.uk/wiki/ULAplus) — the extended palette specification
 - [Snow effect](https://spectrumcomputing.co.uk/forums/viewtopic.php?t=8240) — the effect described by Weiv and MartianGirl
+- [Spectrum Video Modes](https://sinclair.wiki.zxnet.co.uk/wiki/Spectrum_Video_Modes) — the standard screen, the Timex modes and the extensions
+- [The Spectrum ULA](https://sinclair.wiki.zxnet.co.uk/wiki/The_Spectrum_ULA) — the chip that draws the picture, revision by revision
+- [Floating bus](https://sinclair.wiki.zxnet.co.uk/wiki/Floating_bus) — what an unattached port reads while the ULA fetches
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

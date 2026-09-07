@@ -56,7 +56,8 @@ Holding **S** in the same window starts the built-in game (see
 
 ## Links
 
-_Empty for now — documentation and software for this section go here._
+- [Multiface](https://sinclair.wiki.zxnet.co.uk/wiki/Multiface) — the "magic button" interfaces: One, 128 and 3
+- [Non-Maskable Interrupt](https://sinclair.wiki.zxnet.co.uk/wiki/Non_Maskable_Interrupt) — what the NMI hot key does to the Z80
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

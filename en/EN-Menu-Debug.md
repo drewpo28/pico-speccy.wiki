@@ -11,7 +11,7 @@
 | **Paper** | `Yes` / `No` | live |
 | **Temp offset** | `-60 C` … `+75 C` | persist only |
 
-Breakpoints, jump-to and NMI are deliberately not menu rows: they live **inside
+Breakpoints, jump-to and [NMI](https://sinclair.wiki.zxnet.co.uk/wiki/Non_Maskable_Interrupt) are deliberately not menu rows: they live **inside
 the debugger** (F7 / F8 / Alt+F9 there), where they act on a visible code cursor
 instead of a blind address prompt.
 
@@ -63,7 +63,10 @@ Readings live in *Help → Chip info* (see [EN-Menu-Help](EN-Menu-Help)).
 
 ## Links
 
-_Empty for now — documentation and software for this section go here._
+- [Z80](https://sinclair.wiki.zxnet.co.uk/wiki/Z80) — the CPU itself
+- [Z80 Programming](https://sinclair.wiki.zxnet.co.uk/wiki/Z80_Programming) — instruction timings and the undocumented behaviour
+- [Contended memory](https://sinclair.wiki.zxnet.co.uk/wiki/Contended_memory) — where the T-states go while the ULA reads the screen
+- [Floating bus](https://sinclair.wiki.zxnet.co.uk/wiki/Floating_bus) — the value an unattached port returns, per model
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

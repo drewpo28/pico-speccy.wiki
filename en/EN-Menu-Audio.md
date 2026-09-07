@@ -195,6 +195,7 @@ Extra amplification, 0…64, for quiet output configurations.
 - [embedded-midi-synth](https://github.com/xrip/embedded-midi-synth) — the wavetable engine and bank conversion tools
 - [PCM5122 Audio Board](https://www.waveshare.com/wiki/PCM5122-Audio-Board-A) — the DAC board, an Audio driver option
 - [EN-MIDI](EN-MIDI) — wiki page: the GM.DLS bank and its conversion
+- [AY-3-8912](https://sinclair.wiki.zxnet.co.uk/wiki/AY-3-8912) — the AY on real machines: ports `#FFFD`/`#BFFD` and the clock of each model
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

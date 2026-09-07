@@ -45,9 +45,9 @@ Pentagon 128/512/1024, Scorpion).
 
 ## ALU timing, 48K Issue 2, Frameskip
 
-* **ALU timing** — `Early` / `Late`: when the ULA samples attributes; it matters
+* **ALU timing** — `Early` / `Late`: when the [ULA](https://sinclair.wiki.zxnet.co.uk/wiki/The_Spectrum_ULA) samples attributes; it matters
   for multicolour effects written for a particular revision.
-* **48K Issue 2** — the keyboard-port behaviour of early 48K machines (Issue 2 vs
+* **48K Issue 2** — the [keyboard-port](https://sinclair.wiki.zxnet.co.uk/wiki/Keyboard) behaviour of early 48K machines (Issue 2 vs
   Issue 3); some old games read bits 5/6 differently.
 * **Frameskip** — throttling in microseconds, to give the firmware time on
   tight configurations.
@@ -80,7 +80,9 @@ Reboots the board into USB firmware update mode (BOOTSEL). After confirming
 
 ## Links
 
-_Empty for now — documentation and software for this section go here._
+- [ROM images](https://sinclair.wiki.zxnet.co.uk/wiki/ROM_images) — ROMs for the machines and peripherals, with checksums
+- [The Spectrum ULA](https://sinclair.wiki.zxnet.co.uk/wiki/The_Spectrum_ULA) — the chip behind `ALU timing`
+- [Keyboard](https://sinclair.wiki.zxnet.co.uk/wiki/Keyboard) — the key matrix and the Issue 2 / Issue 3 difference
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

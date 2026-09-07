@@ -11,7 +11,7 @@ Any page closes with **Enter**, **Esc**, **F1** or **←**.
 |---|---|
 | **Hot keys** | the current hot key bindings — see [EN-Hot-keys](EN-Hot-keys) |
 | **Remap hot keys** | how remapping works (the editing itself is in [EN-Menu-Interface](EN-Menu-Interface)) |
-| **ZX keyboard** | a full-screen bitmap of the Spectrum keyboard as a reference |
+| **ZX keyboard** | a full-screen bitmap of the [Spectrum keyboard](https://sinclair.wiki.zxnet.co.uk/wiki/Keyboard) as a reference |
 | **About** | version, authors, components used |
 | **Chip info** | chip model, cores, frequency, VREG voltage, die temperature (live, 1 Hz) |
 | **Board info** | flash, PSRAM, SDK version |
@@ -49,7 +49,7 @@ The per-chip offset is set in *Debug → Temp offset* (see
 
 ## Links
 
-_Empty for now — documentation and software for this section go here._
+- [Keyboard](https://sinclair.wiki.zxnet.co.uk/wiki/Keyboard) — the ZX key matrix, the reference behind the *ZX keyboard* page
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.
