@@ -30,7 +30,7 @@ Changing the machine restarts the emulated computer, like a power cycle.
 * **`Custom`** — your own ROM file, flashed from SD via
   *Options → Replace ZX rom* (see [EN-Menu-Options](EN-Menu-Options)).
 * **`128K + Mr Gluk`** — 128K with the [Mr Gluk Reset Service](https://speccy.info/Mr_Gluk_Reset_Service) ROM; the RTC/NVRAM
-  (ports `#DFF7`/`#BFF7`) goes with it, see *Devices → RTC + NVRAM*.
+  (ports `#DFF7`/`#BFF7`) goes with it, see *Devices → CMOS + NVRAM*.
 * The **Spanish** variants may be absent — they are excluded at build time.
 
 ## Spectrum +3 and +3 (IDEDOS)
@@ -189,7 +189,7 @@ additional-ROM switch, as on the board.
 A factory Byte has 48 KB. The `128K` and `128K + Mr Gluk` options correspond to
 the common 128K upgrade with a ROM replacement (described on zxbyte.org): `#7FFD`
 paging, an AY and, optionally, the Mr Gluk service ROM with its RTC (*Devices →
-RTC + NVRAM*). The VI53 synthesizer and the full port decode stay; Betadisk is
+CMOS + NVRAM*). The VI53 synthesizer and the full port decode stay; Betadisk is
 available.
 
 ## Scorpion: what each revision means
@@ -202,19 +202,24 @@ available.
 | `ZS-1024 + ProfROM` | as Green | 1 MB RAM and the Scorpion **PROF-ROM 4.xx.015** firmware instead of the 2.94 ROM: `HDD boot` / `Monitor` / `Navigator` menu, the Shadow service monitor with its own partition manager, four 64 KB ROM planes |
 | `ZS-256 Turbo+ & GMX` | as Green | the [GMX](https://speccy.info/GMX) firmware: 2 MB RAM, ProfROM planes, 640×200×16 graphics |
 
-GMX needs a Pico 2 module **with QSPI (butter) PSRAM**. Without it the menu
-retargets the pick to Yellow with a "GMX needs QSPI PSRAM" note. On GMX, **F11**
-performs a full cold boot (guest RAM is zeroed) — its firmware requires that.
+GMX needs a Pico 2 module **with QSPI (butter) PSRAM**. Without it the
+`ZS-256 Turbo+ & GMX` entry is not offered at all — neither in the machine pick
+nor in the preferred-ROM list; it used to be listed and then retargeted to Yellow
+once picked. The "GMX needs QSPI PSRAM" fallback now only catches a setting
+carried over from a board that does have the chip. On GMX, **F11** performs a
+full cold boot (guest RAM is zeroed) — its firmware requires that.
 
 The Scorpion service monitor is reached from *Reset → Reset to…* or the NMI hot
 key.
 
 **ProfROM** is the firmware a real ZS-1024 Turbo+ shipped with, and it (like GMX)
 carries the driver for the **SMUC** controller — hard disk, NVRAM and clock for the
-Scorpion. Enable it in *Devices → IDE / HDD → SMUC* (see
+Scorpion. The card is fitted by *Devices → CMOS + NVRAM* and a disk is hung on it
+in *Devices → IDE / HDD → SMUC*, a scheme that fits the card by itself (see
 [EN-Menu-Devices](EN-Menu-Devices)): the monitor detects the card, partitions the
-disk and mounts TR-DOS pseudo-disks on it. The stock 2.94 ROM knows nothing about
-SMUC.
+disk and mounts TR-DOS pseudo-disks on it. The clock and NVRAM alone, with no
+disk, are already enough for ProfROM's Setup to keep its settings. The stock 2.94
+ROM knows nothing about SMUC.
 
 Every romset keeps **its own CMOS/NVRAM image** (`cmos_<romset>.nvr` and
 `nvram_<romset>.bin` in the config directory), so switching between Mr Gluk,

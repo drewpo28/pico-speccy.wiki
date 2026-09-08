@@ -75,7 +75,7 @@ The offset from UTC in hours (the stored value is the offset itself). **Sync
 time** sets the built-in MC146818 clock over SNTP; the module dialog is shown in
 the same scrollable log as the WiFi connect.
 
-The clock is what *Devices → RTC + NVRAM* needs (see
+The clock is what *Devices → CMOS + NVRAM* needs (see
 [EN-Menu-Devices](EN-Menu-Devices)) and it is shown in the menu header. When WiFi
 is configured and enabled, the sync also runs automatically in the background a
 few seconds after start — no OSD, and without disturbing audio or video.

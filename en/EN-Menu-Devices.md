@@ -31,7 +31,7 @@ greyed and inert while the feature is off — so you can see what depends on wha
 | **IDE / HDD** | `Off`, `NEMO`, `PROFI`, `SMUC`, `IDEDOS` |
 | ↳ Images hd0 / hd1 | images |
 | ↳ Create image | create an empty image |
-| **RTC + NVRAM** | `Yes` / `No` |
+| **CMOS + NVRAM** | `Yes` / `No` |
 
 ## Tape
 
@@ -171,18 +171,27 @@ MB-02+ — the menu resolves that itself.
 
 Four schemes. Images: [`HDF`](https://sinclair.wiki.zxnet.co.uk/wiki/HDF_format), raw `.hdd`, Fixed VHD.
 
+A scheme with **no image mounted** does not exist as far as the guest is
+concerned: the controller ports stay silent, as if no card were plugged in.
+One rule for NEMO, PROFI, SMUC and IDEDOS alike — an empty scheme used to
+present a controller with no disks behind it, and software tripped over it.
+
 | Scheme | What it is |
 |---|---|
 | `NEMO` | [NEMO IDE](https://speccy.info/Nemo_IDE) — the classic controller for the Pentagon and friends |
 | `PROFI` | the Profi / Karabas controller |
-| `SMUC` | **SMUC** — the HDD/NVRAM/RTC controller for the **Scorpion**: IDE disks on `#xxBE`, a 24LC16 NVRAM (2 KB, port `#FFBA`), an MC146818 clock on `#DFBA`. Scorpion only — on another machine the menu notes "SMUC is a Scorpion card" |
+| `SMUC` | **SMUC** — the HDD/NVRAM/RTC controller for the **Scorpion**: IDE disks on `#xxBE`, a 24LC16 NVRAM (2 KB, port `#FFBA`), an MC146818 clock on `#DFBA`. This row only decides whether a **disk hangs on the card**; the card itself is fitted by the *CMOS + NVRAM* row (below) — which is why picking `SMUC` switches it on for you, with a "CMOS + NVRAM on: the SMUC HDD is on that card" note. Scorpion only — on another machine the menu notes "SMUC is a Scorpion card" |
 | `IDEDOS` | the 8-bit IDE interface of the **+3e**. Not picked by hand: the scheme is set on entering `+3 (IDEDOS)` and cleared on any other machine; on a +3e NEMO/PROFI are unreachable and become IDEDOS. `Off` is allowed there and sticks |
 
 **SMUC** is what the **ProfROM** and **GMX** firmware drive (see
 [EN-Menu-Machine](EN-Menu-Machine)): their service monitor detects the card,
 partitions the disk (one global MFS partition of up to 32 MB, with local TR-DOS
 partitions inside it as collections of pseudo-floppies) and mounts a pseudo-disk
-in two picks — the collection, then the disk. A fresh pseudo-disk is **blank and
+in two picks — the collection, then the disk. It is one board with two halves:
+the clock and NVRAM stay live with no disk attached (that NVRAM is where ProfROM
+keeps its Setup, which used to be lost on every F12 when the card was absent),
+while a disk without the card is impossible. Which half is in use is shown in
+*Help → Emulator info* on the `SMUC card` row. A fresh pseudo-disk is **blank and
 needs `Quick format`** in the monitor's Disk Utility — until then TR-DOS honestly
 reports no disk. The card's NVRAM image is kept per romset as
 `nvram_<romset>.bin` beside the CMOS. The stock Scorpion 2.94 ROM knows nothing
@@ -206,7 +215,7 @@ On an image row:
 Note one port clash: `#C9` (an alias of the first SN76489) collides with NEMO's
 write-latch decode — while the NEMO scheme is selected, NEMO wins.
 
-## RTC + NVRAM
+## CMOS + NVRAM
 
 An MC146818 clock (Pentagon "[Mr Gluk](https://speccy.info/Mr_Gluk)" TimeKeeper) on ports `#DFF7` (register) and
 `#BFF7` (data), plus NVRAM persisted in the config directory **per romset** —
@@ -218,6 +227,14 @@ machine switch.
 **Off by default.** Note that even when off the ports still answer statically:
 reads float `0xFF` (Mr Gluk shows "NO CMOS"), but the status registers read UIP
 and the flags clear, so the Karabas ROMain boot cannot hang waiting for them.
+
+**On a Scorpion** this same row fits the **SMUC** card: its MC146818 sits on
+`#DFBA` with the 24LC16 NVRAM next to it on `#FFBA` (2 KB, file
+`nvram_<romset>.bin`). The card counts as fitted when this row is on **or** the
+*IDE / HDD → SMUC* scheme is selected; while it is fitted the card's clock always
+answers — it has no switch of its own — and both are independent of the disk:
+ProfROM keeps its Setup settings in that NVRAM and they survive F12. Register 6
+holds the datasheet's day of week (1 = Sunday … 7 = Saturday).
 
 Time is synchronised over WiFi by SNTP: *Network → Sync time*, see
 [EN-Menu-Network](EN-Menu-Network). The clock is shown in the menu header.

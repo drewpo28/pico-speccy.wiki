@@ -7,8 +7,8 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.0.5](#v105) | 7 Sep 2026 | |
-| [1.0.4](#v104) | 3 Sep 2026 | pre-release |
+| [1.0.5](#v105) | 8 Sep 2026 | pre-release |
+| [1.0.4](#v104) | 3 Sep 2026 | |
 | [1.0.3](#v103) | 31 Aug 2026 | |
 | [1.0.2](#v102) | 14 Aug 2026 | |
 | [1.0.1](#v101) | 5 Aug 2026 | |
@@ -18,22 +18,25 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ## v1.0.5
 
-**7 September 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.0.5)
+**8 September 2026** · pre-release · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.0.5)
 
 - **Added ZX Spectrum +3 machine** — a +3 romset on the 128K machine with the four v4.0 ROMs, #1FFD paging and all-RAM modes, +2A/+3 contention, a sector-level uPD765A controller and CPCEMU/Extended .dsk images in drives A:/B: with read, write and FORMAT; .dsk files mount from the browser (with automatic switch to the +3 and auto-boot from the Loader menu), persist across reboots, load/save in .z80/.sna snapshots, and Devices gains the +3 drive rows.
 - **Added ZX Spectrum +3e (IDEDOS)** — Garry Lancaster's +3e v1.4 ROM as a second +3 romset with its 8-bit IDE interface, so IDEDOS .hdf images (half-sector HDF included) mount as hard disks, CAT TAB lists their partitions and games launch from them.
 - **Added Scorpion ProfROM romset** — "ZS-1024 + ProfROM" boots the Scorpion PROF-ROM 4.xx.015 firmware (HDD boot / Monitor / Navigator menu, partition manager) with its plane switching, on top of the Yellow/Green/1024/GMX variants.
-- **Added SMUC hard-disk controller for Scorpion** — Devices → IDE/HDD → SMUC adds the Scorpion HDD/NVRAM/RTC card: IDE disks, the 24LC16 NVRAM (persisted like the CMOS) and the MC146818 clock, so the ProfROM and GMX firmware detect the card, partition a disk and mount/format TR-DOS pseudo-disks on it.
+- **Added SMUC hard-disk controller for Scorpion** — the Scorpion HDD/NVRAM/RTC card is fitted by Devices → "CMOS + NVRAM" and takes a disk through IDE/HDD → SMUC: its 24LC16 NVRAM and MC146818 clock stay live with or without a disk attached, so the ProfROM and GMX firmware detect the card, keep their settings, partition a disk and mount/format TR-DOS pseudo-disks on it; Hardware Info shows which half of the card is in use.
 - **Added Murmulator + Waveshare RP2350B-Plus-W boards** — new m1p2w / m2p2w firmware images for Murmulator 1.x and 2.0 carriers with the Waveshare RP2350B-Plus-W module (16 MB flash, QSPI PSRAM pads, on-chip radio).
 - **Added on-chip WiFi (CYW43)** — Network → Transport → "On-chip WiFi (CYW43)" runs the TCP/IP stack on the RP2350 over the module's CYW43439 radio, so WiFi scan/connect, SNTP time sync, the Web Archives catalog, FTP server/client, HTTPS and SSH work without an ESP-01 module.
 - **Added HDMI clock drive setting** — Video → HDMI → Clock drive picks Normal (12 mA, fast edge) or Soft (8 mA, slow edge) live, replacing the old build-time option, and the HDMI dithering row moved into the same submenu.
-- **Added Debug → UART console** — the serial debug log is now a runtime setting on every board instead of a separate firmware build; it yields its pins to ZiFi when they collide and logs the early boot on warm reboots.
+- **Added Debug → UART console** — the serial debug log is now a runtime setting on every board instead of a separate firmware build; it yields its pins to ZiFi when they collide, logs the early boot on warm reboots, and keeps each line whole when both cores log at once.
 - **Added Tape → Real sound input** — load from a real tape or audio source through the board's audio input pin, with the tape player stopping automatically while a real signal is loading.
 - **Added first-letter navigation in the file browser** — typing a letter jumps to the next entry starting with it.
 - **Added authentic power-on screen garbage** — a cold boot shows the real DRAM wake-up checkerboard pattern until the ROM clears it; F11 keeps RAM like a real reset button.
 - **Improved free SRAM** — the FM synthesis cores run from flash again (about 9 KB more free heap) and the WD1793 track buffers move into QSPI PSRAM where available (up to 25 KB), with no audible or visible difference.
 - **Improved IDE hard disks** — large images seek without walking the FAT, a read past the end of the disk reports an error like a real drive (so software sizes the disk correctly), device select re-derives the status register, and a machine reset resets the controller instead of leaving a half-finished transfer.
-- **Improved CMOS and NVRAM per machine** — each romset keeps its own clock chip image, so switching between Gluk, ProfROM and GMX no longer produces "CMOS checksum error" and Mr Gluk sees its CMOS again.
+- **Improved CMOS and NVRAM per machine** — the Devices option is now called "CMOS + NVRAM" and each romset keeps its own clock chip image, so switching between Gluk, ProfROM and GMX no longer produces "CMOS checksum error" and Mr Gluk sees its CMOS again.
+- **Fixed phantom IDE controllers** — an IDE/HDD scheme selected with no image mounted no longer presents an empty controller to the guest, on NEMO, PROFI, SMUC and the +3e alike.
+- **Fixed Mr Gluk day of week** — the emulated MC146818 reports the datasheet's Sunday-first weekday, so the Gluk clock no longer shows the wrong day.
+- **Fixed Scorpion GMX menu entry** — the GMX romset is offered only on modules that actually have QSPI PSRAM, instead of being listed and then reverted after it is picked.
 - **Fixed Scorpion port #FF floating bus** — IN #FF returns the attribute byte under the beam the way a real Scorpion does, so the Scorpion port-FF hardware test passes and floating-bus software works.
 - **Fixed Pentagon interrupt pulse length** — the INT pulse is 32 T (was 36), so interrupt handlers returning within that window no longer take a second interrupt and cycle-exact border demos stay aligned.
 - **Fixed hang on Hard RP2350 reset on Murmulator 1 + Pico 2** — the reboot now restores the boot clock and core voltage before the watchdog fires, handing the bootrom the same state a RUN reset would.
@@ -42,7 +45,7 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ## v1.0.4
 
-**3 September 2026** · pre-release · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.0.4)
+**3 September 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.0.4)
 
 - **Added Scorpion ZS-256 machine** — a new Machine entry with the v2.94 ROM (BASIC-128/48, service monitor, on-board TR-DOS), 256K RAM via port #1FFD, the "magic button" NMI into the service monitor, .z80/.sna snapshot support and a Reset-to menu (Service monitor / TR-DOS / 128K / 48K).
 - **Added Scorpion PCB variants** — pick between ZS-256 Turbo (Yellow PCB, 312-line frame with even-M1 alignment), ZS-256 Turbo+ (Green PCB, 316-line frame) and ZS-1024 Turbo+ (1 MB RAM) in the Scorpion machine radio and the preferred-ROM list.

@@ -16,7 +16,7 @@ Any page closes with **Enter**, **Esc**, **F1** or **←**.
 | **Chip info** | chip model, cores, frequency, VREG voltage, die temperature (live, 1 Hz) |
 | **Board info** | flash, PSRAM, SDK version |
 | **Memory info** | live SRAM/PSRAM/flash occupancy and the Buffer tier pools |
-| **Emulator info** | the current configuration: machine, video, sound, input, storage (IDE scheme, +3 drives, UART console state) |
+| **Emulator info** | the current configuration: machine, video, sound, input, storage (IDE scheme, +3 drives, the CMOS + NVRAM clock, UART console state); on a Scorpion a separate `SMUC card` row says which half of the card is in use |
 | **HID devices** | attached USB/PS-2 devices |
 | **Speed test** › | benchmarks, see below |
 
