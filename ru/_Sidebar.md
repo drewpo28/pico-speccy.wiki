@@ -20,6 +20,7 @@
 
 - [Сеть (ESP-01S / WiFi)](Network)
 - [Web Archives](Web-Archives)
+- [Образы дисков](Disk-Images)
 - [MIDI](MIDI)
 - [Горячие клавиши](Hot-keys)
 - [История изменений](Change-History)

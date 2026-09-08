@@ -59,8 +59,12 @@ boards — the menu warns and undoes nothing.
 
 ## Betadisk
 
-[Beta Disk](https://en.wikipedia.org/wiki/Beta_Disk_Interface) (WD1793) emulation with four drives. Formats: **[TRD](https://sinclair.wiki.zxnet.co.uk/wiki/TRD_format), [SCL](https://sinclair.wiki.zxnet.co.uk/wiki/SCL_format), [UDI](https://sinclair.wiki.zxnet.co.uk/wiki/UDI_format), FDI**
-(read and write) and **TD0** (Teledisk, read-only).
+[Beta Disk](https://en.wikipedia.org/wiki/Beta_Disk_Interface) (WD1793) emulation with four drives. Formats: **[TRD](https://sinclair.wiki.zxnet.co.uk/wiki/TRD_format), [UDI](https://sinclair.wiki.zxnet.co.uk/wiki/UDI_format), FDI**
+(read and write); **[SCL](https://sinclair.wiki.zxnet.co.uk/wiki/SCL_format)** and **TD0** (Teledisk) are read-only. An `.scl` is never
+rewritten: the first write attempt creates a `.trd` with the same content beside
+it and carries on there (`SCL->TRD: creating ...` in the log).
+
+How to build and edit these images on a PC: [EN-Disk-Images](EN-Disk-Images).
 
 **Drives A-D** is a level listing the drives. On a drive row:
 
@@ -99,7 +103,8 @@ from the official site, [esxdos.org](https://esxdos.org/index.html) — the `BIN
 and `SYS` folders from the distribution archive. For `DivMMC` / `DivIDE` save
 them into the MMC / IDE image (hd0); for `DivSD` put them straight into the root
 of the SD card. Without them esxDOS starts but reports an error and offers
-neither its commands nor the browser.
+neither its commands nor the browser. How to build such an image and put files
+into it on a PC: [EN-Disk-Images](EN-Disk-Images).
 
 The esxDOS file browser is entered via NMI — **Alt+F10** (see
 [EN-Hot-keys](EN-Hot-keys)); on Profi/Karabas **Menu+F12** works as well. The
@@ -169,7 +174,9 @@ MB-02+ — the menu resolves that itself.
 
 ## IDE / HDD
 
-Four schemes. Images: [`HDF`](https://sinclair.wiki.zxnet.co.uk/wiki/HDF_format), raw `.hdd`, Fixed VHD.
+Four schemes. Images: [`HDF`](https://sinclair.wiki.zxnet.co.uk/wiki/HDF_format) (+3e half-sector images included), raw `.hdd` / `.img`,
+Fixed VHD and `.iso` (as an ATAPI CD-ROM). The formats, the geometry and how to
+build images on a PC are covered in [EN-Disk-Images](EN-Disk-Images).
 
 A scheme with **no image mounted** does not exist as far as the guest is
 concerned: the controller ports stay silent, as if no card were plugged in.
@@ -210,7 +217,9 @@ On an image row:
 | F2 | edit the CHS override (an HDD has no write protect, so F2 does this instead) |
 | F8 | eject |
 
-**Create image** is a helper that creates an empty image of a given size.
+**Create image** is a helper: slot, size (10 / 32 / 64 / 128 MB), name. What you
+get is a raw, zero-filled `.hdd` — no partition table, no filesystem; the guest
+partitions it (see [EN-Disk-Images](EN-Disk-Images)).
 
 Note one port clash: `#C9` (an alias of the first SN76489) collides with NEMO's
 write-latch decode — while the NEMO scheme is selected, NEMO wins.
