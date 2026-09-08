@@ -123,16 +123,13 @@ Both lay down FAT16 with `/BIN`, `/SYS` and `/TMP`, sized 4 to 2048 MB
 
 ```sh
 python3 tools/create_mmc.py esxdos.mmc --size 128   # for DivMMC
-python3 tools/create_hdf.py esxdos.hdf --size 128   # for DivIDE
+python3 tools/create_hdf.py esxdos.hdf --size 128   # for DivIDE and IDE/HDD
 ```
 
-Then put the esxDOS archive's `BIN` and `SYS` into the image by any of the means
-below and copy the file onto the SD card.
-
-> `create_hdf.py` sets flag `0x01` in the header. In the HDF specification that
-> is the half-sector bit, so under the *IDE / HDD* scheme the image will be read
-> as 256 bytes per sector. It does not matter for esxDOS/DivIDE (that path
-> ignores the flag), but for IDE/HDD prefer an image made by hdfmonkey for now.
+The HDF comes out plain, 512 bytes per sector (the half-sector flag is not set),
+so it suits esxDOS/DivIDE and the *IDE / HDD* schemes alike. Then put the esxDOS
+archive's `BIN` and `SYS` into the image by any of the means below and copy the
+file onto the SD card.
 
 ### hdfmonkey — the Swiss Army knife for HDF (Linux, macOS, Windows via MSYS2/WSL)
 
