@@ -21,11 +21,16 @@ is set at build time through `MIDI_TX_PIN` in `CMakeLists.txt`:
 | Murmulator 2.0 | GPIO 22 |
 | Waveshare RP2350-PiZero | GPIO 22 |
 | Olimex RP2040-PICO-PC | GPIO 26 |
-| Pimoroni Pico DV Demo Base | GPIO 21 |
+| Pimoroni Pico DV Demo Base | GPIO 20 |
 
 If that pin is claimed by the ZiFi link (*Network → Transport*), MIDI switches
 itself off at boot — the network has priority. On Murmulator boards pin 22 is
-also shared with the WAV input: one or the other, not both.
+also shared with the WAV input: one or the other, not both. On the Pico DV pin 20
+is shared by MIDI, the WAV input and the *Debug → UART console* — again one at a
+time.
+
+> Before 1.0.5 the Pico DV used GPIO 21. That is an odd pin, where the hardware
+> UART can only be RX, so external MIDI never worked on that board.
 
 ## DLS Wavetable: bring your own General MIDI bank
 
@@ -66,6 +71,18 @@ elsewhere the flash partition is the bank's only home and the row is hidden.
 | `Flash` | the bank survives reboots and a missing card, but is written only in early boot — so moving to `Flash` costs one reboot |
 
 Where the bank actually landed is reported in *Help → Memory info*.
+
+### How big a bank can be
+
+The flash partition is 1.69 MB (0x1B0000) and that is the hard ceiling for
+`Flash` storage. With `PSRAM` the bank is placed in the butter arena instead,
+which is megabytes wide — roughly 6.9 MB with General Sound off, about 2.8 MB
+with a 4 MB NeoGS — so large sets such as the ~2.0 MB `DLSbyXG` bank are usable.
+
+* A bank the board cannot place is written to the card but hidden from the
+  picker, with a *Bank too big to install* message that names both sizes.
+* Switching *Bank storage* to `Flash` while an oversized bank is selected is
+  refused and the row reverts — the bank would otherwise be silently dropped.
 
 ## Also
 

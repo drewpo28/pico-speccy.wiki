@@ -14,7 +14,7 @@ Any page closes with **Enter**, **Esc**, **F1** or **←**.
 | **ZX keyboard** | a full-screen bitmap of the [Spectrum keyboard](https://sinclair.wiki.zxnet.co.uk/wiki/Keyboard) as a reference |
 | **About** | version, authors, components used |
 | **Chip info** | chip model, cores, frequency, VREG voltage, die temperature (live, 1 Hz) |
-| **Board info** | flash, PSRAM, SDK version |
+| **Board info** | flash, PSRAM, SDK version, the SD card, the audio path, the keyboard pins; with a USB keyboard attached a `USB kbd rsync` row reports its state-resync counters (`live=0` with `unpr` climbing means a keyboard that always answers "nothing held" — the auto-repeat killer) |
 | **Memory info** | live SRAM/PSRAM/flash occupancy and the Buffer tier pools |
 | **Emulator info** | the current configuration: machine, video, sound, input, storage (IDE scheme, +3 drives, the CMOS + NVRAM clock, UART console state); on a Scorpion a separate `SMUC card` row says which half of the card is in use |
 | **HID devices** | attached USB/PS-2 devices |

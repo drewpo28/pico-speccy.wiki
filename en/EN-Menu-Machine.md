@@ -234,7 +234,8 @@ at the bottom of the page.
 A built-in game (squash/pong, a tribute to andykarpov's Skvosh console) that runs
 on the RP2350 itself: no ROM, no SD card. Solo squash, pong against the computer
 with three difficulty levels, options for field/paddle/ball colours and sizes, and
-a CPU-vs-CPU attract mode after ten idle seconds.
+a CPU-vs-CPU attract mode after ten idle seconds (both paddles there aim with a
+skill-dependent error, so a rally eventually ends instead of going on forever).
 
 Second entrance: hold **S** during the boot-time R/M probe window.
 

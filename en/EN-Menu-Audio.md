@@ -147,7 +147,11 @@ The rows below apply to `DLS Wavetable` only:
   Only boards with QSPI (butter) PSRAM have a choice; elsewhere the flash
   partition is the only home and the row is not shown.
 * **Bank set** — the bank list plus on-device `.dls` conversion
-  (**Enter** — select / install).
+  (**Enter** — select / install). The size ceiling follows the storage: 1.69 MB
+  for the flash partition, megabytes for the PSRAM arena, so a bank such as
+  `DLSbyXG` (~2.0 MB) works with `PSRAM` only. A bank that does not fit is kept
+  off the list (*Bank too big to install*), and switching *Bank storage* to
+  `Flash` with such a bank selected is refused.
 
 ## General Sound
 
