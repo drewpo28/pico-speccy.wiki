@@ -4,8 +4,9 @@
 
 | Row | Values | Applied |
 |---|---|---|
-| **Mode** | `640x480 @60`, `640x480 @50`, `720x480 @60`, `720x576 @50` | reboot |
+| **Mode** | `640x480 @60`, `640x480 @50`, `720x480 @60`, `720x576 @50`, and at 378 MHz `640x480 @90`, `640x480 @75`, `720x480 @90`, `720x576 @75` | reboot |
 | **HDMI** › | submenu (only while the output is HDMI) | live, with preview |
+| **VGA** › | submenu (only while the output is VGA) | live, with preview |
 | **Palette** | `Pulsar`, `Alone`, `Grayscale`, `Mars`, `Ocean` | live, with preview |
 | **Render type** | `Standard`, `Snow effect` | live |
 | **Scanlines** | `Off`, `1 Darkest` … `4 Lightest` | live, with preview |
@@ -20,8 +21,14 @@
 
 ## Mode
 
-Four VGA/HDMI output modes. The mode is read once at start, so the menu asks for
+The VGA/HDMI output modes. The mode is read once at start, so the menu asks for
 a reboot.
+
+The value pane shows each mode with the **PIO divider** it would run at under the
+staged CPU clock: `640x480 @60 (div 1.0)`. That is not decoration — an integer
+divider repeats its phase per pixel, a fractional one jitters, and 1.5 is the
+half-integer the TMDS path tolerates. A mode the current clock cannot reach still
+says what its divider would be, and at which clock: `(div 1.0/378)`.
 
 Two safety nets:
 
@@ -34,6 +41,20 @@ Two safety nets:
   720x576" note. Should such a mode have been persisted earlier and fail to come
   up, the firmware downgrades it to the `640x480` sibling of the same refresh at
   boot and says so.
+
+### The 90/75 Hz modes
+
+Four "fast" modes: the same geometries at a 37.8 MHz pixel clock instead of 25.2 —
+the same 800 pixels per line, the same line count, and a refresh exactly 1.5x
+higher (90.17 Hz for `640x480 @90`, 73-75 Hz for the rest).
+
+* **Only at a CPU clock of 378 MHz.** That is arithmetic, not policy: 252 MHz
+  cannot reach that TMDS rate at all, and 504 would need a divider of 1.333, which
+  is fractional. At any other clock these rows are simply **not listed**.
+* **V-Sync is forced off with them**: one emulated frame is paced per display
+  frame, so at 90/75 Hz the Spectrum would run 50% fast.
+* Whether a monitor accepts 90 Hz is up to the monitor; the safety net is the same
+  black-screen rollback as for every other mode.
 
 The hot keys **Alt+Ctrl+Home / Alt+Ctrl+End** switch the output to `640x480 @60`
 / `@50` without a reboot.
@@ -84,6 +105,7 @@ goes out over HDMI: on VGA and in the TV and TFT builds there is no link, so no 
 |---|---|---|
 | **Dithering** | `Yes` / `No` | Bayer-look palette dithering applied in the ISR; smooths ULA+ gradients (the former "HDMI dither" row) |
 | **Clock drive** | `Normal (12 mA, fast edge)`, `Soft (8 mA, slow edge)` | drive strength and slew of the TMDS clock pair |
+| **Capture card compatibility** | `Yes` / `No` | snaps every colour channel to the nearest TMDS level that encodes as a single symbol |
 
 **Clock drive** touches pad registers only, so it applies instantly and reverts
 just as instantly. `Normal` is the usual setting. `Soft` gives a gentler edge and
@@ -92,6 +114,29 @@ margin (the option was born for a Murmulator 1 with a Samsung S27AG300N). This u
 to be the `HDMI_SOFT_CLK` build flag; the flag now only sets the default, the pick
 is in the menu.
 
+**Capture card compatibility** only matters when you are capturing the output: USB
+grabbers split a colour whose two doubled-pixel symbols differ into two alternating
+columns, which a monitor never shows at all. The setting moves every channel to the
+nearest single-symbol level (no more than five code units out of 256) and the
+striping goes away. It covers ULA+, Gigascreen blends and the TS-Conf CRAM palette
+as well.
+
+## VGA
+
+The twin of the HDMI submenu, shown only while the picture goes out over VGA.
+
+| Row | Values | What it does |
+|---|---|---|
+| **Colour depth** | `Dithered (2197 colours)`, `Solid 2:2:2 (64 colours)` | how arbitrary guest palettes are rendered |
+
+The VGA DAC is two bits per channel, i.e. 64 colours. Anything off that grid is
+either dithered (an ordered 2x2 Bayer — at 320x240 it lives entirely inside one
+source pixel and costs no sharpness) or snapped to the grid.
+
+The row governs **arbitrary palettes only** — above all the TS-Conf CRAM in `16c`
+and `256c`. The standard 16 ZX colours always stay solid: an ordered dither over a
+full screen of paper looks wrong, and every other machine keeps them solid too.
+
 ## ULA+
 
 **[ULA+](https://sinclair.wiki.zxnet.co.uk/wiki/ULAplus)** is the extended palette (64 colours out of 256); the dithering
@@ -99,7 +144,14 @@ for its gradients is in *HDMI → Dithering* above.
 
 ## Timex Gfx mode
 
-[Timex SCLD](https://en.wikipedia.org/wiki/Timex_Sinclair_2068) video modes: hi-res 512→256 (OR-merge), hi-colour, dual screen.
+[Timex SCLD](https://en.wikipedia.org/wiki/Timex_Sinclair_2068) video modes: **hi-res 512×192**, hi-colour, dual screen.
+
+Hi-res is native — 512 real pixels across, through the same packed-pair path Profi
+DS80 and Scorpion GMX use (it used to be an OR-merge of the two screens into 256
+pixels).
+
+On the **Timex TC2048 / TC2068** machines the mode is always on and this row greys
+out: there the SCLD *is* the ULA (see [EN-Menu-Machine](EN-Menu-Machine)).
 
 **Not available on Profi/Karabas and Byte**: there port `#FF` is already taken
 (the Beta-128 SYS register, the Karabas RTC latch, the SAA1099 select), and an

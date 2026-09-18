@@ -14,7 +14,6 @@
 | **Covox port** | `Off`, `#FB`, `#DD` | needs memory |
 | **SounDrive** | `Auto (Profi only)`, `On`, `Off` | needs memory |
 | **MIDI** | `Off`, `AY`, `ShamaZX`, `DLS Wavetable` | live |
-| ↳ Bank storage | `PSRAM`, `Flash` | live |
 | ↳ Bank set | bank list | live |
 | **General Sound** | `Off`, `General Sound`, `NeoGS` | reboot |
 | ↳ Clock | depends on the mode | live |
@@ -139,19 +138,21 @@ reconcile the audio subsystems as a whole.
 | `ShamaZX` | the ShamaZX scheme |
 | `DLS Wavetable` | the built-in wavetable synth playing a real [General MIDI](https://en.wikipedia.org/wiki/General_MIDI) bank (`GM.DLS`) from the SD card |
 
-The rows below apply to `DLS Wavetable` only:
+The row below applies to `DLS Wavetable` only:
 
-* **Bank storage** — where the ~1.6 MB bank lives. `PSRAM` is reloaded from SD at
-  every boot but a bank swap applies live; `Flash` survives reboots and a missing
-  card but is written only in early boot — so moving to `Flash` costs one reboot.
-  Only boards with QSPI (butter) PSRAM have a choice; elsewhere the flash
-  partition is the only home and the row is not shown.
 * **Bank set** — the bank list plus on-device `.dls` conversion
-  (**Enter** — select / install). The size ceiling follows the storage: 1.69 MB
-  for the flash partition, megabytes for the PSRAM arena, so a bank such as
-  `DLSbyXG` (~2.0 MB) works with `PSRAM` only. A bank that does not fit is kept
-  off the list (*Bank too big to install*), and switching *Bank storage* to
-  `Flash` with such a bank selected is refused.
+  (**Enter** — select / install).
+
+**Where the bank lives is decided automatically** — the *Bank storage* row is
+gone. On a board with QSPI (butter) PSRAM the bank is reloaded from the card at
+every boot and the ceiling is measured in megabytes; on a board without one it
+lives in flash. If a bank does not fit the ordinary flash partition (1.69 MB) on a
+board **without** QSPI PSRAM, the firmware gives it the region holding ROMs that
+board can never use anyway (the Scorpion GMX boot ROM and the TS-BIOS pages) — the
+`Scorpion ... GMX` and `TS-Conf` rows then disappear from the Machine menu until
+the next reflash. The region is only given away **when a bank actually needs it**.
+A bank that still does not fit is kept off the list (*Bank too big to install*).
+Details are on the [EN-MIDI](EN-MIDI) page.
 
 ## General Sound
 

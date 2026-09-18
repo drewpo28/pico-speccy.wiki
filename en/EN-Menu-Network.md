@@ -15,6 +15,7 @@ Wiring, per-board pin choices and the FTP/SFTP client have their own page:
 | ↳ **Baud rate** | `115200`, `230400`, `460800`, `921600` | greyed with on-chip WiFi |
 | **Time zone** | `UTC-12` … `UTC+14` | |
 | **Sync time (SNTP)** | action | greyed while WiFi is off |
+| ↳ **Sync at boot** | `Yes` / `No` | always editable — it is a setting for the next boot |
 | **FTP server** | action | greyed while WiFi is off |
 | **HTTP test (curl)** | action | greyed while WiFi is off |
 | **ZiFi NIC** | `Yes` / `No` | greyed while WiFi is off, and with on-chip WiFi |
@@ -42,6 +43,20 @@ masked at the source, echo included). The network list is drawn in the left pane
 over the menu rows; only the password entry stays a modal box. When it is over the
 log is scrollable: **↑/↓, PgUp/PgDn, Home/End**, leave with **Enter** or **Esc**.
 Long lines wrap to the pane width.
+
+## Sync at boot
+
+Whether to sync the clock over SNTP **at boot**. This is the only thing the
+firmware says to the module unasked after joining: `AT+CIPSNTPCFG` plus up to 15
+time queries one second apart.
+
+Turn it off if what sits on that UART is not an ESP — a boot then costs exactly
+two AT commands (`CWMODE` and `CWJAP`) and nothing else. The row is deliberately
+**not** greyed with WiFi off: it is a setting for the next boot, the same class as
+Time zone. The current state is reported on the *Help → Emulator info* page as
+`SNTP at boot`.
+
+The manual **Sync time (SNTP)** action is untouched — it runs when you press it.
 
 ## Transport
 
@@ -105,7 +120,7 @@ Two limits:
 * **with on-chip WiFi (CYW43) the row is greyed** — the NIC passes the guest's AT
   commands through to an ESP, and on the board's own TCP/IP stack there is nothing
   to pass them to;
-* **on the Spectrum +3 (IDEDOS) the NIC is switched off** — the +3e IDE interface
+* **on the Spectrum `+3 IDEDOS` the NIC is switched off** — the +3e IDE interface
   sits on the same `#xxEF` ports. WiFi, the catalog and FTP keep working.
 
 ---

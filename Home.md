@@ -3,8 +3,8 @@
 Эмулятор компьютеров семейства ZX Spectrum для плат на RP2350 (Murmulator 1.x
 и 2.0 — с Pico 2 или с модулем Waveshare RP2350B-Plus-W, Olimex Pico PC,
 Pimoroni Pico DV, Waveshare RP2350-PiZero). Машины: Spectrum 48K/128K/+2/+3/+3e,
-Pentagon 128/512/1024, Scorpion ZS-256/ZS-1024/GMX/ProfROM, Profi, Karabas-Pro,
-Byte, ALF TV Game.
+Pentagon 128/512/1024, Scorpion ZS-256/ZS-1024/GMX/ProfROM, TS-Conf (ZX-Evo),
+Timex TC2048/TC2068, Profi, Karabas-Pro, Byte, ALF TV Game.
 Исходники и прошивки — [drewpo28/pico-speccy](https://github.com/drewpo28/pico-speccy),
 готовые сборки — на странице [Releases](https://github.com/drewpo28/pico-speccy/releases).
 
@@ -31,7 +31,7 @@ Byte, ALF TV Game.
 | Раздел | Русский | English |
 |---|---|---|
 | Machine — машины и ROM | [Menu-Machine](Menu-Machine) | [EN-Menu-Machine](EN-Menu-Machine) |
-| Save / Load snapshot | [Menu-Snapshots](Menu-Snapshots) | [EN-Menu-Snapshots](EN-Menu-Snapshots) |
+| Snapshots — снимки и быстрые слоты | [Menu-Snapshots](Menu-Snapshots) | [EN-Menu-Snapshots](EN-Menu-Snapshots) |
 | Devices — лента, диски, IDE, часы | [Menu-Devices](Menu-Devices) | [EN-Menu-Devices](EN-Menu-Devices) |
 | Video | [Menu-Video](Menu-Video) | [EN-Menu-Video](EN-Menu-Video) |
 | Audio | [Menu-Audio](Menu-Audio) | [EN-Menu-Audio](EN-Menu-Audio) |

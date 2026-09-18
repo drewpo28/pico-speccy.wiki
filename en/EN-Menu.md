@@ -9,7 +9,7 @@ Pages by section:
 |---|---|
 | Help | [EN-Menu-Help](EN-Menu-Help) |
 | Machine | [EN-Menu-Machine](EN-Menu-Machine) |
-| Save / Load snapshot | [EN-Menu-Snapshots](EN-Menu-Snapshots) |
+| Snapshots | [EN-Menu-Snapshots](EN-Menu-Snapshots) |
 | Devices | [EN-Menu-Devices](EN-Menu-Devices) |
 | Video | [EN-Menu-Video](EN-Menu-Video) |
 | Audio | [EN-Menu-Audio](EN-Menu-Audio) |
@@ -40,8 +40,9 @@ Pages by section:
 * **The header turns red** as soon as there are uncommitted edits (`Settings` is
   highlighted, version and clock go brighter). Red means "there is something to
   apply".
-* The subheader always shows **which machine** is running (plus a `+ MZ[8MB]` tag
-  when Murmuzavr mode is on).
+* The subheader always shows **which machine** is running — the family and the ROM
+  variant: `Machine: Pentagon (128K+Gluk)`. The `+ MZ[8MB]` (Murmuzavr mode) and
+  `TS[4MB]` (TS-Conf RAM size) tags appear there too.
 * A focused label too long for its column **scrolls by itself** (marquee after
   about a second of idle).
 
@@ -56,7 +57,7 @@ Pages by section:
 | Esc | Close the menu (edits are committed) |
 | F1 | Same as Esc — close the menu |
 | PgUp / PgDn, Home / End | Fast scrolling in long lists |
-| A letter | In the **file browser** (F5) — jump to the next entry starting with it. The menu itself has no letter jump |
+| A letter or digit | Jump to the next row starting with it — in the menu (in whichever pane the cursor is in) and in the file browser alike. Pressing it again cycles through the matches |
 
 Joystick and gamepad work as first-class input: D-pad = arrows, Fire = Enter.
 The **Volume** row is deliberately last in the root menu, so it is reachable by
@@ -99,8 +100,10 @@ What follows from that:
 * Mutually exclusive combinations are resolved by the menu itself, with a note:
   Timex mode is not available on Profi, Murmuzavr is Pentagon-only, turning esxDOS
   off also disables the VGM chips (they exist for its player plugin), a Spectrum +3
-  switches off Betadisk, MB-02+, Timex, esxDOS and Z-Controller, and `+3 (IDEDOS)`
-  sets the IDE scheme to `IDEDOS` and turns ZiFi NIC off.
+  switches off Betadisk, MB-02+, Timex, esxDOS and Z-Controller, `+3 IDEDOS` sets
+  the IDE scheme to `IDEDOS` and turns ZiFi NIC off, `+3 DivIDE` sets it to
+  `DivIDE`, Timex video is forced on for the TC2048/TC2068, and the 90/75 Hz video
+  modes need a 378 MHz CPU clock and force V-Sync off.
 
 ---
 

@@ -12,12 +12,13 @@ reboot.
 | **Hard RP2350 reset** | reboots the board itself (through the watchdog) |
 | **MurmulatorOS** | remove MurmulatorOS and reboot (the row exists only when MOS is found) |
 | **Reset to defaults** | reset all settings and reboot |
-| **Save my settings** | store the current settings as your custom configuration |
-| **Load my settings** | load your custom configuration and reboot |
 
 Each destructive action asks first: "Reboot the board?", "Reset all settings and
-reboot?", "Remove MurmulatorOS and reboot?", "Load your custom configuration and
-reboot?".
+reboot?", "Remove MurmulatorOS and reboot?".
+
+The old **Save my settings / Load my settings** rows are gone from here: named
+config profiles replaced them — *Options → Config profiles*, 40 slots instead of
+one "my" configuration (see [EN-Menu-Options](EN-Menu-Options)).
 
 ## Hot keys
 
@@ -25,7 +26,7 @@ reboot?".
 |---|---|
 | **F11** | Hard ZX reset |
 | **F12** | reboot the RP2350 |
-| **Alt+F11** | Reset to… (a chooser: TR-DOS, 128K, 48K, service monitor, `+3` / `48 BASIC` on the +3 — depends on the machine) |
+| **Alt+F11** | Reset to… (a chooser: TR-DOS, 128K, 48K, service monitor, `+3` / `48 BASIC` on the +3, its own list on TS-Conf — depends on the machine) |
 | **Alt+F10** | NMI (the "[magic button](https://en.wikipedia.org/wiki/Multiface)") |
 | **Alt+F12** | reboot into USB firmware update mode |
 
@@ -52,6 +53,11 @@ Murmulator 1 + Pico 2 boards and the board needed a power cycle.
 * **Scorpion GMX**: **F11** performs a full cold boot with guest RAM zeroed —
   otherwise the [GMX](https://speccy.info/GMX) firmware takes its warm path and does not come up. This is a
   deliberate deviation from real hardware and applies to GMX only.
+* **TS-Conf**: *Reset to…* offers `TS-BIOS Setup`, `Boot from SD (boot.$c)` and
+  direct boots of a ROM page (`TR-DOS`, `128K` / `Mr Gluk`, `48K`) — the list
+  depends on the ROM set, see [EN-Menu-Machine](EN-Menu-Machine). Only the first
+  entry goes through Setup; the rest are cold boots of that page, applying the same
+  NVRAM cells the BIOS's own reset does (the ZX palette included).
 * **NeoGS**: a ZX reset does not reset it (nor does it on the [real card](https://speccy.info/NeoGS)) — only
   the host FIFOs are flushed. **F11** resets the card fully.
 * **Byte**: the built-in ROM memory test is started by holding **Ы+В+А** (S+D+F)
@@ -66,6 +72,11 @@ and USB keyboards and asks for confirmation.
 
 Holding **S** in the same window starts the built-in game (see
 [EN-Menu-Machine](EN-Menu-Machine)).
+
+There is no third combination any more: **Hold M** ("revert to my Default") went
+with the `default.nvs` file it pointed at, replaced by config profiles
+(*Options → Config profiles*). A factory reset is now simply deleting the settings
+file of the current version.
 
 ---
 

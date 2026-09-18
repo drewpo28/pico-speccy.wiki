@@ -7,33 +7,43 @@ its ROM are one value**. Only the row of the machine that is currently running
 shows a marked option; the other rows show none — which is exactly the "one of
 these is active" reading.
 
+The rows are grouped **by family**: `Spectrum`, `Timex` and `Pentagon` are one
+row each, and the specific machine is the option inside that row. That is why the
+menu subheader names both halves of the choice:
+`Machine: Pentagon (128K+Gluk)`.
+
 Changing the machine restarts the emulated computer, like a power cycle.
 
 | Row | ROM options | Notes |
 |---|---|---|
-| **Spectrum 48K** | `48K`, `48K Spanish`, `Custom` | [Sinclair 48K](https://en.wikipedia.org/wiki/ZX_Spectrum) |
-| **Spectrum 128K** | `128K`, `128K Spanish`, `+2`, `+2 Spanish`, `ZX81+`, `+3`, `+3 (IDEDOS)`, `Custom` | [Sinclair 128K](https://en.wikipedia.org/wiki/ZX_Spectrum#ZX_Spectrum_128); `ZX81+` is Paul Farrow's IF2 ROM for the [ZX81](https://en.wikipedia.org/wiki/ZX81), loads `.P` files; `+3` and `+3 (IDEDOS)` are the [Spectrum +3](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum_%2B3) with its disk drive and its +3e variant, see below |
-| **Pentagon 128K** | `128K`, `128K + Mr Gluk`, `Custom` | [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29): no [contention](https://sinclair.wiki.zxnet.co.uk/wiki/Contended_memory), 71680 T/frame |
-| **Pentagon 512K** | same | needs PSRAM or an SD card (pages above 128K) |
-| **Pentagon 1024K** | same | needs PSRAM or SD; port `#EFF7` (16 colours, cache, turbo) |
+| **Spectrum** | `48K`, `48K Spanish`, `128K`, `128K Spanish`, `+2`, `+2 Spanish`, `+3`, `+3 IDEDOS`, `+3 DivIDE`, `ZX81+`, `Custom 48K`, `Custom 128K` | [Sinclair 48K](https://en.wikipedia.org/wiki/ZX_Spectrum) and [128K](https://en.wikipedia.org/wiki/ZX_Spectrum#ZX_Spectrum_128); `ZX81+` is Paul Farrow's IF2 ROM for the [ZX81](https://en.wikipedia.org/wiki/ZX81), loads `.P` files; the three `+3` romsets are described below |
+| **Timex** | `TC2048`, `TC2068` | the Timex machines, whose ULA is the [SCLD](https://en.wikipedia.org/wiki/Timex_Sinclair_2068); Timex video is forced on there, see below |
+| ↳ **Cartridge (DOCK)** | `Insert` / `Eject` | shown while the TC2068 is selected |
+| **Pentagon** | `128K`, `128K + Mr Gluk`, `512K`, `512K + Mr Gluk`, `1024K`, `1024K + Mr Gluk`, `Custom` | [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29): no [contention](https://sinclair.wiki.zxnet.co.uk/wiki/Contended_memory), 71680 T/frame. The 512K and 1024K options appear only with PSRAM or an SD card; the 1024K has port `#EFF7` (16 colours, cache, turbo) |
 | ↳ **Murmuzavr mode** | see below | Pentagon family only, and only with an SD card |
-| **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://en.wikipedia.org/wiki/Scorpion_ZS-256): v2.94 ROM or the ProfROM firmware; needs PSRAM or SD |
+| **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://en.wikipedia.org/wiki/Scorpion_ZS-256): v2.95 ROM or the ProfROM firmware; needs PSRAM or SD |
 | **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [Byte («Байт»)](https://zxbyte.org/) (BEMZ, Brest) is not an architecture of its own — a ROM set and port quirks over 48K/128K, see below |
 | ↳ **COBMECT. mode** | `Yes` / `No` | shown while Byte is selected |
 | **Profi** | `Original` | [Profi](https://speccy.info/Profi): needs PSRAM **and** a VGA/HDMI build (DS80 mode) |
-| **Karabas** | `ROMain`, `PQDOS`, `Flash Tool`, `FDImage` | same Profi hardware, but the four ROMSET slots of the real Karabas-Pro board |
+| **Karabas** | `Main`, `PQDOS`, `Flash Tool`, `FDImage` | same Profi hardware, but the four ROMSET slots of the real Karabas-Pro board |
+| **TS-Conf** | `TS-BIOS + 128`, `TS-BIOS + Mr Gluk` | [TS-Conf (ZX Evolution)](https://speccy.info/ZX_Evolution): needs a module with at least 1 MB of QSPI (butter) PSRAM and a VGA/HDMI build, see below |
+| ↳ **Options** | `RAM`, `CPU cap` | shown while TS-Conf is selected |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): cartridges up to 1 MB are loaded from SD into flash |
 | **Pico-Scwong** | — | the built-in game; no machine needed |
 
 ## ROM options
 
-* **`Custom`** — your own ROM file, flashed from SD via
-  *Options → Replace ZX rom* (see [EN-Menu-Options](EN-Menu-Options)).
+* **`Custom 48K` / `Custom 128K`** — your own ROM file. These are two different
+  flash images, hence two rows; both are flashed from SD via
+  *Options → Replace ZX rom* (see [EN-Menu-Options](EN-Menu-Options)). Pentagon's
+  `Custom` is the SAME image as "Custom 128K" on Pentagon timing and paging (the
+  *Replace ZX rom → Custom Pentagon* slot writes that same array). A custom ROM
+  is not offered on the 512K/1024K Pentagons.
 * **`128K + Mr Gluk`** — 128K with the [Mr Gluk Reset Service](https://speccy.info/Mr_Gluk_Reset_Service) ROM; the RTC/NVRAM
   (ports `#DFF7`/`#BFF7`) goes with it, see *Devices → CMOS + NVRAM*.
 * The **Spanish** variants may be absent — they are excluded at build time.
 
-## Spectrum +3 and +3 (IDEDOS)
+## Spectrum +3, +3 IDEDOS and +3 DivIDE
 
 **`+3`** is not a machine of its own but a romset of the 128K machine, like `+2`:
 the four [Spectrum +3](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum_%2B3)
@@ -62,7 +72,7 @@ What changes with it:
   switches the machine to the +3 and, after the reset, the firmware picks
   `Loader` in the 128 menu for you — the +3 ROM never boots a disk unprompted.
 
-**`+3 (IDEDOS)`** is the same +3 with Garry Lancaster's **+3e v1.4** ROM (the
+**`+3 IDEDOS`** is the same +3 with Garry Lancaster's **+3e v1.4** ROM (the
 `sm8` build: the simple 8-bit IDE interface on ports `#xxEF`). Its hard disk is an
 IDEDOS **`.hdf`** image in *Devices → IDE / HDD*: picking the +3e sets the scheme
 to `IDEDOS` by itself, images mount into `hd0` / `hd1` (or from the browser:
@@ -72,11 +82,86 @@ the 8-bit interface writes) are supported; `CAT TAB` lists the partitions. Since
 the interface sits on `#xxEF`, **ZiFi NIC is switched off on the +3e** — WiFi, the
 catalog and FTP keep working.
 
+**`+3 DivIDE`** is the same +3e ROM built for a **divIDE** card instead (the `div`
+build): ports `#A3`, `#A7`, `#AB`, `#AF`, `#B3`, `#B7`, `#BB`, `#BF` (the high
+address byte is not decoded) and a **16-bit** bus. In *Devices → IDE / HDD* the
+scheme is called `DivIDE` and, like `IDEDOS`, it is set by the romset rather than
+picked by hand.
+
+The one practical difference is which images it wants: the 8-bit `+3 IDEDOS`
+takes half-sector `.hdf` files (256 bytes per sector), while `+3 DivIDE` takes
+**ordinary, full-sector** ones. Those are what the 16-bit editions of the IDEDOS
+disks (Workbench and the rest) ship, and that is the configuration their author's
+own setup guide targets. Mount the wrong edition and IDEDOS sees garbage — that is
+the hardware being faithful, not a bug.
+
+Two more consequences:
+
+* **This is not the full divIDE card.** It needs no EPROM, no 32 KB of RAM and no
+  automap: the driver lives in the machine's own ROM, and paging the card in would
+  replace the very banks it runs from. The full divIDE IS in the firmware — it is
+  *Devices → esxDOS → DivIDE* — and the two decode the same ports, so only one can
+  be live at a time (the existing "enabling esxDOS turns the IDE scheme off" rule
+  already covers it).
+* **General Sound is unavailable on `+3 DivIDE`**: its host ports `#B3`/`#BB` ARE
+  divIDE's cylinder-low and device/head registers, and they are decoded first.
+
+The `+3 DivIDE` row only appears in firmware images that could pack that ROM (it is
+not redistributable and has to be built locally); elsewhere the row is absent and a
+stored pick falls back to the plain `+3`.
+
 Ready-made game compilations as `.hdf` are on [spectrum3.es](https://spectrum3.es/),
 but **they are full of authoring errors** (menu entries without their program,
 files never copied, a full directory) — what exactly, and how to audit an image in
 advance, is in the "HDF images from spectrum3.es" section of
 [EN-Web-Archives](EN-Web-Archives).
+
+## Timex TC2048 and TC2068
+
+Two Timex Computer Corporation machines whose ULA is the **SCLD** rather than
+Sinclair's. In the menu they are the `Timex` family; both are romsets of the 48K
+architecture, so the frame is the 48K's own (312 lines, 69888 T, 3.5 MHz).
+
+| | TC2048 | TC2068 |
+|---|---|---|
+| ROM | the 48K ROM with a 37-byte patch | its own 16 KB HOME ROM + an 8 KB EX-ROM |
+| Ports | `#FE` (ULA) and `#FF` (SCLD) | plus `#F4` (memory map), `#F5`/`#F6` (AY) |
+| Memory | ROM 0000-3FFF, RAM above | eight 8 KB slots over HOME / DOCK / EX-ROM |
+| Cartridges | none | yes, the DOCK port |
+| Sound | beeper | beeper + AY |
+
+* **Timex video is forced on** and cannot be turned off there (*Video → Timex Gfx
+  mode* greys out), and the SAA1099 is forced off instead: on the real machine
+  port `#FF` belongs to the SCLD.
+* **Hi-res 512×192 is native** — 512 real pixels across, through the same
+  packed-pair path Profi DS80 and Scorpion GMX use.
+* Hi-res software drives port `#FF` itself, so it also runs on a plain 48K/128K
+  with *Timex Gfx mode* on; the machines exist so you can have their ROMs,
+  keyboard and memory map.
+* **Snapshots.** A `.z80` with hardware mode 14 (TC2048) loads onto the TC2048;
+  modes 15 (TC2068) and 128 (TS2068) load onto the TC2068. A TS2068 snapshot runs
+  as-is, but its frame is 60 Hz, so the firmware says so — "TS2068 snapshot:
+  running at 50 Hz" — and the program runs about 17% slow.
+* **The TS2068 is not a separate machine here**: it differs from the TC2068 in
+  exactly three numbers (60 Hz frame, 3.528 MHz Z80, and the AY clock).
+
+### Cartridge (DOCK)
+
+`.dck` cartridges are the TC2068's "tapes". *Machine → Cartridge (DOCK)* appears
+while the TC2068 is selected:
+
+| Row | What it does |
+|---|---|
+| **Insert cartridge** | pick a `.dck` and insert it — the machine restarts on it, because the HOME ROM probes the DOCK at reset and starts what it finds |
+| **Eject cartridge** | take the cartridge out |
+
+* A cartridge **survives a reboot**: the path is remembered and re-mounted at
+  boot, like a disk or a tape. **A machine reset (F11) does NOT eject it** — that
+  is how the ROM finds it. To get back to BASIC, eject it.
+* A `.dck` can also be opened from the file browser (F5) and from Web Archives;
+  the machine switches to the TC2068 by itself.
+* Bank 0 (DOCK) and bank 1 (EX-ROM) are supported; RAM chunks are not written back
+  to the `.dck` (Fuse does not either).
 
 ## Murmuzavr mode → Extra RAM
 
@@ -199,7 +284,7 @@ available.
 | `ZS-256 Turbo (Yellow)` | 312 lines (69888 T) | even-M1 alignment |
 | `ZS-256 Turbo+ (Green)` | 316 lines (70784 T) | no even-M1 |
 | `ZS-1024 Turbo+` | as Green | 1 MB RAM (`#1FFD` D7/D6 as the top page bits) |
-| `ZS-1024 + ProfROM` | as Green | 1 MB RAM and the Scorpion **PROF-ROM 4.xx.015** firmware instead of the 2.94 ROM: `HDD boot` / `Monitor` / `Navigator` menu, the Shadow service monitor with its own partition manager, four 64 KB ROM planes |
+| `ZS-1024 + ProfROM` | as Green | 1 MB RAM and the Scorpion **PROF-ROM 4.xx.015** firmware instead of the 2.95 ROM: `HDD boot` / `Monitor` / `Navigator` menu, the Shadow service monitor with its own partition manager, four 64 KB ROM planes |
 | `ZS-256 Turbo+ & GMX` | as Green | the [GMX](https://speccy.info/GMX) firmware: 2 MB RAM, ProfROM planes, 640×200×16 graphics |
 
 GMX needs a Pico 2 module **with QSPI (butter) PSRAM**. Without it the
@@ -218,7 +303,7 @@ Scorpion. The card is fitted by *Devices → CMOS + NVRAM* and a disk is hung on
 in *Devices → IDE / HDD → SMUC*, a scheme that fits the card by itself (see
 [EN-Menu-Devices](EN-Menu-Devices)): the monitor detects the card, partitions the
 disk and mounts TR-DOS pseudo-disks on it. The clock and NVRAM alone, with no
-disk, are already enough for ProfROM's Setup to keep its settings. The stock 2.94
+disk, are already enough for ProfROM's Setup to keep its settings. The stock 2.95
 ROM knows nothing about SMUC.
 
 Every romset keeps **its own CMOS/NVRAM image** (`cmos_<romset>.nvr` and
@@ -228,6 +313,93 @@ same chip differently.
 
 Software for GMX and the rest of this section's material are under [Links](#links)
 at the bottom of the page.
+
+## TS-Conf (ZX Evolution)
+
+[TS-Conf](https://speccy.info/ZX_Evolution) is TS-Labs' configuration of the
+**ZX Evolution** board: 4 MB of RAM in 16 KB pages, its own video modes, the TSU
+tile/sprite unit, a DMA controller and the `.spg` program format.
+
+**Requirements.** The row is offered only on a module with **at least 1 MB of QSPI
+(butter) PSRAM** and only in VGA/HDMI builds: the renderer and the DMA read every
+RAM page through a pointer, and PIO-SPI PSRAM (Murmulator 1) hands out none. If
+the TS-BIOS pages in flash have been given away to an oversized GM.DLS bank (see
+[EN-MIDI](EN-MIDI)), the row disappears too.
+
+### ROM options
+
+The two sets differ in **one ROM page** — the 128 service ROM; the TS-BIOS itself
+and its TR-DOS 5.04T are byte-identical in both.
+
+| Option | Page 2 | Page 3 |
+|---|---|---|
+| `TS-BIOS + 128` | the Pentagon 128 ROM | 128K second half |
+| `TS-BIOS + Mr Gluk` | [Mr Gluk Reset Service](https://speccy.info/Mr_Gluk_Reset_Service) | 48 BASIC |
+
+Both sets **share one CMOS file**: its owner is page 0, which is identical in
+both, so switching sets does not throw away what you configured in Setup.
+
+### Options
+
+| Row | Values | What it is |
+|---|---|---|
+| **RAM** | `1 MB`, `2 MB`, `4 MB` | the machine's RAM size (the real ZX-Evo configurations) |
+| **CPU cap** | `3.5 MHz`, `7 MHz`, `14 MHz` | a ceiling for the ZCLK the guest sets itself |
+
+**CPU cap** is a ceiling, not a turbo switch. On TS-Conf the clock is chosen by the
+guest (the SysConfig register): TS-BIOS Setup writes it, so does an `.spg` header,
+so do programs. A 14 MHz frame costs roughly four times the core time of a
+3.5 MHz one, so on a board that cannot keep up the cap can be dropped to 7 MHz —
+the guest keeps its own timing, it just gets fewer T-states per frame.
+
+### Reset to… (Alt+F11)
+
+TS-Conf has its own list, and it depends on the ROM set:
+
+| | `TS-BIOS + 128` | `TS-BIOS + Mr Gluk` |
+|---|---|---|
+| 1 | TS-BIOS Setup | TS-BIOS Setup |
+| 2 | Boot from SD (boot.$c) | Boot from SD (boot.$c) |
+| 3 | TR-DOS | Mr Gluk Reset Srvs |
+| 4 | 128K | TR-DOS |
+| 5 | 48K | 48K |
+
+* **TS-BIOS Setup** is the one entry that still goes through the BIOS (it samples
+  Symbol Shift at start). The rest are direct cold boots of a ROM page, like the
+  Pentagon and Scorpion entries.
+* **Boot from SD (boot.$c)** is the BIOS's own alternate boot target (the Caps
+  Shift key). By default that is `boot.$C` on the card; a Setup that points it
+  elsewhere goes there instead. The booter needs a card with an **MBR and a FAT32
+  partition**.
+* A direct page boot applies the same NVRAM cells the BIOS's own reset does,
+  including the ZX palette picked in Setup — otherwise the 128 menu would inherit
+  Setup's palette and come up dim.
+
+### What is emulated
+
+* **Video modes**: ZX, `16c`, `256c`, `TEXT` (80×30) and `NOGFX`, the RRES
+  resolutions, and the 256-colour CRAM palette.
+* **TSU** — tiles (layers T0/T1) and sprites (S0/S1/S2), with flips and the
+  layering order of the RTL.
+* **DMA**: RAM→RAM, BLT1 (transparent), BLT2 (additive, saturating), FILL,
+  RAM→CRAM, RAM→SFILE, and SD transfers through the Z-Controller.
+* **FRAME / LINE / DMA interrupts** with their own vectors and priority.
+* **A DRAM model** — CPU/video/DMA contention plus the 14 MHz wait states; without
+  it some demos and games drift off their timing.
+* **`.spg`**, the TS-Conf program format: it opens from the file browser and from
+  Web Archives, with MegaLZ and Hrust1 depacking built in. Loading one switches the
+  machine to TS-Conf.
+* **The ZX-Evo AVR keyboard controller** behind the Gluk ports: the PS/2 scancode
+  log, the version and configuration registers — what `avrconf.spg` asks for.
+
+Notes:
+
+* **Gigascreen is suspended on TS-Conf** in the wide video modes — they go through
+  the whole-line renderer, where it does not fit; in the ordinary ZX mode it works.
+* The CRAM palette is **dithered on VGA** (2197 colours); that is
+  *Video → VGA → Colour depth*, see [EN-Menu-Video](EN-Menu-Video). The standard 16
+  ZX colours always stay solid.
+* **esxDOS is switched off on TS-Conf** — it collides on port `#AF`.
 
 ## Pico-Scwong
 
@@ -255,6 +427,11 @@ Second entrance: hold **S** during the boot-time R/M probe window.
 - [+3DOS](https://sinclair.wiki.zxnet.co.uk/wiki/%2B3DOS) — the +3 disk operating system: disk format, API
 - [IDEDOS](https://sinclair.wiki.zxnet.co.uk/wiki/IDEDOS) — hard-disk partitioning for the +3e
 - [spectrum3.es](https://spectrum3.es/) — +3 software: `.dsk` conversions and `.hdf` compilations for the +3e; also a Web Archives source (see [EN-Web-Archives](EN-Web-Archives))
+- [octocom.speccy.org](https://octocom.speccy.org/) — the +3e/IDEDOS site: Garry Lancaster's ROMs (the `sm8` and `div` builds), tools, documentation
+- [prods.tslabs.info](https://prods.tslabs.info/) — the TS-Conf / ZX Evolution software and demo catalog (`.spg`)
+- [ZX Evolution (TS-Conf)](https://speccy.info/ZX_Evolution) — the board and its configurations
+- [Timex 2068 Cartridges](https://k1.spdns.de/Vintage/Sinclair/Software/Timex%202068%20Cartridges/) — a `.dck` cartridge archive for the TC2068/TS2068
+- [Timex Computer World](https://loadzx.com/tcw-archive/?eeFolder=TIMEX-COMPUTER-WORLD) — the Timex software archive on loadzx.com
 - [ZX Spectrum 16K/48K](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum_16K/48K) — the original machine in detail (Sinclair Wiki)
 - [ZX Spectrum 128](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum_128) — the 128K model: paging, AY, the second ROM
 - [Memory paging](https://sinclair.wiki.zxnet.co.uk/wiki/Memory_paging) — how `#7FFD` and the other latches page memory, model by model

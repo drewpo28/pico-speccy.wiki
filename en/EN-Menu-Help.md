@@ -16,8 +16,8 @@ Any page closes with **Enter**, **Esc**, **F1** or **←**.
 | **Chip info** | chip model, cores, frequency, VREG voltage, die temperature (live, 1 Hz) |
 | **Board info** | flash, PSRAM, SDK version, the SD card, the audio path, the keyboard pins; with a USB keyboard attached a `USB kbd rsync` row reports its state-resync counters (`live=0` with `unpr` climbing means a keyboard that always answers "nothing held" — the auto-repeat killer) |
 | **Memory info** | live SRAM/PSRAM/flash occupancy and the Buffer tier pools |
-| **Emulator info** | the current configuration: machine, video, sound, input, storage (IDE scheme, +3 drives, the CMOS + NVRAM clock, UART console state); on a Scorpion a separate `SMUC card` row says which half of the card is in use |
-| **HID devices** | attached USB/PS-2 devices |
+| **Emulator info** | the current configuration: machine, video, sound, input, storage (IDE scheme, +3 drives, the CMOS + NVRAM clock, UART console state, the `SNTP at boot` line); on a Scorpion a separate `SMUC card` row says which half of the card is in use |
+| **HID devices** | attached USB/PS-2 devices; for a mouse, a `wheel rpt id=/len=/proto=` line with the parsed wheel layout, or `wheel: none (boot mouse)` |
 | **Speed test** › | benchmarks, see below |
 
 ## Speed test
@@ -42,7 +42,7 @@ and Board info do.
 ## About the die temperature
 
 The RP2350 sensor is uncalibrated and the spread between individual chips is real.
-The per-chip offset is set in *Debug → Temp offset* (see
+The per-chip offset is set in *Debug → Chip temp offset* (see
 [EN-Menu-Debug](EN-Menu-Debug)) and is added to the reading at display time.
 
 ---

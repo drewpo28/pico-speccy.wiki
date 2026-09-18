@@ -10,6 +10,7 @@ rows used to live in Options, mixed in with machine preferences.
 | **Theme** | `Slate`, `ZX Spectrum` | live, visible on the spot |
 | ↳ **VGA colors** | `Solid 2:2:2`, `Dithered` | live, visible on the spot |
 | **Corners** | `Rounded`, `Square` | live, visible on the spot |
+| **Menu sound** | `Off`, `Low`, `Normal`, `Loud` | live |
 | **Remap hot keys** | action list | live |
 | **LED indicators** | `Yes` / `No` | live |
 | ↳ **LED legend** | reference page | — |
@@ -44,6 +45,13 @@ always drawn at full colour depth) and is active only with the `Slate` theme.
 ## Corners
 
 Rounded or square window and dialog corners.
+
+## Menu sound
+
+How loud the menu's own click is. It is played on top of the machine's audio at
+full scale, so it gets its own attenuation rather than following the emulator
+volume: `Loud` is what the firmware always did, `Normal` (the default) is half
+that, `Low` a quarter, `Off` skips the click.
 
 ## Remap hot keys
 

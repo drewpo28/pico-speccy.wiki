@@ -7,6 +7,7 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
+| [1.0.6](#v106) | — | in development |
 | [1.0.5](#v105) | 8 Sep 2026 | pre-release |
 | [1.0.4](#v104) | 3 Sep 2026 | |
 | [1.0.3](#v103) | 31 Aug 2026 | |
@@ -15,6 +16,40 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 | [1.0.0](#v100) | 30 Jul 2026 | first release |
 
 ---
+
+## v1.0.6
+
+**In development** — no binaries for this version are published yet; the list grows
+as the work lands.
+
+- **Added the TS-Conf (ZX Evolution) machine** — the TS-Labs configuration with 1/2/4 MB of RAM: the `16c`, `256c`, `TEXT` 80×30 and `NOGFX` video modes, the CRAM palette, the TSU tile/sprite unit, the DMA controller (BLT with transparency and saturating addition included), FRAME/LINE/DMA interrupts, a DRAM model with memory contention and 14 MHz wait states, `.spg` program loading with MegaLZ and Hrust1 depacking, and the ZX-Evo AVR keyboard controller behind the Gluk ports. Two ROM sets — with the 128 service ROM and with Mr Gluk — and its own *Reset to…* list with TS-BIOS Setup and SD boot (`boot.$c`). Needs a module with at least 1 MB of QSPI PSRAM.
+- **Added the Timex TC2048 and TC2068 machines** — a new `Timex` family in the Machine menu: the SCLD in place of Sinclair's ULA, and on the TC2068 its own HOME ROM, an EX-ROM, the eight-slot `#F4` memory map, an AY and a cartridge port. **`.dck`** cartridges are inserted from *Machine → Cartridge (DOCK)*, open from the file browser and from Web Archives, survive a reboot and are not ejected by a machine reset. `.z80` snapshots with hardware modes 14, 15 and 128 load onto the right machine.
+- **Added the `+3 DivIDE` romset** — the same +3e ROM built for a divIDE card (ports `#A3`…`#BF`, a 16-bit bus): it reads the **full-sector** IDEDOS images that Workbench and the other 16-bit disk editions ship. *Devices → IDE / HDD* gained a `DivIDE` scheme.
+- **Added named config profiles** — *Options → Config profiles*: 40 slots, each a full copy of the configuration including the mounted tape, disks and IDE images. Enter/F3 loads, F4 saves, F6 renames, F8 removes. They replace the old *Reset → Save my settings / Load my settings*, the `default.nvs` file and the **Hold M** boot key.
+- **Added a Snapshots section** — one item instead of the `Save snapshot` / `Load snapshot` pair, holding the file loader (`Load from file`, the same path F2 takes) and a list of 40 quick slots. What Enter does depends on which key opened the list, and the footer always says so.
+- **Added the 90 and 75 Hz video modes** — `640x480 @90`, `640x480 @75`, `720x480 @90`, `720x576 @75`: the same geometries at a 37.8 MHz pixel clock. They exist only at a CPU clock of 378 MHz (elsewhere they are not listed) and force V-Sync off. Every mode in the list now also shows the PIO divider it would run at.
+- **Added the Video → VGA submenu** — its `Colour depth` row chooses how arbitrary guest palettes (above all the TS-Conf CRAM) are rendered: a 2197-colour dither, or the solid 64 colours of the DAC grid. The standard 16 ZX colours always stay solid.
+- **Added Video → HDMI → Capture card compatibility** — snaps every colour channel to the nearest TMDS level that encodes as a single symbol, so USB grabbers stop splitting solid fills into alternating stripes.
+- **Added Devices → Mouse sensitivity** — an `x1/8` … `x4` multiplier on the Kempston mouse counts. The fractional part is no longer lost either: slow movement used to be dropped asymmetrically, which made the pointer creep left and up.
+- **Added the Kempston mouse wheel on every machine** — the standard `#FADF` layout (right/left/middle button plus a 4-bit wheel counter), while an untouched mouse still answers exactly `0xFF` like a two-button one. The wheel only arrives from mice whose HID descriptor could be parsed; what happened is on the *Help → HID devices* page.
+- **Added the Interface → Menu sound row** — the menu click volume: `Off`, `Low`, `Normal` (the default), `Loud`.
+- **Added the Network → Sync at boot row** — whether to sync the clock over SNTP at boot. With it off a boot costs two AT commands, which matters when what sits on that UART is not an ESP.
+- **Added the Debug → Config folders row** — the card's two firmware folders (`/.config/pico-speccy` and `/pico-speccy`) open in the ordinary browser for renaming, deleting and creating folders; `/.config` is otherwise invisible there, because the browser skips dot-names. Text files (settings, `.tsv`, logs, certificates) open in a built-in viewer.
+- **Added first-letter jump inside the menu** — a letter or digit moves the cursor to the next row starting with it, cycling on repeat. Only the file browser had this before.
+- **Added tape eject** — **F8** in the tape browser (F7) takes the tape out, so it does not come back at the next boot.
+- **Added storage hotplug** — an SD card or USB drive inserted, pulled or swapped while running is noticed by itself, with a toast that says which of those happened; after a card swap nothing mounted from the old card is reopened. A card inserted into a session that booted without one offers a reboot so its settings can be applied.
+- **Updated the Scorpion ROM to v2.95.**
+- **Improved MIDI bank handling** — the *Bank storage* row is gone: the firmware decides where the bank lives. On a board without QSPI PSRAM a large bank now fits by spending the ROMs that board cannot use anyway (the Scorpion GMX boot ROM and the TS-BIOS pages) — about +385 KB of ceiling. They are only spent when a bank actually needs the room, and after that the `GMX` and `TS-Conf` rows disappear from the Machine menu until the next reflash.
+- **Improved the Machine menu** — machines are grouped by family (`Spectrum`, `Timex`, `Pentagon`), the specific model is the option inside the row, and the menu subheader names both halves: `Machine: Pentagon (128K+Gluk)`.
+- **Improved Timex hi-res** — 512×192 is rendered natively, 512 real pixels across, instead of the old OR-merge of the two screens into 256.
+- **Improved Gigascreen** — it is suspended by the video **mode** rather than by the machine, so it works in the ordinary ZX mode on Profi, Karabas and TS-Conf and only steps aside in the wide modes, and switching machines no longer destroys the user's setting.
+- **Renamed the card's user folder** — user data moved from `/spec` to `/pico-speccy` (`screenshots/`, `snapshots/`). The old folder is **not** migrated: it is left untouched and you move its files by hand.
+- **Fixed the clicks in the audio when the menu is opened** — while the menu is up the mixer froze the last sample, and that sample is unipolar, i.e. DC: every hole in the audio stream turned into a click. A one-pole DC blocker now sits on the mixed output.
+- **Fixed the TS-Conf palette on VGA** — the standard 16 colours are rounded to the nearest DAC level instead of being truncated downwards (white looked grey), and the arbitrary `16c`/`256c` palettes are dithered, so dark shades stopped collapsing to black.
+- **Fixed TS-Conf's SD boot (`boot.$c`)** — the machine now starts in linear paging mode with no DOS signal, as the hardware does; the BIOS ROM used to vanish from under its relocated code, and the one path that calls back into the ROM — the SD booter — gave a black screen.
+- **Fixed the TS-Conf line counter** — it now counts the cropped picture lines too, so raster effects in demos land where they were meant to.
+- **Fixed the mouse button that stuck in Workbench +3e** — the idle `#FADF` byte is `0xFF` again, exactly as on a real two-button Kempston mouse, and a machine reset (F11) re-centres the wheel counter.
+- **Fixed memory clearing for pointer-backed pages** — the descriptor cleanup zeroed the wrong region, which broke NeoGS.
 
 ## v1.0.5
 

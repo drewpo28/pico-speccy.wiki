@@ -28,10 +28,34 @@ greyed and inert while the feature is off — so you can see what depends on wha
 | ↳ Fast disk | `Yes` / `No` |
 | ↳ Speedlock protection | `Yes` / `No` |
 | **Z-Controller** | `Yes` / `No` |
-| **IDE / HDD** | `Off`, `NEMO`, `PROFI`, `SMUC`, `IDEDOS` |
+| **IDE / HDD** | `Off`, `NEMO`, `PROFI`, `SMUC`, `IDEDOS`, `DivIDE` |
 | ↳ Images hd0 / hd1 | images |
 | ↳ Create image | create an empty image |
 | **CMOS + NVRAM** | `Yes` / `No` |
+| **Mouse sensitivity** | `x1/8` … `x4` |
+
+## Swapping the card or the USB drive while running
+
+Storage can be changed without powering the board down — the firmware watches it
+about every two seconds and says what happened with a toast:
+
+| Message | What happened |
+|---|---|
+| `SD card mounted` | a card went in: the directory tree is created and the remembered disks and tape are restored |
+| `SD card removed` | the card was pulled: the volume is dropped along with its FatFs cache, so that cache can never be written onto the next card |
+| `Card changed - disks not restored` | a **different** card went in: the volume works, but nothing that was mounted from the old one is reopened |
+| `USB drive mounted` / `USB drive removed` | a USB stick; with a card mounted it is simply a second volume and the root one does not change |
+
+One special case is **a card inserted into a session that booted without one**.
+Its settings cannot be applied to a running session, so the firmware offers:
+"Settings found on card — Reboot to use them?". Decline and saving settings keeps
+being refused, which the `Not saved - reboot to use card settings` line reminds
+you of. If the card carries no settings for this firmware version, it says so:
+`No settings on card for this version`.
+
+With no card at boot the firmware waits up to 3 s for a USB stick and adopts it as
+the root volume — settings, `/tmp` and `/pico-speccy` then all land on the stick.
+A card always wins over a stick.
 
 ## Tape
 
@@ -39,7 +63,7 @@ greyed and inert while the feature is off — so you can see what depends on wha
 |---|---|
 | **Select file** | pick a [`.tap`](https://sinclair.wiki.zxnet.co.uk/wiki/TAP_format) / [`.tzx`](https://sinclair.wiki.zxnet.co.uk/wiki/TZX_format) / [`.pzx`](https://sinclair.wiki.zxnet.co.uk/wiki/PZX_format) |
 | **Play / Stop** | start/stop the tape (same as F6) |
-| **Tape browser** | block list with jump-to-block (F7) |
+| **Tape browser** | block list with jump-to-block (F7); **F8** ejects the tape |
 | **Player mode** | `Emulated` — normal operation; `Player` — tape-player mode: AY and SAA are disabled and the volume is forced to maximum |
 | **Real sound input (GPxx)** | load from a real tape recorder or any audio source through the board's audio input; the pin number is in the row label |
 | **Fast tape load** | flashload of standard loaders |
@@ -139,7 +163,7 @@ images, four drives, its own NMI menu. Mutually exclusive with Z-Controller.
 ## +3DOS (the Spectrum +3 disk drive)
 
 The **uPD765A** controller of the [Spectrum +3](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum_%2B3) —
-the rows appear while the `+3` or `+3 (IDEDOS)` romset is selected (see
+the rows appear while the `+3`, `+3 IDEDOS` or `+3 DivIDE` romset is selected (see
 [EN-Menu-Machine](EN-Menu-Machine)) and have no on/off switch: the drive is part
 of the machine. Two drives, **A:** and **B:** (the +3 decodes US0 only). Images are
 **`.dsk`** — CPCEMU and Extended, read, write and `FORMAT "a:"`; weak sectors and
@@ -180,7 +204,7 @@ build images on a PC are covered in [EN-Disk-Images](EN-Disk-Images).
 
 A scheme with **no image mounted** does not exist as far as the guest is
 concerned: the controller ports stay silent, as if no card were plugged in.
-One rule for NEMO, PROFI, SMUC and IDEDOS alike — an empty scheme used to
+One rule for NEMO, PROFI, SMUC, IDEDOS and DivIDE alike — an empty scheme used to
 present a controller with no disks behind it, and software tripped over it.
 
 | Scheme | What it is |
@@ -188,7 +212,8 @@ present a controller with no disks behind it, and software tripped over it.
 | `NEMO` | [NEMO IDE](https://speccy.info/Nemo_IDE) — the classic controller for the Pentagon and friends |
 | `PROFI` | the Profi / Karabas controller |
 | `SMUC` | **SMUC** — the HDD/NVRAM/RTC controller for the **Scorpion**: IDE disks on `#xxBE`, a 24LC16 NVRAM (2 KB, port `#FFBA`), an MC146818 clock on `#DFBA`. This row only decides whether a **disk hangs on the card**; the card itself is fitted by the *CMOS + NVRAM* row (below) — which is why picking `SMUC` switches it on for you, with a "CMOS + NVRAM on: the SMUC HDD is on that card" note. Scorpion only — on another machine the menu notes "SMUC is a Scorpion card" |
-| `IDEDOS` | the 8-bit IDE interface of the **+3e**. Not picked by hand: the scheme is set on entering `+3 (IDEDOS)` and cleared on any other machine; on a +3e NEMO/PROFI are unreachable and become IDEDOS. `Off` is allowed there and sticks |
+| `IDEDOS` | the 8-bit IDE interface of the **+3e** (ports `#xxEF`). Not picked by hand: the scheme is set on entering `+3 IDEDOS` and cleared on any other machine; on a +3e NEMO/PROFI are unreachable and become IDEDOS. `Off` is allowed there and sticks |
+| `DivIDE` | the **divIDE** card of the `+3 DivIDE` romset (ports `#A3`…`#BF`, a 16-bit bus). Set and cleared by the romset in the same way. It wants **full-sector** `.hdf` images, unlike IDEDOS's half-sector ones — see [EN-Menu-Machine](EN-Menu-Machine). While it is live, **General Sound is unavailable**: its host ports `#B3`/`#BB` are divIDE registers |
 
 **SMUC** is what the **ProfROM** and **GMX** firmware drive (see
 [EN-Menu-Machine](EN-Menu-Machine)): their service monitor detects the card,
@@ -201,7 +226,7 @@ while a disk without the card is impossible. Which half is in use is shown in
 *Help → Emulator info* on the `SMUC card` row. A fresh pseudo-disk is **blank and
 needs `Quick format`** in the monitor's Disk Utility — until then TR-DOS honestly
 reports no disk. The card's NVRAM image is kept per romset as
-`nvram_<romset>.bin` beside the CMOS. The stock Scorpion 2.94 ROM knows nothing
+`nvram_<romset>.bin` beside the CMOS. The stock Scorpion 2.95 ROM knows nothing
 about SMUC.
 
 Large images (hundreds of megabytes) seek without walking the FAT — a cluster map
@@ -247,6 +272,45 @@ holds the datasheet's day of week (1 = Sunday … 7 = Saturday).
 
 Time is synchronised over WiFi by SNTP: *Network → Sync time*, see
 [EN-Menu-Network](EN-Menu-Network). The clock is shown in the menu header.
+
+## Mouse sensitivity
+
+The [Kempston mouse](https://speccy.info/Kempston_Mouse) sensitivity: a multiplier on the raw HID counts before
+they reach the X/Y counters.
+
+| Value | What it is |
+|---|---|
+| `x1/8` … `x1/2` | slower |
+| `x1/4` | the default — exactly what the firmware always did |
+| `x1` | one HID count per counter step |
+| `x2`, `x4` | faster, for high-DPI mice |
+
+The fraction is now **kept**: movement under four counts used to be dropped, and
+dropped asymmetrically (left and up counted, right and down did not), so a slow
+hand made the pointer creep. The remainder now accumulates.
+
+The setting applies to the Kempston counters only. The **serial (COM) mouse**
+(Profi/Karabas under CP/M) does not follow it — it has its own divisor, tuned on
+hardware — and the **wheel** is not scaled either: one notch is one step of the
+4-bit counter, as on the hardware.
+
+### The wheel and the middle button
+
+The wheel works **on every machine** with the standard layout (Karabas-Pro, the
+"Bit/XXL" DIY interface from DonNews #19, the ZX Next): in the `#FADF` byte bit 0
+is the right button, bit 1 the left, bit 2 the middle (all active low), bit 3 is
+tied to 1, and the high nibble is a 4-bit wheel counter.
+
+The counter powers up at `0x0F`, so an untouched wheel mouse answers `#FADF` with
+exactly `0xFF` — bit-identical to a two-button mouse, so software like Workbench,
+which compares that byte against `0xFF`, does not see a button held down. **A
+machine reset (F11) re-centres the counter to `0x0F`**, which is the way out if a
+program decides a button is stuck after you scrolled.
+
+The wheel only arrives from mice whose HID report descriptor could be parsed;
+the rest stay in boot protocol, which has no wheel at all. What happened is on the
+*Help → HID devices* page: a `wheel rpt id=/len=/proto=` line, or
+`wheel: none (boot mouse)`.
 
 ---
 

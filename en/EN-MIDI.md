@@ -62,27 +62,41 @@ Copy the resulting `gm_bank.bin` (~1.6 MB, 8-bit µ-law) to `/gm_bank.bin` or
 
 ## Where the bank lives
 
-*Audio → MIDI → Bank storage* — offered only on boards with QSPI (butter) PSRAM;
-elsewhere the flash partition is the bank's only home and the row is hidden.
+**There is no setting for this any more** — the *Bank storage* row is gone and the
+firmware decides:
 
-| Value | Behaviour |
+| Board | Where the bank lives |
 |---|---|
-| `PSRAM` | the bank is reloaded from SD at every boot, and a bank swap applies live, with no reboot |
-| `Flash` | the bank survives reboots and a missing card, but is written only in early boot — so moving to `Flash` costs one reboot |
+| with QSPI (butter) PSRAM | in the butter arena: reloaded from the card at every boot, and a bank swap applies live with no reboot |
+| without it | in the flash partition: survives reboots and a missing card, written in early boot |
 
 Where the bank actually landed is reported in *Help → Memory info*.
 
 ### How big a bank can be
 
-The flash partition is 1.69 MB (0x1B0000) and that is the hard ceiling for
-`Flash` storage. With `PSRAM` the bank is placed in the butter arena instead,
-which is megabytes wide — roughly 6.9 MB with General Sound off, about 2.8 MB
-with a 4 MB NeoGS — so large sets such as the ~2.0 MB `DLSbyXG` bank are usable.
+The ordinary flash partition is 1.69 MB (0x1B0000). The butter arena is megabytes
+wide — roughly 6.9 MB with General Sound off, about 2.8 MB with a 4 MB NeoGS — so
+on such a board large sets like the ~2.0 MB `DLSbyXG` bank are usable.
 
-* A bank the board cannot place is written to the card but hidden from the
-  picker, with a *Bank too big to install* message that names both sizes.
-* Switching *Bank storage* to `Flash` while an oversized bank is selected is
-  refused and the row reverts — the bank would otherwise be silently dropped.
+**On a board without QSPI PSRAM a large bank fits too, at the cost of ROMs that
+board cannot use anyway.** The Scorpion GMX boot ROM and the two TS-BIOS pages take
+about 378 KB of flash, and both machines need butter PSRAM: without it those bytes
+are dead. The firmware hands them to the bank, which raises the ceiling to roughly
+2.0-2.1 MB.
+
+* They are given away **only when a bank actually needs the room** — an ordinary
+  bank of up to 1.62 MB leaves the ROMs standing.
+* After the trade the `Scorpion ZS-256 Turbo+ & GMX` and `TS-Conf` rows disappear
+  from the Machine menu: the firmware stops offering them. Reflashing the board
+  brings them back (the UF2 covers that range, and the bank re-provisions from the
+  card by itself).
+* In the boot log this shows as
+  `MidiSynth: bank window @... (overlay intact|spending|traded|absent)` and
+  `[FlashRoms] bank ... > ... partition - trading ...`; in *Help → Memory info* the
+  extended window is labelled `DLS (flash+)`.
+
+A bank that still does not fit is written to the card but hidden from the picker,
+with a *Bank too big to install* message that names both sizes.
 
 ## Also
 

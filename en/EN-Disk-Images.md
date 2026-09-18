@@ -88,6 +88,12 @@ on write, so such an image mounts as-is. To check what is inside a collection,
 `tools/idedos_audit.py` in the repository reads the image (never writing to it)
 and lists menu entries that point at programs which are not there.
 
+**Full-sector IDEDOS images (+3 DivIDE).** The `+3 DivIDE` romset has a 16-bit
+bus, so it wants **plain** `.hdf` files — 512 bytes per sector, no half-sector
+flag. IDEDOS disks are often released in two editions, 8-bit and 16-bit: the first
+is for `+3 IDEDOS`, the second for `+3 DivIDE`. Mount the wrong edition and IDEDOS
+sees garbage — that is the hardware being faithful, not an emulation bug.
+
 ---
 
 ## Creating images inside the emulator
@@ -106,7 +112,7 @@ table, no filesystem. Partitioning and formatting are the guest's job:
 | `NEMO` | the guest system's own tools (Demeter and friends) |
 | `PROFI` | the CP/M HiDD layout from the Profi SYS ROM or from ROMain (Doctor Max) |
 | `SMUC` | the ProfROM/GMX service monitor: Shadow → Disk Utility → partition, then `Quick format` for the pseudo-disk (see [EN-Menu-Devices](EN-Menu-Devices)) |
-| `IDEDOS` | the +3e ROM's own tools |
+| `IDEDOS` / `DivIDE` | the +3e ROM's own tools |
 
 An image with a **FAT for esxDOS** cannot be made inside the emulator — that one
 is built on a PC.
@@ -228,6 +234,7 @@ qemu-img convert -O vpc -o subformat=fixed dynamic.vhd fixed.vhd
 - [esxDOS Explorer](https://alanbell68.itch.io/esxdos-explorer) — HDF/IMG image manager (Windows)
 - [ZX-Next-Unite](https://github.com/jclauzel/ZX-Next-Unite) — HDF manager, NextSync and software catalogs (Windows/Linux/macOS)
 - [HDF format](https://sinclair.wiki.zxnet.co.uk/wiki/HDF_format) — the RS-IDE header described
+- [octocom.speccy.org](https://octocom.speccy.org/) — the +3e ROMs (`sm8` and `div` builds), IDEDOS tools and documentation
 - [IDEDOS](https://sinclair.wiki.zxnet.co.uk/wiki/IDEDOS) — the partitioning scheme for Spectrum hard disks
 - [TR-DOS filesystem](https://sinclair.wiki.zxnet.co.uk/wiki/TR-DOS_filesystem) — what is inside TRD/SCL
 

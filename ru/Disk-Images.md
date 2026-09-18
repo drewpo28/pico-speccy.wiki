@@ -91,6 +91,13 @@
 образ (ничего в него не записывая) и выводит записи меню, которые ссылаются на
 отсутствующие программы.
 
+**Полносекторные IDEDOS-образы (+3 DivIDE).** У romset'а `+3 DivIDE` шина
+16-битная, поэтому ему нужны **обычные** `.hdf` — 512 байт на сектор, без флага
+«половинных». Диски IDEDOS часто выпускают в двух изданиях, 8-битном и
+16-битном: первое — для `+3 IDEDOS`, второе — для `+3 DivIDE`. Смонтируете не то
+издание — IDEDOS увидит мусор, и это поведение настоящего железа, а не ошибка
+эмуляции.
+
 ---
 
 ## Создание образов средствами эмулятора
@@ -109,7 +116,7 @@
 | `NEMO` | утилитами гостевой системы (Demeter и подобные) |
 | `PROFI` | CP/M-разметка HiDD из SYS-ROM Profi или из ROMain (Doctor Max) |
 | `SMUC` | сервис-монитор ProfROM/GMX: Shadow → Disk Utility → разметка, затем `Quick format` для псевдодиска (см. [Menu-Devices](Menu-Devices)) |
-| `IDEDOS` | средствами ROM +3e |
+| `IDEDOS` / `DivIDE` | средствами ROM +3e |
 
 Образ **с FAT для esxDOS** внутри эмулятора не создать — его делают на
 компьютере.
@@ -234,6 +241,7 @@ qemu-img convert -O vpc -o subformat=fixed dynamic.vhd fixed.vhd
 - [ZX-Next-Unite](https://github.com/jclauzel/ZX-Next-Unite) — HDF-менеджер, NextSync и каталоги ПО (Windows/Linux/macOS)
 - [HDF format](https://sinclair.wiki.zxnet.co.uk/wiki/HDF_format) — описание заголовка RS-IDE
 - [IDEDOS](https://sinclair.wiki.zxnet.co.uk/wiki/IDEDOS) — схема разделов дисков Spectrum
+- [octocom.speccy.org](https://octocom.speccy.org/) — ПЗУ +3e (сборки `sm8` и `div`), утилиты IDEDOS и документация
 - [TR-DOS filesystem](https://sinclair.wiki.zxnet.co.uk/wiki/TR-DOS_filesystem) — что внутри TRD/SCL
 
 <!-- Добавляйте сюда ссылки по этому разделу. Формат строки:

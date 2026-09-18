@@ -8,6 +8,8 @@ and indication moved to [EN-Menu-Interface](EN-Menu-Interface).
 | Row | Values | Applied |
 |---|---|---|
 | **Overclock** › | submenu | reboot |
+| **Interface** › | submenu, see [EN-Menu-Interface](EN-Menu-Interface) | live |
+| **Config profiles** | 40 slots (needs SD) | loading one reboots |
 | **Preferred machine** | `Spectrum 48K` … `Scorpion`, `Last used` | persist only |
 | **Preferred rom** › | submenu | persist only |
 | **ALU timing** | `Early`, `Late` | live |
@@ -31,9 +33,49 @@ All four values are read **once at start**, so changes need a reboot.
 
 Rules of thumb: 504 MHz is what the emulated GS-Z80 needs to sustain 24 MHz; at
 378 MHz it is worth clocking NeoGS down instead (see
-[EN-Menu-Audio](EN-Menu-Audio)). Higher flash and PSRAM frequencies raise the risk
+[EN-Menu-Audio](EN-Menu-Audio)). **378 MHz is also the only clock at which the
+90/75 Hz video modes exist** (see [EN-Menu-Video](EN-Menu-Video)): at any other
+clock they are not listed at all.
+
+Higher flash and PSRAM frequencies raise the risk
 that the board will not come up; the way back is *Reset → Reset to defaults*, or
 a factory reset by holding **R** at power-on.
+
+## Config profiles
+
+40 named slots, each holding a complete set of settings. The row's value pane **is**
+the slot list, so picking a profile is one keypress from here.
+
+| Key | Action |
+|---|---|
+| **Enter**, **F3** | load the profile (after a confirmation) and reboot |
+| **F4** | save the current settings into the slot |
+| **F6** | rename |
+| **F8** | remove |
+
+What to know:
+
+* **A profile is a full copy of the configuration**, not a set of preferences: the
+  mounted tape, disks and IDE images and the browser paths are all in it. It is
+  "put me back where I was".
+* **Loading one always reboots the board**: most of the configuration is read once
+  at start. Staged menu edits are discarded.
+* **Saving records the APPLIED settings.** With uncommitted edits pending the menu
+  warns first: "Unapplied changes are NOT saved. Save the applied settings?"
+* Slots live in `/.config/pico-speccy/<board>/profiles/` — **per board, but not per
+  firmware version**: a profile survives an update, while carrying one across board
+  families could drag in a configuration that does not fit.
+* The profile name lives **inside the file**, so renaming moves nothing in the
+  filesystem and names have no charset rules.
+* A profile written by an older firmware is safe to read: missing keys fall back to
+  the compiled-in defaults, unknown ones are ignored.
+
+Profiles replace the old *Reset → Save my settings / Load my settings* and the
+`default.nvs` file. The consequence, accepted deliberately: settings are stored
+**per firmware version**, so after an update the firmware comes up on factory
+defaults and you load a profile once. The **Hold M** boot key ("revert to my
+Default") is gone with `default.nvs`; **Hold R** (factory reset) and **Hold S**
+(the built-in game) remain.
 
 ## Preferred machine / Preferred rom
 
@@ -41,8 +83,9 @@ What a cold boot loads. `Last used` defers to whatever was running last, and it
 is also the fallback when a stored pick is unavailable.
 
 **Preferred rom** is its own level: a default ROM per machine (48K, 128K,
-Pentagon 128/512/1024, Scorpion). The 128K list includes `+3` and `+3 (IDEDOS)`,
-the Scorpion list `ZS-1024 + ProfROM`.
+Pentagon 128/512/1024, Scorpion). The 48K list includes `TC2048` and `TC2068`,
+the 128K list `+3`, `+3 IDEDOS` and `+3 DivIDE`, the Scorpion list
+`ZS-1024 + ProfROM`.
 
 ## ALU timing, 48K Issue 2, Frameskip
 
@@ -59,9 +102,9 @@ Flashes custom ROMs from the SD card into dedicated slots. One row per slot:
 
 | Row | Slot |
 |---|---|
-| **Custom 48K** | ROM for *Machine → Spectrum 48K → Custom* |
-| **Custom 128K** | ROM for *Spectrum 128K → Custom* |
-| **Custom Pentagon** | ROM for *Pentagon → Custom* |
+| **Custom 48K** | ROM for *Machine → Spectrum → Custom 48K* |
+| **Custom 128K** | ROM for *Machine → Spectrum → Custom 128K*, and for *Pentagon → Custom* |
+| **Custom Pentagon** | writes the same image as "Custom 128K" |
 | **Custom ALF** | the ALF TV GAME machine ROM |
 | **ALF cartridge** | an ALF cartridge (up to 1 MB) |
 | **TR-DOS** | ROM for *Devices → Betadisk → TR-DOS ROM → Custom* |

@@ -96,7 +96,7 @@ same repository). Leave it empty for the stock GitHub Pages catalog.
 
 Besides `.dsk` files the site also carries game compilations for the **+3e** as
 IDEDOS `.hdf` images (Ocean.hdf, US Gold.hdf and the like). They mount and work
-(machine `Spectrum 128K → +3 (IDEDOS)`, see [EN-Menu-Machine](EN-Menu-Machine)),
+(machine `Spectrum → +3 IDEDOS`, see [EN-Menu-Machine](EN-Menu-Machine)),
 but checking them showed that **the compilations themselves are full of authoring
 errors**, and every one presents as a bare "File not found" with no file name:
 

@@ -11,9 +11,9 @@ in *Interface → Remap hot keys*, see [EN-Menu-Interface](EN-Menu-Interface).
 | Keys | Action |
 |---|---|
 | **F1** | Main menu *(fixed, cannot be rebound)* |
-| **F2** | Load a snapshot file (`.SNA`, `.Z80`, `.P`) |
-| **F3** | Load snapshot from a slot |
-| **F4** | Save snapshot to a slot |
+| **F2** | Load a snapshot file (`.SNA`, `.Z80`, `.P`, `.SPG`) |
+| **F3** | Open the snapshot slot list, Enter = load |
+| **F4** | The same list, Enter = save |
 | **F5** | Open file (file browser) |
 | **F6** | Play / Stop tape |
 | **F7** | Tape browser |
@@ -47,7 +47,7 @@ cleared.
 
 | Keys | Action |
 |---|---|
-| **PrtScr** | BMP screen capture to SD |
+| **PrtScr** | BMP screen capture to SD (`/pico-speccy/screenshots`) |
 | **ScrollLock** | Cursor keys as joystick (toggle) |
 
 On **Profi/Karabas** plain **PrtScr** toggles the XT keyboard (which is the only
@@ -91,10 +91,12 @@ machine.
 | Enter | Select / run |
 | Esc, F1 | Close the menu (edits are committed) |
 | F2 | Drive list — write protect; IDE — edit CHS; file browser — refresh the listing |
-| F6 | Rename (snapshot slots), "all defaults" (hot key remapping) |
-| F8 | Eject (drives), remove (slots), clear a binding |
-| F3 | File browser — incremental name search |
-| A letter | File browser — jump to the next entry starting with it |
+| F3 | Snapshot slots and config profiles — load; file browser — incremental name search |
+| F4 | Snapshot slots and config profiles — save |
+| F6 | Rename (snapshot slots, profiles), "all defaults" (hot key remapping); config-folder browser — rename a file |
+| F7 | Config-folder browser — new folder |
+| F8 | Eject (drives, and the tape in the tape browser), remove (slots, profiles, files), clear a binding |
+| A letter or digit | Jump to the next row starting with it — in the menu and in the browser alike |
 
 ---
 
