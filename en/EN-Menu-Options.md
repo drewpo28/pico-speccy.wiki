@@ -35,7 +35,9 @@ Rules of thumb: 504 MHz is what the emulated GS-Z80 needs to sustain 24 MHz; at
 378 MHz it is worth clocking NeoGS down instead (see
 [EN-Menu-Audio](EN-Menu-Audio)). **378 MHz is also the only clock at which the
 90/75 Hz video modes exist** (see [EN-Menu-Video](EN-Menu-Video)): at any other
-clock they are not listed at all.
+clock they are not listed at all. **TS-Conf** wants the opposite — `504 MHz`,
+`Flash frequency` `166 MHz` and `Core voltage` from `1.60 V` upwards (per chip),
+see [EN-Menu-Machine](EN-Menu-Machine).
 
 Higher flash and PSRAM frequencies raise the risk
 that the board will not come up; the way back is *Reset → Reset to defaults*, or

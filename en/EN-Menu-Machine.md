@@ -326,6 +326,27 @@ RAM page through a pointer, and PIO-SPI PSRAM (Murmulator 1) hands out none. If
 the TS-BIOS pages in flash have been given away to an oversized GM.DLS bank (see
 [EN-MIDI](EN-MIDI)), the row disappears too.
 
+### Recommended overclock settings
+
+TS-Conf is the heaviest machine in the firmware: the whole-line renderer, the TSU,
+the DMA and the DRAM model all run every frame, and the guest may ask for 14 MHz.
+So it is worth raising *Options → Overclock* (see [EN-Menu-Options](EN-Menu-Options)):
+
+| Row | Recommended |
+|---|---|
+| **CPU frequency** | `504 MHz` |
+| **Core voltage** | `1.60 V` or higher — **per chip**: silicon varies, and on some units 504 MHz only holds at a higher voltage |
+| **Flash frequency** | `166 MHz` |
+
+> ⚠ Overclocking can stop the board from booting. Raise the voltage one step at a
+> time and check that it still comes up; the way back is *Reset → Reset to
+> defaults*, or a factory reset by holding **R** at power-on.
+
+Note that at 504 MHz the **90/75 Hz video modes are unavailable** — they exist only
+at 378 MHz (see [EN-Menu-Video](EN-Menu-Video)). If the board cannot hold 504 MHz,
+TS-Conf still runs at a lower clock, but heavy demos and games will drop frames;
+the *Machine → Options → CPU cap* row below takes some of that back.
+
 ### ROM options
 
 The two sets differ in **one ROM page** — the 128 service ROM; the TS-BIOS itself
