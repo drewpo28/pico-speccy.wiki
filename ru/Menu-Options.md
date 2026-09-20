@@ -89,8 +89,8 @@
 недоступен.
 
 **Preferred rom** — отдельный уровень: свой ROM по умолчанию для каждой машины
-(48K, 128K, Pentagon 128/512/1024, Scorpion). В списке 48K есть `TC2048` и
-`TC2068`, в списке 128K — `+3`, `+3 IDEDOS` и `+3 DivIDE`, в списке Scorpion —
+(48K, 128K, Pentagon 128/512/1024, Scorpion). В списке 48K есть `TC2048`, `TC2068` и
+`48K (Gama 89)`, в списке 128K — `+3`, `+3 IDEDOS` и `+3 DivIDE`, в списке Scorpion —
 `ZS-1024 + ProfROM`.
 
 ## ALU timing, 48K Issue 2, Frameskip

@@ -17,7 +17,7 @@ greyed and inert while the feature is off — so you can see what depends on wha
 | ↳ Drives A-D | drive list |
 | ↳ Fast mode | `Yes` / `No` |
 | ↳ Sound and LED | `Off`, `LED`, `Sound`, `Sound + LED` |
-| ↳ TR-DOS ROM | `5.03`, `5.04TM`, `5.05D`, `Custom` |
+| ↳ TR-DOS ROM | `5.03`, `5.04TM`, `5.05D`, `6.11e`, `Custom` |
 | ↳ Auto-boot | `Yes` / `No` |
 | **esxDOS** | `Off`, `DivMMC`, `DivIDE`, `DivSD` |
 | ↳ Images hd0 / hd1 | images (DivMMC/DivIDE) |
@@ -69,6 +69,7 @@ A card always wins over a stick.
 | **Fast tape load** | flashload of standard loaders |
 | **R.G. ROM timings** | Rodolfo Guerra's fast ROM routines, with on-the-fly translation of standard-speed blocks |
 | **Auto-start** | start the tape automatically after loading a file |
+| **Tape wear** | a worn cassette: `Off`, `Light`, `Medium`, `Heavy` — see below |
 
 ### Real sound input
 
@@ -80,6 +81,39 @@ file or the pin owns the EAR bit. The F8 stats show the source as `REAL AUDIO`.
 The row is greyed while ZiFi owns that pin (*Network → Transport*); on Pico DV
 *Debug → UART console* takes the same pin. External MIDI shares the pin on some
 boards — the menu warns and undoes nothing.
+
+### Tape wear
+
+A cassette the recorder has been chewing. Four levels — `Off` (the default),
+`Light`, `Medium`, `Heavy` — and three distinct faults, each with its own
+signature:
+
+| | |
+|---|---|
+| **Speed wander** | the capstan runs unevenly and pulses come out long or short. You can **hear** it: the tape signal goes to the speaker and the sound warbles. Harmless by itself — the ROM tells a 0 from a 1 with plenty of margin |
+| **Lurch** | the tape binds, a pulse stretches one and a half to three times, and a 0 bit reads as a 1. That corrupts the block — but not always: a lurch over a run of 1 bits is survivable, exactly as on real hardware |
+| **Dropout** | a crease or a bald patch: the tape lifts off the head, the EAR bit freezes and there is no edge at all. Data does not survive this |
+
+The damage is spread unevenly, like a real cassette: there are bad patches and
+clean stretches. So the outcome depends on where the load happened to start, and
+**rewinding re-rolls all of it** — a game that failed the first time may well go
+in on the second. Roughly, the chance of getting a big game all the way in:
+`Light` — usually gets through, `Medium` — about 40%, `Heavy` — about 10%. A header and
+a short loader get through far more often, so the usual picture is a load that
+starts, paints its title screen and then dies on the main block with the familiar
+`R Tape loading error`.
+
+Worth knowing:
+
+* **Any wear turns Fast tape load off** — the row goes grey and the menu says
+  "Fast load off: the tape is worn". Otherwise the setting would be pointless:
+  a fast load generates no pulses at all, so any tape would load perfectly. The
+  automatic `LOAD ""` when a game is launched from the browser stays — it has
+  nothing to do with loading speed.
+* **`.wav` and `.mp3`** get dropouts only: those are recordings of a real tape
+  already, with nowhere left to wander.
+* Nothing breaks in the gaps between blocks — damage can only start where the
+  tape carries a signal.
 
 ## Betadisk
 
@@ -104,8 +138,9 @@ when an image is mounted from the file browser (F5).
 * **Fast mode** — fast FDC instead of realtime.
 * **Sound and LED** — drive indication: the corner LED, mechanical head
   click/seek sound, or both.
-* **TR-DOS ROM** — which [TR-DOS](https://en.wikipedia.org/wiki/TR-DOS) version to page in. `Custom` comes from the
-  flashed slot (*Options → Replace ZX rom → TR-DOS*).
+* **TR-DOS ROM** — which [TR-DOS](https://en.wikipedia.org/wiki/TR-DOS) version to page in. `6.11e` is
+  BetaDisk 128 v6.11e, a generation of its own rather than a 5.0x patch release.
+  `Custom` comes from the flashed slot (*Options → Replace ZX rom → TR-DOS*).
 * **Auto-boot** — if a TRD/SCL image has no boot loader, one is injected so that
   downloaded disks start by themselves.
 
@@ -211,9 +246,17 @@ present a controller with no disks behind it, and software tripped over it.
 |---|---|
 | `NEMO` | [NEMO IDE](https://speccy.info/Nemo_IDE) — the classic controller for the Pentagon and friends |
 | `PROFI` | the Profi / Karabas controller |
-| `SMUC` | **SMUC** — the HDD/NVRAM/RTC controller for the **Scorpion**: IDE disks on `#xxBE`, a 24LC16 NVRAM (2 KB, port `#FFBA`), an MC146818 clock on `#DFBA`. This row only decides whether a **disk hangs on the card**; the card itself is fitted by the *CMOS + NVRAM* row (below) — which is why picking `SMUC` switches it on for you, with a "CMOS + NVRAM on: the SMUC HDD is on that card" note. Scorpion only — on another machine the menu notes "SMUC is a Scorpion card" |
+| `SMUC` | **SMUC** — the HDD/NVRAM/RTC controller for the **Scorpion**: IDE disks on `#xxBE`, a 24LC16 NVRAM (2 KB, port `#FFBA`), an MC146818 clock on `#DFBA`. This row only decides whether a **disk hangs on the card**; the card itself is fitted by the *CMOS + NVRAM* row (below) — which is why picking `SMUC` switches it on for you, with a "CMOS + NVRAM on: the SMUC HDD is on that card" note. Also present on **TS-Conf**, where this very row is what fits the card (details below); elsewhere the menu notes "SMUC is a Scorpion / TS-Conf card" |
 | `IDEDOS` | the 8-bit IDE interface of the **+3e** (ports `#xxEF`). Not picked by hand: the scheme is set on entering `+3 IDEDOS` and cleared on any other machine; on a +3e NEMO/PROFI are unreachable and become IDEDOS. `Off` is allowed there and sticks |
 | `DivIDE` | the **divIDE** card of the `+3 DivIDE` romset (ports `#A3`…`#BF`, a 16-bit bus). Set and cleared by the romset in the same way. It wants **full-sector** `.hdf` images, unlike IDEDOS's half-sector ones — see [EN-Menu-Machine](EN-Menu-Machine). While it is live, **General Sound is unavailable**: its host ports `#B3`/`#BB` are divIDE registers |
+
+**On TS-Conf** the same card sits on the ZXBUS and answers with its **ports
+open**: a ZX-Evo has no SYSEN and enters TR-DOS only through the `#3Dxx` trap,
+so the card is reachable from code running in RAM as well. There **this row
+alone** fits it rather than *CMOS + NVRAM*, which on a ZX-Evo belongs to the
+machine's own clock. That is how Wild Commander sees it, for one, where SMUC
+disks are ordinary panel drives (`IDEsmucMaster` / `IDEsmucSlave`). The ZX-Evo's
+own on-board IDE controller is the `NEMO` scheme and worked before.
 
 **SMUC** is what the **ProfROM** and **GMX** firmware drive (see
 [EN-Menu-Machine](EN-Menu-Machine)): their service monitor detects the card,
@@ -269,6 +312,10 @@ and the flags clear, so the Karabas ROMain boot cannot hang waiting for them.
 answers — it has no switch of its own — and both are independent of the disk:
 ProfROM keeps its Setup settings in that NVRAM and they survive F12. Register 6
 holds the datasheet's day of week (1 = Sunday … 7 = Saturday).
+
+**On TS-Conf** this row has nothing to do with the SMUC card: the Mr Gluk-style
+ports are that machine's own AVR keyboard controller and are always live. The
+SMUC card is fitted there by the *IDE / HDD* row and brings its own clock.
 
 Time is synchronised over WiFi by SNTP: *Network → Sync time*, see
 [EN-Menu-Network](EN-Menu-Network). The clock is shown in the menu header.

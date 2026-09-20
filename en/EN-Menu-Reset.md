@@ -35,8 +35,12 @@ one "my" configuration (see [EN-Menu-Options](EN-Menu-Options)).
 **F11** (Hard ZX reset) behaves like the reset button of a real machine: RAM is
 **kept**. The power-on screen garbage — the real DRAM wake-up checkerboard
 (КР565РУ5/4164) that the ROM then clears — appears only on a cold start, i.e.
-power-on or a board reboot (F12, *Hard RP2350 reset*). The one exception is GMX,
-see below.
+power-on or a board reboot (F12, *Hard RP2350 reset*).
+
+**Switching machines from the menu is a power cycle, not a reset**, so guest RAM
+is filled with the same power-on garbage there. Otherwise firmware that keeps its
+state in RAM across resets (the ProfROM/GMX service monitor keeps its settings in
+page `#78`) would start on the previous machine's data.
 
 **Hard RP2350 reset** / **F12** now return the clock and core voltage to their boot
 values before rebooting — otherwise the bootrom did not come up on some
@@ -50,9 +54,9 @@ Murmulator 1 + Pico 2 boards and the board needed a power cycle.
 * **Scorpion**: *Reset to…* offers the service monitor and [TR-DOS](https://en.wikipedia.org/wiki/TR-DOS). Entering
   TR-DOS with a disk mounted can pause for up to ~3 s — that is the drive motor
   spin-down, exactly as on real hardware and in ZXMAK2.
-* **Scorpion GMX**: **F11** performs a full cold boot with guest RAM zeroed —
-  otherwise the [GMX](https://speccy.info/GMX) firmware takes its warm path and does not come up. This is a
-  deliberate deviation from real hardware and applies to GMX only.
+* **Profi / Karabas**: *Reset to…* offers `Service ROM`, [TR-DOS](https://en.wikipedia.org/wiki/TR-DOS), `128K` and `48K`.
+  The Karabas ROM set is not changed by it — that is a separate pick, from the menu
+  row or with **Menu+F1…F4** (see [EN-Menu-Machine](EN-Menu-Machine)).
 * **TS-Conf**: *Reset to…* offers `TS-BIOS Setup`, `Boot from SD (boot.$c)` and
   direct boots of a ROM page (`TR-DOS`, `128K` / `Mr Gluk`, `48K`) — the list
   depends on the ROM set, see [EN-Menu-Machine](EN-Menu-Machine). Only the first

@@ -85,7 +85,7 @@ What a cold boot loads. `Last used` defers to whatever was running last, and it
 is also the fallback when a stored pick is unavailable.
 
 **Preferred rom** is its own level: a default ROM per machine (48K, 128K,
-Pentagon 128/512/1024, Scorpion). The 48K list includes `TC2048` and `TC2068`,
+Pentagon 128/512/1024, Scorpion). The 48K list includes `TC2048`, `TC2068` and `48K (Gama 89)`,
 the 128K list `+3`, `+3 IDEDOS` and `+3 DivIDE`, the Scorpion list
 `ZS-1024 + ProfROM`.
 

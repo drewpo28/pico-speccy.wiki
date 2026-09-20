@@ -19,13 +19,14 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | **Spectrum** | `48K`, `48K Spanish`, `128K`, `128K Spanish`, `+2`, `+2 Spanish`, `+3`, `+3 IDEDOS`, `+3 DivIDE`, `ZX81+`, `Custom 48K`, `Custom 128K` | [Sinclair 48K](https://en.wikipedia.org/wiki/ZX_Spectrum) and [128K](https://en.wikipedia.org/wiki/ZX_Spectrum#ZX_Spectrum_128); `ZX81+` is Paul Farrow's IF2 ROM for the [ZX81](https://en.wikipedia.org/wiki/ZX81), loads `.P` files; the three `+3` romsets are described below |
 | **Timex** | `TC2048`, `TC2068` | the Timex machines, whose ULA is the [SCLD](https://en.wikipedia.org/wiki/Timex_Sinclair_2068); Timex video is forced on there, see below |
 | ↳ **Cartridge (DOCK)** | `Insert` / `Eject` | shown while the TC2068 is selected |
+| **Didaktik** | `48K (Gama 89)` | [Didaktik Gama](https://en.wikipedia.org/wiki/Didaktik) — the Czechoslovak 48K with its own ROM: the Czech character set and a printer driver, see below |
 | **Pentagon** | `128K`, `128K + Mr Gluk`, `512K`, `512K + Mr Gluk`, `1024K`, `1024K + Mr Gluk`, `Custom` | [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29): no [contention](https://sinclair.wiki.zxnet.co.uk/wiki/Contended_memory), 71680 T/frame. The 512K and 1024K options appear only with PSRAM or an SD card; the 1024K has port `#EFF7` (16 colours, cache, turbo) |
 | ↳ **Murmuzavr mode** | see below | Pentagon family only, and only with an SD card |
 | **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://en.wikipedia.org/wiki/Scorpion_ZS-256): v2.95 ROM or the ProfROM firmware; needs PSRAM or SD |
 | **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [Byte («Байт»)](https://zxbyte.org/) (BEMZ, Brest) is not an architecture of its own — a ROM set and port quirks over 48K/128K, see below |
 | ↳ **COBMECT. mode** | `Yes` / `No` | shown while Byte is selected |
-| **Profi** | `Original` | [Profi](https://speccy.info/Profi): needs PSRAM **and** a VGA/HDMI build (DS80 mode) |
-| **Karabas** | `Main`, `PQDOS`, `Flash Tool`, `FDImage` | same Profi hardware, but the four ROMSET slots of the real Karabas-Pro board |
+| **Profi** | `Original` | [Profi](https://speccy.info/Profi): needs PSRAM **and** a VGA/HDMI build (DS80 mode), see below |
+| **Karabas** | `Main`, `PQDOS`, `Flash Tool`, `FDImage` | same Profi hardware, but the four ROMSET slots of the real [Karabas-Pro](https://github.com/andykarpov/karabas-pro) board, see below |
 | **TS-Conf** | `TS-BIOS + 128`, `TS-BIOS + Mr Gluk` | [TS-Conf (ZX Evolution)](https://speccy.info/ZX_Evolution): needs a module with at least 1 MB of QSPI (butter) PSRAM and a VGA/HDMI build, see below |
 | ↳ **Options** | `RAM`, `CPU cap` | shown while TS-Conf is selected |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): cartridges up to 1 MB are loaded from SD into flash |
@@ -163,6 +164,30 @@ while the TC2068 is selected:
 * Bank 0 (DOCK) and bank 1 (EX-ROM) are supported; RAM chunks are not written back
   to the `.dck` (Fuse does not either).
 
+## Didaktik Gama 89
+
+[Didaktik](https://en.wikipedia.org/wiki/Didaktik) is the Czechoslovak Spectrum clone (Didaktik Skalica, 1989). Here it
+is **an ordinary 48K**: the same ULA, the same 69888 T frame, the same ports —
+only the ROM differs. Hence a menu row of its own rather than an entry inside
+`Spectrum`: a different manufacturer, not a ROM set (the same reason Timex has
+one).
+
+The ROM is the Sinclair 48K one with 924 changed bytes, nearly all of them in two
+places:
+
+* **the Czech character set** — 517 bytes from `#3D00`, where a Spectrum keeps
+  its graphics blocks;
+* **a Centronics printer driver** — about 282 bytes the factory wrote into the
+  ROM's unused tail, with a handful of calls redirected into it. Data goes to
+  port `#1F`, busy is read from `#5F` (bit 3), and CAPS SHIFT + Q is polled as
+  BREAK while it waits.
+
+**The printer is not emulated**, so `LPRINT` and `LLIST` simply print nothing: an
+unattached port reads as all ones and the machine does not hang on them.
+Everything else — fast tape load, the automatic `LOAD ""`, Betadisk, snapshots —
+works as on any 48K. It costs 1692 bytes of flash: the ROM is stored as the
+difference against the Sinclair one.
+
 ## Murmuzavr mode → Extra RAM
 
 Murmuzavr-style memory extension: the `#AFF7` plane latch on top of the ordinary
@@ -284,18 +309,26 @@ available.
 | `ZS-256 Turbo (Yellow)` | 312 lines (69888 T) | even-M1 alignment |
 | `ZS-256 Turbo+ (Green)` | 316 lines (70784 T) | no even-M1 |
 | `ZS-1024 Turbo+` | as Green | 1 MB RAM (`#1FFD` D7/D6 as the top page bits) |
-| `ZS-1024 + ProfROM` | as Green | 1 MB RAM and the Scorpion **PROF-ROM 4.xx.015** firmware instead of the 2.95 ROM: `HDD boot` / `Monitor` / `Navigator` menu, the Shadow service monitor with its own partition manager, four 64 KB ROM planes |
-| `ZS-256 Turbo+ & GMX` | as Green | the [GMX](https://speccy.info/GMX) firmware: 2 MB RAM, ProfROM planes, 640×200×16 graphics |
+| `ZS-1024 + ProfROM` | as Green | 1 MB RAM and the Scorpion **PROF-ROM v4.44s** (MOA Shadow Service Monitor) firmware instead of the 2.95 ROM: an `HDD boot` entry, the Shadow service monitor with its own partition manager, four 64 KB ROM planes |
+| `ZS-256 Turbo+ & GMX` | as Green | the [GMX](https://speccy.info/GMX) firmware (**ProfROM GMX v5.44**): 2 MB RAM, ProfROM planes, 640×200×16 graphics |
 
 GMX needs a Pico 2 module **with QSPI (butter) PSRAM**. Without it the
 `ZS-256 Turbo+ & GMX` entry is not offered at all — neither in the machine pick
 nor in the preferred-ROM list; it used to be listed and then retargeted to Yellow
 once picked. The "GMX needs QSPI PSRAM" fallback now only catches a setting
-carried over from a board that does have the chip. On GMX, **F11** performs a
-full cold boot (guest RAM is zeroed) — its firmware requires that.
+carried over from a board that does have the chip. Switching machines from the
+menu fills guest RAM with the power-on garbage, as a real power cycle does — the
+GMX firmware keeps its settings in RAM and will not start on someone else's.
 
 The Scorpion service monitor is reached from *Reset → Reset to…* or the NMI hot
 key.
+
+**The 7 MHz turbo is switched by the guest itself** on every revision but the
+Yellow one. It is a port read rather than a write, as on the real board, which is
+why `S. Set Up → V. Computer speed` in the Shadow monitor really does change the
+clock. On GMX bit 7 of port `#7EFD` does the same: the machine owns its clock, and
+**Alt+F2** is a manual override that lasts until the guest writes the register
+again. Either way the change is announced in the top border.
 
 **ProfROM** is the firmware a real ZS-1024 Turbo+ shipped with, and it (like GMX)
 carries the driver for the **SMUC** controller — hard disk, NVRAM and clock for the
@@ -306,6 +339,13 @@ disk and mounts TR-DOS pseudo-disks on it. The clock and NVRAM alone, with no
 disk, are already enough for ProfROM's Setup to keep its settings. The stock 2.95
 ROM knows nothing about SMUC.
 
+The ProfROM shipped here is **v4.44s** (a 2022-2025 build for the ZS-1024 `#1FFD`
+paging). Its shell has `H. HDD boot`, a third device `sd0` beside master/slave,
+FAT32, a Z-Controller row and mounting onto `A:`/`B:`/`C:`/`D:` and onto tape; it
+loads `.spg`, `.sna` and Hobeta files. On the first boot the monitor complains
+once about the CMOS checksum and rewrites it for itself — that is expected, each
+ROM set keeps its own CMOS file.
+
 Every romset keeps **its own CMOS/NVRAM image** (`cmos_<romset>.nvr` and
 `nvram_<romset>.bin` in the config directory), so switching between Mr Gluk,
 ProfROM and GMX no longer ends in "CMOS checksum error" — the firmwares sign the
@@ -313,6 +353,109 @@ same chip differently.
 
 Software for GMX and the rest of this section's material are under [Links](#links)
 at the bottom of the page.
+
+## Profi and Karabas-Pro
+
+[Profi](https://speccy.info/Profi) («Профи») is the "professional" Spectrum clone
+of the early 1990s: up to 1024 KB of RAM, a disk drive, parallel and serial ports,
+an IBM keyboard and — the point of the machine — **CP/M** (MicroDOS) plus a
+**512×240** hi-res mode, i.e. 80 columns and software that simply does not exist
+on a 128K. A write-up of the machine: [an article on Habr](https://habr.com/ru/articles/836836/) (Russian).
+
+[Karabas-Pro](https://github.com/andykarpov/karabas-pro) by Andrey Karpov is the
+modern FPGA recreation of it, on a board that fits a 3.5" floppy drive: Altera
+EP4CE10, a T80 soft CPU, 2 MB SRAM, VGA, PS/2 keyboard and mouse, real FDD and CF
+controllers, ESP8266 over UART. Its four switchable ROMSET slots and its **Menu**
+key combinations are what this firmware takes from it.
+
+The machine underneath is the same either way, so the **Profi** and **Karabas**
+rows are two ROM sets over one piece of hardware (exactly like Byte over 48K/128K).
+
+**Requirements: any PSRAM (QSPI or SPI) and a VGA/HDMI build.** The DS80
+framebuffer — 512 pixels per line — does not fit beside the RAM pages without
+external memory, and the mode itself exists only in the VGA and HDMI drivers: on
+TFT/SOFTTV/TV builds there is no DS80 and therefore neither menu row.
+
+The frame is 69888 T (~50.08 Hz), with no contention.
+
+### ROM sets
+
+| Menu entry | What it is |
+|---|---|
+| **Profi → `Original`** | the stock Profi ROM: service ROM, its own TR-DOS and both 128K halves |
+| **Karabas → `Main`** | the board's ROMSET 0 — **ROMain**, with the graphical boot menu (CP/M, boot from SD, TR-DOS, Sinclair, Test&Tools) and the ramdisk TR-DOS |
+| **Karabas → `PQDOS`** | ROMSET 1 — the **PQ-DOS** BIOS 0.41h1 |
+| **Karabas → `Flash Tool`** | ROMSET 2 — Flash Tool v2.7 by Doctor Max: on the real board it reflashes the FPGA firmware and the ROM banks without a programmer |
+| **Karabas → `FDImage`** | ROMSET 3 — FDImage v0.87 by the same author: writes TRD, SCL, PRO, TD0 and FDI images onto real floppies |
+
+The set can also be switched without the menu — **Menu+F1…F4**, as on the board
+(see [EN-Hot-keys](EN-Hot-keys)).
+
+**`karabas_boot.$c` is written to the card by the firmware itself.** ROMain's
+"Loading boot from SD" runs that file (the FATALL 0.26 file manager) off the
+volume root through the Z-Controller, so it has to exist on the card as a real
+file; a copy sits in flash next to the ROMs and is dropped there the first time a
+Karabas set boots. An existing file is never touched — you may have your own,
+newer FATALL.
+
+### DS80 — 512×240
+
+The guest turns the mode on itself (bit 7 of port `#DFFD`); no menu row is
+involved. 512 real pixels across, 240 lines and **16 colours out of 512**: the
+palette is written by any `OUT` with A0=0 and A7=0 (the `#7E` port family), the
+entry index comes from the last border write and the colour is 3:3:3.
+
+It is rendered through the "two pixels in one framebuffer byte" path — the same
+one Scorpion [GMX](https://speccy.info/GMX) 640×200 and Timex hi-res use. Three consequences:
+
+* **Gigascreen** is suspended while DS80 owns the screen and resumes on the way
+  back, keeping your setting (see [EN-Menu-Video](EN-Menu-Video)).
+* **Screenshots** (BMP) are written at full resolution, decoding the packed
+  framebuffer correctly.
+* **Timex mode is unavailable on Profi/Karabas** — but for a different reason:
+  port `#FF` here is already the Beta-128 SYS register, the Karabas clock latch
+  and the SAA1099 select. The firmware turns Timex off by itself and the menu says
+  so if you try to have both.
+
+The DS80 sync generator runs 192 T-states per line (not 224 as in the normal
+mode); cycle-exact border effects depend on that.
+
+### CP/M, PQ-DOS and disks
+
+CP/M mode is bit 5 of the same `#DFFD` port. While it is on the machine changes
+noticeably:
+
+* **The floppy controller registers move** to `#83`/`#A3`/`#C3`/`#E3` (the plain
+  Beta-128 ports stay where they are for TR-DOS);
+* **a COM mouse appears** — a KR580VV51 (i8251) on ports `#F3`/`#D3` speaking the
+  Microsoft protocol, exactly as on the board. It has no setting of its own: it
+  follows the ordinary USB mouse. PQ-DOS hangs its own serial keyboard on the same
+  two ports, and the firmware tells them apart by the selected ROM set;
+* **the hard disk works** — the `PROFI` scheme in *Devices → IDE / HDD* (see
+  [EN-Menu-Devices](EN-Menu-Devices)).
+
+The PQ-DOS extended ports `#008B`/`#018B`/`#028B` are there too. The one that
+matters in practice is `#028B`: bits 5-6 are the **CPU clock multiplier**
+(3.5 / 7 / 14 MHz), and ROMain sets 7 MHz itself around heavy operations, just
+like the latch on the real board. So the clock can change without your
+involvement — that is not a fault.
+
+*Reset → Reset to…* (**Alt+F11**) offers `Service ROM`, `TR-DOS`, `128K` and `48K`
+on this machine.
+
+### What else is emulated
+
+| | |
+|---|---|
+| **Sound** | TurboSound (2×AY-3-8912), [SAA1099](https://speccy.info/SAA1099), Covox and [SounDrive](https://speccy.info/SounDrive) — in *Audio → SounDrive* the `Auto` setting enables it on Profi precisely because CP/M games really do stream PCM there |
+| **Mouse** | Kempston (`#FADF`/`#FBDF`/`#FFDF`) with the wheel and middle button, plus the COM mouse in CP/M |
+| **Keyboard** | the ordinary matrix and the **XT mode**, toggled with **PrtScr** (it has no menu row), which is why the screenshot key moved to **Alt+PrtScr** here; the same toggle is also **Alt+~** |
+| **Clock** | both paths at once — the Mr Gluk-style `#DFF7`/`#BFF7` and Karabas's own `#FF`/`#BF` (address) and `#DF`/`#9F` (data). Enabled by *Devices → CMOS + NVRAM*; switched off they still answer statically, or ROMain's boot hangs waiting for the UIP bit |
+| **SD card** | Z-Controller and DivMMC (*Devices → esxDOS*) |
+| **Networking** | the ZX UNO UART for an ESP8266 and the ZiFi API — see [EN-Network](EN-Network) |
+
+The **Menu** (Win) key carries the rest of the board's combinations: Turbo FDC, AY
+stereo mode, swapping drives A/B, NMI. The full list is in [EN-Hot-keys](EN-Hot-keys).
 
 ## TS-Conf (ZX Evolution)
 
@@ -411,7 +554,16 @@ TS-Conf has its own list, and it depends on the ROM set:
   Web Archives, with MegaLZ and Hrust1 depacking built in. Loading one switches the
   machine to TS-Conf.
 * **The ZX-Evo AVR keyboard controller** behind the Gluk ports: the PS/2 scancode
-  log, the version and configuration registers — what `avrconf.spg` asks for.
+  log, the version and configuration registers — what `avrconf.spg` asks for. A
+  program that reads that log thereby takes F1-F10 and the keys beside them from
+  the menu — see [EN-Hot-keys](EN-Hot-keys).
+* **Virtual floppies (VDOS)** — the `FDDVirt` register marks drives virtual and
+  opens the controller ports outside TR-DOS; an access to them puts RAM page
+  `#FF` in the window in place of the TR-DOS ROM, and the guest's own handler
+  serves the images from there. The TRD/SCL mounters run on this.
+* **The SMUC card** — *Devices → IDE / HDD → SMUC* works here too, with its ports
+  open (see [EN-Menu-Devices](EN-Menu-Devices)); the ZX-Evo's own on-board IDE
+  controller is the `NEMO` scheme.
 
 Notes:
 
@@ -442,6 +594,9 @@ Second entrance: hold **S** during the boot-time R/M probe window.
 - [Byte ROM test](https://zxbyte.org/test.htm) — the built-in memory test and how to start it
 - [Byte 128K upgrade](https://zxbyte.org/byte_128k.htm) — the modification the Byte 128K romset corresponds to
 - [Byte software](https://zxbyte.org/byte_software_download.htm) — programs and games from the Byte tapes
+- [Profi](https://speccy.info/Profi) — the machine described: memory, ports, the 512×240 mode, CP/M
+- [Profi on Habr](https://habr.com/ru/articles/836836/) — an overview article about the machine (Russian)
+- [andykarpov/karabas-pro](https://github.com/andykarpov/karabas-pro) — the FPGA recreation of Profi: schematics, firmware, user manual, ROM sets
 - [TheLink](https://www.pouet.net/prod.php?which=53778) — a Pentagon 1024SL + NeoGS + TSFM demo
 - [Scorpion GMX software](https://drive.google.com/drive/folders/19-O-MY2XkgRUmUUZ98xZ83juCuaBe32I) — a Google Drive folder of programs and images for GMX
 - [ZX Spectrum +3e](https://worldofspectrum.org/zxplus3e/) — Garry Lancaster's +3e ROMs, the IDE interfaces and the IDEDOS specification

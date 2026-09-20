@@ -4,7 +4,7 @@
 и 2.0 — с Pico 2 или с модулем Waveshare RP2350B-Plus-W, Olimex Pico PC,
 Pimoroni Pico DV, Waveshare RP2350-PiZero). Машины: Spectrum 48K/128K/+2/+3/+3e,
 Pentagon 128/512/1024, Scorpion ZS-256/ZS-1024/GMX/ProfROM, TS-Conf (ZX-Evo),
-Timex TC2048/TC2068, Profi, Karabas-Pro, Byte, ALF TV Game.
+Timex TC2048/TC2068, Didaktik Gama 89, Profi, Karabas-Pro, Byte, ALF TV Game.
 Исходники и прошивки — [drewpo28/pico-speccy](https://github.com/drewpo28/pico-speccy),
 готовые сборки — на странице [Releases](https://github.com/drewpo28/pico-speccy/releases).
 

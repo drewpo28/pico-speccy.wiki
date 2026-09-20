@@ -54,6 +54,16 @@ On **Profi/Karabas** plain **PrtScr** toggles the XT keyboard (which is the only
 way to reach that setting — it has no menu row), so screen capture moves to
 **Alt+PrtScr** there, and the XT toggle is also available as **Alt+~**.
 
+On **TS-Conf** the same two keys toggle something else: who gets **F1-F10**,
+Ins/Del, Home/End and PgUp/PgDn — the menu or the guest. Usually there is nothing
+to decide: a program that reads the AVR scancode log (which is how a ZX-Evo
+keyboard works) is thereby saying those keys are its own, and the firmware stops
+intercepting them by itself; a couple of seconds after such a program exits they
+go back to the menu. The manual toggle lasts only until the machine is reset.
+**F11** and **F12** stay with the firmware either way, and screen capture is on
+**Alt+PrtScr**. Every change is announced in the top border, and the live state
+is in *Help → Hardware info*.
+
 ## Karabas-Pro: Menu (Win) key combos
 
 Available on the Profi/Karabas machine only, and also not remappable.
@@ -72,14 +82,20 @@ Available on the Profi/Karabas machine only, and also not remappable.
 ## About turbo and max speed
 
 * **Alt+F2** cycles the emulated Z80 speed: 3.5 / 7 / 14 / 28 MHz, remembered
-  across reboots. Machines with their own turbo control ([Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29) 1024SL via port
-  `#EFF7`, Scorpion [GMX](https://speccy.info/GMX) via `#7EFD`) can switch it from software **while turbo is
-  enabled by the user**.
+  across reboots.
+* **Machines whose clock is a register of their own drive it themselves**:
+  TS-Conf (`ZCLK`), Scorpion GMX (`#7EFD`), Scorpion Turbo+ (a port read) and
+  Profi/Karabas (`#028B`). A guest write takes effect at once, and **Alt+F2**
+  there is a manual override that lasts until the machine writes the register
+  again. On [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29) 1024SL port `#EFF7` still only works while the user has
+  turbo enabled.
 * **`** (tilde) is "max speed": the firmware stops pacing frames to real time.
   Handy on long loads.
 
 Both keys show a short notification in the top border without stopping the
-machine.
+machine. A clock change made by the machine itself is announced the same way,
+once the value has settled, so a program that keeps nudging the clock does not
+make the line flicker.
 
 ## In menus and dialogs
 

@@ -74,7 +74,14 @@ Where the bank actually landed is reported in *Help → Memory info*.
 
 ### How big a bank can be
 
-The ordinary flash partition is 1.69 MB (0x1B0000). The butter arena is megabytes
+The flash region for the bank is **not pinned to a fixed address**: it starts
+where the firmware ends and runs to the end of flash. On a 4 MB board that is
+about 1.6-1.7 MB (the exact size depends on the build), on a 16 MB board about
+14 MB. One consequence matters: **a bank installed in flash does not survive a
+firmware update** — the boundary moves with the code, the header check fails and
+the bank is installed again from the card.
+
+The butter arena is megabytes
 wide — roughly 6.9 MB with General Sound off, about 2.8 MB with a 4 MB NeoGS — so
 on such a board large sets like the ~2.0 MB `DLSbyXG` bank are usable.
 
