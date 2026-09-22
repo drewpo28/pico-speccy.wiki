@@ -79,6 +79,12 @@ Turning esxDOS off disables all of these automatically (enabled and unreachable
 they would only cost memory — about 27 KB with everything on). Enabling any of
 them with esxDOS already off is fine and is never reverted.
 
+**On TS-Conf** there is no esxDOS plugin, but there is a player of its own —
+Wild Commander's `VGMPLAY.WMF`. It drives OPL3, AY and SAA only, so the
+**YM2413 (OPLL)** and **2x SN76489** rows are greyed out here and `All` leaves
+them alone. Leaving TS-Conf for another machine turns the whole VGM family off —
+except for a chip you enabled after picking the machine.
+
 ### The plugin
 
 The chips are useless on their own — what drives them is the **VGM Player**
@@ -177,7 +183,10 @@ pages 0 and 1, which needs real pointers — something SPI PSRAM cannot hand out
     24 MHz at a 504 MHz system clock and cannot reach it at 378 — a starved
     producer crackles, a slower card does not.
 * **RAM** (NeoGS only) — `512 KB` / `2 MB` / `4 MB`; firmware 1.11 auto-detects
-  the size.
+  the size. **On TS-Conf the ceiling is 2 MB**: the machine's fixed 4 MB of RAM
+  and the card's sample RAM live on the same butter PSRAM chip, and 4 MB each
+  does not fit. A `4 MB` pick is lowered by the menu here, with a
+  "NeoGS RAM: 2 MB max on TS-Conf" note, and the card holds that ceiling anyway.
 
 Like the real card, NeoGS is **not reset by a ZX reset** (only the host FIFOs are
 flushed); **F11** resets the card fully.

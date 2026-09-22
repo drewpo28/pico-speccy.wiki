@@ -28,7 +28,7 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | **Profi** | `Original` | [Profi](https://speccy.info/Profi): needs PSRAM **and** a VGA/HDMI build (DS80 mode), see below |
 | **Karabas** | `Main`, `PQDOS`, `Flash Tool`, `FDImage` | same Profi hardware, but the four ROMSET slots of the real [Karabas-Pro](https://github.com/andykarpov/karabas-pro) board, see below |
 | **TS-Conf** | `TS-BIOS + 128`, `TS-BIOS + Mr Gluk` | [TS-Conf (ZX Evolution)](https://speccy.info/ZX_Evolution): needs a module with at least 1 MB of QSPI (butter) PSRAM and a VGA/HDMI build, see below |
-| ↳ **Options** | `RAM`, `CPU cap` | shown while TS-Conf is selected |
+| ↳ **Options** | `CPU cap` | shown while TS-Conf is selected |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): cartridges up to 1 MB are loaded from SD into flash |
 | **Pico-Scwong** | — | the built-in game; no machine needed |
 
@@ -469,6 +469,13 @@ RAM page through a pointer, and PIO-SPI PSRAM (Murmulator 1) hands out none. If
 the TS-BIOS pages in flash have been given away to an oversized GM.DLS bank (see
 [EN-MIDI](EN-MIDI)), the row disappears too.
 
+The machine's RAM is a fixed **4 MB**, so the free butter PSRAM arena has to hold
+4 MB of pages. When it cannot, the machine starts with an incomplete strip: the
+menu warns `TS-Conf: PSRAM short - RAM will be incomplete` as you switch to it, and
+the boot says `TS-Conf: not enough PSRAM for 4 MB - RAM incomplete`. The usual
+claimant on that memory is NeoGS, which is why the card is capped at 2 MB on
+TS-Conf (see [EN-Menu-Audio](EN-Menu-Audio)).
+
 ### Recommended overclock settings
 
 TS-Conf is the heaviest machine in the firmware: the whole-line renderer, the TSU,
@@ -507,8 +514,10 @@ both, so switching sets does not throw away what you configured in Setup.
 
 | Row | Values | What it is |
 |---|---|---|
-| **RAM** | `1 MB`, `2 MB`, `4 MB` | the machine's RAM size (the real ZX-Evo configurations) |
 | **CPU cap** | `3.5 MHz`, `7 MHz`, `14 MHz` | a ceiling for the ZCLK the guest sets itself |
+
+There is no RAM size to pick here: it is always 4 MB, what every real ZX-Evo has
+(the 1 and 2 MB options were dropped in September 2026).
 
 **CPU cap** is a ceiling, not a turbo switch. On TS-Conf the clock is chosen by the
 guest (the SysConfig register): TS-BIOS Setup writes it, so does an `.spg` header,

@@ -28,7 +28,7 @@
 | **Profi** | `Original` | [Profi](https://speccy.info/Profi): нужна PSRAM **и** сборка VGA/HDMI (режим DS80), см. ниже |
 | **Karabas** | `Main`, `PQDOS`, `Flash Tool`, `FDImage` | то же железо Profi, но четыре ROMSET-слота реальной платы [Karabas-Pro](https://github.com/andykarpov/karabas-pro), см. ниже |
 | **TS-Conf** | `TS-BIOS + 128`, `TS-BIOS + Mr Gluk` | [TS-Conf (ZX-Evo)](https://speccy.info/ZX_Evolution): нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI, см. ниже |
-| ↳ **Options** | `RAM`, `CPU cap` | видна, когда выбран TS-Conf |
+| ↳ **Options** | `CPU cap` | видна, когда выбран TS-Conf |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): картриджи до 1 МБ грузятся с SD во flash |
 | **Pico-Scwong** | — | встроенная игра, машина не нужна |
 
@@ -458,6 +458,13 @@ ROMain ставит 7 МГц сам на время тяжёлых операц�
 во flash было отдано под большой банк GM.DLS (см. [MIDI](MIDI)), строка тоже
 исчезает.
 
+ОЗУ машины — фиксированные **4 МБ**, поэтому в свободной арене butter PSRAM должно
+быть 4 МБ. Если их нет, машина запускается с неполным набором страниц:
+при переключении меню предупреждает `TS-Conf: PSRAM short - RAM will be incomplete`,
+а при загрузке появляется `TS-Conf: not enough PSRAM for 4 MB - RAM incomplete`.
+Чаще всего память отъедает NeoGS — на TS-Conf карта поэтому ограничена 2 МБ
+(см. [Menu-Audio](Menu-Audio)).
+
 ### Рекомендуемые настройки разгона
 
 TS-Conf — самая тяжёлая машина в прошивке: построчный рендерер, TSU, DMA и
@@ -497,8 +504,10 @@ Setup.
 
 | Строка | Значения | Что это |
 |---|---|---|
-| **RAM** | `1 MB`, `2 MB`, `4 MB` | объём ОЗУ машины (реальные конфигурации ZX-Evo) |
 | **CPU cap** | `3.5 MHz`, `7 MHz`, `14 MHz` | потолок для ZCLK, который выставляет сама программа |
+
+Объём ОЗУ здесь не выбирается: он всегда 4 МБ — столько у любой реальной ZX-Evo
+(варианты 1 и 2 МБ убраны в сентябре 2026).
 
 **CPU cap** — именно потолок, а не «турбо». Тактовую на TS-Conf задаёт гость
 (регистр SysConfig): её пишут и Setup TS-BIOS, и заголовок `.spg`, и сами

@@ -69,7 +69,7 @@ A card always wins over a stick.
 | **Fast tape load** | flashload of standard loaders |
 | **R.G. ROM timings** | Rodolfo Guerra's fast ROM routines, with on-the-fly translation of standard-speed blocks |
 | **Auto-start** | start the tape automatically after loading a file |
-| **Tape wear** | a worn cassette: `Off`, `Light`, `Medium`, `Heavy` — see below |
+| **Tape wear (for fun)** | a worn cassette: `Off`, `Light`, `Medium`, `Heavy` — see below |
 
 ### Real sound input
 

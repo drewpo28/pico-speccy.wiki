@@ -59,10 +59,19 @@ Ins/Del, Home/End and PgUp/PgDn — the menu or the guest. Usually there is noth
 to decide: a program that reads the AVR scancode log (which is how a ZX-Evo
 keyboard works) is thereby saying those keys are its own, and the firmware stops
 intercepting them by itself; a couple of seconds after such a program exits they
-go back to the menu. The manual toggle lasts only until the machine is reset.
-**F11** and **F12** stay with the firmware either way, and screen capture is on
-**Alt+PrtScr**. Every change is announced in the top border, and the live state
-is in *Help → Hardware info*.
+go back to the menu. That is the `AUTO` state, which is also the resting one;
+each press cycles three positions:
+
+| State | Who gets the keys |
+|---|---|
+| `ON` | the guest — the firmware does not intercept them at all |
+| `OFF` | the menu — even while a program is reading the scancode log |
+| `AUTO` | the firmware decides, from the scancode log (the default) |
+
+A manual pick lasts only until the machine is reset: a reset is a new program, so
+the state goes back to `AUTO`. **F11** and **F12** stay with the firmware either
+way, and screen capture is on **Alt+PrtScr**. Every change is announced in the top
+border, and the live state is in *Help → Hardware info*.
 
 ## Karabas-Pro: Menu (Win) key combos
 

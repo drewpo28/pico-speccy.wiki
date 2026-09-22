@@ -41,8 +41,8 @@ Pages by section:
   highlighted, version and clock go brighter). Red means "there is something to
   apply".
 * The subheader always shows **which machine** is running — the family and the ROM
-  variant: `Machine: Pentagon (128K+Gluk)`. The `+ MZ[8MB]` (Murmuzavr mode) and
-  `TS[4MB]` (TS-Conf RAM size) tags appear there too.
+  variant: `Machine: Pentagon (128K+Gluk)`. The `+ MZ[8MB]` (Murmuzavr mode) tag
+  appears there too.
 * A focused label too long for its column **scrolls by itself** (marquee after
   about a second of idle).
 
