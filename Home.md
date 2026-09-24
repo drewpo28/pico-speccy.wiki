@@ -11,6 +11,17 @@ Timex TC2048/TC2068, Didaktik Gama 89, Profi, Karabas-Pro, Byte, ALF TV Game.
 *A ZX Spectrum family emulator for RP2350 boards. English pages are prefixed
 `EN-`; start with [EN-Menu](EN-Menu).*
 
+Документация сверена с `main` на 24 сентября 2026: **1.0.7**, коммит
+[`c715f08`](https://github.com/drewpo28/pico-speccy/commit/c715f081a12be5a7ceab4753721ec2c968f50a30).
+
+Для **Olimex PICO-PC, Murmulator 2.0 и Murmulator 2.0 + Waveshare RP2350B-Plus-W**
+добавлены образы `…-VGA-HDMI-HSTX-….uf2`: HDMI и VGA используют HSTX RP2350.
+Обычные `…-VGA-HDMI-….uf2` используют PIO. Различия настроек, PWM-цвет VGA и
+ограничения режимов описаны в [Video](Menu-Video) / [EN-Video](EN-Menu-Video).
+
+*Updated for main / 1.0.7 (`c715f08`), 24 September 2026. HSTX images are available
+for PICO_PC, MURM2 and MURM2_W; plain VGA-HDMI images retain PIO.*
+
 ## История изменений
 
 Что изменилось по версиям: [Change-History](Change-History) · [EN-Change-History](EN-Change-History) *(English)*

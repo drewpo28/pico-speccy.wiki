@@ -7,8 +7,9 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.0.6](#v106) | 21 Sep 2026 | pre-release |
-| [1.0.5](#v105) | 8 Sep 2026 | pre-release |
+| [1.0.7](#v107) | 24 Sep 2026 | HSTX, VGA PWM, input fixes |
+| [1.0.6](#v106) | 21 Sep 2026 | |
+| [1.0.5](#v105) | 8 Sep 2026 | |
 | [1.0.4](#v104) | 3 Sep 2026 | |
 | [1.0.3](#v103) | 31 Aug 2026 | |
 | [1.0.2](#v102) | 14 Aug 2026 | |
@@ -17,12 +18,26 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ---
 
+## v1.0.7
+
+**24 September 2026** · [source and tag](https://github.com/drewpo28/pico-speccy/tree/v1.0.7)
+
+- **Added HSTX firmware images** for Olimex PICO-PC, Murmulator 2.0 and Murmulator 2.0 with Waveshare RP2350B-Plus-W (`PICO_PC`, `MURM2`, `MURM2_W`). The `…-VGA-HDMI-HSTX-….uf2` images use the RP2350 serializer and hardware TMDS encoder for HDMI; plain images retain PIO. HDMI video DMA traffic is reduced to one third, with 240 palette slots for TS-Conf 256c.
+- **Added per-pixel PWM colour on VGA** — *Video → VGA → Colour*: `PWM (per pixel)` or `Dither (2x2 block)`, applied after reboot. PWM defaults to on and removes the spatial dither pattern; run Auto Adjust on the monitor after switching. See [EN-Menu-Video](EN-Menu-Video) for details and memory costs.
+- **Updated video-mode selection** — HSTX labels show its own divider or cycles per pixel. The 90/75 Hz modes require 378 MHz; on HSTX builds they are HDMI-only. Hardware TMDS hides *Capture card compatibility*; VGA PWM hides *Colour depth* and *Interface → VGA colors*.
+- **Added Video diagnostics** — *Help → Speed test → Video*: DMA traffic, SRAM copy throughput with the display running, HDMI interrupt timing and HDMI audio statistics. See [EN-Menu-Help](EN-Menu-Help).
+- **Fixed USB keyboard auto-repeat** — composite HID devices and wireless receivers no longer allow stale replies to release held keys; fixed the timer failure after about 72 minutes of uptime. Unplugging a keyboard releases its keys, and reconnecting resets device verification.
+- **Fixed hangs during reboot and machine changes** on boards with QSPI PSRAM and NeoGS by parking the second core before releasing PSRAM.
+- **Fixed the UART console** — output from the two cores no longer interleaves or repeats; moving the PS/2 keyboard to alternate pins no longer disconnects UART TX at cold boot.
+
+---
+
 ## v1.0.6
 
 **21 Sep 2026** · pre-release · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.0.6)
 
-The version is still being worked on: some of the entries below landed after the
-published build and will be in its next refresh.
+This section includes work from the 1.0.6 cycle previously documented here after
+the first build was published; it is also included in 1.0.7.
 
 - **Added the TS-Conf (ZX Evolution) machine** — the TS-Labs configuration with 4 MB of RAM: the `16c`, `256c`, `TEXT` 80×30 and `NOGFX` video modes, the CRAM palette, the TSU tile/sprite unit, the DMA controller (BLT with transparency and saturating addition included), FRAME/LINE/DMA interrupts, a DRAM model with memory contention and 14 MHz wait states, `.spg` program loading with MegaLZ and Hrust1 depacking, and the ZX-Evo AVR keyboard controller behind the Gluk ports. Two ROM sets — with the 128 service ROM and with Mr Gluk — and its own *Reset to…* list with TS-BIOS Setup and SD boot (`boot.$c`). Needs a module with at least 1 MB of QSPI PSRAM.
 - **Added the Timex TC2048 and TC2068 machines** — a new `Timex` family in the Machine menu: the SCLD in place of Sinclair's ULA, and on the TC2068 its own HOME ROM, an EX-ROM, the eight-slot `#F4` memory map, an AY and a cartridge port. **`.dck`** cartridges are inserted from *Machine → Cartridge (DOCK)*, open from the file browser and from Web Archives, survive a reboot and are not ejected by a machine reset. `.z80` snapshots with hardware modes 14, 15 and 128 load onto the right machine.

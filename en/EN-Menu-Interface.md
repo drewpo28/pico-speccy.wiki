@@ -34,6 +34,9 @@ always solid and the *VGA colors* setting does not apply (the row greys out).
 
 ## VGA colors
 
+With *Video → VGA → Colour → PWM (per pixel)* selected, this row is hidden.
+Select `Dither (2x2 block)` to use it.
+
 The row is shown **only while the VGA output is live** (on HDMI the menu is
 always drawn at full colour depth) and is active only with the `Slate` theme.
 

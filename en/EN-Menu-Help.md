@@ -20,6 +20,10 @@ Any page closes with **Enter**, **Esc**, **F1** or **←**.
 | **HID devices** | attached USB/PS-2 devices; for a mouse, a `wheel rpt id=/len=/proto=` line with the parsed wheel layout, or `wheel: none (boot mouse)` |
 | **Speed test** › | benchmarks, see below |
 
+The `USB kbd rsync` line in *Board info* also includes `dm`: the number of
+times an incorrect key release caused the firmware to stop trusting the
+keyboard’s GET_REPORT replies.
+
 ## Speed test
 
 A menu level rather than a popup. `All tests` comes first so it is the easiest to
@@ -30,6 +34,7 @@ reach.
 | **All tests** | everything in sequence |
 | **CPU MIPS** | core throughput |
 | **SRAM R/W** | internal memory read/write |
+| **Video** | video-path diagnostics (VGA/HDMI builds), see below |
 | **PSRAM** | PSRAM throughput |
 | **SD card** | card throughput |
 | **USB drive** | USB stick throughput |
@@ -38,6 +43,20 @@ reach.
 The SD/USB test **writes** to the medium — it is the one non-read-only page in
 this branch, and it lives here because it explains the same numbers Memory info
 and Board info do.
+
+## Video diagnostics
+
+*Help → Speed test → Video* also runs as part of `All tests`. It reports video
+DMA bytes per line and SRAM copy throughput while display DMA is active.
+For HDMI it also shows the backend, maximum line-interrupt duration and gap,
+and separate blank/active timings. With HDMI audio enabled it adds packet rate,
+queue range, underrun/skip/duplicate counters, PCM timer rate and ACR N/CTS.
+These counters describe transmitted data; they do not measure sound at the monitor.
+
+In 1.0.7 the VGA report still labels the backend `VGA PIO`, even on HSTX, and
+its DMA figure does not account for PWM. VGA has no interrupt timing counters.
+`Game PCM` / `Game GS` readings require a custom build with
+`-DHDMI_LIVE_AUDIO_DIAG=ON` (off by default).
 
 ## About the die temperature
 

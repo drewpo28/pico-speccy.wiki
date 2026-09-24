@@ -6,7 +6,7 @@
 |---|---|---|
 | **Mode** | `640x480 @60`, `640x480 @50`, `720x480 @60`, `720x576 @50`, and at 378 MHz `640x480 @90`, `640x480 @75`, `720x480 @90`, `720x576 @75` | reboot |
 | **HDMI** › | submenu (only while the output is HDMI) | live, with preview |
-| **VGA** › | submenu (only while the output is VGA) | live, with preview |
+| **VGA** › | submenu (only while the output is VGA) | Colour: reboot; Colour depth: live preview |
 | **Palette** | `Pulsar`, `Alone`, `Grayscale`, `Mars`, `Ocean` | live, with preview |
 | **Render type** | `Standard`, `Snow effect` | live |
 | **Scanlines** | `Off`, `1 Darkest` … `4 Lightest` | live, with preview |
@@ -24,11 +24,17 @@
 The VGA/HDMI output modes. The mode is read once at start, so the menu asks for
 a reboot.
 
-The value pane shows each mode with the **PIO divider** it would run at under the
-staged CPU clock: `640x480 @60 (div 1.0)`. That is not decoration — an integer
-divider repeats its phase per pixel, a fractional one jitters, and 1.5 is the
-half-integer the TMDS path tolerates. A mode the current clock cannot reach still
-says what its divider would be, and at which clock: `(div 1.0/378)`.
+The value pane shows the clock setting for the active video backend at the
+staged CPU clock:
+
+* **PIO:** `div …` is the state-machine divider; on VGA it accounts for the
+  four sub-samples per pixel when PWM is running.
+* **HSTX HDMI:** `hstx /…` is the CPU-to-HSTX clock divider.
+* **HSTX VGA:** `hstx k=…` is the number of HSTX cycles per pixel;
+  `hstx n/a` means that the mode cannot be generated.
+
+A staged fast mode remains visible when the CPU clock is changed, with the
+required 378 MHz in its label; the combination is resolved when applying settings.
 
 Two safety nets:
 
@@ -48,9 +54,11 @@ Four "fast" modes: the same geometries at a 37.8 MHz pixel clock instead of 25.2
 the same 800 pixels per line, the same line count, and a refresh exactly 1.5x
 higher (90.17 Hz for `640x480 @90`, 73-75 Hz for the rest).
 
-* **Only at a CPU clock of 378 MHz.** That is arithmetic, not policy: 252 MHz
-  cannot reach that TMDS rate at all, and 504 would need a divider of 1.333, which
-  is fractional. At any other clock these rows are simply **not listed**.
+* **Only at a CPU clock of 378 MHz.** At other clocks new fast-mode choices
+  are hidden; an already staged mode remains visible until settings are applied.
+* **On HSTX builds, HDMI only.** The VGA path uses a 126 MHz HSTX clock and
+  cannot generate the required 37.8 MHz pixel clock. PIO builds offer these modes
+  on both outputs.
 * **V-Sync is forced off with them**: one emulated frame is paced per display
   frame, so at 90/75 Hz the Spectrum would run 50% fast.
 * Whether a monitor accepts 90 Hz is up to the monitor; the safety net is the same
@@ -98,6 +106,10 @@ purely cosmetic, frees live and comes back with one key, **Alt+PgUp**.
 
 ## HDMI
 
+In the release `-HSTX` images, hardware TMDS encoding hides
+**Capture card compatibility**: that setting applies to software-generated TMDS
+symbols only.
+
 A submenu with the HDMI link's own settings. It is shown only while the picture
 goes out over HDMI: on VGA and in the TV and TFT builds there is no link, so no row.
 
@@ -123,19 +135,28 @@ as well.
 
 ## VGA
 
-The twin of the HDMI submenu, shown only while the picture goes out over VGA.
+The submenu is visible only while VGA is the active output.
 
-| Row | Values | What it does |
+| Row | Values | Applied |
 |---|---|---|
-| **Colour depth** | `Dithered (2197 colours)`, `Solid 2:2:2 (64 colours)` | how arbitrary guest palettes are rendered |
+| **Colour** | `PWM (per pixel)`, `Dither (2x2 block)` | reboot |
+| **Colour depth** | `Dithered (2197 colours)`, `Solid 2:2:2 (64 colours)` | live preview; visible only with Dither selected |
 
-The VGA DAC is two bits per channel, i.e. 64 colours. Anything off that grid is
-either dithered (an ordered 2x2 Bayer — at 320x240 it lives entirely inside one
-source pixel and costs no sharpness) or snapped to the grid.
+**PWM** represents colour with four sub-samples inside each pixel. The resistor
+DAC and monitor input average them without a spatial dither pattern.
+HSTX provides 13 levels per channel in `640x480 @50` and 29 in the base modes
+with a 25.2 MHz pixel clock (`640x480 @60` and the 720-wide modes).
+After enabling PWM, run **Auto Adjust** on the VGA monitor: an incorrect sampling
+phase can distort colours.
 
-The row governs **arbitrary palettes only** — above all the TS-Conf CRAM in `16c`
-and `256c`. The standard 16 ZX colours always stay solid: an ordered dither over a
-full screen of paper looks wrong, and every other machine keeps them solid too.
+In 1.0.7 PWM defaults to on for both HSTX and PIO. On PIO it multiplies video-line
+DMA traffic by four and uses about 21 KB of additional SRAM. Choose
+`Dither (2x2 block)` to reduce resource use. While PWM is selected,
+*Colour depth* and *Interface → VGA colors* are hidden.
+
+**Dither** uses the 2:2:2 DAC grid (64 colours). *Colour depth* controls arbitrary
+guest palettes, especially TS-Conf CRAM: ordered 2×2 Bayer dithering or rounding
+to the nearest DAC colour. In this mode the standard 16 ZX colours stay solid.
 
 ## ULA+
 
