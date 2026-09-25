@@ -18,6 +18,21 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ---
 
+## After 1.0.7 (main)
+
+**25 September 2026** · changes after tag `v1.0.7`, through commit
+[`35fd235`](https://github.com/drewpo28/pico-speccy/commit/35fd2358058293e59f176989b85977afb05ccba4).
+These describe `main`, not the firmware binaries published with the 1.0.7 tag.
+
+- **More DivIDE disk formats** — both hd0/hd1 slots accept Fixed VHD and raw `.hdd` / `.img` alongside HDF. Dynamic/differencing VHD is unsupported. These extensions also appear in the F5 browser; an enabled IDE/HDD interface can receive them in its own slots. See [EN-Disk-Images](EN-Disk-Images).
+- **AY BAC and CBA** — added to *Audio → AY stereo mode*, emulator info and the Profi/Karabas Menu+F7 cycle. See [EN-Menu-Audio](EN-Menu-Audio).
+- **PIO VGA defaults restored** — PWM is now opt-in, with Dither as the default; base modes use the 1.0.6 timings again. HSTX retains PWM by default and its own timings. A saved Colour selection still takes precedence.
+- **HDMI audio compatibility** — revised 720-wide mode timings and audio transmission during vertical sync improve compatibility with HDMI→VGA converters; PCM stream metadata was corrected. No extra menu switches are needed.
+- **Video diagnostics** — added current scan timing, calculated line/frame rates and measured HDMI frame rate. Builds with `HDMI_LIVE_AUDIO_DIAG` also show L/R sample ranges in `Game lvl`. See [EN-Menu-Help](EN-Menu-Help).
+- **ZiFi over USB** — USB-CDC no longer claims GPIO UART pins or disables NES gamepads, MIDI, WAV or audio output because of a false pin conflict.
+
+---
+
 ## v1.0.7
 
 **24 September 2026** · [source and tag](https://github.com/drewpo28/pico-speccy/tree/v1.0.7)

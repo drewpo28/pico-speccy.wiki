@@ -54,7 +54,9 @@ well.
 
 The ESP-01S can be attached through a **CH340 / CP210x / FTDI USB serial
 dongle** rather than the board's pins. Then *Network → Transport* is set to
-`USB (CH340)` and no board pin is claimed at all.
+`USB (CH340)` and no board pin is claimed at all. Main after 1.0.7 fixes
+false GPIO UART reservations with this transport: NES gamepads, MIDI, WAV
+and audio output no longer yield to the configured ZiFi TX/RX pair.
 
 ## On-chip WiFi (RP2350B-Plus-W)
 

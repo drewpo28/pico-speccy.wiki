@@ -82,7 +82,7 @@ Ins/Del, Home/End и PgUp/PgDn — меню или гостю. Обычно ре
 |---|---|
 | **Menu+F1…F4** | Выбор ROMSET 0-3 |
 | **Menu+F5** | Turbo FDC |
-| **Menu+F7** | Режим стерео AY |
+| **Menu+F7** | Режим стерео AY: ABC → ACB → Mono → BAC → CBA (main после 1.0.7) |
 | **Menu+F11** | Частота CPU |
 | **Menu+F12** | NMI |
 | **Menu+Tab** | Поменять приводы A/B |

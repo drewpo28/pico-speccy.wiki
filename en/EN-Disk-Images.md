@@ -11,7 +11,7 @@ how to build or edit such images on a PC.
 | Interface | Images | Where it mounts |
 |---|---|---|
 | **esxDOS → DivMMC** | `.mmc` — a sector-level card image (FAT16/FAT32) | *Devices → esxDOS → Images*, slot hd0 |
-| **esxDOS → DivIDE** | `.hdf` — an IDE disk image with the RS-IDE header (FAT inside) | same rows, hd0 (master) and hd1 (slave) |
+| **esxDOS → DivIDE** | `.hdf` (RS-IDE), **Fixed** `.vhd`, raw `.hdd` / `.img` (FAT inside) | same rows, hd0 (master) and hd1 (slave) |
 | **esxDOS → DivSD** | no image — the guest sees the **real SD card** | — |
 | **IDE / HDD** | `.hdf` (RS-IDE, half-sector images included), raw `.hdd` / `.img`, **Fixed** `.vhd`, `.iso` (ATAPI CD-ROM) | *Devices → IDE / HDD → Images*, hd0 / hd1 |
 | Betadisk | `TRD`, `UDI`, `FDI` (read and write), `SCL` and `TD0` (read-only; the first write to an `.scl` creates a `.trd` beside it and carries on there) | *Devices → Betadisk → Drives A-D* |
@@ -40,15 +40,22 @@ them esxDOS boots but finds neither dot commands nor the NMI browser.
 | Mode | Where `BIN` / `SYS` go |
 |---|---|
 | `DivMMC` | into the `.mmc` image (slot hd0) |
-| `DivIDE` | into the `.hdf` image (slot hd0) |
+| `DivIDE` | into the `.hdf` / Fixed `.vhd` / `.hdd` / `.img` image (slot hd0) |
 | `DivSD` | straight into the root of the real SD card |
 
 ### Default paths
 
 With an empty slot the emulator tries `/esxdos.mmc` (DivMMC) or `/esxdos.hdf`
 (DivIDE) in the card root. Your own file is picked in
-*Devices → esxDOS → Images hd0 / hd1*: **Enter** mounts, **F8** ejects. **Enter**
-on a `.mmc` / `.hdf` in the file browser (F5) does the same and offers the slot.
+*Devices → esxDOS → Images hd0 / hd1*: **Enter** mounts, **F8** ejects.
+In the file browser, **Enter** mounts an image in hd0; **F5** on the file opens
+the slot picker. DivMMC uses `.mmc`; DivIDE accepts `.hdf`, Fixed `.vhd`,
+`.hdd` and `.img`.
+
+DivIDE VHD/HDD/IMG support was added to main after 1.0.7. For these three
+extensions the browser uses DivIDE when selected, otherwise an enabled
+IDE/HDD scheme. With neither interface available, it reports
+`Enable DivIDE or IDE first`.
 
 ### Limits worth knowing
 
@@ -59,8 +66,13 @@ on a `.mmc` / `.hdf` in the file browser (F5) does the same and offers the slot.
 * **DivIDE** takes only the data offset and the ATA IDENTIFY out of the HDF
   header. It does **not** support the half-sector flag — esxDOS wants a plain
   512-bytes-per-sector image (see the +3e note below).
-* On the **+3e** DivMMC is off, so an `.hdf` opened from the browser goes to IDE
-  slot hd0 rather than to esxDOS.
+* **Fixed VHD**: the footer is hidden from the guest; dynamic/differencing
+  VHD and images with a missing footer signature or invalid data size are rejected. DivIDE raw
+  images must use `.hdd` or `.img` and a size divisible by 512 bytes.
+  A malformed HDF does not fall back to raw disk data.
+* On **+3 IDEDOS (+3e)** and **+3 DivIDE**, `.hdf`, `.vhd`, `.hdd` and `.img`
+  files opened from the browser go to the machine's own IDE interface:
+  Enter mounts in hd0, F5 opens the slot picker.
 
 ---
 

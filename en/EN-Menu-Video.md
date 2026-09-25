@@ -48,6 +48,12 @@ Two safety nets:
   up, the firmware downgrades it to the `640x480` sibling of the same refresh at
   boot and says so.
 
+On main after 1.0.7, base **PIO VGA** modes use the 1.0.6 timings again;
+HSTX VGA retains its own timings. The 720-wide **HDMI** modes use 832-pixel
+lines with adjusted frame line counts to improve audio compatibility with
+HDMI→VGA converters. Active width remains 720 pixels. Current timings are
+shown in *Help → Speed test → Video*.
+
 ### The 90/75 Hz modes
 
 Four "fast" modes: the same geometries at a 37.8 MHz pixel clock instead of 25.2 —
@@ -149,7 +155,10 @@ with a 25.2 MHz pixel clock (`640x480 @60` and the 720-wide modes).
 After enabling PWM, run **Auto Adjust** on the VGA monitor: an incorrect sampling
 phase can distort colours.
 
-In 1.0.7 PWM defaults to on for both HSTX and PIO. On PIO it multiplies video-line
+On main after 1.0.7, PWM defaults to on only for HSTX; PIO defaults to
+`Dither (2x2 block)` with PWM available as an opt-in. Saved settings take
+precedence. The tagged 1.0.7 firmware defaulted to PWM on both backends.
+On PIO it multiplies video-line
 DMA traffic by four and uses about 21 KB of additional SRAM. Choose
 `Dither (2x2 block)` to reduce resource use. While PWM is selected,
 *Colour depth* and *Interface → VGA colors* are hidden.

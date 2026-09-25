@@ -6,7 +6,7 @@
 |---|---|---|
 | **Audio driver** | `Auto`, `PWM`, `I2S`, `AY 595`, `HDMI`, `PCM5122` | перезагрузка |
 | **AY-3-8912** | `Yes` / `No` | сразу |
-| **AY stereo mode** | `ABC`, `ACB`, `Mono` | только сохранение |
+| **AY stereo mode** | `ABC`, `ACB`, `BAC`, `CBA`, `Mono` | сразу |
 | **TurboSound** | `Off`, `On` | требует памяти |
 | **TurboSound FM** | `Yes` / `No` | требует памяти |
 | **SAA1099** | `Yes` / `No` | требует памяти |
@@ -34,7 +34,9 @@ PiZero). `Auto` выбирает лучший доступный вариант,
 
 * **AY-3-8912** — сам [чип AY](https://speccy.info/AY-3-8910). На 128K/Pentagon он нужен всегда; пункт имеет смысл
   прежде всего для 48K.
-* **AY stereo mode** — панорама каналов: `ABC`, `ACB` или моно.
+* **AY stereo mode** — панорама каналов: `ABC`, `ACB`, `BAC`, `CBA` или моно.
+  Буквы задают порядок каналов слева направо; `CBA` зеркалит `ABC`.
+  `BAC` и `CBA` добавлены в main после 1.0.7.
 * **TurboSound** — [второй AY](https://speccy.info/Turbo_Sound) (два чипа, выбор через `#FFFD`).
 * **TurboSound FM** — [плата TSFM](https://speccy.info/TurboSound_FM): **два [YM2203](https://ru.wikipedia.org/wiki/Yamaha_YM2203)**, то есть две пары «AY + FM».
   Выбор чипа и режима идёт через псевдорегистры NedoPC `%11111frc` (`#F8`…`#FF`),

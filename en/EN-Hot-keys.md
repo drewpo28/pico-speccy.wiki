@@ -81,7 +81,7 @@ Available on the Profi/Karabas machine only, and also not remappable.
 |---|---|
 | **Menu+F1…F4** | Select ROMSET 0-3 |
 | **Menu+F5** | Turbo FDC |
-| **Menu+F7** | AY stereo mode |
+| **Menu+F7** | AY stereo mode: ABC → ACB → Mono → BAC → CBA (main after 1.0.7) |
 | **Menu+F11** | CPU speed |
 | **Menu+F12** | NMI |
 | **Menu+Tab** | Swap drives A/B |

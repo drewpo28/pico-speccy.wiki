@@ -6,7 +6,7 @@
 |---|---|---|
 | **Audio driver** | `Auto`, `PWM`, `I2S`, `AY 595`, `HDMI`, `PCM5122` | reboot |
 | **AY-3-8912** | `Yes` / `No` | live |
-| **AY stereo mode** | `ABC`, `ACB`, `Mono` | persist only |
+| **AY stereo mode** | `ABC`, `ACB`, `BAC`, `CBA`, `Mono` | live |
 | **TurboSound** | `Off`, `On` | needs memory |
 | **TurboSound FM** | `Yes` / `No` | needs memory |
 | **SAA1099** | `Yes` / `No` | needs memory |
@@ -34,7 +34,9 @@ once at start.
 
 * **AY-3-8912** — the [AY chip](https://en.wikipedia.org/wiki/General_Instrument_AY-3-8910) itself. 128K/Pentagon always need it; the row
   mostly matters for 48K.
-* **AY stereo mode** — channel panning: `ABC`, `ACB` or mono.
+* **AY stereo mode** — channel panning: `ABC`, `ACB`, `BAC`, `CBA` or mono.
+  The letters give the channel order from left to right; `CBA` mirrors `ABC`.
+  `BAC` and `CBA` were added to main after 1.0.7.
 * **TurboSound** — [a second AY](https://speccy.info/Turbo_Sound) (two chips, selected through `#FFFD`).
 * **TurboSound FM** — the [TSFM board](https://speccy.info/TurboSound_FM): **two [YM2203](https://en.wikipedia.org/wiki/Yamaha_YM2203)**, i.e. two "AY + FM" pairs.
   Chip and mode selection go through the NedoPC `%11111frc` pseudo-registers

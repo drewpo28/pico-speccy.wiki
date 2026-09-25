@@ -53,10 +53,17 @@ and separate blank/active timings. With HDMI audio enabled it adds packet rate,
 queue range, underrun/skip/duplicate counters, PCM timer rate and ACR N/CTS.
 These counters describe transmitted data; they do not measure sound at the monitor.
 
+Main after 1.0.7 adds `Mode`, `H total`, `V total` and `Rate`: mode number,
+pixel clock, active area, sync/blanking intervals and calculated line/frame
+rates. HDMI also reports measured frame rate, using the driver's current
+timing state.
+
 In 1.0.7 the VGA report still labels the backend `VGA PIO`, even on HSTX, and
 its DMA figure does not account for PWM. VGA has no interrupt timing counters.
-`Game PCM` / `Game GS` readings require a custom build with
-`-DHDMI_LIVE_AUDIO_DIAG=ON` (off by default).
+`Game PCM` / `Game GS` / `Game lvl` readings require a custom build with
+`-DHDMI_LIVE_AUDIO_DIAG=ON` (off by default). `Game lvl` shows the minimum
+and maximum left/right samples during the last in-game measurement window,
+helping distinguish transmitted silence from an audio signal.
 
 ## About the die temperature
 

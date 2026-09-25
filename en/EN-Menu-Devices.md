@@ -152,7 +152,7 @@ For [Byte](https://speccy.info/%D0%91%D0%B0%D0%B9%D1%82) 48K the interface is sw
 |---|---|
 | `Off` | disabled |
 | `DivMMC` | one image (hd0) |
-| `DivIDE` | two images (hd0 + hd1) |
+| `DivIDE` | two images (hd0 + hd1): HDF, Fixed VHD, raw HDD/IMG |
 | `DivSD` | raw access to the real SD card (SDHC, sector-addressed) |
 
 `DivSD` uses no images, so *Images hd0 / hd1* stays greyed there. Reboot-class.
