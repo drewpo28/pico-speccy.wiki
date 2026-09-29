@@ -19,6 +19,7 @@
 | Network | [Menu-Network](Menu-Network) |
 | Debug | [Menu-Debug](Menu-Debug) |
 | Reset | [Menu-Reset](Menu-Reset) |
+| Pico-Zx-Player — музыкальный плеер | [Pico-Zx-Player](Pico-Zx-Player) |
 | Горячие клавиши | [Hot-keys](Hot-keys) |
 | Web Archives — онлайн-каталоги | [Web-Archives](Web-Archives) |
 | История изменений по версиям | [Change-History](Change-History) |
@@ -59,8 +60,9 @@
 | Буква или цифра | Прыжок к следующей строке, начинающейся с неё: и в меню (в той панели, где стоит курсор), и в файловом браузере. Повторное нажатие идёт по кругу |
 
 Джойстик и геймпад работают наравне с клавиатурой: крестовина = стрелки,
-Fire = Enter. Строка **Volume** намеренно стоит последней в корне меню — до неё
-можно доехать, просто удерживая «вниз».
+Fire = Enter. Строка **Volume** намеренно стоит в самом низу корня меню — до неё
+можно доехать, просто удерживая «вниз»; ниже неё только **Pico-Zx-Player**
+(на платах с QSPI PSRAM, см. [Pico-Zx-Player](Pico-Zx-Player)).
 
 Строки бывают:
 

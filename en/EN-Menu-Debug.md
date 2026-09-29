@@ -10,8 +10,9 @@
 | **Debug log** | `Yes` / `No` | persist only |
 | **Config folders** | action (needs SD) | — |
 | **PSRAM** | `Yes` / `No` | reboot |
-| **Render paper** | `Yes` / `No` | live |
 | **Chip temp offset** | `-60 C` … `+75 C` | persist only |
+
+The **Render paper** row moved to [EN-Menu-Video](EN-Menu-Video#render-paper).
 
 Breakpoints, jump-to and [NMI](https://sinclair.wiki.zxnet.co.uk/wiki/Non_Maskable_Interrupt) are deliberately not menu rows: they live **inside
 the debugger** (F7 / F8 / Alt+F9 there), where they act on a visible code cursor
@@ -65,16 +66,6 @@ otherwise, once used, the setting would disappear with no way back short of a
 reflash. The chip is still initialised at boot — that is what keeps the switch
 reversible. Reboot-class: page placement, the Buffer pools, GS memory and the
 Profi layout are all decided once at start.
-
-## Render paper
-
-A border-timing debugging aid. `No` means the paper area is not rendered and the
-border state machine paints straight through it, per T-state: you see the border
-colour that "runs under" the screen on the raster, multicolour effects included.
-
-Known cosmetic gaps while paper is off: the OSD stats rows inside the screen area
-are not drawn, and an OSD box in the paper area is only erased by the next border
-repaint.
 
 ## Chip temp offset
 

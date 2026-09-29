@@ -28,7 +28,7 @@ greyed and inert while the feature is off — so you can see what depends on wha
 | ↳ Fast disk | `Yes` / `No` |
 | ↳ Speedlock protection | `Yes` / `No` |
 | **Z-Controller** | `Yes` / `No` |
-| **IDE / HDD** | `Off`, `NEMO`, `PROFI`, `SMUC`, `IDEDOS`, `DivIDE` |
+| **IDE / HDD** | `Off`, `NEMO`, `PROFI`, `SMUC`, `IDEDOS`, `DivIDE`, `ATM` |
 | ↳ Images hd0 / hd1 | images |
 | ↳ Create image | create an empty image |
 | **CMOS + NVRAM** | `Yes` / `No` |
@@ -239,7 +239,7 @@ build images on a PC are covered in [EN-Disk-Images](EN-Disk-Images).
 
 A scheme with **no image mounted** does not exist as far as the guest is
 concerned: the controller ports stay silent, as if no card were plugged in.
-One rule for NEMO, PROFI, SMUC, IDEDOS and DivIDE alike — an empty scheme used to
+One rule for NEMO, PROFI, SMUC, IDEDOS, DivIDE and ATM alike — an empty scheme used to
 present a controller with no disks behind it, and software tripped over it.
 
 | Scheme | What it is |
@@ -249,6 +249,7 @@ present a controller with no disks behind it, and software tripped over it.
 | `SMUC` | **SMUC** — the HDD/NVRAM/RTC controller for the **Scorpion**: IDE disks on `#xxBE`, a 24LC16 NVRAM (2 KB, port `#FFBA`), an MC146818 clock on `#DFBA`. This row only decides whether a **disk hangs on the card**; the card itself is fitted by the *CMOS + NVRAM* row (below) — which is why picking `SMUC` switches it on for you, with a "CMOS + NVRAM on: the SMUC HDD is on that card" note. Also present on **TS-Conf**, where this very row is what fits the card (details below); elsewhere the menu notes "SMUC is a Scorpion / TS-Conf card" |
 | `IDEDOS` | the 8-bit IDE interface of the **+3e** (ports `#xxEF`). Not picked by hand: the scheme is set on entering `+3 IDEDOS` and cleared on any other machine; on a +3e NEMO/PROFI are unreachable and become IDEDOS. `Off` is allowed there and sticks |
 | `DivIDE` | the **divIDE** card of the `+3 DivIDE` romset (ports `#A3`…`#BF`, a 16-bit bus). Set and cleared by the romset in the same way. It wants **full-sector** `.hdf` images, unlike IDEDOS's half-sector ones — see [EN-Menu-Machine](EN-Menu-Machine). While it is live, **General Sound is unavailable**: its host ports `#B3`/`#BB` are divIDE registers |
+| `ATM` | the on-board IDE controller of the **ATM-Turbo 2+** and **ATM-Turbo 3**. Set by itself when such a machine is selected (note "IDE: ATM-Turbo controller") and cleared on any other machine ("ATM IDE needs an ATM-Turbo 2+"). The ATM-Turbo 1 and ATM-Turbo 2 (BIOS 1.06.02) have no IDE, so the scheme drops to `Off` ("This ATM-Turbo has no IDE"). The ATM-Turbo 3 also accepts `NEMO`: the NedoOS ATM3 kernel is built with NEMO IDE. See [EN-Menu-Machine](EN-Menu-Machine#atm-turbo) |
 
 **On TS-Conf** the same card sits on the ZXBUS and answers with its **ports
 open**: a ZX-Evo has no SYSEN and enters TR-DOS only through the `#3Dxx` trap,

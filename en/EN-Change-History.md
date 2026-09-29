@@ -7,6 +7,7 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
+| [1.0.8](#v108) | in development | ATM-Turbo, KAY, Pico-Zx-Player |
 | [1.0.7](#v107) | 24 Sep 2026 | HSTX, VGA PWM, input fixes |
 | [1.0.6](#v106) | 21 Sep 2026 | |
 | [1.0.5](#v105) | 8 Sep 2026 | |
@@ -18,12 +19,18 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ---
 
-## After 1.0.7 (main)
+## v1.0.8
 
-**25 September 2026** · changes after tag `v1.0.7`, through commit
-[`35fd235`](https://github.com/drewpo28/pico-speccy/commit/35fd2358058293e59f176989b85977afb05ccba4).
-These describe `main`, not the firmware binaries published with the 1.0.7 tag.
+**in development** · changes on `main` after tag `v1.0.7`, through commit [`9337023`](https://github.com/drewpo28/pico-speccy/commit/9337023).
+No release carries them yet — the 1.0.7 tag firmware does not include them.
 
+- **ATM-Turbo machines** — a new *Machine → ATM-Turbo* row: ATM-Turbo 1 (BIOS 1.04rs, 1 MB, `#FE` address-latch paging), ATM-Turbo 2 (BIOS 1.06.02), ATM-Turbo 2+ (BIOS 1.07.13 or xBIOS 1.37, 1 MB, the `#77`/`#F7` memory manager, 7 MHz turbo, on-board IDE as *IDE / HDD → ATM*) and ATM-Turbo 3 v8.0 (4 MB, the `#BF`/`#x7F7`/`#xxE7` ports, the extended palette; BIOS 1.07.13EC or xBIOS 1.37 with MSD888's test ROM). The 16-entry palette and every video mode — ZX, EGA 320×200×16, hires 640×200, 80×25 text. *Reset to…* offers BIOS / CP/M / TR-DOS / 128K / 48K (plus `ATM3 test` on the ATM3), skipping the BIOS menu; a CP/M disk opened from the browser boots into CP/M by itself. Z-Controller and General Sound work alongside the ATM ports. Needs QSPI PSRAM of 1 MB or more and a VGA/HDMI build; not tested on hardware. See [EN-Menu-Machine](EN-Menu-Machine#atm-turbo).
+- **Nemo KAY and ZXM-Phoenix** — a *Machine → Kay* row: KAY256 Turbo (256 KB), KAY1024 and KAY1024 v2010/v2018 (1 MB), each with its own ROM set; the ZXM-Phoenix (2 MB, ZXM BIOS 5.04T) sits in a new *Machine → Other* row. Service ROM via Caps Shift at reset or *Reset to… → Service*, `#1FFD` D2 turns the 7 MHz turbo off, with TR-DOS, the Gluk clock and SMUC. See [EN-Menu-Machine](EN-Menu-Machine#nemo-kay-and-zxm-phoenix).
+- **Pico-Zx-Player** — the last row of the menu root, or Enter/F2 on a music file in the browser: a built-in player with the emulation paused. MP3, VGM/VGZ, MIDI, `.ay`, AY trackers, E-Tracker/SAM, TFC/TFD/TFE (TFM Music Maker exports included), MOD/S3M/XM/IT; a playlist from a folder and its subfolders that loads in the background; shuffle/auto/repeat, seek, volume, per-channel meters, playback from FTP and Web Archives. F1 toggles the key legend. Needs QSPI PSRAM. See [EN-Pico-Zx-Player](EN-Pico-Zx-Player).
+- ***Video → Render border*** — `No` drops the border and scales the paper to fill the screen (in even 3:2 / 5:2 steps on the RP2350); the F8 box, notifications and LEDs stay readable. The **Render paper** row moved from *Debug* to *Video*. See [EN-Menu-Video](EN-Menu-Video#render-border).
+- ***Video → VGA → PWM phase*** — rotates the four PWM sub-samples of a pixel by 0..3 phases, live; for monitors that sample one point per pixel after Auto Adjust and misread BRIGHT. See [EN-Menu-Video](EN-Menu-Video#vga).
+- **NES gamepad start on MURM2_W fixed** — the PIO is reconfigured before the program is loaded (a `BAD_ALIGNMENT` error), and I2S no longer takes the gamepad data lines.
+- **No remembered tape with Real sound input** — on reset and boot the firmware no longer re-mounts the last tape file while *Tape → Real sound input* is on.
 - **More DivIDE disk formats** — both hd0/hd1 slots accept Fixed VHD and raw `.hdd` / `.img` alongside HDF. Dynamic/differencing VHD is unsupported. These extensions also appear in the F5 browser; an enabled IDE/HDD interface can receive them in its own slots. See [EN-Disk-Images](EN-Disk-Images).
 - **AY BAC and CBA** — added to *Audio → AY stereo mode*, emulator info and the Profi/Karabas Menu+F7 cycle. See [EN-Menu-Audio](EN-Menu-Audio).
 - **PIO VGA defaults restored** — PWM is now opt-in, with Dither as the default; base modes use the 1.0.6 timings again. HSTX retains PWM by default and its own timings. A saved Colour selection still takes precedence.

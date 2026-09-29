@@ -19,6 +19,7 @@ Pages by section:
 | Network | [EN-Menu-Network](EN-Menu-Network) |
 | Debug | [EN-Menu-Debug](EN-Menu-Debug) |
 | Reset | [EN-Menu-Reset](EN-Menu-Reset) |
+| Pico-Zx-Player — the music player | [EN-Pico-Zx-Player](EN-Pico-Zx-Player) |
 | Hot keys | [EN-Hot-keys](EN-Hot-keys) |
 | Web Archives — online catalogs | [EN-Web-Archives](EN-Web-Archives) |
 | Per-version change history | [EN-Change-History](EN-Change-History) |
@@ -60,8 +61,9 @@ Pages by section:
 | A letter or digit | Jump to the next row starting with it — in the menu (in whichever pane the cursor is in) and in the file browser alike. Pressing it again cycles through the matches |
 
 Joystick and gamepad work as first-class input: D-pad = arrows, Fire = Enter.
-The **Volume** row is deliberately last in the root menu, so it is reachable by
-just holding "down".
+The **Volume** row is deliberately at the bottom of the root menu, so it is
+reachable by just holding "down"; only **Pico-Zx-Player** sits below it (on
+boards with QSPI PSRAM, see [EN-Pico-Zx-Player](EN-Pico-Zx-Player)).
 
 Rows come in three flavours:
 

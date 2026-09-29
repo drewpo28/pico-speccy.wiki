@@ -26,7 +26,7 @@ one "my" configuration (see [EN-Menu-Options](EN-Menu-Options)).
 |---|---|
 | **F11** | Hard ZX reset |
 | **F12** | reboot the RP2350 |
-| **Alt+F11** | Reset to… (a chooser: TR-DOS, 128K, 48K, service monitor, `+3` / `48 BASIC` on the +3, its own list on TS-Conf — depends on the machine) |
+| **Alt+F11** | Reset to… (a chooser: TR-DOS, 128K, 48K, service monitor, `+3` / `48 BASIC` on the +3, their own lists on TS-Conf, KAY and ATM-Turbo — depends on the machine) |
 | **Alt+F10** | NMI (the "[magic button](https://en.wikipedia.org/wiki/Multiface)") |
 | **Alt+F12** | reboot into USB firmware update mode |
 
@@ -62,6 +62,13 @@ Murmulator 1 + Pico 2 boards and the board needed a power cycle.
   depends on the ROM set, see [EN-Menu-Machine](EN-Menu-Machine). Only the first
   entry goes through Setup; the rest are cold boots of that page, applying the same
   NVRAM cells the BIOS's own reset does (the ZX palette included).
+* **KAY / ZXM-Phoenix**: *Reset to…* offers `Service`, `TR-DOS`, `128K` and
+  `48K`. The KAY256 Turbo and the ZXM-Phoenix ship no service ROM, so they have
+  no `Service` entry. See [EN-Menu-Machine](EN-Menu-Machine#nemo-kay-and-zxm-phoenix).
+* **ATM-Turbo**: *Reset to…* offers `BIOS`, `CP/M`, `TR-DOS`, `128K` and `48K`,
+  plus `ATM3 test` on the ATM-Turbo 3. `CP/M` goes through the BIOS with its boot
+  menu answered for you; the other entries start that ROM directly, skipping the
+  menu. See [EN-Menu-Machine](EN-Menu-Machine#atm-turbo).
 * **NeoGS**: a ZX reset does not reset it (nor does it on the [real card](https://speccy.info/NeoGS)) — only
   the host FIFOs are flushed. **F11** resets the card fully.
 * **Byte**: the built-in ROM memory test is started by holding **Ы+В+А** (S+D+F)

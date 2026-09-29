@@ -22,6 +22,7 @@ Topics
 - [Web Archives](EN-Web-Archives)
 - [Disk images](EN-Disk-Images)
 - [MIDI](EN-MIDI)
+- [Pico-Zx-Player](EN-Pico-Zx-Player)
 - [Hot keys](EN-Hot-keys)
 - [Change history](EN-Change-History)
 

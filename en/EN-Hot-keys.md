@@ -123,6 +123,9 @@ make the line flicker.
 | F8 | Eject (drives, and the tape in the tape browser), remove (slots, profiles, files), clear a binding |
 | A letter or digit | Jump to the next row starting with it — in the menu and in the browser alike |
 
+On a music file in the file browser **Enter** / **F2** open it in
+[Pico-Zx-Player](EN-Pico-Zx-Player); the player has keys of its own — see its page.
+
 ---
 
 ## Links

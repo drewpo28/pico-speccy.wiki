@@ -23,13 +23,16 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | **Pentagon** | `128K`, `128K + Mr Gluk`, `512K`, `512K + Mr Gluk`, `1024K`, `1024K + Mr Gluk`, `Custom` | [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29): no [contention](https://sinclair.wiki.zxnet.co.uk/wiki/Contended_memory), 71680 T/frame. The 512K and 1024K options appear only with PSRAM or an SD card; the 1024K has port `#EFF7` (16 colours, cache, turbo) |
 | ↳ **Murmuzavr mode** | see below | Pentagon family only, and only with an SD card |
 | **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://en.wikipedia.org/wiki/Scorpion_ZS-256): v2.95 ROM or the ProfROM firmware; needs PSRAM or SD |
+| **Kay** | `KAY256 Turbo`, `KAY1024`, `KAY1024 v2010/v2018` | the St. Petersburg Nemo KAY boards — a Scorpion-family machine with its own paging; needs PSRAM or SD, see below |
 | **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [Byte («Байт»)](https://zxbyte.org/) (BEMZ, Brest) is not an architecture of its own — a ROM set and port quirks over 48K/128K, see below |
 | ↳ **COBMECT. mode** | `Yes` / `No` | shown while Byte is selected |
 | **Profi** | `Original` | [Profi](https://speccy.info/Profi): needs PSRAM **and** a VGA/HDMI build (DS80 mode), see below |
 | **Karabas** | `Main`, `PQDOS`, `Flash Tool`, `FDImage` | same Profi hardware, but the four ROMSET slots of the real [Karabas-Pro](https://github.com/andykarpov/karabas-pro) board, see below |
+| **ATM-Turbo** | `ATM-Turbo 1 (BIOS 1.04rs)`, `ATM-Turbo 2 (BIOS 1.06.02)`, `ATM-Turbo 2+ (BIOS 1.07.13)`, `ATM-Turbo 2+ (xBIOS 1.37)`, `ATM-Turbo 3 (BIOS 1.07.13EC)`, `ATM-Turbo 3 (xBIOS 1.37)` | the ATM-Turbo with its memory manager, EGA/hires/text video modes and CP/M: needs a module with QSPI (butter) PSRAM of 1 MB or more and a VGA/HDMI build, see below |
 | **TS-Conf** | `TS-BIOS + 128`, `TS-BIOS + Mr Gluk` | [TS-Conf (ZX Evolution)](https://speccy.info/ZX_Evolution): needs a module with at least 1 MB of QSPI (butter) PSRAM and a VGA/HDMI build, see below |
 | ↳ **Options** | `CPU cap` | shown while TS-Conf is selected |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): cartridges up to 1 MB are loaded from SD into flash |
+| **Other** | `ZXM-Phoenix 2 MB` | boards that fit no family row; for now just the ZXM-Phoenix, see the KAY section below |
 | **Pico-Scwong** | — | the built-in game; no machine needed |
 
 ## ROM options
@@ -354,6 +357,35 @@ same chip differently.
 Software for GMX and the rest of this section's material are under [Links](#links)
 at the bottom of the page.
 
+## Nemo KAY and ZXM-Phoenix
+
+[KAY](https://github.com/z00m128/kay1024) are the St. Petersburg Nemo boards.
+In the emulator they are not an architecture of their own but ROM sets on top
+of the Scorpion: the same four ROM roles (BASIC-128, BASIC-48, service, TR-DOS),
+the uncontended 48K frame (as on the Yellow Scorpion, 69888 T), and TR-DOS as
+the board's own bank. What differs is the `#1FFD` decode, the ROM select and the
+page bits. The menu subheader reads `Machine: Kay (1024)`.
+
+| Option | RAM | Paging | ROM |
+|---|---|---|---|
+| `KAY256 Turbo` | 256 KB | `#1FFD` D4 | the 1994 Nemo KAY-256 ROM, no service ROM |
+| `KAY1024` | 1 MB | `#1FFD` D4/D7 and `#7FFD` D7 | JV Kramis V0.3 2000 |
+| `KAY1024 v2010/v2018` | 1 MB | as KAY1024 | Reset Service V0.2d with the 2002 BASIC/TR-DOS |
+| `ZXM-Phoenix 2 MB` (*Machine → Other*) | 2 MB | `#1FFD` D4/D6/D7 and `#7FFD` D7 | ZXM BIOS 5.04T, no service ROM |
+
+Common to all of them:
+
+* **`#1FFD` D3** switches to the service ROM — reset with **Caps Shift** held,
+  or *Reset to… → Service* (**Alt+F11**). On the ZXM-Phoenix D1 does the same.
+* **`#1FFD` D0** maps RAM page 0 over the ROM.
+* **`#1FFD` D2** turns the 7 MHz turbo off while turbo is enabled.
+* On-board TR-DOS, and optionally the Gluk clock (*Devices → CMOS + NVRAM*) and
+  the SMUC card (*Devices → IDE / HDD → SMUC*, see [EN-Menu-Devices](EN-Menu-Devices)).
+
+The **ZXM-Phoenix** is not a KAY (there never was a "KAY2048"), but it is the
+same paging family grown to 2 MB, so it is emulated here; in the menu it has a
+row of its own, *Other*.
+
 ## Profi and Karabas-Pro
 
 [Profi](https://speccy.info/Profi) («Профи») is the "professional" Spectrum clone
@@ -456,6 +488,46 @@ on this machine.
 
 The **Menu** (Win) key carries the rest of the board's combinations: Turbo FDC, AY
 stereo mode, swapping drives A/B, NMI. The full list is in [EN-Hot-keys](EN-Hot-keys).
+
+## ATM-Turbo
+
+The ATM-Turbo family: its own memory manager, a 16-entry palette with a 4-bit
+border, the **EGA 320×200×16**, **hires 640×200** and **80×25 text** video modes
+(on the 2+ and 3) beside the plain ZX screen, a 7 MHz turbo and CP/M.
+
+**Requirements: a module with QSPI (butter) PSRAM of 1 MB or more, and a VGA/HDMI
+build.** On the ATM any ROM page may be paged into any CPU window, so the ROM
+pages live in PSRAM; without it the row is not in the menu.
+
+| Option | RAM | Notes |
+|---|---|---|
+| `ATM-Turbo 1 (BIOS 1.04rs)` | 1 MB | paging through the `#FE` address latch, the top bit in `#FDFD` D2 (passes the UMT ATM4.5 1024 test); no IDE |
+| `ATM-Turbo 2 (BIOS 1.06.02)` | 1 MB | the 2+'s memory manager (`#77` / `#F7`), without the IDE |
+| `ATM-Turbo 2+ (BIOS 1.07.13)` / `(xBIOS 1.37)` | 1 MB | the `#77` / `#F7` memory manager, on-board IDE (*IDE / HDD → ATM*) |
+| `ATM-Turbo 3 (BIOS 1.07.13EC)` / `(xBIOS 1.37)` | 4 MB | modelled on the NedoPC ATM-Turbo 3 v8.0 board: the `#BF`, `#x7F7` and `#xxE7` ports, the extended palette (4 bits per channel); IDE is `ATM` or `NEMO` |
+
+The ATM3 xBIOS option also carries MSD888's "Test v1.4 for ATM-Turbo 3.0" ROM —
+start it with *Reset to… → ATM3 test*; the next reset returns to xBIOS.
+
+**Reset to… (Alt+F11)**: `BIOS`, `CP/M`, `TR-DOS`, `128K`, `48K` (plus `ATM3 test`
+on the ATM3). `BIOS` is a plain reset; `CP/M` goes through the BIOS with its boot
+menu answered; the rest start that ROM directly, skipping the BIOS menu. TR-DOS
+types `RUN` at its prompt by itself, so an inserted disk starts.
+
+**CP/M.** In the default BIOS configuration CP/M starts on RAM disk **A:**, and the
+image in physical floppy drive **A** is CP/M drive **B:** — enter `B:`, then `DIR`.
+For the CP/M Prince of Persia image (`PRINCE.TRD`) run `PR2` on the ATM2/2+ (`PR`
+on the ATM1, as the archive says). The `.trd` extension only describes the image
+layout; the files inside are CP/M, not TR-DOS. Opening such a disk from the file
+browser boots the machine into CP/M rather than TR-DOS.
+
+Also: the **Z-Controller** (SD) and **General Sound** work alongside the ATM ports.
+Betadisk is always on — it is part of the machine; **Timex**, **MB-02+**,
+**esxDOS**, **16col** and Murmuzavr are switched off. *Video → Render border* has
+no effect on the ATM video modes.
+
+> The ATM-Turbo has not been tested on real hardware — neither the ATM3 test ROM,
+> xBIOS nor IDE on the ATM3.
 
 ## TS-Conf (ZX Evolution)
 

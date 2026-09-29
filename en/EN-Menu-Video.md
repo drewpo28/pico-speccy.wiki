@@ -6,7 +6,9 @@
 |---|---|---|
 | **Mode** | `640x480 @60`, `640x480 @50`, `720x480 @60`, `720x576 @50`, and at 378 MHz `640x480 @90`, `640x480 @75`, `720x480 @90`, `720x576 @75` | reboot |
 | **HDMI** › | submenu (only while the output is HDMI) | live, with preview |
-| **VGA** › | submenu (only while the output is VGA) | Colour: reboot; Colour depth: live preview |
+| **VGA** › | submenu (only while the output is VGA) | Colour: reboot; PWM phase and Colour depth: live preview |
+| **Render border** | `Yes` / `No` | live |
+| **Render paper** | `Yes` / `No` | live |
 | **Palette** | `Pulsar`, `Alone`, `Grayscale`, `Mars`, `Ocean` | live, with preview |
 | **Render type** | `Standard`, `Snow effect` | live |
 | **Scanlines** | `Off`, `1 Darkest` … `4 Lightest` | live, with preview |
@@ -72,6 +74,30 @@ higher (90.17 Hz for `640x480 @90`, 73-75 Hz for the rest).
 
 The hot keys **Alt+Ctrl+Home / Alt+Ctrl+End** switch the output to `640x480 @60`
 / `@50` without a reboot.
+
+## Render border
+
+`No` turns the border off and scales the paper to fill the screen. On the
+RP2350 it scales in even 3:2 / 5:2 steps through the pixel-pair driver and,
+where the output supports it, a scan-out line map. The F8 box, notifications
+and LEDs stay readable: the scaler leaves their rectangles alone while they
+are up.
+
+It works while the standard beam renderer owns the screen. Machines and modes
+with their own geometry — Profi DS80, GMX 640×200, Timex hi-res, the TS-Conf
+whole-line modes and the ATM-Turbo video modes — are shown as usual. The pair
+scaler is also off under ULA+ (it runs on the ZX palette). Menus and dialogs
+suspend the line map while they are up, so they draw row for row.
+
+## Render paper
+
+A border-timing debugging aid. `No` means the paper area is not rendered and the
+border state machine paints straight through it, per T-state: you see the border
+colour that "runs under" the screen on the raster, multicolour effects included.
+
+Known cosmetic gaps while paper is off: the OSD stats rows inside the screen area
+are not drawn, and an OSD box in the paper area is only erased by the next border
+repaint.
 
 ## Palette
 
@@ -146,6 +172,7 @@ The submenu is visible only while VGA is the active output.
 | Row | Values | Applied |
 |---|---|---|
 | **Colour** | `PWM (per pixel)`, `Dither (2x2 block)` | reboot |
+| ↳ **PWM phase** | `0`, `1`, `2`, `3` | live preview; visible only with PWM |
 | **Colour depth** | `Dithered (2197 colours)`, `Solid 2:2:2 (64 colours)` | live preview; visible only with Dither selected |
 
 **PWM** represents colour with four sub-samples inside each pixel. The resistor
@@ -162,6 +189,13 @@ On PIO it multiplies video-line
 DMA traffic by four and uses about 21 KB of additional SRAM. Choose
 `Dither (2x2 block)` to reduce resource use. While PWM is selected,
 *Colour depth* and *Interface → VGA colors* are hidden.
+
+**PWM phase** rotates the four sub-samples of every pixel by 0..3 phases, live.
+It is for a monitor that samples **one point per pixel** instead of averaging
+them: after its Auto Adjust every non-BRIGHT colour reads BRIGHT, or the dark
+end crushes to black (it can differ between `640x480` and `720x576`). One step
+moves the sample point onto the intended level — cycle the values while
+looking at the picture.
 
 **Dither** uses the 2:2:2 DAC grid (64 colours). *Colour depth* controls arbitrary
 guest palettes, especially TS-Conf CRAM: ordered 2×2 Bayer dithering or rounding

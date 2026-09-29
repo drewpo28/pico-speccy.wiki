@@ -23,13 +23,16 @@
 | **Pentagon** | `128K`, `128K + Mr Gluk`, `512K`, `512K + Mr Gluk`, `1024K`, `1024K + Mr Gluk`, `Custom` | [Pentagon](https://speccy.info/Pentagon): без контенции, 71680 такт/кадр. Варианты 512K и 1024K появляются, только если есть PSRAM или SD; у 1024K работает порт `#EFF7` (16 цветов, cache, turbo) |
 | ↳ **Murmuzavr mode** | см. ниже | только для Pentagon и только при наличии SD |
 | **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://speccy.info/Scorpion): ROM v2.95 либо прошивка ProfROM; нужна PSRAM или SD |
+| **Kay** | `KAY256 Turbo`, `KAY1024`, `KAY1024 v2010/v2018` | петербургские Nemo KAY — семейство Scorpion с другой схемой страниц; нужна PSRAM или SD, см. ниже |
 | **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [«Байт»](https://zxbyte.org/) (БЭМЗ, Брест) — не отдельная архитектура, а набор ROM и особенности портов поверх 48K/128K, см. ниже |
 | ↳ **COBMECT. mode** | `Yes` / `No` | видна, когда выбран Byte |
 | **Profi** | `Original` | [Profi](https://speccy.info/Profi): нужна PSRAM **и** сборка VGA/HDMI (режим DS80), см. ниже |
 | **Karabas** | `Main`, `PQDOS`, `Flash Tool`, `FDImage` | то же железо Profi, но четыре ROMSET-слота реальной платы [Karabas-Pro](https://github.com/andykarpov/karabas-pro), см. ниже |
+| **ATM-Turbo** | `ATM-Turbo 1 (BIOS 1.04rs)`, `ATM-Turbo 2 (BIOS 1.06.02)`, `ATM-Turbo 2+ (BIOS 1.07.13)`, `ATM-Turbo 2+ (xBIOS 1.37)`, `ATM-Turbo 3 (BIOS 1.07.13EC)`, `ATM-Turbo 3 (xBIOS 1.37)` | ATM-Turbo с диспетчером памяти, видеорежимами EGA/hires/текст и CP/M: нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI, см. ниже |
 | **TS-Conf** | `TS-BIOS + 128`, `TS-BIOS + Mr Gluk` | [TS-Conf (ZX-Evo)](https://speccy.info/ZX_Evolution): нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI, см. ниже |
 | ↳ **Options** | `CPU cap` | видна, когда выбран TS-Conf |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): картриджи до 1 МБ грузятся с SD во flash |
+| **Other** | `ZXM-Phoenix 2 MB` | платы вне семейств; пока одна — ZXM-Phoenix, см. раздел о KAY ниже |
 | **Pico-Scwong** | — | встроенная игра, машина не нужна |
 
 ## Варианты ROM
@@ -346,6 +349,35 @@ Mr Gluk, ProfROM и GMX больше не заканчивается «CMOS chec
 Софт для GMX и остальные материалы по этому разделу — в [Ссылках](#ссылки)
 внизу страницы.
 
+## Nemo KAY и ZXM-Phoenix
+
+[KAY](https://github.com/z00m128/kay1024) — петербургские платы Nemo. В
+эмуляторе это не отдельная архитектура, а наборы ПЗУ поверх Scorpion: те же
+четыре роли ПЗУ (BASIC-128, BASIC-48, сервисное, TR-DOS), кадр — 48K без
+контенции (как у «жёлтого» Scorpion, 69888 T), TR-DOS — собственный банк платы.
+Отличаются декодирование `#1FFD`, выбор ПЗУ и биты страниц. В подзаголовке меню
+машина читается как `Machine: Kay (1024)`.
+
+| Вариант | ОЗУ | Страницы | ПЗУ |
+|---|---|---|---|
+| `KAY256 Turbo` | 256 КБ | `#1FFD` D4 | Nemo KAY-256 1994 года, без сервисного ПЗУ |
+| `KAY1024` | 1 МБ | `#1FFD` D4/D7 и `#7FFD` D7 | JV Kramis V0.3 2000 |
+| `KAY1024 v2010/v2018` | 1 МБ | как у KAY1024 | Reset Service V0.2d с BASIC/TR-DOS 2002 года |
+| `ZXM-Phoenix 2 MB` (*Machine → Other*) | 2 МБ | `#1FFD` D4/D6/D7 и `#7FFD` D7 | ZXM BIOS 5.04T, без сервисного ПЗУ |
+
+Общее для всех:
+
+* **`#1FFD` D3** включает сервисное ПЗУ — при сбросе с зажатым **Caps Shift**
+  или через *Reset to… → Service* (**Alt+F11**). У ZXM-Phoenix то же делает D1.
+* **`#1FFD` D0** ставит страницу ОЗУ 0 на место ПЗУ.
+* **`#1FFD` D2** выключает турбо 7 МГц, пока турбо включено.
+* Встроенный TR-DOS, по желанию — часы Gluk (*Devices → CMOS + NVRAM*) и карта
+  SMUC (*Devices → IDE / HDD → SMUC*, см. [Menu-Devices](Menu-Devices)).
+
+**ZXM-Phoenix** — не KAY (никакого «KAY2048» не существовало), но та же
+схема страниц, выросшая до 2 МБ, поэтому эмулируется здесь же; в меню она живёт
+в отдельной строке *Other*.
+
 ## Profi и Karabas-Pro
 
 [Profi](https://speccy.info/Profi) («Профи») — «профессиональный» клон Spectrum
@@ -445,6 +477,47 @@ ROMain ставит 7 МГц сам на время тяжёлых операц�
 
 Клавиша **Menu** (Win) даёт остальные комбинации реальной платы: Turbo FDC,
 режим стерео AY, смена приводов A/B, NMI. Полный список — в [Hot-keys](Hot-keys).
+
+## ATM-Turbo
+
+Семейство ATM-Turbo: собственный диспетчер памяти, 16-цветная палитра с 4-битным
+бордюром, видеорежимы **EGA 320×200×16**, **hires 640×200** и **текст 80×25**
+(на 2+ и 3) рядом с обычным ZX-экраном, турбо 7 МГц и CP/M.
+
+**Требования: модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI.** В ATM
+любая страница ПЗУ может встать в любое окно процессора, поэтому страницы ПЗУ
+разложены в PSRAM; без неё строки в меню нет.
+
+| Вариант | ОЗУ | Особенности |
+|---|---|---|
+| `ATM-Turbo 1 (BIOS 1.04rs)` | 1 МБ | страницы через защёлку адреса `#FE`, старший бит — `#FDFD` D2 (проходит тест UMT ATM4.5 1024); IDE нет |
+| `ATM-Turbo 2 (BIOS 1.06.02)` | 1 МБ | диспетчер памяти 2+ (`#77` / `#F7`), но без IDE |
+| `ATM-Turbo 2+ (BIOS 1.07.13)` / `(xBIOS 1.37)` | 1 МБ | диспетчер `#77` / `#F7`, встроенный IDE (*IDE / HDD → ATM*) |
+| `ATM-Turbo 3 (BIOS 1.07.13EC)` / `(xBIOS 1.37)` | 4 МБ | модель платы NedoPC ATM-Turbo 3 v8.0: порты `#BF`, `#x7F7`, `#xxE7`, расширенная палитра (4 бита на канал); IDE — `ATM` или `NEMO` |
+
+Вариант ATM3 с xBIOS несёт ещё тестовое ПЗУ MSD888 «Test v1.4 for ATM-Turbo 3.0»
+— оно запускается через *Reset to… → ATM3 test*, а следующий сброс возвращает в
+xBIOS.
+
+**Reset to… (Alt+F11)**: `BIOS`, `CP/M`, `TR-DOS`, `128K`, `48K` (у ATM3 ещё
+`ATM3 test`). `BIOS` — обычный сброс; `CP/M` проходит через BIOS, отвечая на его
+меню загрузки; остальные стартуют нужное ПЗУ напрямую, минуя меню BIOS. TR-DOS
+при этом сам набирает `RUN` в приглашении, так что вставленный диск запускается.
+
+**CP/M.** В настройках BIOS по умолчанию CP/M стартует на RAM-диске **A:**, а
+образ из физического дисковода **A** виден в CP/M как **B:** — наберите `B:`, затем
+`DIR`. Для образа Prince of Persia под CP/M (`PRINCE.TRD`) запускайте `PR2` на
+ATM2/2+ (`PR` — на ATM1, как написано в архиве). Расширение `.trd` описывает только
+раскладку образа, файлы внутри — CP/M, а не TR-DOS. Если открыть такой диск из
+файлового браузера, машина сама загрузится в CP/M, а не в TR-DOS.
+
+Что ещё: карта **Z-Controller** (SD) и **General Sound** работают вместе с портами
+ATM. Betadisk на ATM-Turbo включён всегда — это часть машины; **Timex**, **MB-02+**,
+**esxDOS**, **16col** и Murmuzavr выключаются. *Video → Render border* на видеорежимах
+ATM не действует.
+
+> На реальном железе ATM-Turbo не проверялся — ни тестовое ПЗУ ATM3, ни xBIOS,
+> ни IDE на ATM3.
 
 ## TS-Conf (ZX-Evo)
 

@@ -22,6 +22,7 @@
 - [Web Archives](Web-Archives)
 - [Образы дисков](Disk-Images)
 - [MIDI](MIDI)
+- [Pico-Zx-Player](Pico-Zx-Player)
 - [Горячие клавиши](Hot-keys)
 - [История изменений](Change-History)
 
