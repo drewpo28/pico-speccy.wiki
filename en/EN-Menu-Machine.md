@@ -526,6 +526,10 @@ Betadisk is always on — it is part of the machine; **Timex**, **MB-02+**,
 **esxDOS**, **16col** and Murmuzavr are switched off. *Video → Render border* has
 no effect on the ATM video modes.
 
+**NedoOS** runs on the ATM-Turbo 2+ and ATM-Turbo 3 from the SD card through the
+Z-Controller; the boot disks, the card layout and the boot steps are on
+[EN-NedoOS](EN-NedoOS).
+
 > The ATM-Turbo has not been tested on real hardware — neither the ATM3 test ROM,
 > xBIOS nor IDE on the ATM3.
 

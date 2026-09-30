@@ -174,7 +174,8 @@ UDI, FDI** (чтение и запись), **SCL** и **TD0** (Teledisk) — т�
 и запускают `.playmid tune.mid` (или из браузера по расширению). Оригинал
 [mcleod-ideafix/playmid](https://github.com/mcleod-ideafix/playmid) играет MID
 type 0; обновлённый [drewpo28/playmid](https://github.com/drewpo28/playmid) —
-type 0 и 1, файл любого размера потоком с карты. Нужна машина с 128К-страницами;
+type 0 и 1, файл любого размера потоком с карты (готовый файл —
+[PLAYMID](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PLAYMID)). Нужна машина с 128К-страницами;
 куда идёт звук, выбирается в *Audio → MIDI* (см. [MIDI](MIDI)).
 
 esxDOS также нужен для **плагина VGM-плеера** (NMI-браузер): плагин копируется в

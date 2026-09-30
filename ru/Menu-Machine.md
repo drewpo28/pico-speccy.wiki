@@ -516,6 +516,9 @@ ATM. Betadisk на ATM-Turbo включён всегда — это часть �
 **esxDOS**, **16col** и Murmuzavr выключаются. *Video → Render border* на видеорежимах
 ATM не действует.
 
+**NedoOS** запускается на ATM-Turbo 2+ и ATM-Turbo 3 с SD-карты через Z-Controller:
+загрузочные дискеты, содержимое карты и порядок запуска — на странице [NedoOS](NedoOS).
+
 > На реальном железе ATM-Turbo не проверялся — ни тестовое ПЗУ ATM3, ни xBIOS,
 > ни IDE на ATM3.
 

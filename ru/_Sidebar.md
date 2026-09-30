@@ -23,6 +23,7 @@
 - [Образы дисков](Disk-Images)
 - [MIDI](MIDI)
 - [Pico-Zx-Player](Pico-Zx-Player)
+- [NedoOS (ATM-Turbo)](NedoOS)
 - [Горячие клавиши](Hot-keys)
 - [История изменений](Change-History)
 

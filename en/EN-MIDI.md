@@ -116,6 +116,8 @@ The synth resets to its power-on state on a **General MIDI System On** message.
 - [embedded-midi-synth](https://github.com/xrip/embedded-midi-synth) — the wavetable engine and the original bank conversion tools (thanks to [@xrip](https://github.com/xrip))
 - [freepats](https://freepats.zenvoid.org/) — a freely licensed GUS patch set
 - [EN-Menu-Audio](EN-Menu-Audio) — the Audio menu rows, MIDI included
+- [zxmidip3_3byDrew.trd](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/zxmidip3_3byDrew.trd) — a MIDI player: a fork of [UzixLS/zx-midiplayer](https://github.com/UzixLS/zx-midiplayer) (v3byDrew) that plays MIDI files larger than 64 KB on the Pentagon 512/1024 and Profi 1024
+- [PLAYMID](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PLAYMID) — the esxDOS dot command, MID type 0 and 1 (see [EN-Menu-Devices](EN-Menu-Devices))
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

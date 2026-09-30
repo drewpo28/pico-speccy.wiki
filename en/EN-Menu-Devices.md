@@ -176,7 +176,8 @@ into `\BIN` and run `.playmid tune.mid` (or launch it from the browser via an
 extension mapping). The original
 [mcleod-ideafix/playmid](https://github.com/mcleod-ideafix/playmid) plays MID
 type 0; the updated [drewpo28/playmid](https://github.com/drewpo28/playmid)
-plays type 0 and 1 and streams files of any size from the card. It needs a
+plays type 0 and 1 and streams files of any size from the card (the built file:
+[PLAYMID](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PLAYMID)). It needs a
 machine with 128K paging; where the sound goes is chosen in *Audio → MIDI* (see
 [EN-MIDI](EN-MIDI)).
 

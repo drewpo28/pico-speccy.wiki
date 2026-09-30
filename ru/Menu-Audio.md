@@ -98,7 +98,7 @@ esxDOS.
 
 Собранный плагин лежит в папке
 [`compiled`](https://github.com/drewpo28/VGM-Plugin-for-DivMMC/tree/main/compiled)
-(файл `VGM`). Его надо положить на SD-карту или в образ DivMMC/DivIDE в папку
+(файл `VGM`, он же — [здесь](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/VGM)). Его надо положить на SD-карту или в образ DivMMC/DivIDE в папку
 `\BIN\BPLUGINS`, после чего `.vgm` играются прямо из NMI-браузера.
 
 Что появилось поверх 0.61:

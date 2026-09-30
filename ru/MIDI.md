@@ -120,6 +120,8 @@ System On**.
 - [embedded-midi-synth](https://github.com/xrip/embedded-midi-synth) — движок wavetable и исходные инструменты конвертации банков (спасибо [@xrip](https://github.com/xrip))
 - [freepats](https://freepats.zenvoid.org/) — свободный набор патчей GUS
 - [Menu-Audio](Menu-Audio) — строки меню Audio, включая MIDI
+- [zxmidip3_3byDrew.trd](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/zxmidip3_3byDrew.trd) — MIDI-плеер: форк [UzixLS/zx-midiplayer](https://github.com/UzixLS/zx-midiplayer) (v3byDrew), играет MIDI-файлы больше 64 КБ на Pentagon 512/1024 и Profi 1024
+- [PLAYMID](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PLAYMID) — dot-команда esxDOS, MID type 0 и 1 (см. [Menu-Devices](Menu-Devices))
 
 <!-- Добавляйте сюда ссылки по этому разделу. Формат строки:
      - [Название](URL) — коротко, что это.

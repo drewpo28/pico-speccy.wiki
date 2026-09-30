@@ -99,7 +99,7 @@ plugin for the esxDOS NMI browser.
 
 The built plugin lives in the
 [`compiled`](https://github.com/drewpo28/VGM-Plugin-for-DivMMC/tree/main/compiled)
-folder (the `VGM` file). Put it on the SD card, or into the DivMMC/DivIDE image,
+folder (the `VGM` file, also [here](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/VGM)). Put it on the SD card, or into the DivMMC/DivIDE image,
 under `\BIN\BPLUGINS`, and `.vgm` files then play straight from the NMI browser.
 
 What came after 0.61:
