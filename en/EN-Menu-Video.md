@@ -224,8 +224,71 @@ automatically, and the menu says so if you stage it together with Profi.
 
 ## DMA
 
-Z80 DMA / zxnDMA emulation on a selectable port: `#0B` (as in MB-02+) or `#6B`
-(DATA-GEAR).
+An emulated Zilog Z80 DMA (Z8410 / UA858D) controller of the kind found in the
+Czech and Slovak Spectrum expansions, with the ZX Spectrum Next zxnDMA variant
+as the second mode.
+
+### Where it comes from
+
+| Hardware | Port | Notes |
+|---|---|---|
+| [DATA-GEAR](https://velesoft.speccy.cz/data-gear.htm) (Velesoft) | `#0B`; `#6B` with jumper JP1 | a Z80 DMA board that plugs into the CPU socket. It fits the ZX Spectrum 48/128/+2/+3, the clones and the SAM Coupé. `#0B` is the MB-02-compatible default |
+| [MB-02+](EN-Menu-Devices) (Busysoft) | `#0B` | the DMA drives the WD2797 disk controller and memory-to-memory moves |
+| ZX Spectrum Next | `#6B` zxnDMA, `#0B` Z80 DMA | on the Next, the port number selects how the block length is counted |
+
+Software that uses the DMA: the Busysoft *Level 1–3* demos, the *DNA Demo* and
+*NaPICu* (per-scanline multicolour), MB-02+ programs, games patched for DMA
+(*Elite*, *International Karate*, *Ghostbusters 128*, *Visitors*), MULTITECH
+multicolour pictures, and the DMA copy routines in EASY HDD for DivIDE.
+
+### The two modes
+
+The two menu values select the **controller behaviour**, not the port. **In
+both modes the DMA answers on `#0B` and on `#6B`**. The ports are decoded on
+the low address byte only.
+
+| Value | Behaviour | Choose it for |
+|---|---|---|
+| `#0B MB-02+` | Zilog Z80 DMA: a block of length *N* transfers *N+1* bytes | DATA-GEAR (on either port), MB-02+, everything written for a real Z8410/UA858D |
+| `#6B DATA-GEAR` | zxnDMA: a block of length *N* transfers exactly *N* bytes | software written for the Next's zxnDMA |
+
+The label on the second value is misleading. DATA-GEAR is a genuine Zilog chip,
+so DATA-GEAR software needs the **first** value, even when it programs port
+`#6B`. Under the second value its blocks come out one byte short.
+
+### What is emulated
+
+* Memory→memory, memory→I/O, I/O→memory and I/O→I/O transfers in either
+  direction (A→B, B→A). Each port address can increment, decrement or stay fixed.
+* The WR0–WR6 registers, including the commands Load, Continue, Enable/Disable,
+  the port timing resets and auto-restart, plus the status and register
+  read-back through the read mask.
+* **Timing:** the cycle length is taken from the port A/B timing bytes (2, 3 or
+  4 T per side, default 3+3). The screen advances through the transfer, so
+  writes to the attributes land on the correct scanline. RAM accesses by the DMA
+  pay no ULA contention.
+* **Per-scanline attributes:** when the DMA writes the same attribute row
+  several times within one frame, the renderer uses a copy for each scanline.
+  This is how 8×1 multicolour demos show correctly even though the DMA runs
+  ahead of the beam.
+
+Not emulated: burst/continuous interleaving with the CPU (a transfer runs
+through to the end while the Z80 waits), the prescaler, and DMA interrupts.
+
+### Machines and limits
+
+* The DMA works on **every machine model** in the [Machine](EN-Menu-Machine)
+  menu. The firmware does not tie it to a model, because DATA-GEAR fitted
+  practically any Z80 computer.
+* **MB-02+** turns the DMA on by itself (Zilog mode) when the DMA is off. In
+  that setup, disk transfers wait for the WD2797 command, the same way the real
+  hardware waits for DRQ.
+* **ALF cartridge:** the cartridge's incomplete bank-latch decoding takes the
+  `#0B`/`#6B` writes, so the DMA is not reachable there.
+* **Memory:** about 8 KB of heap for the scanline buffer, plus a code overlay
+  window. The row is *needs memory*: when switched on at run time after the heap
+  has already grown into that window, the DMA stays off until a reboot.
+  *Help → Info* shows the current mode.
 
 ## 16col (Pentagon)
 
