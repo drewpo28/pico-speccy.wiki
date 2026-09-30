@@ -17,7 +17,7 @@
 | **Gigascreen** | `Off`, `On`, `Auto` | needs memory |
 | **ULA+** | `Yes` / `No` | live |
 | **Timex Gfx mode** | `Yes` / `No` | live |
-| **DMA** | `Off`, `#0B MB-02+`, `#6B DATA-GEAR` | needs memory |
+| **DMA** | `Off`, `Z80 DMA (MB-02+/DATA-GEAR)`, `zxnDMA (Next)` | needs memory |
 | **16col (Pentagon)** | `Yes` / `No` | live |
 | **TFT panel** › | submenu (TFT builds only) | reboot |
 
@@ -249,12 +249,15 @@ the low address byte only.
 
 | Value | Behaviour | Choose it for |
 |---|---|---|
-| `#0B MB-02+` | Zilog Z80 DMA: a block of length *N* transfers *N+1* bytes | DATA-GEAR (on either port), MB-02+, everything written for a real Z8410/UA858D |
-| `#6B DATA-GEAR` | zxnDMA: a block of length *N* transfers exactly *N* bytes | software written for the Next's zxnDMA |
+| `Z80 DMA (MB-02+/DATA-GEAR)` | Zilog Z80 DMA: a block of length *N* transfers *N+1* bytes | DATA-GEAR (on either port), MB-02+, everything written for a real Z8410/UA858D |
+| `zxnDMA (Next)` | zxnDMA: a block of length *N* transfers exactly *N* bytes | software written for the Next's zxnDMA |
 
-The label on the second value is misleading. DATA-GEAR is a genuine Zilog chip,
-so DATA-GEAR software needs the **first** value, even when it programs port
-`#6B`. Under the second value its blocks come out one byte short.
+DATA-GEAR is a genuine Zilog chip, so DATA-GEAR software needs `Z80 DMA`, even
+when it programs port `#6B`. Under `zxnDMA` its blocks come out one byte short.
+
+Builds up to 1.0.7 label the same two values `#0B MB-02+` and `#6B DATA-GEAR`.
+The second of those is the zxnDMA mode, so DATA-GEAR software needs the
+**first** value there too.
 
 ### What is emulated
 
