@@ -23,7 +23,9 @@ Topics
 - [Disk images](EN-Disk-Images)
 - [MIDI](EN-MIDI)
 - [Pico-Zx-Player](EN-Pico-Zx-Player)
-- [NedoOS (ATM-Turbo)](EN-NedoOS)
+- [NedoOS (ATM-Turbo, ZX-Evo)](EN-NedoOS)
+- [PSS — pico-speccy snapshots](EN-PSS)
+- [RZX — game recordings](EN-RZX)
 - [Hot keys](EN-Hot-keys)
 - [Change history](EN-Change-History)
 

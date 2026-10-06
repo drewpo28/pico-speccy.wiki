@@ -83,7 +83,7 @@ dependency order and asks at most one "reboot?" question.
 | Class | What happens | Examples |
 |---|---|---|
 | Persist only | The value is read by code later, nothing to apply | `48K Issue 2`, `Frameskip`, `AY stereo mode` |
-| Live | Applied on leaving the menu | `Betadisk`, `Palette`, `Joystick type`, `Volume` |
+| Live | Applied on leaving the menu | `Betadisk`, `Palette`, `Profile` (joystick), `Volume` |
 | Live with preview | Visible immediately, without leaving the menu | `Palette`, `Scanlines`, `CRT filter`, `Theme`, `Corners`, `Volume` |
 | Needs memory | Rebuilds a subsystem (audio/video buffers) | `Gigascreen`, `TurboSound`, `Covox`, the VGM chips, `MB-02+` |
 | Machine | Restarts the emulated machine | the `Machine` rows |

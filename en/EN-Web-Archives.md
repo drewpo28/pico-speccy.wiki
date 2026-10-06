@@ -23,8 +23,11 @@ on the source:
 | **Spectrum 3 (+3 DSK)** | [spectrum3.es](https://spectrum3.es/) | Spanish +3 conversions as `.dsk` — the classic A–Z archive and the *Nueva Era* shelf merged into one alphabet (`0-9`, `A`–`Z`); ≈3300 games / ≈5560 disks | `.dsk` from the site itself; Enter mounts it into A:, switches the machine to the +3 and picks Loader for you |
 | **ALF cartridges** | [zxbyte.org](http://zxbyte.org/) | ALF TV Game cartridges | files from the site itself |
 | **TOSEC 2023 (archive.org)** | [archive.org](https://archive.org/details/zx_spectrum_tosec_set_september_2023) | the TOSEC Demos and Games sets as `<section>/<format>/<letter>` | single files streamed straight out of the archive.org zip packs |
-| **TS-Conf prods (tslabs.info)** | [prods.tslabs.info](https://prods.tslabs.info/) | TS-Conf (ZX Evolution) demos and games, mostly `.spg` | mirrored; **pico-speccy does not emulate TS-Conf**, so `.spg` cannot run here — the source is shared with the other firmware that uses this catalog |
+| **TS-Conf prods (tslabs.info)** | [prods.tslabs.info](https://prods.tslabs.info/) | TS-Conf (ZX Evolution) demos, games and *Examples*, mostly `.spg` | mirrored; a `.spg` switches the machine to *ZX Evolution → TSConf* by itself (see [EN-Menu-Machine](EN-Menu-Machine#zx-evolution)) |
 | **VGMRips music** | [vgmrips.net](https://vgmrips.net/) | VGM music packs per chip (AY-3-8910, SAA1099, SN76489, YM2203, YM2413, YM3812, YMF262) as `<chip>/<pack>/<track>` | `.vgz` from the site itself, unpacked to `.vgm` in place after the download — ready for the VGM Player plugin (see [EN-Menu-Audio](EN-Menu-Audio)) |
+| **ATM-Turbo (atmturbo.nedopc.com)** | [atmturbo.nedopc.com](http://atmturbo.nedopc.com/) | ATM-Turbo 1/2/2+ software: `TR-DOS/`, `CP-M/`, `iS-DOS/` shelves | mirrored (the site is HTTP-only); `.zip` bundles with `.trd`/`.scl`/`.fdi` images that the board unpacks itself. Run them on *Machine → ATM-Turbo* (see [EN-Menu-Machine](EN-Menu-Machine#atm-turbo)) |
+| **RZX Archive** | [rzxarchive.co.uk](https://www.rzxarchive.co.uk/) | ≈4000 game walkthrough recordings in folders `0-9`, `A`–`Z`; a line reads `TITLE .RZX  SUBMITTER  NOTE` | files from the site itself; ≈860 are `.zip` bundles with one recording per level. Enter starts playback, see [EN-RZX](EN-RZX) |
+| **ZXTunes** | [zxtunes.com](https://zxtunes.com/) | AY/YM music by author: `<author>/<track>`, only formats the firmware plays | files from the site itself; Enter plays it in [EN-Pico-Zx-Player](EN-Pico-Zx-Player) |
 
 Names with Cyrillic, spaces and brackets are shown as they are; when saving to
 the card the characters FAT forbids (`\ / : * ? " < > |`) become `-`, so
@@ -135,7 +138,7 @@ handles that.
 - [Live catalog](https://drewpo28.github.io/pico-spec-catalog/) — what the board reads (GitHub Pages)
 - [spectrum3.es](https://spectrum3.es/) — +3 conversions and HDF compilations for the +3e
 - [IDEDOS](https://sinclair.wiki.zxnet.co.uk/wiki/IDEDOS) — the +3e hard-disk partitioning scheme
-- [vtrd.in](https://vtrd.in/) · [Spectrum Computing](https://spectrumcomputing.co.uk/) · [ZX-Art](https://zxart.ee/) · [spectrum4ever.org](https://spectrum4ever.org/) · [zxbyte.org](http://zxbyte.org/) · [TOSEC on archive.org](https://archive.org/details/zx_spectrum_tosec_set_september_2023) · [prods.tslabs.info](https://prods.tslabs.info/) · [vgmrips.net](https://vgmrips.net/) — the archives themselves
+- [vtrd.in](https://vtrd.in/) · [Spectrum Computing](https://spectrumcomputing.co.uk/) · [ZX-Art](https://zxart.ee/) · [spectrum4ever.org](https://spectrum4ever.org/) · [zxbyte.org](http://zxbyte.org/) · [TOSEC on archive.org](https://archive.org/details/zx_spectrum_tosec_set_september_2023) · [prods.tslabs.info](https://prods.tslabs.info/) · [vgmrips.net](https://vgmrips.net/) · [atmturbo.nedopc.com](http://atmturbo.nedopc.com/) · [RZX Archive](https://www.rzxarchive.co.uk/) · [zxtunes.com](https://zxtunes.com/) — the archives themselves
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

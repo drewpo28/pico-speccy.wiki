@@ -1,18 +1,18 @@
-# NedoOS на ATM-Turbo
+# NedoOS на ATM-Turbo и ZX Evolution
 
 ← [Menu-Machine](Menu-Machine#atm-turbo)
 
 [NedoOS](http://nedoos.ru/) — многозадачная ОС для ATM-Turbo, ZX-Evo и
 совместимых машин: свой файловый менеджер `nv`, командная строка `cmd`, игры и
-демо из комплекта. В эмуляторе она работает на машинах ATM-Turbo 2+ и ATM-Turbo 3
-и видит **SD-карту самой платы** через Z-Controller, то есть как диск `M:`.
+демо из комплекта. В эмуляторе она работает на машинах ATM-Turbo 2+, ATM-Turbo 3 и
+ZX Evolution **BaseConf** и видит **SD-карту самой платы** через Z-Controller, то
+есть как диск `M:`.
 
-> Сайт [nedoos.ru](http://nedoos.ru/) сейчас недоступен. Когда он вернётся,
-> дистрибутив будет по старому адресу: <http://nedoos.ru/images/release.zip>.
+Дистрибутив — на сайте [nedoos.ru](http://nedoos.ru/):
+<http://nedoos.ru/images/release.zip>.
 
-**Нужна прошивка 1.0.8** (пока в разработке, см. [Change-History](Change-History#v108)):
-машины ATM-Turbo, исправления Z-Controller на портах ATM и ATM-Turbo 3 появились
-после 1.0.7.
+**Нужна прошивка 1.0.8** для ATM-Turbo и **1.0.9** (в разработке, см.
+[Change-History](Change-History#v109)) для ZX Evolution BaseConf.
 
 ## Загрузочные дискеты
 
@@ -69,6 +69,24 @@ NedoOS получает **всю** SD-карту платы, ту же, на к�
 Если смонтировались только диски A–D или появилось `term.com not found`, проверьте
 три вещи: Z-Controller включён, карта в FAT32, папка `bin/` лежит в корне карты.
 
+## ZX Evolution (BaseConf)
+
+На BaseConf пересобранная дискета не нужна: в дистрибутиве есть готовое ядро
+`sd_boot.$C` для ZX-Evo, оно грузится с SD-карты из сервисной прошивки
+EVO Reset Service.
+
+1. Подготовьте карту так же, как выше: FAT32, `release.zip` распакован в корень,
+   `sd_boot.$C` лежит в корне карты.
+2. **Machine → ZX Evolution → `BaseConf`**. Z-Controller включается сам.
+3. **Alt+F11 → `EVO Reset Service`** — откроется меню ERS. В его файловом браузере
+   по SD-карте выберите `sd_boot.$C`.
+4. Ядро монтирует карту как `M:` и запускает `autoexec.bat`.
+
+Клавиатуру ядро для Evo читает не из портов, а из журнала скан-кодов контроллера
+AVR, как на настоящей плате, — эмулятор отдаёт его и в BaseConf. Порядок установки
+на настоящую ZX-Evo показан в видео
+[«Установка NedoOS и TASIS на ZX-Evo»](https://youtu.be/ROdLwQdU_-E).
+
 ## Особенности
 
 - **Память.** ATM-Turbo 2+ даёт NedoOS 64 страницы по 16 КБ (1 МБ), ATM-Turbo 3 —
@@ -86,12 +104,12 @@ NedoOS получает **всю** SD-карту платы, ту же, на к�
   дистрибутивом (см. [Disk-Images](Disk-Images)). `osatm2.trd` держит всю систему
   на дискете.
 - Варианты `*esp` рассчитаны на свою схему подключения ESP и с ZiFi эмулятора,
-  скорее всего, не заработают. `sd_boot.$C` предназначен для ZX-Evo baseconf,
-  которой в эмуляторе нет.
+  скорее всего, не заработают. `sd_boot.$C` — ядро для ZX-Evo BaseConf, см. выше.
 
 ## Ссылки
 
-- [nedoos.ru](http://nedoos.ru/) — сайт NedoOS (сейчас недоступен)
+- [nedoos.ru](http://nedoos.ru/) — сайт NedoOS: дистрибутив, статьи, видео
+- [Menu-Machine → ZX Evolution](Menu-Machine#baseconf) — BaseConf и EVO Reset Service
 - [Menu-Machine → ATM-Turbo](Menu-Machine#atm-turbo) — варианты машины, Reset to…, CP/M
 - [Menu-Devices → Z-Controller](Menu-Devices#z-controller)
 

@@ -13,6 +13,7 @@ rows used to live in Options, mixed in with machine preferences.
 | **Menu sound** | `Off`, `Low`, `Normal`, `Loud` | live |
 | **Remap hot keys** | action list | live |
 | **LED indicators** | `Yes` / `No` | live |
+| ↳ **Solid background** | `Yes` / `No` | live |
 | ↳ **LED legend** | reference page | — |
 | ↳ **Board LED on SD access** | `Yes` / `No` | live |
 
@@ -85,6 +86,10 @@ The full list of actions and defaults: [EN-Hot-keys](EN-Hot-keys).
 An on-screen overlay of hardware state: FDD activity, SD card, IDE/HDD, MIDI TX,
 tape, network (ZiFi TX/RX), sound chips and so on. Also toggled by **Alt+F8**.
 
+* **Solid background** (1.0.9) — the indicators are drawn on a panel of their own
+  next to the F8 stats box instead of bare over the border, so they stay readable
+  in modes with a thin border or none (Profi DS80, GMX 640×200, TS-Conf,
+  *Render border* = `No`). Available while the indicators are on.
 * **LED legend** — what the glyphs mean. Always available, including while the
   indicators are off: it is reference material, as useful before you turn them on
   as after.

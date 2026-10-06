@@ -7,7 +7,8 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.0.8](#v108) | in development | ATM-Turbo, KAY, Pico-Zx-Player |
+| [1.0.9](#v109) | in development | ZX Evolution, PSS, RZX, joystick profiles |
+| [1.0.8](#v108) | 30 Sep 2026 | ATM-Turbo, KAY, Pico-Zx-Player |
 | [1.0.7](#v107) | 24 Sep 2026 | HSTX, VGA PWM, input fixes |
 | [1.0.6](#v106) | 21 Sep 2026 | |
 | [1.0.5](#v105) | 8 Sep 2026 | |
@@ -19,24 +20,44 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ---
 
+## v1.0.9
+
+**in development** · changes on `main` after the `v1.0.8` release, through commit [`b849279`](https://github.com/drewpo28/pico-speccy/commit/b8492790).
+No release carries them yet — the 1.0.8 firmware does not include them.
+
+- ***Machine → TS-Conf* is now *ZX Evolution*** — it holds three of the board's configurations: `BaseConf`, `TSConf: TS-BIOS`, `TSConf: TS-BIOS + Mr Gluk` and `ScorpEvo`. The TS-Conf settings moved to *TS-Conf options*. See [EN-Menu-Machine](EN-Menu-Machine#zx-evolution).
+- **Added ZX Evolution BaseConf** — the ATM-compatible configuration with the EVO Reset Service firmware (boot menu, SD-card browser, floppy emulator, NMI menu): ports `#BF`/`#BE`/`#BD`/`#EFF7`, the 4096-colour palette, text modes, 3.5/7/14 MHz, Z-Controller, NEMO IDE, the Gluk clock, the AVR keyboard controller. *BaseConf options → Raster* (`Pentagon`, `60 Hz`, `48K`, `128K`) and Scroll Lock as on the board. *Reset to…*: EVO Reset Service / TR-DOS / 128K / 48K. Dune II for ZX-Evo, GOB2 and [NedoOS](EN-NedoOS#zx-evolution-baseconf) run.
+- **Added ScorpEvo** — the Scorpion configuration for ZX-Evo: ZS-1024 Turbo+ with ProfROM 4.44s for the Evo, the Pentagon raster, the built-in Gluk clock, the Z-Controller switched on by itself.
+- **Added the VDAC2 (FT812) video board for TS-Conf — beta** — *TS-Conf options → VDAC2 (FT812)*, `VDAC2 smooth`, `VDAC2 adaptive palette`: display lists, bitmaps, the coprocessor, zlib inflate and the MJPEG player (`.avi` video in Wild Commander). Needs ~1.2 MB of PSRAM on top of TS-Conf's 4 MB; slow even at 504 MHz. See [EN-Menu-Machine](EN-Menu-Machine#vdac2-ft812--beta).
+- **Added the PSS snapshot format** — quick slots are saved as `.pss`: the whole machine state, settings, mounted media, General Sound / NeoGS, DivMMC, Murmuzavr memory and the joystick profile — on every machine but ALF. A load compares the settings and asks whether to apply them. **F5** in the slot list or the browser exports a `.pss` to `.szx` / `.z80` / `.sna`; **F1** in the browser describes `.pss` and `.szx`. See [EN-PSS](EN-PSS).
+- **Added RZX playback** — `.rzx` (zipped too) opens through F2, F5 and Web Archives; embedded `.sna` / `.z80` snapshot, compressed blocks, several snapshots. A time counter in the border, *Snapshots → Stop RZX playback* and *RZX loop*, desync hints. A new **RZX Archive** source in Web Archives. Recording and SZX snapshots inside RZX are not supported yet. See [EN-RZX](EN-RZX).
+- **Added joystick profiles** — *Joystick → Profile*: up to 16 named "type + map" sets in `joystick.cfg`; the *Joystick type* and *Keyboard mapping* rows are replaced by the mapping page inside a profile. The profile is stored in a `.pss` snapshot and offered for saving on load. See [EN-Menu-Joystick](EN-Menu-Joystick#profile).
+- **Added the Fast menu (Alt+F7)** — a popup picked by digit: Machines, Config profiles, Joystick profiles, Devices, Video, Audio and CPU speed. **Alt+F6** (insert disk) and **Alt+Ctrl+Home/End** (video mode) are gone. See [EN-Hot-keys](EN-Hot-keys#fast-menu-altf7).
+- **Quick slot names** — an empty slot suggests the name of the last file started (snapshot, tape, disk, cartridge, HDD image).
+- **F1 in the browser opens text files** — `.txt`, `.nfo`, `.diz`, `.ini`, `.md`, `.asm` and anything that looks like text; the UTF-8 / CP866 / CP1251 encoding is detected automatically.
+- **Added *Interface → LED indicators → Solid background*** — the indicators on their own panel, readable in modes without a border (DS80, GMX, TS-Conf). See [EN-Menu-Interface](EN-Menu-Interface#led-indicators).
+- **TR-DOS 5.04T** — a new option in *Devices → Betadisk → TR-DOS ROM* and the default: it sits in flash with no overlay and takes no PSRAM.
+- **ScrollLock** ("cursor as joystick") now announces the toggle in the border.
+- **Faster DivMMC SD reads** — multi-block reads with read-ahead; fixed a hang during multi-block reads.
+- **Fixed General Sound / NeoGS** — replies to get-and-set commands are no longer lost (Dune II, ZP4).
+- **Fixed ZiFi's ZX UNO UART status bits.**
+
+---
+
 ## v1.0.8
 
-**in development** · changes on `main` after tag `v1.0.7`, through commit [`9337023`](https://github.com/drewpo28/pico-speccy/commit/9337023).
-No release carries them yet — the 1.0.7 tag firmware does not include them.
+**30 September 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.0.8)
 
-- **ATM-Turbo machines** — a new *Machine → ATM-Turbo* row: ATM-Turbo 1 (BIOS 1.04rs, 1 MB, `#FE` address-latch paging), ATM-Turbo 2 (BIOS 1.06.02), ATM-Turbo 2+ (BIOS 1.07.13 or xBIOS 1.37, 1 MB, the `#77`/`#F7` memory manager, 7 MHz turbo, on-board IDE as *IDE / HDD → ATM*) and ATM-Turbo 3 v8.0 (4 MB, the `#BF`/`#x7F7`/`#xxE7` ports, the extended palette; BIOS 1.07.13EC or xBIOS 1.37 with MSD888's test ROM). The 16-entry palette and every video mode — ZX, EGA 320×200×16, hires 640×200, 80×25 text. *Reset to…* offers BIOS / CP/M / TR-DOS / 128K / 48K (plus `ATM3 test` on the ATM3), skipping the BIOS menu; a CP/M disk opened from the browser boots into CP/M by itself. Z-Controller and General Sound work alongside the ATM ports. Needs QSPI PSRAM of 1 MB or more and a VGA/HDMI build; not tested on hardware. See [EN-Menu-Machine](EN-Menu-Machine#atm-turbo).
-- **Nemo KAY and ZXM-Phoenix** — a *Machine → Kay* row: KAY256 Turbo (256 KB), KAY1024 and KAY1024 v2010/v2018 (1 MB), each with its own ROM set; the ZXM-Phoenix (2 MB, ZXM BIOS 5.04T) sits in a new *Machine → Other* row. Service ROM via Caps Shift at reset or *Reset to… → Service*, `#1FFD` D2 turns the 7 MHz turbo off, with TR-DOS, the Gluk clock and SMUC. See [EN-Menu-Machine](EN-Menu-Machine#nemo-kay-and-zxm-phoenix).
-- **Pico-Zx-Player** — the last row of the menu root, or Enter/F2 on a music file in the browser: a built-in player with the emulation paused. MP3, VGM/VGZ, MIDI, `.ay`, AY trackers, E-Tracker/SAM, TFC/TFD/TFE (TFM Music Maker exports included), MOD/S3M/XM/IT; a playlist from a folder and its subfolders that loads in the background; shuffle/auto/repeat, seek, volume, per-channel meters, playback from FTP and Web Archives. F1 toggles the key legend. Needs QSPI PSRAM. See [EN-Pico-Zx-Player](EN-Pico-Zx-Player).
-- ***Video → Render border*** — `No` drops the border and scales the paper to fill the screen (in even 3:2 / 5:2 steps on the RP2350); the F8 box, notifications and LEDs stay readable. The **Render paper** row moved from *Debug* to *Video*. See [EN-Menu-Video](EN-Menu-Video#render-border).
-- ***Video → VGA → PWM phase*** — rotates the four PWM sub-samples of a pixel by 0..3 phases, live; for monitors that sample one point per pixel after Auto Adjust and misread BRIGHT. See [EN-Menu-Video](EN-Menu-Video#vga).
-- **NES gamepad start on MURM2_W fixed** — the PIO is reconfigured before the program is loaded (a `BAD_ALIGNMENT` error), and I2S no longer takes the gamepad data lines.
-- **No remembered tape with Real sound input** — on reset and boot the firmware no longer re-mounts the last tape file while *Tape → Real sound input* is on.
-- **More DivIDE disk formats** — both hd0/hd1 slots accept Fixed VHD and raw `.hdd` / `.img` alongside HDF. Dynamic/differencing VHD is unsupported. These extensions also appear in the F5 browser; an enabled IDE/HDD interface can receive them in its own slots. See [EN-Disk-Images](EN-Disk-Images).
-- **AY BAC and CBA** — added to *Audio → AY stereo mode*, emulator info and the Profi/Karabas Menu+F7 cycle. See [EN-Menu-Audio](EN-Menu-Audio).
-- **PIO VGA defaults restored** — PWM is now opt-in, with Dither as the default; base modes use the 1.0.6 timings again. HSTX retains PWM by default and its own timings. A saved Colour selection still takes precedence.
-- **HDMI audio compatibility** — revised 720-wide mode timings and audio transmission during vertical sync improve compatibility with HDMI→VGA converters; PCM stream metadata was corrected. No extra menu switches are needed.
-- **Video diagnostics** — added current scan timing, calculated line/frame rates and measured HDMI frame rate. Builds with `HDMI_LIVE_AUDIO_DIAG` also show L/R sample ranges in `Game lvl`. See [EN-Menu-Help](EN-Menu-Help).
-- **ZiFi over USB** — USB-CDC no longer claims GPIO UART pins or disables NES gamepads, MIDI, WAV or audio output because of a false pin conflict.
+- **Added Pico-Zx-Player** — a built-in music player (*Menu → Pico-Zx-Player*, or F2 on a music file in the browser) for boards with QSPI PSRAM, playing MP3, VGM/VGZ, MIDI, PT3/PT2/STC/STP/SQT, PSC/PT1/ASC/FTC/FLS/GTR/FXM/PSM/VTX, `.ay`, TFC/TFD/TFE/TFM, E-Tracker/SAM and MOD/S3M/XM/IT, with playlists, shuffle, repeat, seeking, folder navigation, volume/mute and track lengths for AY formats. See [EN-Pico-Zx-Player](EN-Pico-Zx-Player).
+- **Added Remote playback in Pico-Zx-Player** — music files picked from the Web catalog or an FTP server play straight away as a remote playlist, and large local folders are scanned incrementally.
+- **Added ATM-Turbo machines** — ATM-Turbo 1 (1 MB), ATM-Turbo 2 (BIOS 1.06.02), ATM-Turbo 2+ (BIOS 1.07.13 and xBIOS 1.37) and ATM-Turbo 3 v8.0 (4 MB, BIOS 1.07.13EC and xBIOS 1.37 with the MSD888 test ROM), with EGA/hires/text video modes, the 16-colour palette, 7 MHz turbo, ATM IDE, Z-Controller SD, General Sound and CP/M. See [EN-Menu-Machine](EN-Menu-Machine#atm-turbo).
+- **Added ATM "Reset to" options** — Alt+F11 on ATM boots straight into the BIOS, CP/M, TR-DOS (with auto-run of the disk's boot file), 128K or 48K BASIC, and on ATM-Turbo 3 into its hardware test ROM.
+- **Added Nemo KAY and ZXM-Phoenix machines** — KAY-256 Turbo, KAY-1024 and KAY-1024 v2010-v2018 under *Machine → Kay*, and the 2 MB ZXM-Phoenix under *Machine → Other*, with their own ROM sets, memory paging and turbo line. See [EN-Menu-Machine](EN-Menu-Machine#nemo-kay-and-zxm-phoenix).
+- **Added Hide border video mode** — *Video → Render border* = `No` scales the Spectrum paper area to fill the screen, with evenly sized pixels on HDMI and VGA and all overlays still readable. See [EN-Menu-Video](EN-Menu-Video#render-border).
+- **Added VGA PWM phase setting** — *Video → VGA → PWM phase* lets a monitor that samples one point per pixel show the correct normal/bright colours in PWM colour mode. See [EN-Menu-Video](EN-Menu-Video#vga).
+- **Fixed TFM Music Maker files** — tracks exported from TFM Music Maker with its player attached now load and play.
+- **Fixed NES pad and WiFi on Murmulator 2 with RP2350B-Plus-W** — the NES gamepad works again and WiFi networks are found when an I2S DAC is detected.
+- **Fixed Remembered tape with the real tape input** — a previously mounted tape image is no longer reloaded at boot while the real cassette player input is enabled.
 
 ---
 

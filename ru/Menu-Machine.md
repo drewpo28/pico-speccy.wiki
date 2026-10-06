@@ -29,8 +29,9 @@
 | **Profi** | `Original` | [Profi](https://speccy.info/Profi): нужна PSRAM **и** сборка VGA/HDMI (режим DS80), см. ниже |
 | **Karabas** | `Main`, `PQDOS`, `Flash Tool`, `FDImage` | то же железо Profi, но четыре ROMSET-слота реальной платы [Karabas-Pro](https://github.com/andykarpov/karabas-pro), см. ниже |
 | **ATM-Turbo** | `ATM-Turbo 1 (BIOS 1.04rs)`, `ATM-Turbo 2 (BIOS 1.06.02)`, `ATM-Turbo 2+ (BIOS 1.07.13)`, `ATM-Turbo 2+ (xBIOS 1.37)`, `ATM-Turbo 3 (BIOS 1.07.13EC)`, `ATM-Turbo 3 (xBIOS 1.37)` | ATM-Turbo с диспетчером памяти, видеорежимами EGA/hires/текст и CP/M: нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI, см. ниже |
-| **TS-Conf** | `TS-BIOS + 128`, `TS-BIOS + Mr Gluk` | [TS-Conf (ZX-Evo)](https://speccy.info/ZX_Evolution): нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI, см. ниже |
-| ↳ **Options** | `CPU cap` | видна, когда выбран TS-Conf |
+| **ZX Evolution** | `BaseConf`, `TSConf: TS-BIOS`, `TSConf: TS-BIOS + Mr Gluk`, `ScorpEvo` | [ZX Evolution](http://nedopc.com/zxevo/zxevo.php) с тремя конфигурациями ПЛИС: нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI, см. ниже |
+| ↳ **TS-Conf options** | `CPU cap`, `VDAC2 (FT812)`, `VDAC2 smooth`, `VDAC2 adaptive palette` | видна, когда выбран TSConf |
+| ↳ **BaseConf options** | `Raster` | видна, когда выбран BaseConf |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): картриджи до 1 МБ грузятся с SD во flash |
 | **Other** | `ZXM-Phoenix 2 MB` | платы вне семейств; пока одна — ZXM-Phoenix, см. раздел о KAY ниже |
 | **Pico-Scwong** | — | встроенная игра, машина не нужна |
@@ -522,17 +523,79 @@ ATM не действует.
 > На реальном железе ATM-Turbo не проверялся — ни тестовое ПЗУ ATM3, ни xBIOS,
 > ни IDE на ATM3.
 
-## TS-Conf (ZX-Evo)
+## ZX Evolution
+
+[ZX Evolution](http://nedopc.com/zxevo/zxevo.php) (NedoPC) — плата на ПЛИС, которая
+при включении загружает одну из **конфигураций** и становится другим компьютером.
+В прошивке строка *Machine → ZX Evolution* (до 1.0.9 — *TS-Conf*) объединяет три
+из них:
+
+| Вариант | Конфигурация | Что это |
+|---|---|---|
+| `BaseConf` | базовая конфигурация NedoPC | ATM-совместимая машина с сервисной прошивкой **EVO Reset Service**, см. [ниже](#baseconf) |
+| `TSConf: TS-BIOS` | TS-Conf от TS-Labs | TS-BIOS и сервисное ПЗУ Pentagon 128, см. [ниже](#ts-conf) |
+| `TSConf: TS-BIOS + Mr Gluk` | TS-Conf от TS-Labs | то же с Mr Gluk Reset Service |
+| `ScorpEvo` | Scorpion для ZX-Evo | Scorpion ZS-1024 Turbo+ с ProfROM, см. [ниже](#scorpevo) |
+
+**Требования.** Строка видна только на модуле с **QSPI (butter) PSRAM от 1 МБ** и
+только в сборках VGA/HDMI: рендереры и DMA читают каждую страницу ОЗУ по
+указателю, а PIO-SPI PSRAM (Murmulator 1) указателей не отдаёт. Если ПЗУ во flash
+были отданы под большой банк GM.DLS (см. [MIDI](MIDI)), строка исчезает, а
+ScorpEvo заменяется на `ZS-1024 + ProfROM`.
+
+Общее у всех трёх: часы Gluk (`#DFF7`/`#BFF7`) есть без дополнительных карт,
+Z-Controller (SD-карта платы) включается сам, растр — Pentagon (71680 тактов).
+Клавиатурный контроллер AVR с журналом скан-кодов PS/2 работает в BaseConf и
+TS-Conf.
+
+### BaseConf
+
+Базовая конфигурация ZX-Evo — это диспетчер памяти **ATM-Turbo 2+** (порты
+`#xxF7` / `#x7F7`, `#77`) плюс собственные порты платы: теневой порт `#BF`
+(шрифт в ОЗУ, палитра 4096 цветов, NMI), `#BE` / `#BD`, `#EFF7` (режим 128K или
+Pentagon 1024), строгий `#7FFD`. Видеорежимы — те же, что у ATM-Turbo: ZX, EGA
+320×200×16, hires 640×200 и текст 80×25 (в том числе одностраничный, в котором
+рисует меню ERS). Частота — 3,5 / 7 / 14 МГц через `#77` (после сброса 7 МГц).
+Есть Z-Controller, IDE по схеме `NEMO`, часы Gluk.
+
+ПЗУ — сборка `zxevo_fe.rom`: [EVO Reset Service](http://svn.zxevo.ru/filedetails.php?repname=pentevo&path=%2Fdocs%2F%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81-%D0%BF%D1%80%D0%BE%D1%88%D0%B8%D0%B2%D0%BA%D0%B8%20%27%27EVO%20Reset%20Service%27%27.pdf)
+(ERS — меню загрузки с файловым браузером по SD-карте, эмулятором дисковода и
+NMI-меню), ATM CP/M, 48/128 BASIC, Pentagon с Mr Gluk и ProfROM для Evo. ERS
+умеет подставлять образы `.trd` / `.scl` / `.fdi` с карты вместо дисковода
+(эмулятор FDD) и загружает с карты `.spg`, `.$C`, ленты и снимки.
+
+**Reset to… (Alt+F11)**: `EVO Reset Service`, `TR-DOS`, `128K`, `48K`.
+
+**BaseConf options → Raster**: `Pentagon`, `60 Hz`, `48K`, `128K` — растр
+реальной платы (настройка контроллера AVR). От него зависят длина кадра, момент
+прерывания, а в `48K` / `128K` ещё и торможение памяти, как на фирменных машинах.
+На настоящей плате растр переключает **Scroll Lock** — здесь тоже: каждое нажатие
+выбирает следующий растр, сохраняет его и перезапускает машину (вместо привычного
+«курсор как джойстик»).
+
+Включение BaseConf обнуляет ОЗУ, как на плате: на «мусоре» включения ProfROM
+из-за ошибки в самой прошивке уходил в сервис-монитор при выборе TR-DOS.
+
+Что на ней работает: [Dune II для ZX-Evo](https://github.com/lordamot/retro-game-zxevo-dune)
+(BaseConf-программа: на TS-Conf её загрузчик с SD не работает), GOB2, CP/M,
+[NedoOS](NedoOS#zx-evolution-baseconf) — ядро для Evo берёт клавиатуру из журнала
+скан-кодов AVR.
+
+### ScorpEvo
+
+Конфигурация **Scorpion** для ZX-Evo, которую собрал Ewgeny7: Scorpion ZS-1024
+Turbo+ с прошивкой **ProfROM 4.44s** в сборке для Evo (с драйвером SMUC). Модель
+та же, что у `ZS-1024 + ProfROM` (см. [Scorpion](#scorpion-какая-ревизия-что-значит)):
+1 МБ через `#1FFD` D6/D7, плоскости ProfROM, турбо Turbo+. Отличия — от платы
+Evo: растр Pentagon (71680 тактов, прерывание и звук Pentagon), неподключённые
+порты читаются как `#FF` (у Evo нет «плавающей шины» ULA), часы Gluk встроены,
+Z-Controller включается сам. *Reset to…* — как у Scorpion.
+
+### TS-Conf
 
 [TS-Conf](https://speccy.info/ZX_Evolution) — конфигурация платы **ZX Evolution**
 от TS-Labs: 4 МБ ОЗУ страницами по 16 КБ, свои видеорежимы, спрайтово-тайловый
 блок TSU, контроллер DMA и загрузчик программ `.spg`.
-
-**Требования.** Строка видна только на модуле с **QSPI (butter) PSRAM от 1 МБ** и
-только в сборках VGA/HDMI: рендерер и DMA читают каждую страницу ОЗУ по
-указателю, а PIO-SPI PSRAM (Murmulator 1) указателей не отдаёт. Если ПЗУ TS-BIOS
-во flash было отдано под большой банк GM.DLS (см. [MIDI](MIDI)), строка тоже
-исчезает.
 
 ОЗУ машины — фиксированные **4 МБ**, поэтому в свободной арене butter PSRAM должно
 быть 4 МБ. Если их нет, машина запускается с неполным набором страниц:
@@ -541,7 +604,7 @@ ATM не действует.
 Чаще всего память отъедает NeoGS — на TS-Conf карта поэтому ограничена 2 МБ
 (см. [Menu-Audio](Menu-Audio)).
 
-### Рекомендуемые настройки разгона
+#### Рекомендуемые настройки разгона
 
 TS-Conf — самая тяжёлая машина в прошивке: построчный рендерер, TSU, DMA и
 модель DRAM считаются каждый кадр, а гость может потребовать 14 МГц. Поэтому
@@ -560,27 +623,30 @@ TS-Conf — самая тяжёлая машина в прошивке: пост
 Учтите: на 504 МГц **недоступны видеорежимы 90/75 Гц** — они существуют только на
 378 МГц (см. [Menu-Video](Menu-Video)). Если плата не вытягивает 504 МГц,
 работать TS-Conf будет и на меньшей частоте, но тяжёлые демо и игры станут
-проседать; частично это лечится строкой *Machine → Options → CPU cap* ниже.
+проседать; частично это лечится строкой *Machine → TS-Conf options → CPU cap* ниже.
 
-### Варианты ROM
+#### Варианты ROM
 
 Оба набора отличаются **одной страницей ПЗУ** — сервисным ПЗУ 128; сам TS-BIOS и
 его TR-DOS 5.04T в них побайтово одинаковы.
 
 | Вариант | Страница 2 | Страница 3 |
 |---|---|---|
-| `TS-BIOS + 128` | ПЗУ Pentagon 128 | вторая половина 128K |
-| `TS-BIOS + Mr Gluk` | [Mr Gluk Reset Service](https://speccy.info/Mr_Gluk_Reset_Service) | 48 BASIC |
+| `TSConf: TS-BIOS` | ПЗУ Pentagon 128 | вторая половина 128K |
+| `TSConf: TS-BIOS + Mr Gluk` | [Mr Gluk Reset Service](https://speccy.info/Mr_Gluk_Reset_Service) | 48 BASIC |
 
 Настройки TS-BIOS (CMOS) у обоих наборов **общие**: их владелец — страница 0,
 одинаковая в обоих, поэтому переключение набора не стирает то, что настроено в
 Setup.
 
-### Options
+#### TS-Conf options
 
 | Строка | Значения | Что это |
 |---|---|---|
 | **CPU cap** | `3.5 MHz`, `7 MHz`, `14 MHz` | потолок для ZCLK, который выставляет сама программа |
+| **VDAC2 (FT812)** | `Yes` / `No` | видеоплата VDAC2, **бета**, см. ниже; переключение перезагружает плату |
+| **VDAC2 smooth** | `Yes` / `No` | сглаживание уменьшенных картинок VDAC2 (медленнее) |
+| **VDAC2 adaptive palette** | `Yes` / `No` | палитра VDAC2, подобранная под каждый кадр, вместо фиксированной |
 
 Объём ОЗУ здесь не выбирается: он всегда 4 МБ — столько у любой реальной ZX-Evo
 (варианты 1 и 2 МБ убраны в сентябре 2026).
@@ -591,11 +657,42 @@ Setup.
 ядра, поэтому на плате, которая не вытягивает, потолок можно опустить до 7 МГц —
 гость сохранит свою логику, просто получит меньше тактов на кадр.
 
-### Reset to… (Alt+F11)
+#### VDAC2 (FT812) — бета
+
+**VDAC2** — видеоплата для ZX-Evo с графическим чипом **FT812** (Bridgetek EVE): у
+чипа свой мегабайт видеопамяти, списки отображения, растровые картинки с
+масштабированием и поворотом, сопроцессор с распаковкой zlib и аппаратный
+MJPEG-плеер. Программа TS-Conf говорит с ним через SPI Z-Controller и
+переключает на него видеовыход; прерывание LINE в это время приходит от чипа.
+
+В прошивке это **бета-версия**: программы запускаются, но работают медленно —
+тормоза заметны даже на 504 МГц. Ознакомиться можно, играть комфортно — пока нет.
+
+* **Память.** Кроме 4 МБ ОЗУ TS-Conf чипу нужно ещё около 1,2 МБ butter PSRAM
+  (1 МБ видеопамяти, шрифты, состояние). Если её не хватает, при загрузке
+  появится `VDAC2 (FT812) off: no PSRAM for its 1 MB RAM_G`, и машина стартует без
+  платы. Освободить память можно, выключив NeoGS и другие крупные потребители PSRAM.
+* **Экран.** Кадр FT812 — 1024×768; он масштабируется в кадр эмулятора (примерно
+  в 5/16) и приводится к палитре. `VDAC2 smooth` усредняет четыре точки на
+  каждый пиксель уменьшенной картинки — чище, но примерно вчетверо дороже.
+  `VDAC2 adaptive palette` подбирает палитру по цветам каждого кадра вместо
+  фиксированного куба 6×6×5, который превращает градиенты в «шахматку».
+* **Видео.** MJPEG-плеер чипа работает: плагин видеоплеера Wild Commander
+  (`FTVIEW.WMF`) воспроизводит файлы `.avi` (MJPEG + 8-битный PCM-звук). Кадр,
+  который не успевает декодироваться, пропускается целиком.
+* **Не поддерживается:** stencil, tag (сенсорный ввод) и виджеты сопроцессора.
+  Состояние FT812 не попадает в снимки [PSS](PSS).
+* Состояние платы видно в *Help → Hardware info* (строка `VDAC2 (FT812)`).
+
+Программы для VDAC2:
+[Zuma Deluxe VDAC2](https://github.com/andrewinsidelazarev/Zuna-Deluxe-VDAC2-FT812),
+[R-Type Arcade VDAC2](https://github.com/andrewinsidelazarev/R-Type-Arcade-VDAC2-FT812).
+
+#### Reset to… (Alt+F11)
 
 У TS-Conf свой список, и он зависит от набора ПЗУ:
 
-| | `TS-BIOS + 128` | `TS-BIOS + Mr Gluk` |
+| | `TSConf: TS-BIOS` | `TSConf: TS-BIOS + Mr Gluk` |
 |---|---|---|
 | 1 | TS-BIOS Setup | TS-BIOS Setup |
 | 2 | Boot from SD (boot.$c) | Boot from SD (boot.$c) |
@@ -613,7 +710,7 @@ Setup.
   BIOS, включая выбранную в Setup палитру ZX — иначе 128-е меню приходило бы с
   палитрой Setup и выглядело тусклым.
 
-### Что эмулируется
+#### Что эмулируется
 
 * **Видеорежимы**: ZX, `16c`, `256c`, `TEXT` (80×30) и `NOGFX`, разрешения по
   RRES, палитра CRAM 256 цветов.
@@ -684,6 +781,12 @@ Setup.
 - [Timex 2068 Cartridges](https://k1.spdns.de/Vintage/Sinclair/Software/Timex%202068%20Cartridges/) — архив картриджей `.dck` для TC2068/TS2068
 - [Timex Computer World](https://loadzx.com/tcw-archive/?eeFolder=TIMEX-COMPUTER-WORLD) — архив софта для машин Timex на loadzx.com
 - [ZX Evolution (TS-Conf)](https://speccy.info/ZX_Evolution) — описание платы и конфигурации
+- [ZX Evolution на nedopc.com](http://nedopc.com/zxevo/zxevo.php) — страница платы: описание, схемы, прошивки ([English](http://nedopc.com/zxevo/zxevo_eng.php))
+- [Репозиторий pentevo](http://svn.zxevo.ru/listing.php?repname=pentevo) — исходники ПЛИС-конфигураций ZX-Evo (BaseConf, ScorpEvo), ПЗУ и документация
+- [Описание EVO Reset Service](http://svn.zxevo.ru/filedetails.php?repname=pentevo&path=%2Fdocs%2F%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81-%D0%BF%D1%80%D0%BE%D1%88%D0%B8%D0%B2%D0%BA%D0%B8%20%27%27EVO%20Reset%20Service%27%27.pdf) — сервисная прошивка BaseConf (PDF)
+- [Dune II для ZX-Evo](https://github.com/lordamot/retro-game-zxevo-dune) — порт игры под BaseConf
+- [Zuma Deluxe VDAC2](https://github.com/andrewinsidelazarev/Zuna-Deluxe-VDAC2-FT812) и [R-Type Arcade VDAC2](https://github.com/andrewinsidelazarev/R-Type-Arcade-VDAC2-FT812) — игры для TS-Conf с видеоплатой VDAC2 (FT812)
+- [atmturbo.nedopc.com](http://atmturbo.nedopc.com/) — сайт ATM-Turbo: описание машин, BIOS, софт (есть и в [Web Archives](Web-Archives))
 - [Timex Sinclair 2068](https://ru.wikipedia.org/wiki/Timex_Sinclair_2068) — машины Timex и их ULA SCLD
 
 <!-- Добавляйте сюда ссылки по этому разделу. Формат строки:

@@ -23,7 +23,9 @@
 - [Образы дисков](Disk-Images)
 - [MIDI](MIDI)
 - [Pico-Zx-Player](Pico-Zx-Player)
-- [NedoOS (ATM-Turbo)](NedoOS)
+- [NedoOS (ATM-Turbo, ZX-Evo)](NedoOS)
+- [PSS — снимки pico-speccy](PSS)
+- [RZX — записи игр](RZX)
 - [Горячие клавиши](Hot-keys)
 - [История изменений](Change-History)
 

@@ -72,8 +72,8 @@ higher (90.17 Hz for `640x480 @90`, 73-75 Hz for the rest).
 * Whether a monitor accepts 90 Hz is up to the monitor; the safety net is the same
   black-screen rollback as for every other mode.
 
-The hot keys **Alt+Ctrl+Home / Alt+Ctrl+End** switch the output to `640x480 @60`
-/ `@50` without a reboot.
+The **Alt+Ctrl+Home / Alt+Ctrl+End** hot keys, which switched the output to
+`640x480 @60` / `@50`, are gone in 1.0.9: pick the mode with the **Mode** row.
 
 ## Render border
 

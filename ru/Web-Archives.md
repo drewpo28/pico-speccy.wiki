@@ -23,8 +23,11 @@
 | **Spectrum 3 (+3 DSK)** | [spectrum3.es](https://spectrum3.es/) | испанские конверсии для +3 в `.dsk` — классический архив A–Z и полка *Nueva Era*, слитые в один алфавит (`0-9`, `A`–`Z`); ≈3300 игр / ≈5560 дисков | `.dsk` с самого сайта; Enter монтирует в A:, переключает машину на +3 и сам выбирает Loader |
 | **ALF cartridges** | [zxbyte.org](http://zxbyte.org/) | картриджи ALF TV Game | файлы с самого сайта |
 | **TOSEC 2023 (archive.org)** | [archive.org](https://archive.org/details/zx_spectrum_tosec_set_september_2023) | наборы Demos и Games TOSEC как `<раздел>/<формат>/<буква>` | одиночные файлы вытягиваются прямо из zip-паков archive.org |
-| **TS-Conf prods (tslabs.info)** | [prods.tslabs.info](https://prods.tslabs.info/) | демо и игры TS-Conf (ZX Evolution), в основном `.spg` | зеркало; **pico-speccy не эмулирует TS-Conf**, так что запустить `.spg` здесь нельзя — источник общий с другими прошивками каталога |
+| **TS-Conf prods (tslabs.info)** | [prods.tslabs.info](https://prods.tslabs.info/) | демо, игры и примеры (*Examples*) для TS-Conf (ZX Evolution), в основном `.spg` | зеркало; `.spg` сам переключает машину на *ZX Evolution → TSConf* (см. [Menu-Machine](Menu-Machine#zx-evolution)) |
 | **VGMRips music** | [vgmrips.net](https://vgmrips.net/) | паки музыки VGM по чипам (AY-3-8910, SAA1099, SN76489, YM2203, YM2413, YM3812, YMF262) как `<чип>/<пак>/<трек>` | `.vgz` с самого сайта, после скачивания распаковывается в `.vgm` на месте — готово для плагина VGM Player (см. [Menu-Audio](Menu-Audio)) |
+| **ATM-Turbo (atmturbo.nedopc.com)** | [atmturbo.nedopc.com](http://atmturbo.nedopc.com/) | софт для ATM-Turbo 1/2/2+: полки `TR-DOS/`, `CP-M/`, `iS-DOS/` | зеркало (сайт работает только по HTTP); архивы `.zip` с образами `.trd`/`.scl`/`.fdi`, плата распаковывает их сама. Запускать на *Machine → ATM-Turbo* (см. [Menu-Machine](Menu-Machine#atm-turbo)) |
+| **RZX Archive** | [rzxarchive.co.uk](https://www.rzxarchive.co.uk/) | ≈4000 записей прохождений игр по папкам `0-9`, `A`–`Z`; строка — `НАЗВАНИЕ .RZX  АВТОР  ЗАМЕТКА` | файлы с самого сайта; ≈860 из них — `.zip` с записью на каждый уровень. Enter запускает воспроизведение, см. [RZX](RZX) |
+| **ZXTunes** | [zxtunes.com](https://zxtunes.com/) | музыка AY/YM по авторам: `<автор>/<трек>`, только форматы, которые умеет прошивка | файлы с самого сайта; Enter играет в [Pico-Zx-Player](Pico-Zx-Player) |
 
 Имена с кириллицей, пробелами и скобками показываются как есть; при сохранении на
 карту запрещённые в FAT символы (`\ / : * ? " < > |`) заменяются на `-`, так что
@@ -131,7 +134,7 @@ python3 tools/idedos_audit.py Ocean.hdf
 - [Живой каталог](https://drewpo28.github.io/pico-spec-catalog/) — то, что читает плата (GitHub Pages)
 - [spectrum3.es](https://spectrum3.es/) — конверсии для +3 и сборники HDF для +3e
 - [IDEDOS](https://sinclair.wiki.zxnet.co.uk/wiki/IDEDOS) — разметка жёстких дисков +3e
-- [vtrd.in](https://vtrd.in/) · [Spectrum Computing](https://spectrumcomputing.co.uk/) · [ZX-Art](https://zxart.ee/) · [spectrum4ever.org](https://spectrum4ever.org/) · [zxbyte.org](http://zxbyte.org/) · [TOSEC на archive.org](https://archive.org/details/zx_spectrum_tosec_set_september_2023) · [prods.tslabs.info](https://prods.tslabs.info/) · [vgmrips.net](https://vgmrips.net/) — сами архивы
+- [vtrd.in](https://vtrd.in/) · [Spectrum Computing](https://spectrumcomputing.co.uk/) · [ZX-Art](https://zxart.ee/) · [spectrum4ever.org](https://spectrum4ever.org/) · [zxbyte.org](http://zxbyte.org/) · [TOSEC на archive.org](https://archive.org/details/zx_spectrum_tosec_set_september_2023) · [prods.tslabs.info](https://prods.tslabs.info/) · [vgmrips.net](https://vgmrips.net/) · [atmturbo.nedopc.com](http://atmturbo.nedopc.com/) · [RZX Archive](https://www.rzxarchive.co.uk/) · [zxtunes.com](https://zxtunes.com/) — сами архивы
 
 <!-- Добавляйте сюда ссылки по этому разделу. Формат строки:
      - [Название](URL) — коротко, что это.

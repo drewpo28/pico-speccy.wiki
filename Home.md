@@ -3,7 +3,8 @@
 Эмулятор компьютеров семейства ZX Spectrum для плат на RP2350 (Murmulator 1.x
 и 2.0 — с Pico 2 или с модулем Waveshare RP2350B-Plus-W, Olimex Pico PC,
 Pimoroni Pico DV, Waveshare RP2350-PiZero). Машины: Spectrum 48K/128K/+2/+3/+3e,
-Pentagon 128/512/1024, Scorpion ZS-256/ZS-1024/GMX/ProfROM, TS-Conf (ZX-Evo),
+Pentagon 128/512/1024, Scorpion ZS-256/ZS-1024/GMX/ProfROM, ZX Evolution
+(BaseConf, TS-Conf, ScorpEvo),
 ATM-Turbo 1/2/2+/3, Nemo KAY 256/1024, ZXM-Phoenix, Timex TC2048/TC2068,
 Didaktik Gama 89, Profi, Karabas-Pro, Byte, ALF TV Game.
 Исходники и прошивки — [drewpo28/pico-speccy](https://github.com/drewpo28/pico-speccy),
@@ -12,17 +13,21 @@ Didaktik Gama 89, Profi, Karabas-Pro, Byte, ALF TV Game.
 *A ZX Spectrum family emulator for RP2350 boards. English pages are prefixed
 `EN-`; start with [EN-Menu](EN-Menu).*
 
-Документация сверена с `main` на 29 сентября 2026: **1.0.8 в разработке**, коммит
-[`9337023`](https://github.com/drewpo28/pico-speccy/commit/9337023).
-Изменения после тега 1.0.7 описаны отдельно в [истории](Change-History#v108).
+Документация сверена с `main` на 6 октября 2026: **1.0.9 в разработке**, коммит
+[`b849279`](https://github.com/drewpo28/pico-speccy/commit/b8492790).
+Изменения после релиза 1.0.8 описаны отдельно в [истории](Change-History#v109):
+ZX Evolution (BaseConf, ScorpEvo, VDAC2), снимки [PSS](PSS), записи [RZX](RZX),
+профили джойстика и Fast menu (**Alt+F7**).
 
 Для **Olimex PICO-PC, Murmulator 2.0 и Murmulator 2.0 + Waveshare RP2350B-Plus-W**
 добавлены образы `…-VGA-HDMI-HSTX-….uf2`: HDMI и VGA используют HSTX RP2350.
 Обычные `…-VGA-HDMI-….uf2` используют PIO. Различия настроек, PWM-цвет VGA и
 ограничения режимов описаны в [Video](Menu-Video) / [EN-Video](EN-Menu-Video).
 
-*Updated for main, 1.0.8 in development (`9337023`), 29 September 2026; see
-[the changes since 1.0.7](EN-Change-History#v108). HSTX images are available
+*Updated for main, 1.0.9 in development (`b849279`), 6 October 2026; see
+[the changes since 1.0.8](EN-Change-History#v109): ZX Evolution (BaseConf,
+ScorpEvo, VDAC2), [PSS](EN-PSS) snapshots, [RZX](EN-RZX) playback, joystick
+profiles and the Fast menu (**Alt+F7**). HSTX images are available
 for PICO_PC, MURM2 and MURM2_W; plain VGA-HDMI images retain PIO.*
 
 ## История изменений
@@ -40,7 +45,9 @@ for PICO_PC, MURM2 and MURM2_W; plain VGA-HDMI images retain PIO.*
 | Образы дисков: форматы esxDOS и IDE/HDD, как их создавать и править | [Disk-Images](Disk-Images) | [EN-Disk-Images](EN-Disk-Images) |
 | MIDI: внешний вывод и банк GM.DLS | [MIDI](MIDI) | [EN-MIDI](EN-MIDI) |
 | Pico-Zx-Player: встроенный музыкальный плеер | [Pico-Zx-Player](Pico-Zx-Player) | [EN-Pico-Zx-Player](EN-Pico-Zx-Player) |
-| NedoOS на ATM-Turbo: загрузочные дискеты, SD-карта, запуск | [NedoOS](NedoOS) | [EN-NedoOS](EN-NedoOS) |
+| NedoOS на ATM-Turbo и ZX Evolution: загрузочные дискеты, SD-карта, запуск | [NedoOS](NedoOS) | [EN-NedoOS](EN-NedoOS) |
+| PSS: формат снимков pico-speccy, что сохраняется, конвертация | [PSS](PSS) | [EN-PSS](EN-PSS) |
+| RZX: воспроизведение записей игр, RZX Archive | [RZX](RZX) | [EN-RZX](EN-RZX) |
 
 ### Разделы меню
 

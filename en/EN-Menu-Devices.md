@@ -17,7 +17,7 @@ greyed and inert while the feature is off — so you can see what depends on wha
 | ↳ Drives A-D | drive list |
 | ↳ Fast mode | `Yes` / `No` |
 | ↳ Sound and LED | `Off`, `LED`, `Sound`, `Sound + LED` |
-| ↳ TR-DOS ROM | `5.03`, `5.04TM`, `5.05D`, `6.11e`, `Custom` |
+| ↳ TR-DOS ROM | `5.03`, `5.04T`, `5.04TM`, `5.05D`, `6.11e`, `Custom` |
 | ↳ Auto-boot | `Yes` / `No` |
 | **esxDOS** | `Off`, `DivMMC`, `DivIDE`, `DivSD` |
 | ↳ Images hd0 / hd1 | images (DivMMC/DivIDE) |
@@ -138,8 +138,9 @@ when an image is mounted from the file browser (F5).
 * **Fast mode** — fast FDC instead of realtime.
 * **Sound and LED** — drive indication: the corner LED, mechanical head
   click/seek sound, or both.
-* **TR-DOS ROM** — which [TR-DOS](https://en.wikipedia.org/wiki/TR-DOS) version to page in. `6.11e` is
-  BetaDisk 128 v6.11e, a generation of its own rather than a 5.0x patch release.
+* **TR-DOS ROM** — which [TR-DOS](https://en.wikipedia.org/wiki/TR-DOS) version to page in. The default
+  (since 1.0.9) is `5.04T`: it sits in flash with no overlay and takes no PSRAM.
+  `6.11e` is BetaDisk 128 v6.11e, a generation of its own rather than a 5.0x patch release.
   `Custom` comes from the flashed slot (*Options → Replace ZX rom → TR-DOS*).
 * **Auto-boot** — if a TRD/SCL image has no boot loader, one is injected so that
   downloaded disks start by themselves.

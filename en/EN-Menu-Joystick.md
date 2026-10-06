@@ -4,27 +4,102 @@
 
 | Row | Values |
 |---|---|
-| **Joystick type** | `Cursor`, `Kempston`, `Sinclair 1`, `Sinclair 2`, `Fuller` |
-| **Keyboard mapping** | key assignment dialog |
+| **Profile** | a list of 16 joystick profiles, opened right in the right pane |
 | **Preferences** › | submenu, see below |
 
-## Joystick type
+Since 1.0.9 the **Joystick type** and **Keyboard mapping** rows are gone: the
+joystick type and the button map make up a **profile**, and both are edited on
+one page.
 
-Which joystick interface the emulated machine sees: the cursor keys,
-[Kempston](https://sinclair.wiki.zxnet.co.uk/wiki/Kempston_Joystick_Interface) on port `$1F`,
-the [Sinclair 1 / Sinclair 2](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Interface_2) keyboard rows
-of the ZX Interface 2, or [Fuller](https://sinclair.wiki.zxnet.co.uk/wiki/Fuller) on port `$7F`.
+## Profile
+
+A joystick profile is an **interface type** plus the **map of the pad's 14
+controls**. They are kept together because the same map means different things on
+different interfaces. There are up to **16** profiles, each with a slot number
+(`#01`…`#16`) and a name of up to 23 characters; an empty slot shows only its
+number. An SD card is needed: without one the row is hidden and the mapping page
+changes only the live pad.
+
+Collapsed, the row shows the live profile's name. An asterisk after it (`Elite*`)
+means the live pad no longer matches the profile — say the type was cycled with a
+hot key. `(unsaved)` means the live pad has no profile.
+
+| Key | In the profile list |
+|---|---|
+| **Enter** | use the profile; on an empty slot, create a new one |
+| **F4** | edit (the mapping page, see below) |
+| **F6** | rename |
+| **F8** | remove; the slot empties, the others keep their numbers |
+
+A new profile always starts from the defaults — `Kempston` and its standard map —
+never from the live pad. Its name is asked on the first save, and a name already
+used by another profile is refused (`Name already in use`).
+
+The chosen profile is remembered in the settings and survives a reboot. A shortcut
+to the list is **Alt+F7 → 2** ([Fast menu](EN-Hot-keys#fast-menu-altf7)).
+
+### The mapping page
+
+The pad is drawn as it looks: the D-pad `Up` / `Down` / `Left` / `Right`, `Start`,
+`Select`, buttons `A` `B` `C` `X` `Y` `Z`, `L2`, `R2`. The cursor walks the pad's
+plan, not a list.
+
+| Element | What it does |
+|---|---|
+| **Type** | the first field: the joystick interface — `Cursor`, [`Kempston`](https://sinclair.wiki.zxnet.co.uk/wiki/Kempston_Joystick_Interface), [`Sinclair 1`, `Sinclair 2`](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Interface_2), [`Fuller`](https://sinclair.wiki.zxnet.co.uk/wiki/Fuller). On a change the firmware offers the new type's default map; "no" keeps the current one |
+| pad control + **Enter** | pick the ZX key or joystick direction for this control |
+| pad control + **Del** | clear the assignment |
+| **Save** | write the profile into its slot and make it live. A new profile asks for a name first; with no free slot you get `No free slot: 16 profiles at most` |
+| **Load defaults** | the standard map of the chosen type (into the working copy only — it can still be backed out until Save) |
+| **Test joystick** | the real pad's pressed controls light up on the plan. Leave with Esc or by holding **B** on the pad |
+
+Esc with unsaved changes asks "Save the joystick mapping?". The test runs on the
+working copy, and the previous pad is put back when you leave it.
 
 Two real joysticks (up to 8 buttons), USB gamepads (XInput — Xbox 360/One,
 DualShock 4, DualSense, and generic HID gamepads with auto-detected report
 descriptors and analog triggers) and NES pads are supported.
 
-The type also has a hot key — on Karabas it is **Menu+J**.
+The type also has a hot key — on Karabas it is **Menu+J**. The profile stays as it
+is, and the **Profile** row gains an asterisk.
 
-## Keyboard mapping
+### The `joystick.cfg` file
 
-A dialog that maps ZX keyboard keys onto joystick directions and buttons — useful
-for games that support none of the standard interfaces.
+All profiles live in one text file, `/.config/pico-speccy/joystick.cfg` (next to
+`wifi.cfg`), which can be edited on a PC. One line per slot:
+
+```
+# name <TAB> type <TAB> 14 assignments, comma-separated
+Kempston pad	Kempston	DPAD_LEFT,DPAD_RIGHT,DPAD_UP,DPAD_DOWN,DPAD_START,DPAD_SELECT,DPAD_FIRE,DPAD_ALTFIRE,NONE,JOY_X,NONE,NONE,NONE,NONE
+-
+Q-A-O-P	Cursor	O,P,Q,A,NONE,NONE,SPACE,M,NONE,NONE,NONE,NONE,NONE,NONE
+```
+
+* The order of the 14 assignments: `Left`, `Right`, `Up`, `Down`, `Start`,
+  `Select`, `A`, `B`, `C`, `X`, `Y`, `Z`, `L2`, `R2`.
+* The type is a word (`Cursor`, `Kempston`, `Sinclair1`, `Sinclair2`, `Fuller`)
+  and keys are names (`SPACE`, `RETURN`, `A`, `DPAD_FIRE`, `NONE`, …), not
+  numbers, so the file survives firmware updates.
+* A `-` line is an empty slot: the profiles below it keep their numbers.
+* `#` starts a comment. An unknown key name reads as `NONE`, a malformed line is
+  skipped, and when a name repeats the first line wins.
+
+### The profile in a `.pss` snapshot
+
+A [PSS](EN-PSS) snapshot records the live pad: the profile name, the type and the
+map. When the snapshot is loaded:
+
+* if `joystick.cfg` has a profile of that name, **that one** is used, not the copy
+  in the snapshot — your later edits to the map for this game win;
+* if there is no such profile, the snapshot's map is used for this session and the
+  firmware asks "Save joystick profile "…"?" — "yes" writes it into the first free
+  slot;
+* if the pad had no profile when the snapshot was saved, the map is simply
+  restored.
+
+So the map travels with the game: save it into a quick slot, and on another board
+the joystick comes along with the snapshot. The F5 browser shows a
+`Joystick: <name> (<type>)` line for a `.pss`.
 
 ## Preferences
 

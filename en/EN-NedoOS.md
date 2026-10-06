@@ -1,19 +1,18 @@
-# NedoOS on the ATM-Turbo
+# NedoOS on the ATM-Turbo and ZX Evolution
 
 ← [EN-Menu-Machine](EN-Menu-Machine#atm-turbo)
 
 [NedoOS](http://nedoos.ru/) is a multitasking OS for the ATM-Turbo, ZX-Evo and
 compatibles. It comes with its own file manager (`nv`), a command line (`cmd`),
-and bundled games and demos. The emulator runs it on the ATM-Turbo 2+ and the
-ATM-Turbo 3, where it reaches **the board's own SD card** through the
-Z-Controller as drive `M:`.
+and bundled games and demos. The emulator runs it on the ATM-Turbo 2+, the
+ATM-Turbo 3 and ZX Evolution **BaseConf**, where it reaches **the board's own SD
+card** through the Z-Controller as drive `M:`.
 
-> [nedoos.ru](http://nedoos.ru/) is down at the moment. Once it is back, the
-> distribution should be at its usual address: <http://nedoos.ru/images/release.zip>.
+The distribution is on [nedoos.ru](http://nedoos.ru/):
+<http://nedoos.ru/images/release.zip>.
 
-**You need firmware 1.0.8** (in development, see [EN-Change-History](EN-Change-History#v108)).
-The ATM-Turbo machines, the Z-Controller fixes on the ATM ports and the
-ATM-Turbo 3 all arrived after 1.0.7.
+**You need firmware 1.0.8** for the ATM-Turbo and **1.0.9** (in development, see
+[EN-Change-History](EN-Change-History#v109)) for ZX Evolution BaseConf.
 
 ## Boot disks
 
@@ -74,6 +73,23 @@ If only drives A–D get mounted, or you see `term.com not found`, check three
 things: the Z-Controller is on, the card is FAT32, and `bin/` is in the root of
 the card.
 
+## ZX Evolution (BaseConf)
+
+BaseConf needs no rebuilt disk: the distribution ships a ready ZX-Evo kernel,
+`sd_boot.$C`, which loads from the SD card out of the EVO Reset Service firmware.
+
+1. Prepare the card as above: FAT32, `release.zip` unpacked into the root,
+   `sd_boot.$C` in the card's root.
+2. **Machine → ZX Evolution → `BaseConf`**. The Z-Controller turns on by itself.
+3. **Alt+F11 → `EVO Reset Service`** opens the ERS menu. Pick `sd_boot.$C` in its
+   SD-card file browser.
+4. The kernel mounts the card as `M:` and runs `autoexec.bat`.
+
+The Evo kernel reads the keyboard from the AVR controller's scancode log rather
+than from the ports, as on the real board — the emulator provides that log on
+BaseConf too. Installing it on a real ZX-Evo is shown in the video
+["Установка NedoOS и TASIS на ZX-Evo"](https://youtu.be/ROdLwQdU_-E) (in Russian).
+
 ## Notes
 
 - **Memory.** On the ATM-Turbo 2+, NedoOS has 64 pages of 16 KB (1 MB); on the
@@ -91,12 +107,13 @@ the card.
   the distribution unpacked on it (see [EN-Disk-Images](EN-Disk-Images)).
   `osatm2.trd` keeps the whole system on the floppy.
 - The `*esp` variants are built for their own ESP wiring and most likely will
-  not work with the emulator's ZiFi. `sd_boot.$C` is meant for the ZX-Evo
-  baseconf, which the emulator does not have.
+  not work with the emulator's ZiFi. `sd_boot.$C` is the ZX-Evo BaseConf
+  kernel, see above.
 
 ## Links
 
-- [nedoos.ru](http://nedoos.ru/): the NedoOS site (down at the moment)
+- [nedoos.ru](http://nedoos.ru/): the NedoOS site — distribution, articles, videos
+- [EN-Menu-Machine → ZX Evolution](EN-Menu-Machine#baseconf): BaseConf and EVO Reset Service
 - [EN-Menu-Machine → ATM-Turbo](EN-Menu-Machine#atm-turbo): machine options, Reset to…, CP/M
 - [EN-Menu-Devices → Z-Controller](EN-Menu-Devices#z-controller)
 

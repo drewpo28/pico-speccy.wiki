@@ -11,7 +11,7 @@ in *Interface → Remap hot keys*, see [EN-Menu-Interface](EN-Menu-Interface).
 | Keys | Action |
 |---|---|
 | **F1** | Main menu *(fixed, cannot be rebound)* |
-| **F2** | Load a snapshot file (`.SNA`, `.Z80`, `.P`, `.SPG`) |
+| **F2** | Load a snapshot file (`.SNA`, `.Z80`, `.PSS`, `.RZX`, `.P`, `.SPG`) |
 | **F3** | Open the snapshot slot list, Enter = load |
 | **F4** | The same list, Enter = save |
 | **F5** | Open file (file browser) |
@@ -29,26 +29,50 @@ in *Interface → Remap hot keys*, see [EN-Menu-Interface](EN-Menu-Interface).
 | **Alt+F3** | Quick Load snapshot |
 | **Alt+F4** | Quick Save snapshot |
 | **Alt+F5** | Debugger |
-| **Alt+F6** | Insert disk |
+| **Alt+F7** | [Fast menu](#fast-menu-altf7) — quick access to the common sections (1.0.9) |
 | **Alt+F8** | LED indicators toggle |
 | **Alt+F9** | Input poke |
 | **Alt+F10** | NMI (the "magic button") |
 | **Alt+F11** | Reset to… (choose what to reset into) |
 | **Alt+F12** | USB firmware update mode |
 | **Alt+PgUp** | Gigascreen toggle |
-| **Alt+Ctrl+Home** | HDMI/VGA 60 Hz video mode |
-| **Alt+Ctrl+End** | HDMI/VGA 50 Hz video mode |
 
 These are the **defaults** (F6 in the remap list restores exactly these). Alt and
 Ctrl may be combined; a taken combination is refused until the old one is
 cleared.
+
+1.0.9 drops **Alt+F6** (the insert-disk dialog — disks are mounted from
+*Devices* and the **F5** file browser) and **Alt+Ctrl+Home / Alt+Ctrl+End** (the
+video mode is picked in *Video*). If saved settings still hold those
+combinations, the firmware clears them, so the keys are free for other actions.
+
+## Fast menu (Alt+F7)
+
+A small popup over the running machine. A row is picked by its **digit** (main
+row or keypad) or with the cursor and Enter; Esc closes the popup.
+
+| Digit | Row | Opens |
+|---|---|---|
+| **0** | Machines | the *Machine* menu |
+| **1** | Config profiles | the config profile list (*Options → Config profiles*) |
+| **2** | Joystick profiles | the joystick profile list (*Joystick → Profile*, see [EN-Menu-Joystick](EN-Menu-Joystick#profile)) |
+| **3** | Devices | the *Devices* menu |
+| **4** | Video | the *Video* menu |
+| **5** | Audio | the *Audio* menu |
+| **6** | CPU speed | a second popup: `3.5 MHz`, `7 MHz`, `14 MHz`, `28 MHz` |
+
+Rows 0–5 open the full menu right at that place; Esc there returns to the
+machine. **CPU speed** applies at once, without the menu: an asterisk marks the
+current clock, and Esc goes back to the Fast menu. It is the same clock that
+**Alt+F2** cycles. A row that is unavailable right now (profiles without an SD
+card, say) is drawn dim and cannot be picked, but the row numbers never move.
 
 ## Not remappable
 
 | Keys | Action |
 |---|---|
 | **PrtScr** | BMP screen capture to SD (`/pico-speccy/screenshots`) |
-| **ScrollLock** | Cursor keys as joystick (toggle) |
+| **ScrollLock** | Cursor keys as joystick (toggle), announced in the border. On ZX Evolution **BaseConf** it switches the raster, as on the real board (see [EN-Menu-Machine](EN-Menu-Machine#baseconf)) |
 
 On **Profi/Karabas** plain **PrtScr** toggles the XT keyboard (which is the only
 way to reach that setting — it has no menu row), so screen capture moves to

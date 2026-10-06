@@ -29,8 +29,9 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | **Profi** | `Original` | [Profi](https://speccy.info/Profi): needs PSRAM **and** a VGA/HDMI build (DS80 mode), see below |
 | **Karabas** | `Main`, `PQDOS`, `Flash Tool`, `FDImage` | same Profi hardware, but the four ROMSET slots of the real [Karabas-Pro](https://github.com/andykarpov/karabas-pro) board, see below |
 | **ATM-Turbo** | `ATM-Turbo 1 (BIOS 1.04rs)`, `ATM-Turbo 2 (BIOS 1.06.02)`, `ATM-Turbo 2+ (BIOS 1.07.13)`, `ATM-Turbo 2+ (xBIOS 1.37)`, `ATM-Turbo 3 (BIOS 1.07.13EC)`, `ATM-Turbo 3 (xBIOS 1.37)` | the ATM-Turbo with its memory manager, EGA/hires/text video modes and CP/M: needs a module with QSPI (butter) PSRAM of 1 MB or more and a VGA/HDMI build, see below |
-| **TS-Conf** | `TS-BIOS + 128`, `TS-BIOS + Mr Gluk` | [TS-Conf (ZX Evolution)](https://speccy.info/ZX_Evolution): needs a module with at least 1 MB of QSPI (butter) PSRAM and a VGA/HDMI build, see below |
-| ↳ **Options** | `CPU cap` | shown while TS-Conf is selected |
+| **ZX Evolution** | `BaseConf`, `TSConf: TS-BIOS`, `TSConf: TS-BIOS + Mr Gluk`, `ScorpEvo` | [ZX Evolution](http://nedopc.com/zxevo/zxevo_eng.php) with three FPGA configurations: needs a module with at least 1 MB of QSPI (butter) PSRAM and a VGA/HDMI build, see below |
+| ↳ **TS-Conf options** | `CPU cap`, `VDAC2 (FT812)`, `VDAC2 smooth`, `VDAC2 adaptive palette` | shown while TSConf is selected |
+| ↳ **BaseConf options** | `Raster` | shown while BaseConf is selected |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): cartridges up to 1 MB are loaded from SD into flash |
 | **Other** | `ZXM-Phoenix 2 MB` | boards that fit no family row; for now just the ZXM-Phoenix, see the KAY section below |
 | **Pico-Scwong** | — | the built-in game; no machine needed |
@@ -533,17 +534,82 @@ Z-Controller; the boot disks, the card layout and the boot steps are on
 > The ATM-Turbo has not been tested on real hardware — neither the ATM3 test ROM,
 > xBIOS nor IDE on the ATM3.
 
-## TS-Conf (ZX Evolution)
+## ZX Evolution
+
+[ZX Evolution](http://nedopc.com/zxevo/zxevo_eng.php) (NedoPC) is an FPGA board
+that loads one of several **configurations** at power-on and becomes a different
+computer. The firmware's *Machine → ZX Evolution* row (*TS-Conf* before 1.0.9)
+holds three of them:
+
+| Option | Configuration | What it is |
+|---|---|---|
+| `BaseConf` | NedoPC's base configuration | an ATM-compatible machine with the **EVO Reset Service** firmware, see [below](#baseconf) |
+| `TSConf: TS-BIOS` | TS-Labs' TS-Conf | TS-BIOS with the Pentagon 128 service ROM, see [below](#ts-conf) |
+| `TSConf: TS-BIOS + Mr Gluk` | TS-Labs' TS-Conf | the same with Mr Gluk Reset Service |
+| `ScorpEvo` | the Scorpion for ZX-Evo | Scorpion ZS-1024 Turbo+ with ProfROM, see [below](#scorpevo) |
+
+**Requirements.** The row is offered only on a module with **at least 1 MB of QSPI
+(butter) PSRAM** and only in VGA/HDMI builds: the renderers and the DMA read every
+RAM page through a pointer, and PIO-SPI PSRAM (Murmulator 1) hands out none. If
+the ROMs in flash have been given away to an oversized GM.DLS bank (see
+[EN-MIDI](EN-MIDI)), the row disappears and ScorpEvo falls back to
+`ZS-1024 + ProfROM`.
+
+All three share: the Gluk clock (`#DFF7`/`#BFF7`) with no add-on card, the
+Z-Controller (the board's SD card) switched on by itself, and the Pentagon raster
+(71680 T-states). The AVR keyboard controller with its PS/2 scancode log works on
+BaseConf and TS-Conf.
+
+### BaseConf
+
+The ZX-Evo base configuration is the **ATM-Turbo 2+** memory manager (ports
+`#xxF7` / `#x7F7`, `#77`) plus the board's own ports: the shadow port `#BF` (font
+RAM, the 4096-colour palette, NMI), `#BE` / `#BD`, `#EFF7` (128K or Pentagon 1024
+mode), a strict `#7FFD`. The video modes are ATM-Turbo's: ZX, EGA 320×200×16,
+hires 640×200 and 80×25 text (including the one-page text mode the ERS menu draws
+in). The clock is 3.5 / 7 / 14 MHz through `#77` (7 MHz after a reset). There is a
+Z-Controller, IDE in the `NEMO` scheme and the Gluk clock.
+
+The ROM is the `zxevo_fe.rom` build: [EVO Reset Service](http://svn.zxevo.ru/filedetails.php?repname=pentevo&path=%2Fdocs%2F%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81-%D0%BF%D1%80%D0%BE%D1%88%D0%B8%D0%B2%D0%BA%D0%B8%20%27%27EVO%20Reset%20Service%27%27.pdf)
+(ERS — a boot menu with an SD-card file browser, a floppy emulator and an NMI
+menu; the manual is in Russian), ATM CP/M, 48/128 BASIC, Pentagon with Mr Gluk and
+ProfROM for the Evo. ERS can serve `.trd` / `.scl` / `.fdi` images from the card in
+place of a floppy drive (the FDD emulator) and loads `.spg`, `.$C`, tapes and
+snapshots from the card.
+
+**Reset to… (Alt+F11)**: `EVO Reset Service`, `TR-DOS`, `128K`, `48K`.
+
+**BaseConf options → Raster**: `Pentagon`, `60 Hz`, `48K`, `128K` — the real
+board's raster (an AVR controller setting). It sets the frame length, the
+interrupt position and, in `48K` / `128K`, memory contention as on the Sinclair
+machines. On the real board **Scroll Lock** switches the raster, and so it does
+here: each press picks the next raster, saves it and restarts the machine
+(instead of the usual "cursor as joystick").
+
+BaseConf powers on with zeroed RAM, as the board does: on power-on garbage a bug in
+ProfROM itself sent TR-DOS from the 128 menu into the service monitor.
+
+What runs on it: [Dune II for ZX-Evo](https://github.com/lordamot/retro-game-zxevo-dune)
+(a BaseConf program: its SD loader does not work on TS-Conf), GOB2, CP/M,
+[NedoOS](EN-NedoOS#zx-evolution-baseconf) — the Evo kernel takes the keyboard from
+the AVR scancode log.
+
+### ScorpEvo
+
+The **Scorpion** configuration for ZX-Evo built by Ewgeny7: a Scorpion ZS-1024
+Turbo+ running **ProfROM 4.44s** in its Evo build (with the SMUC driver). The model
+is that of `ZS-1024 + ProfROM` (see [Scorpion](#scorpion-what-each-revision-means)):
+1 MB through `#1FFD` D6/D7, the ProfROM planes, the Turbo+ speed toggle. The
+differences come from the Evo board: the Pentagon raster (71680 T-states, Pentagon
+interrupt and sound), unattached ports read `#FF` (the Evo has no ULA floating
+bus), the Gluk clock is built in, and the Z-Controller turns on by itself.
+*Reset to…* is the Scorpion's.
+
+### TS-Conf
 
 [TS-Conf](https://speccy.info/ZX_Evolution) is TS-Labs' configuration of the
 **ZX Evolution** board: 4 MB of RAM in 16 KB pages, its own video modes, the TSU
 tile/sprite unit, a DMA controller and the `.spg` program format.
-
-**Requirements.** The row is offered only on a module with **at least 1 MB of QSPI
-(butter) PSRAM** and only in VGA/HDMI builds: the renderer and the DMA read every
-RAM page through a pointer, and PIO-SPI PSRAM (Murmulator 1) hands out none. If
-the TS-BIOS pages in flash have been given away to an oversized GM.DLS bank (see
-[EN-MIDI](EN-MIDI)), the row disappears too.
 
 The machine's RAM is a fixed **4 MB**, so the free butter PSRAM arena has to hold
 4 MB of pages. When it cannot, the machine starts with an incomplete strip: the
@@ -552,7 +618,7 @@ the boot says `TS-Conf: not enough PSRAM for 4 MB - RAM incomplete`. The usual
 claimant on that memory is NeoGS, which is why the card is capped at 2 MB on
 TS-Conf (see [EN-Menu-Audio](EN-Menu-Audio)).
 
-### Recommended overclock settings
+#### Recommended overclock settings
 
 TS-Conf is the heaviest machine in the firmware: the whole-line renderer, the TSU,
 the DMA and the DRAM model all run every frame, and the guest may ask for 14 MHz.
@@ -571,26 +637,29 @@ So it is worth raising *Options → Overclock* (see [EN-Menu-Options](EN-Menu-Op
 Note that at 504 MHz the **90/75 Hz video modes are unavailable** — they exist only
 at 378 MHz (see [EN-Menu-Video](EN-Menu-Video)). If the board cannot hold 504 MHz,
 TS-Conf still runs at a lower clock, but heavy demos and games will drop frames;
-the *Machine → Options → CPU cap* row below takes some of that back.
+the *Machine → TS-Conf options → CPU cap* row below takes some of that back.
 
-### ROM options
+#### ROM options
 
 The two sets differ in **one ROM page** — the 128 service ROM; the TS-BIOS itself
 and its TR-DOS 5.04T are byte-identical in both.
 
 | Option | Page 2 | Page 3 |
 |---|---|---|
-| `TS-BIOS + 128` | the Pentagon 128 ROM | 128K second half |
-| `TS-BIOS + Mr Gluk` | [Mr Gluk Reset Service](https://speccy.info/Mr_Gluk_Reset_Service) | 48 BASIC |
+| `TSConf: TS-BIOS` | the Pentagon 128 ROM | 128K second half |
+| `TSConf: TS-BIOS + Mr Gluk` | [Mr Gluk Reset Service](https://speccy.info/Mr_Gluk_Reset_Service) | 48 BASIC |
 
 Both sets **share one CMOS file**: its owner is page 0, which is identical in
 both, so switching sets does not throw away what you configured in Setup.
 
-### Options
+#### TS-Conf options
 
 | Row | Values | What it is |
 |---|---|---|
 | **CPU cap** | `3.5 MHz`, `7 MHz`, `14 MHz` | a ceiling for the ZCLK the guest sets itself |
+| **VDAC2 (FT812)** | `Yes` / `No` | the VDAC2 video board, **beta**, see below; switching it reboots the board |
+| **VDAC2 smooth** | `Yes` / `No` | smoothing of VDAC2's scaled-down pictures (slower) |
+| **VDAC2 adaptive palette** | `Yes` / `No` | a VDAC2 palette fitted to each frame instead of the fixed one |
 
 There is no RAM size to pick here: it is always 4 MB, what every real ZX-Evo has
 (the 1 and 2 MB options were dropped in September 2026).
@@ -601,11 +670,42 @@ so do programs. A 14 MHz frame costs roughly four times the core time of a
 3.5 MHz one, so on a board that cannot keep up the cap can be dropped to 7 MHz —
 the guest keeps its own timing, it just gets fewer T-states per frame.
 
-### Reset to… (Alt+F11)
+#### VDAC2 (FT812) — beta
+
+**VDAC2** is a ZX-Evo video board with the **FT812** (Bridgetek EVE) graphics chip:
+a megabyte of its own video memory, display lists, bitmaps with scaling and
+rotation, a coprocessor with zlib inflate and a hardware MJPEG player. A TS-Conf
+program talks to it over the Z-Controller SPI and hands the video output to it;
+meanwhile the LINE interrupt comes from the chip.
+
+In the firmware this is a **beta**: programs run, but slowly — the slowdown shows
+even at 504 MHz. Good for a look, not yet for comfortable play.
+
+* **Memory.** On top of TS-Conf's 4 MB of RAM the chip needs about 1.2 MB more of
+  butter PSRAM (1 MB of video memory, fonts, state). When it is not there the boot
+  says `VDAC2 (FT812) off: no PSRAM for its 1 MB RAM_G` and the machine starts
+  without the board. Turning off NeoGS and other large PSRAM users frees memory.
+* **Screen.** The FT812 frame is 1024×768; it is scaled into the emulator's frame
+  (about 5/16) and mapped onto a palette. `VDAC2 smooth` averages four points per
+  pixel of a scaled-down picture — cleaner, but about four times the cost.
+  `VDAC2 adaptive palette` fits the palette to each frame's colours instead of the
+  fixed 6×6×5 cube, which dithers gradients into a checkerboard.
+* **Video.** The chip's MJPEG player works: Wild Commander's video player plugin
+  (`FTVIEW.WMF`) plays `.avi` files (MJPEG with 8-bit PCM sound). A frame that
+  cannot be decoded in time is skipped whole.
+* **Not supported:** stencil, tag (touch input) and the coprocessor widgets. The
+  FT812 state is not stored in [PSS](EN-PSS) snapshots.
+* The board's state is shown in *Help → Hardware info* (the `VDAC2 (FT812)` row).
+
+Software for VDAC2:
+[Zuma Deluxe VDAC2](https://github.com/andrewinsidelazarev/Zuna-Deluxe-VDAC2-FT812),
+[R-Type Arcade VDAC2](https://github.com/andrewinsidelazarev/R-Type-Arcade-VDAC2-FT812).
+
+#### Reset to… (Alt+F11)
 
 TS-Conf has its own list, and it depends on the ROM set:
 
-| | `TS-BIOS + 128` | `TS-BIOS + Mr Gluk` |
+| | `TSConf: TS-BIOS` | `TSConf: TS-BIOS + Mr Gluk` |
 |---|---|---|
 | 1 | TS-BIOS Setup | TS-BIOS Setup |
 | 2 | Boot from SD (boot.$c) | Boot from SD (boot.$c) |
@@ -624,7 +724,7 @@ TS-Conf has its own list, and it depends on the ROM set:
   including the ZX palette picked in Setup — otherwise the 128 menu would inherit
   Setup's palette and come up dim.
 
-### What is emulated
+#### What is emulated
 
 * **Video modes**: ZX, `16c`, `256c`, `TEXT` (80×30) and `NOGFX`, the RRES
   resolutions, and the 256-colour CRAM palette.
@@ -697,7 +797,12 @@ Second entrance: hold **S** during the boot-time R/M probe window.
 - [ZX Spectrum 128](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Spectrum_128) — the 128K model: paging, AY, the second ROM
 - [Memory paging](https://sinclair.wiki.zxnet.co.uk/wiki/Memory_paging) — how `#7FFD` and the other latches page memory, model by model
 - [Contended memory](https://sinclair.wiki.zxnet.co.uk/wiki/Contended_memory) — ULA contention, the thing the Pentagon does without
-
+- [ZX Evolution at nedopc.com](http://nedopc.com/zxevo/zxevo_eng.php) — the board's page: description, schematics, firmware
+- [The pentevo repository](http://svn.zxevo.ru/listing.php?repname=pentevo) — sources of the ZX-Evo FPGA configurations (BaseConf, ScorpEvo), ROMs and docs
+- [EVO Reset Service manual](http://svn.zxevo.ru/filedetails.php?repname=pentevo&path=%2Fdocs%2F%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81-%D0%BF%D1%80%D0%BE%D1%88%D0%B8%D0%B2%D0%BA%D0%B8%20%27%27EVO%20Reset%20Service%27%27.pdf) — the BaseConf service firmware (PDF, in Russian)
+- [Dune II for ZX-Evo](https://github.com/lordamot/retro-game-zxevo-dune) — the game ported to BaseConf
+- [Zuma Deluxe VDAC2](https://github.com/andrewinsidelazarev/Zuna-Deluxe-VDAC2-FT812) and [R-Type Arcade VDAC2](https://github.com/andrewinsidelazarev/R-Type-Arcade-VDAC2-FT812) — TS-Conf games for the VDAC2 (FT812) video board
+- [atmturbo.nedopc.com](http://atmturbo.nedopc.com/) — the ATM-Turbo site: machines, BIOS, software (also in [EN-Web-Archives](EN-Web-Archives))
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.
      Order: hardware docs and descriptions first, then software and images. -->

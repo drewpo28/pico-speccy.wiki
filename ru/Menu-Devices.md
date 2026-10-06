@@ -17,7 +17,7 @@ IDE, часы. Раньше это были два раздела (Storage и De
 | ↳ Drives A-D | список приводов |
 | ↳ Fast mode | `Yes` / `No` |
 | ↳ Sound and LED | `Off`, `LED`, `Sound`, `Sound + LED` |
-| ↳ TR-DOS ROM | `5.03`, `5.04TM`, `5.05D`, `6.11e`, `Custom` |
+| ↳ TR-DOS ROM | `5.03`, `5.04T`, `5.04TM`, `5.05D`, `6.11e`, `Custom` |
 | ↳ Auto-boot | `Yes` / `No` |
 | **esxDOS** | `Off`, `DivMMC`, `DivIDE`, `DivSD` |
 | ↳ Images hd0 / hd1 | образы (для DivMMC/DivIDE) |
@@ -138,8 +138,9 @@ UDI, FDI** (чтение и запись), **SCL** и **TD0** (Teledisk) — т�
 * **Fast mode** — быстрый режим FDC вместо реального времени.
 * **Sound and LED** — индикация работы дисковода: светодиод в углу экрана,
   механические щелчки/звук позиционирования головки, или и то и другое.
-* **TR-DOS ROM** — какую версию [TR-DOS](https://speccy.info/TR-DOS) подставлять. `6.11e` — это
-  BetaDisk 128 v6.11e, отдельное поколение, а не правка 5.0x. `Custom` берётся
+* **TR-DOS ROM** — какую версию [TR-DOS](https://speccy.info/TR-DOS) подставлять. По умолчанию
+  (с 1.0.9) — `5.04T`: эта версия лежит во flash без накладок и не занимает PSRAM.
+  `6.11e` — это BetaDisk 128 v6.11e, отдельное поколение, а не правка 5.0x. `Custom` берётся
   из прошитого слота (*Options → Replace ZX rom → TR-DOS*).
 * **Auto-boot** — если у образа TRD/SCL нет загрузчика, в него подставляется
   boot-загрузчик, чтобы скачанные диски запускались сами.
