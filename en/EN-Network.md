@@ -4,8 +4,9 @@
 
 Networking on RP2350 boards comes from an **ESP-01S** (ESP8266) module on the
 UART. It runs the **stock Espressif AT firmware** — no reflashing needed.
-Murmulator carriers fitted with the **Waveshare RP2350B-Plus-W** module need no
-ESP at all — they have an [on-chip radio](#on-chip-wifi-rp2350b-plus-w).
+Boards fitted with a W module (**Pimoroni Pico Plus 2 W** or **Waveshare
+RP2350B-Plus-W**) need no ESP at all — they have an
+[on-chip radio](#on-chip-wifi-w-modules).
 
 The settings live in the **Network** menu and are described row by row on
 [EN-Menu-Network](EN-Menu-Network). This page is about the hardware side and
@@ -37,13 +38,18 @@ that choice displaces.
 | Olimex RP2040-PICO-PC | **GPIO 20/21** (turns off NESPAD) | 2/3 (the QWST1 connector); 10/11 |
 | Waveshare RP2350-PiZero | **GPIO 24/25** | 28/29; 8/9; 0/1; 20/21 (turns off the PCM5122 DAC); 22/23 (turns off MIDI) |
 | Murmulator 1.x + Pico 2 | **GPIO 16/17** (turns off NESPAD) | 14/15 (NESPAD); 26/27 (turns off audio) |
-| Murmulator 1.x + RP2350B-Plus-W (`m1p2w`) | **on-chip WiFi** | 16/17 (NESPAD); 14/15 (NESPAD); 40/41 (turns off audio) |
-| Murmulator 2.0 + RP2350B-Plus-W (`m2p2w`) | **on-chip WiFi** | 0/1; 20/21 (NESPAD); 22/23 (MIDI/WAV) |
+| Murmulator 1.x + Pico Plus 2 W (`m1p2w`) | **on-chip WiFi** | 16/17 (NESPAD); 14/15 (NESPAD); 26/27 (turns off audio) |
+| Murmulator 2.0 + Pico Plus 2 W (`m2p2w`) | **on-chip WiFi** | 20/21 (NESPAD); 0/1; 26/27 (NESPAD); 38/39 |
+| Murmulator 1.x + RP2350B-Plus-W (`m1p2ws`) | **on-chip WiFi** | 16/17 (NESPAD); 14/15 (NESPAD); 40/41 (turns off audio) |
+| Murmulator 2.0 + RP2350B-Plus-W (`m2p2ws`) | **on-chip WiFi** | 0/1; 20/21 (NESPAD); 22/23 (MIDI/WAV) |
+| Pico DV Demo Base + a W module (`DVp2w`, `DVp2ws`) | **on-chip WiFi** | 0/1 (the ZiFi header); 20/21 (turns off WAV + MIDI) |
+| Olimex PICO-PC + a W module (`PCp2w`, `PCp2ws`) | **on-chip WiFi** | 20/21 (NESPAD); 2/3 (the QWST1 connector); 10/11 |
 
 The 38/39 pair on Murmulator 2.0 exists only on RP2350B silicon — on QFN-60
 packages the firmware filters it out of the list by itself. On the RP2350B-Plus-W
 it is not offered at all: GPIO38/39 belong to the radio there, and the header
-positions of GP26/27 carry GPIO40/41 on that module.
+positions of GP26/27 carry GPIO40/41 on that module. `m2p2w` has no 22/23 pair:
+GP23 is the radio's power-on pin (WL_REG_ON) on the Pico Plus 2 W.
 
 On a conflict ZiFi always wins: the displaced peripheral simply does not
 initialise at boot, which is why picking such a pair asks for a reboot. Getting
@@ -58,32 +64,61 @@ dongle** rather than the board's pins. Then *Network → Transport* is set to
 false GPIO UART reservations with this transport: NES gamepads, MIDI, WAV
 and audio output no longer yield to the configured ZiFi TX/RX pair.
 
-## On-chip WiFi (RP2350B-Plus-W)
+## On-chip WiFi (W modules)
 
-The **Waveshare RP2350B-Plus-W** module is an RP2350B with the Raspberry Pi Radio
-Module 2 (**CYW43439**, WiFi and Bluetooth), 16 MB of flash and pads for a QSPI
-PSRAM. It plugs into the ordinary Murmulator 1.x and 2.0 carriers; separate
-firmware images **`m1p2w`** and **`m2p2w`** are built for it (VGA/HDMI only so far).
+The same carriers — Murmulator 1.x, Murmulator 2.0, Pimoroni Pico DV Demo Base and
+Olimex RP2040-PICO-PC — also take a module with a **CYW43439** radio (WiFi and
+Bluetooth) in place of the Pico 2. Each of the two supported modules has its own
+images (VGA/HDMI only so far; Murmulator 2.0 and PICO-PC also get
+`…-VGA-HDMI-HSTX-…`):
 
+| Module | Images | On the module |
+|---|---|---|
+| **Pimoroni Pico Plus 2 W** | `m1p2w`, `m2p2w`, `DVp2w`, `PCp2w` | RP2350B, radio on GP23/24/25/29 (the Pico 2 W layout), 16 MB flash, 8 MB PSRAM on GPIO47 |
+| **Waveshare RP2350B-Plus-W** | `m1p2ws`, `m2p2ws`, `DVp2ws`, `PCp2ws` | RP2350B, Raspberry Pi Radio Module 2 on GPIO36–39, 16 MB flash, PSRAM pads on GPIO47 |
+
+**`*p2w` and `*p2ws` images are not interchangeable**: the two modules wire the
+radio, audio and LED to different pins. Up to and including 1.0.9 the `m1p2w` /
+`m2p2w` names were Waveshare builds — for that module take `*p2ws` now. A plain
+Raspberry Pi Pico 2 W has the same pins but only 4 MB of flash, which the `*p2w`
+images do not fit.
+
+* On the Pico Plus 2 W every carrier pin stays where it is with a plain Pico 2;
+  the LED sits on the radio and the GP29 AY clock output is dropped. The
+  RP2350B-Plus-W moves some pins (audio or the gamepad data pins to GPIO40–42,
+  the LED to GPIO23).
 * *Network → Transport* defaults to **`On-chip WiFi (CYW43)`**: the TCP/IP stack
   (lwIP) runs on the RP2350 itself and the firmware's ZiFi facades simply switch
   over to it. WiFi scan and connect, autoconnect, SNTP, Web Archives, the FTP
   server and the FTP/SFTP client, HTTPS and SSH all work — exactly as over an ESP,
   live log in the right pane included.
-* **ZiFi NIC does not work** (the guest-side network interface for MRF and the
-  like): it passes AT commands through to an ESP, and there is no ESP here. The
-  *Baud rate* and *ZiFi NIC* rows are greyed. If you need the NIC, an ESP-01S can
-  still be attached to a GPIO pair on this module.
+* **ZiFi NIC works through an ESP8266 emulator.** Guest programs (MRF and the
+  like) talk ESP AT commands themselves, so the firmware answers them in place of
+  an ESP — in the ESP8266 AT 1.7 dialect — and runs their connections over lwIP.
+  The port windows are the same: the ZIFI-API FIFO, 16550 and ZX UNO. Tested with
+  MRF (the zxwifi, EVO and ZX-UNO drivers). Limits: TCP only, up to 5 links; UDP,
+  SSL, server mode and `AT+CWLAP` answer `ERROR`. The WiFi network is chosen in
+  the menu, not by the guest: `AT+CWJAP` reports the firmware's current network
+  without rejoining, and `AT+CWQAP` drops nothing. *Baud rate* here is the pace
+  the guest is fed at (the same 230400 ceiling as the live NIC). Hardware Info
+  shows `ZiFi NIC : On (AT emu, mux N, K links)`.
 * No ESP pins are claimed with on-chip WiFi, so the NESPAD and audio stay where
   they are.
-* **PSRAM.** The module has U1 pads for an SOP-8 **APS6404L-3SQR-SN** (8 MB,
-  3.3 V) on the QSPI bus with CS = GPIO47. A soldered chip is detected by itself
+* **The radio is brought up once per session.** If it does not answer (most
+  often: an image for the other module), the firmware leaves it alone until the
+  next reboot, and WiFi actions log `WiFi: radio does not answer (wrong firmware
+  image for this module?)`. On `*p2ws` the radio LED blinks at boot — after the
+  picture is up — and a radio that does not answer shows the boot notice
+  `WiFi radio not found: wrong W image?`.
+* **PSRAM.** The Pico Plus 2 W already carries 8 MB of PSRAM on GPIO47. The
+  RP2350B-Plus-W has U1 pads for an SOP-8 **APS6404L-3SQR-SN** (8 MB, 3.3 V) on
+  the QSPI bus with CS = GPIO47. The chip is detected by itself
   (`+PSRAM on GP47: 8 MB (QSPI)` in Hardware Info) and counts as "butter" PSRAM —
   like Pico DV and RP2350-PiZero — so GS/NeoGS, Gigascreen and GMX become
-  available. Without it the module behaves as a board with no PSRAM: on `m1p2w`
-  the Murmulator 1 carrier's own PIO PSRAM is not used.
-* HDMI at **378 MHz** may lose sync on this module (its 3.3 V regulator is a
-  linear one); **252 MHz** is clean. If the picture drops, try
+  available. Without it the RP2350B-Plus-W behaves as a board with no PSRAM: on
+  `m1p2ws` the Murmulator 1 carrier's own PIO PSRAM is not used.
+* HDMI at **378 MHz** may lose sync on the RP2350B-Plus-W (its 3.3 V regulator
+  is a linear one); **252 MHz** is clean. If the picture drops, try
   *Options → Overclock → 252 MHz* and/or *Video → HDMI → Clock drive*.
 
 ## Link speed
@@ -137,7 +172,8 @@ transport (and with on-chip WiFi the transport is lwIP on the same RP2350).
 - [MRF](https://zxart.ee/eng/software/prikladnoe-po/mrf/tabs:releases/) — terminal and drivers for the ZiFi NIC
 - [EN-Menu-Network](EN-Menu-Network) — the Network menu row by row
 - [EN-Web-Archives](EN-Web-Archives) — the online catalogs: contents and how they are built
-- [Waveshare RP2350B-Plus-W](https://www.waveshare.com/wiki/RP2350B-Plus-W) — the CYW43439 radio module for Murmulator carriers (`m1p2w` / `m2p2w` images)
+- [Pimoroni Pico Plus 2 W](https://shop.pimoroni.com/products/pimoroni-pico-plus-2-w) — a CYW43439 radio module with 8 MB PSRAM (`m1p2w` / `m2p2w` / `DVp2w` / `PCp2w` images)
+- [Waveshare RP2350B-Plus-W](https://www.waveshare.com/wiki/RP2350B-Plus-W) — a CYW43439 radio module (`m1p2ws` / `m2p2ws` / `DVp2ws` / `PCp2ws` images)
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

@@ -4,9 +4,10 @@
 
 | Row | Values | Applied |
 |---|---|---|
-| **Mode** | `640x480 @60`, `640x480 @50`, `720x480 @60`, `720x576 @50`, and at 378 MHz `640x480 @90`, `640x480 @75`, `720x480 @90`, `720x576 @75` | reboot |
+| **Mode** | `640x480`, `720x480`, `720x576` at 50/60 Hz, at 378 MHz also at 90/75 Hz; `800x600`, `1024x768` and the 16:9 modes at the CPU clocks that can produce them (see below) | reboot |
 | **HDMI** › | submenu (only while the output is HDMI) | live, with preview |
 | **VGA** › | submenu (only while the output is VGA) | Colour: reboot; PWM phase and Colour depth: live preview |
+| **Screen position** | `Even (48/192/48)`, `Middle (60/192/36)`, `Full top (64/192/32)` (288-line modes on Pentagon-raster machines) | live |
 | **Render border** | `Yes` / `No` | live |
 | **Render paper** | `Yes` / `No` | live |
 | **Palette** | `Pulsar`, `Alone`, `Grayscale`, `Mars`, `Ocean` | live, with preview |
@@ -17,7 +18,7 @@
 | **Gigascreen** | `Off`, `On`, `Auto` | needs memory |
 | **ULA+** | `Yes` / `No` | live |
 | **Timex Gfx mode** | `Yes` / `No` | live |
-| **DMA** | `Off`, `Z80 DMA (MB-02+/DATA-GEAR)`, `zxnDMA (Next)` | needs memory |
+| **DMA** | `Off`, `Z80 DMA`, `zxnDMA` | needs memory |
 | **16col (Pentagon)** | `Yes` / `No` | live |
 | **TFT panel** › | submenu (TFT builds only) | reboot |
 
@@ -26,17 +27,30 @@
 The VGA/HDMI output modes. The mode is read once at start, so the menu asks for
 a reboot.
 
-The value pane shows the clock setting for the active video backend at the
-staged CPU clock:
+Since 1.0.10 every row of the list reads `<W>x<H> @<Hz> <clock> Bx<n> <aspect>`,
+for example `640x480 @90 D1.0 Bx2 4:3` at 378 MHz on a PIO build:
 
-* **PIO:** `div …` is the state-machine divider; on VGA it accounts for the
-  four sub-samples per pixel when PWM is running.
-* **HSTX HDMI:** `hstx /…` is the CPU-to-HSTX clock divider.
-* **HSTX VGA:** `hstx k=…` is the number of HSTX cycles per pixel;
-  `hstx n/a` means that the mode cannot be generated.
+* `@<Hz>` is the display refresh.
+* The clock field is the setting of the active video backend at the staged CPU
+  clock:
+  * **PIO:** `D…` is the state-machine divider; on VGA it accounts for the
+    four sub-samples per pixel when PWM is running.
+  * **HSTX HDMI:** `H/…` is the CPU-to-HSTX clock divider.
+  * **HSTX VGA:** `K…` is the number of HSTX cycles per pixel.
 
-A staged fast mode remains visible when the CPU clock is changed, with the
-required 378 MHz in its label; the combination is resolved when applying settings.
+  A dash in place of the number (`D-`, `H/-`, `K-`) means that the mode cannot
+  be generated.
+* `Bx<n>` is the scale: output pixels per framebuffer pixel (`Bx2` for the
+  classic modes, `Bx1.5` … `Bx4` for the new ones).
+* The aspect is `4:3` or `16:9`.
+
+When the pane is too narrow, the spaces between the fields are dropped. The
+collapsed **Mode** row shows only `<W>x<H> @<Hz> Bx<n>`. The TV and TFT builds
+list only the four standard modes.
+
+A staged mode stays visible when the CPU clock is changed, with the clock it
+needs appended to the clock field (e.g. `D1.0@378`); the combination is resolved
+when applying settings.
 
 Two safety nets:
 
@@ -72,8 +86,57 @@ higher (90.17 Hz for `640x480 @90`, 73-75 Hz for the rest).
 * Whether a monitor accepts 90 Hz is up to the monitor; the safety net is the same
   black-screen rollback as for every other mode.
 
+### 800x600, 1024x768 and the 16:9 modes
+
+New in 1.0.10. The framebuffer is scaled by `Bx` and centred; whatever of the
+output the scaled picture does not cover is black. The 16:9 modes put a 4:3
+picture between bars, so a 16:9 screen shows it with the correct shape.
+
+| Mode | Picture | HDMI, PIO build | HDMI, HSTX build | VGA, PIO build |
+|---|---|---|---|---|
+| `800x600` `Bx2` | the full-border 360x288 frame | 378, 504, 540 MHz | 252, 378, 504, 540 MHz | any clock, 60 Hz |
+| `800x600` `Bx3` | the centre 264x200: paper and a thin border | 378, 504, 540 MHz | 252, 378, 504, 540 MHz | any clock, 60 Hz |
+| `1024x768` `Bx3` | the whole 320x240 frame as 960x720 | 504 (50 Hz), 540 (59 Hz) | 252, 378, 504 (50 Hz), 540 (59 Hz) | any clock, 60 Hz |
+| `1024x768` `Bx4` | the centre 256x192, no border | 504 (50 Hz), 540 (59 Hz) | 252, 378, 504 (50 Hz), 540 (59 Hz) | any clock, 60 Hz |
+| `720x576 @50` `16:9` | the 360x288 frame ×1.5 in the centre 540 pixels, with a 16:9 AVI InfoFrame | — | any clock | — |
+| `1280x720 @50` | the 320x240 frame ×3 (960x720), 160-pixel bars | 504, 540 | 252, 378, 504, 540 | — |
+| `1280x720 @60` | the same | — | 378 only | — |
+| `1440x576 @50` | the 360x288 frame ×3 across, ×2 down (CEA VIC 30 at 540 MHz) | 504, 540 | 252, 504, 540 | — |
+| `1440x480 @60` | the 360x240 frame ×3 across, ×2 down (CEA VIC 15 at 540 MHz) | 504, 540 | 252, 504, 540 | — |
+
+* **Each mode is listed only at the CPU clocks that can produce its pixel
+  clock.** Set *Options → Overclock → CPU frequency* first (see
+  [EN-Menu-Options](EN-Menu-Options)), then pick the mode. If the clock is
+  changed afterwards to one the staged mode cannot run, the later change wins:
+  the mode reverts to `640x480 @60` with "This mode needs CPU … MHz" (or, if the
+  mode was the later change, the CPU clock is set for it).
+* **HSTX builds:** the hardware TMDS encoder of the release `-HSTX` images runs
+  these modes on HDMI; the HSTX VGA output offers none of them.
+* **VGA** (PIO builds) runs `800x600` and `1024x768` as VESA 60 Hz timings at any
+  CPU clock; the 16:9 modes are HDMI only.
+* **V-Sync is forced off** with `1024x768` at 540 MHz (59 Hz), `1280x720 @60`,
+  `1440x480 @60` and every one of these modes on VGA: the display does not run at
+  50 Hz there.
+
 The **Alt+Ctrl+Home / Alt+Ctrl+End** hot keys, which switched the output to
 `640x480 @60` / `@50`, are gone in 1.0.9: pick the mode with the **Mode** row.
+
+## Screen position
+
+New in 1.0.10. The Pentagon raster has 304 visible lines, and a 720x576 frame holds
+288 of them. This row picks which 288 are shown, so that border effects in the top
+lines (*Across the Edge*, for example) are not cut off:
+
+| Value | Top border / paper / bottom border | Lines cut |
+|---|---|---|
+| `Even (48/192/48)` | 48 / 192 / 48 | 16 at the top |
+| `Middle (60/192/36)` | 60 / 192 / 36 | 4 at the top, 12 at the bottom |
+| `Full top (64/192/32)` | 64 / 192 / 32 | 16 at the bottom |
+
+The row is shown for the 288-line modes (`720x576 @50`/`@75`, `720x576` 16:9,
+`800x600` `Bx2`, `1440x576`) on Pentagon 128/512/1024, TS-Conf and ZX Evolution
+in its Pentagon raster; everywhere else the window stays 48/192/48. It applies
+live, and its Description block lists the border rows and the lines that are cut.
 
 ## Render border
 
@@ -103,6 +166,10 @@ repaint.
 
 Unreal Speccy format palettes. You can also drop a `/palette.nvs` file on the SD
 card — up to 11 custom palettes (a 3×3 RGB transform matrix).
+
+Since 1.0.10 two bands of 8 swatches under the options (normal and BRIGHT) show
+the 16 ZX colours of the preset under the cursor, with the current CRT filter
+applied, before it is picked. There is no preview on the Profi DS80 screen.
 
 ## Render type
 
@@ -249,14 +316,15 @@ the low address byte only.
 
 | Value | Behaviour | Choose it for |
 |---|---|---|
-| `Z80 DMA (MB-02+/DATA-GEAR)` | Zilog Z80 DMA: a block of length *N* transfers *N+1* bytes | DATA-GEAR (on either port), MB-02+, everything written for a real Z8410/UA858D |
-| `zxnDMA (Next)` | zxnDMA: a block of length *N* transfers exactly *N* bytes | software written for the Next's zxnDMA |
+| `Z80 DMA` | Zilog Z80 DMA: a block of length *N* transfers *N+1* bytes | DATA-GEAR (on either port), MB-02+, everything written for a real Z8410/UA858D |
+| `zxnDMA` | zxnDMA: a block of length *N* transfers exactly *N* bytes | software written for the Next's zxnDMA |
 
 DATA-GEAR is a genuine Zilog chip, so DATA-GEAR software needs `Z80 DMA`, even
 when it programs port `#6B`. Under `zxnDMA` its blocks come out one byte short.
 
-Builds up to 1.0.7 label the same two values `#0B MB-02+` and `#6B DATA-GEAR`.
-The second of those is the zxnDMA mode, so DATA-GEAR software needs the
+Builds up to 1.0.7 label the same two values `#0B MB-02+` and `#6B DATA-GEAR`,
+1.0.9 labels them `Z80 DMA (MB-02+/DATA-GEAR)` and `zxnDMA (Next)`.
+The second 1.0.7 label is the zxnDMA mode, so DATA-GEAR software needs the
 **first** value there too.
 
 ### What is emulated

@@ -24,7 +24,7 @@ and indication moved to [EN-Menu-Interface](EN-Menu-Interface).
 
 | Row | Values |
 |---|---|
-| **CPU frequency** | `252 MHz`, `378 MHz`, `504 MHz` |
+| **CPU frequency** | `252 MHz`, `378 MHz`, `504 MHz`, `540 MHz` |
 | **Core voltage** | `1.15 V` … `1.80 V` (11 steps) |
 | **Flash frequency** | `33`, `66`, `84`, `100`, `133`, `166 MHz` |
 | **PSRAM frequency** | `66`, `84`, `100`, `133`, `166 MHz` |
@@ -38,6 +38,14 @@ Rules of thumb: 504 MHz is what the emulated GS-Z80 needs to sustain 24 MHz; at
 clock they are not listed at all. **TS-Conf** wants the opposite — `504 MHz`,
 `Flash frequency` `166 MHz` and `Core voltage` from `1.60 V` upwards (per chip),
 see [EN-Menu-Machine](EN-Menu-Machine).
+
+`540 MHz` is new in 1.0.10 (VGA/HDMI builds). Picking it raises *Core voltage*
+to `1.80 V` by itself — at lower voltages SRAM was corrupted under heavy TS-Conf
+scenes; you may lower it again afterwards. On HDMI the standard video modes switch
+to 27 MHz pixel-clock timings there, and `1024x768` runs at 59 Hz. The HSTX VGA
+output cannot use 540: the clock is set back to `504 MHz` with "540 MHz is HDMI
+only on this board". Which video modes exist at which clock is listed in
+[EN-Menu-Video](EN-Menu-Video).
 
 Higher flash and PSRAM frequencies raise the risk
 that the board will not come up; the way back is *Reset → Reset to defaults*, or

@@ -7,7 +7,8 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.0.9](#v109) | in development | ZX Evolution, PSS, RZX, joystick profiles |
+| [1.0.10](#v1010) | in development | big video modes, 540 MHz, Pico Plus 2 W |
+| [1.0.9](#v109) | 9 Oct 2026 | ZX Evolution, PSS, RZX, joystick profiles |
 | [1.0.8](#v108) | 30 Sep 2026 | ATM-Turbo, KAY, Pico-Zx-Player |
 | [1.0.7](#v107) | 24 Sep 2026 | HSTX, VGA PWM, input fixes |
 | [1.0.6](#v106) | 21 Sep 2026 | |
@@ -20,27 +21,66 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ---
 
+## v1.0.10
+
+**in development** · changes on `main` after the `v1.0.9` release, through commit [`8283532`](https://github.com/drewpo28/pico-speccy/commit/82835326).
+No release carries them yet — the 1.0.9 firmware does not include them.
+
+- **Added big video modes** — 800x600 (Bx2 / Bx3) and 1024x768 (Bx3 / Bx4) on HDMI and VGA, and the 16:9 HDMI modes 1280x720 @50/@60, 1440x576 @50, 1440x480 @60 and 720x576 @50 16:9 (HSTX). Each is listed only at the CPU clocks that can produce its pixel clock; every row of *Video → Mode* now reads `<W>x<H> @<Hz> <clock> Bx<n> <aspect>`. See [EN-Menu-Video](EN-Menu-Video#800x600-1024x768-and-the-169-modes).
+- **Added a 540 MHz CPU clock** — *Options → Overclock → CPU frequency* = `540 MHz` (VGA/HDMI builds) raises Core voltage to 1.80 V by itself; on the HSTX VGA output it falls back to 504. Fixed PSRAM corruption above 504 MHz. See [EN-Menu-Options](EN-Menu-Options).
+- **Added *Video → Screen position*** — `Even (48/192/48)`, `Middle (60/192/36)`, `Full top (64/192/32)`: which 288 of the Pentagon's 304 lines the 288-line modes show on Pentagon 128/512/1024, TS-Conf and ZX Evolution, so effects in the top border (Across the Edge) are no longer cut. See [EN-Menu-Video](EN-Menu-Video#screen-position).
+- **Added a palette preview** — *Video → Palette* shows normal and BRIGHT swatches of the preset under the cursor before it is picked.
+- **Added the Description block** — option lists explain the option under the cursor: what it requires (CPU clock, machine) in green or red, and what it turns on or off. Timex Gfx mode and SAA1099 now switch each other off at the moment of the pick, with a message. See [EN-Menu](EN-Menu#the-description-block).
+- **Added *Devices → Mouse → Swap buttons*** — `Off`, `On`, `Auto (1st press = left)` (the default) for software that expects the left button on D0; *Mouse sensitivity* moved to *Devices → Mouse → Sensitivity*. See [EN-Menu-Devices](EN-Menu-Devices#mouse).
+- **Added loop count and fade time to Pico-Zx-Player** — *Audio → Pico-Zx-Player → Loop count* / *Fade time* (VGMPlay's, default 2 loops + 5 s) for every format with a loop point; **L** and **F** cycle them in the player. **F** is no longer an alias of F5. See [EN-Pico-Zx-Player](EN-Pico-Zx-Player#loops-and-fade).
+- **Added Pimoroni Pico Plus 2 W images** — `m1p2w` / `m2p2w` / `DVp2w` / `PCp2w` are now Murmulator 1.x / 2.0, Pico DV Demo Base and Olimex PICO-PC with a Pico Plus 2 W; the Waveshare RP2350B-Plus-W images are renamed `*p2ws`. The two are not interchangeable — up to 1.0.9 `m1p2w` / `m2p2w` meant the Waveshare module. See [EN-Network](EN-Network#on-chip-wifi-w-modules).
+- **ZiFi NIC on on-chip WiFi** — the guest gets an emulated ESP8266 AT command set (TCP, up to 5 links), so MRF and other ZiFi software work without an ESP module. The radio is brought up once per session; a module that does not answer shows `WiFi radio not found: wrong W image?`. See [EN-Menu-Network](EN-Menu-Network).
+- **Improved PSS snapshots** — mounted images are flushed before saving; the snapshot keeps the WD1793 and +3 uPD765 controllers (a command in flight included), the tape position and pulse state, IDE/ATAPI, the DivMMC / Z-Controller and NeoGS SD interfaces and the drives' write protection. A load reports media that is missing or has changed since. See [EN-PSS](EN-PSS).
+- **Fixed fast tape load after a snapshot** — a `.pss` saved mid-load with Fast tape load off and loaded with it on continues with the right block; a tape with nothing fast-loadable left plays in real time instead of hanging the ROM.
+- **Improved RZX** — esxDOS is taken off the bus for the whole replay and restored afterwards; the "turn esxDOS off" hint is gone. See [EN-RZX](EN-RZX).
+- **Improved the debugger** — **Alt+Space** steps over CALL/RST/DJNZ/HALT and block instructions, **Shift+Enter** runs to the cursor line; changed registers, flags and stack words are marked after each step; the 720-wide modes get a wider layout and a stack view. See [EN-Menu-Debug](EN-Menu-Debug#debugger).
+- **Faster rendering** — GMX no longer draws every line twice (6.7 → 3.8 ms a frame), ATM EGA uses a pixel-pair table, TS-Conf renders lines on both cores and gains the fast memory path.
+- ***Help → Memory info*** shows `Machine RAM` as "N of M KB".
+- **NeoGS has no Clock row** — it always runs on the card firmware's own pick; *Clock* is for classic GS only.
+- **Renamed menu rows** — `TurboSound FM(2xYM2203)`; *Video → DMA*: `Z80 DMA`, `zxnDMA`.
+
+---
+
 ## v1.0.9
 
-**in development** · changes on `main` after the `v1.0.8` release, through commit [`b849279`](https://github.com/drewpo28/pico-speccy/commit/b8492790).
-No release carries them yet — the 1.0.8 firmware does not include them.
+**9 October 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.0.9)
 
-- ***Machine → TS-Conf* is now *ZX Evolution*** — it holds three of the board's configurations: `BaseConf`, `TSConf: TS-BIOS`, `TSConf: TS-BIOS + Mr Gluk` and `ScorpEvo`. The TS-Conf settings moved to *TS-Conf options*. See [EN-Menu-Machine](EN-Menu-Machine#zx-evolution).
-- **Added ZX Evolution BaseConf** — the ATM-compatible configuration with the EVO Reset Service firmware (boot menu, SD-card browser, floppy emulator, NMI menu): ports `#BF`/`#BE`/`#BD`/`#EFF7`, the 4096-colour palette, text modes, 3.5/7/14 MHz, Z-Controller, NEMO IDE, the Gluk clock, the AVR keyboard controller. *BaseConf options → Raster* (`Pentagon`, `60 Hz`, `48K`, `128K`) and Scroll Lock as on the board. *Reset to…*: EVO Reset Service / TR-DOS / 128K / 48K. Dune II for ZX-Evo, GOB2 and [NedoOS](EN-NedoOS#zx-evolution-baseconf) run.
-- **Added ScorpEvo** — the Scorpion configuration for ZX-Evo: ZS-1024 Turbo+ with ProfROM 4.44s for the Evo, the Pentagon raster, the built-in Gluk clock, the Z-Controller switched on by itself.
-- **Added the VDAC2 (FT812) video board for TS-Conf — beta** — *TS-Conf options → VDAC2 (FT812)*, `VDAC2 smooth`, `VDAC2 adaptive palette`: display lists, bitmaps, the coprocessor, zlib inflate and the MJPEG player (`.avi` video in Wild Commander). Needs ~1.2 MB of PSRAM on top of TS-Conf's 4 MB; slow even at 504 MHz. See [EN-Menu-Machine](EN-Menu-Machine#vdac2-ft812--beta).
-- **Added the PSS snapshot format** — quick slots are saved as `.pss`: the whole machine state, settings, mounted media, General Sound / NeoGS, DivMMC, Murmuzavr memory and the joystick profile — on every machine but ALF. A load compares the settings and asks whether to apply them. **F5** in the slot list or the browser exports a `.pss` to `.szx` / `.z80` / `.sna`; **F1** in the browser describes `.pss` and `.szx`. See [EN-PSS](EN-PSS).
-- **Added RZX playback** — `.rzx` (zipped too) opens through F2, F5 and Web Archives; embedded `.sna` / `.z80` snapshot, compressed blocks, several snapshots. A time counter in the border, *Snapshots → Stop RZX playback* and *RZX loop*, desync hints. A new **RZX Archive** source in Web Archives. Recording and SZX snapshots inside RZX are not supported yet. See [EN-RZX](EN-RZX).
-- **Added joystick profiles** — *Joystick → Profile*: up to 16 named "type + map" sets in `joystick.cfg`; the *Joystick type* and *Keyboard mapping* rows are replaced by the mapping page inside a profile. The profile is stored in a `.pss` snapshot and offered for saving on load. See [EN-Menu-Joystick](EN-Menu-Joystick#profile).
-- **Added the Fast menu (Alt+F7)** — a popup picked by digit: Machines, Config profiles, Joystick profiles, Devices, Video, Audio and CPU speed. **Alt+F6** (insert disk) and **Alt+Ctrl+Home/End** (video mode) are gone. See [EN-Hot-keys](EN-Hot-keys#fast-menu-altf7).
-- **Quick slot names** — an empty slot suggests the name of the last file started (snapshot, tape, disk, cartridge, HDD image).
-- **F1 in the browser opens text files** — `.txt`, `.nfo`, `.diz`, `.ini`, `.md`, `.asm` and anything that looks like text; the UTF-8 / CP866 / CP1251 encoding is detected automatically.
-- **Added *Interface → LED indicators → Solid background*** — the indicators on their own panel, readable in modes without a border (DS80, GMX, TS-Conf). See [EN-Menu-Interface](EN-Menu-Interface#led-indicators).
-- **TR-DOS 5.04T** — a new option in *Devices → Betadisk → TR-DOS ROM* and the default: it sits in flash with no overlay and takes no PSRAM.
-- **ScrollLock** ("cursor as joystick") now announces the toggle in the border.
-- **Faster DivMMC SD reads** — multi-block reads with read-ahead; fixed a hang during multi-block reads.
-- **Fixed General Sound / NeoGS** — replies to get-and-set commands are no longer lost (Dune II, ZP4).
-- **Fixed ZiFi's ZX UNO UART status bits.**
+- **Added ZX Evolution BaseConf** — new "BaseConf (EVO Reset Service)" machine under *Machine → ZX Evolution* with the full Evo ROM set, 3.5/7/14 MHz, the Magic (NMI) menu, ERS virtual floppies, EvoProfROM with NEMO IDE and Gluk CMOS, and an Alt+F11 menu for EVO Reset Service / TR-DOS / 128K / 48K. *Machine → TS-Conf* is now *ZX Evolution*; the TS-Conf settings moved to *TS-Conf options*. See [EN-Menu-Machine](EN-Menu-Machine#zx-evolution).
+- **Added ZX Evolution raster selection** — BaseConf can run on the Pentagon, 60 Hz, 48K or 128K raster (with 48K/128K contention); pick it in *BaseConf options* or cycle it with Scroll Lock.
+- **Added ScorpEvo** — the ZX-Evo Scorpion configuration (ZS-1024 Turbo+ with ProfROM 4.44s) as a new romset under *Machine → ZX Evolution*, on the Pentagon raster with its own Gluk clock.
+- **Fixed ZX-Evo disk loading** — TR-DOS disks under EvoProfROM load about 10x faster, and virtual disks mounted on A:/B: no longer give "Disc error" or lose their mount after F11.
+- **Fixed ZX-Evo EvoProfROM and Magic menu** — TR-DOS from the 128 menu no longer drops into the Shadow Monitor, the Magic menu returns correctly, "CMOS checksum error" is gone, fast tape load works in the ERS 48 BASIC, and the 80x25 one-page text mode renders.
+- **Improved ATM and ZX-Evo speed** — EGA, 640x200 and text modes use the fast memory path and render line by line, taking Dune II from ~35 to ~49 FPS; ATM overlays are flattened into PSRAM so the machines run with a big GM.DLS bank installed.
+- **Fixed ZX-Evo timing** — interrupts are taken in the right frame and early port handlers add their full I/O cycle, so cycle-exact border demos such as Across the Edge render straight.
+- **Added .pss single-file snapshots** — quick slots save the machine state together with its settings, mounted disks, tape and joystick profile in one file, covering 48K/128K/+2/+3/Pentagon, Scorpion, Profi, ALF, General Sound/NeoGS, DivMMC and Murmuzavr RAM; `.pss` opens from F2, F5 and *Load from file*. See [EN-PSS](EN-PSS).
+- **Added .pss conversion and snapshot info** — F5 in the browser converts a `.pss` to `.szx`, `.z80` or `.sna`, and F1 Info shows the machine, settings and mounted media of `.pss`, `.szx` and `.rzx` files.
+- **Improved quick-slot names** — a new quick slot is named after the snapshot, tape or disk last started instead of a generic name.
+- **Added RZX playback** — `.rzx` recordings play from every snapshot entry point, with a progress banner, a loop option, *Stop RZX playback* in the Snapshots menu, and a clear message naming the likely ROM/machine mismatch when a recording desyncs. See [EN-RZX](EN-RZX).
+- **Improved RZX compatibility** — SPIN and Fuse recordings follow their own interrupt rule, Spectaculator recordings use its own interrupt timing and the original Z80's LD A,R interrupt quirk (Running Man, Toyota Celica and other +2A/+3 recordings now play to the end), +2A/+3 recordings use the correct 32 T interrupt, external and sibling snapshots are found beside the `.rzx` or inside its ZIP, and a recording that needs a machine switch resumes correctly.
+- **Fixed .z80 snapshot loading** — compressed `.z80` snapshots whose memory block ends in a lone ED byte no longer load with later memory pages corrupted (this also fixed RZX recordings such as Snooker 3D and Stock Car Championship).
+- **Added RZX Archive to the Web catalog** — about 4000 recordings from The RZX Archive can be browsed and launched directly. See [EN-Web-Archives](EN-Web-Archives).
+- **Improved Web catalog quick start** — launching an entry already downloaded this session reuses the file instead of downloading it again.
+- **Added joystick profiles** — named profiles in 16 slots hold the joystick type and the full pad map; use, edit, rename and delete them from *Joystick → Profile*, and snapshots offer to save a profile they carry. See [EN-Menu-Joystick](EN-Menu-Joystick#profile).
+- **Fixed joystick keys typing into the menu** — pad buttons mapped to ZX keys and cursor-as-joystick no longer type characters or jump around in the file browser and text fields.
+- **Added Fast Menu (Alt+F7)** — a popup for quickly switching machine, config profile, joystick profile, devices, video, audio and CPU speed; the Alt+F6 Disk menu and the Ctrl+Alt+Home/End video-mode hotkeys are retired. See [EN-Hot-keys](EN-Hot-keys#fast-menu-altf7).
+- **Added Pentagon 16col fast rendering** — 16-colour mode renders line by line on the fast memory path and suspends Gigascreen while active, making 16col titles noticeably faster.
+- **Added TS-Conf VDAC2 (FT812) video** — the VDAC2 board renders FT812 display lists (ZUMA, R-Type VDAC2) and plays MJPEG AVI video in Wild Commander's FTVIEW, with an adaptive palette and smooth scaling options. See [EN-Menu-Machine](EN-Menu-Machine#vdac2-ft812--beta).
+- **Improved VDAC2 performance** — a pre-scaled bitmap cache, faster blitting and paced coprocessor work raise frame rates and remove frame-time spikes; the video player keeps colours right across scene cuts and no longer stalls on slow feeds.
+- **Fixed TS-Conf palette glitches** — demos and video players that rewrite the whole palette every frame (TGV video, Ppal, Keftale, RUNNINGM) no longer flash "negative" frames, with V-Sync on or off.
+- **Fixed TS-Conf SD streaming** — Wild Commander's DMA sector reader no longer hangs on multi-block reads, so TGV video and other DMA loaders start.
+- **Changed default TR-DOS ROM to 5.04T** — it is now selectable and the default, saving PSRAM; existing selections are kept.
+- **Added LED indicator panel** — an option to draw the indicators on a solid panel beside the stats box, readable in modes with a thin or missing border. See [EN-Menu-Interface](EN-Menu-Interface#led-indicators).
+- **Improved notifications in Profi DS80** — top-border messages now appear in DS80 mode instead of a blocking box.
+- **Fixed General Sound and NeoGS detection** — Dune II and similar probes find the card on both classic GS and NeoGS without breaking Z-Player, TheLink or FH1.
+- **Fixed ZX-UNO UART status** — the `#C7` status register reports receive/transmit-busy in the hardware bit layout, so BridgeZX and other ZX-Uno network tools connect.
+- **Improved WiFi/network memory use** — the ZiFi receive buffer is sized to what the link is doing, freeing heap when no transfer is running.
+- **Improved text file viewer** — text-like files are recognised by content and displayed in CP866, CP1251 or UTF-8.
+- **Fixed Windows builds** — the firmware now links when built on a Windows host.
 
 ---
 

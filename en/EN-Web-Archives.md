@@ -5,8 +5,11 @@
 **Web Archives** is a location in the file browser (**F5**) that shows online ZX
 Spectrum archives as ordinary folders: walk into a catalog, pick a game,
 **Enter** downloads it to RAM and runs (or mounts) it, **F5** saves it into a
-chosen folder on the SD card. It needs a configured WiFi link (an ESP-01S, or the
-on-chip radio of the RP2350B-Plus-W, see [EN-Network](EN-Network)).
+chosen folder on the SD card. Pressing **Enter** again on an entry already
+downloaded in this session starts the copy that is already on the card, without
+downloading it again (until the next reboot). It needs a configured WiFi link (an ESP-01S, or the
+on-chip radio of a W module — Pimoroni Pico Plus 2 W or Waveshare
+RP2350B-Plus-W, see [EN-Network](EN-Network)).
 
 ## What is in there
 

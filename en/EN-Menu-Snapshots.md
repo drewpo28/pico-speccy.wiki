@@ -54,8 +54,7 @@ drive A.
 * **Saving** goes to the quick slots, since 1.0.9 in the [PSS](EN-PSS) format
   (`persistN.pss`): the whole machine state, the settings, mounted disks and tape,
   the General Sound / NeoGS card, DivMMC, the joystick profile. PSS works on every
-  machine but ALF TV Game, whose slots are still written the old way (`.sna` +
-  `.esp`). Old-format slots still load.
+  machine, ALF TV Game included. Old-format slots (`.sna` + `.esp`) still load.
 * **Loading** takes slots and files: `.PSS`, `.SNA` and `.Z80` (v3 included, with the
   [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29)/[Scorpion](https://en.wikipedia.org/wiki/Scorpion_ZS-256) machine fields), `.RZX` (an input recording, see [EN-RZX](EN-RZX)),
   `.P` for the [ZX81+](https://en.wikipedia.org/wiki/ZX81), and `.SPG` for TS-Conf.
@@ -72,8 +71,8 @@ drive A.
   program format, unpacked straight into the RAM pages.
 * Tape is saved separately, as a `.TAP` on the card.
 
-Not even a `.pss` holds the tape position, the disk controller registers, or the
-FT812 (VDAC2) and Z-Controller state; the full list is in
+A `.pss` also keeps the tape position and the disk, IDE and SD card controllers;
+not even it holds the FT812 (VDAC2) state; the full list is in
 [EN-PSS](EN-PSS#what-is-inside). `.sna` / `.z80` (load-only) cannot describe any
 machine beyond Pentagon 1024 and Scorpion ZS-256 at all.
 

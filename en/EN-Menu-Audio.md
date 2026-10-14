@@ -8,7 +8,7 @@
 | **AY-3-8912** | `Yes` / `No` | live |
 | **AY stereo mode** | `ABC`, `ACB`, `BAC`, `CBA`, `Mono` | live |
 | **TurboSound** | `Off`, `On` | needs memory |
-| **TurboSound FM** | `Yes` / `No` | needs memory |
+| **TurboSound FM(2xYM2203)** | `Yes` / `No` | needs memory |
 | **SAA1099** | `Yes` / `No` | needs memory |
 | **VGM chips** › | submenu | needs memory |
 | **Covox port** | `Off`, `#FB`, `#DD` | needs memory |
@@ -16,9 +16,10 @@
 | **MIDI** | `Off`, `AY`, `ShamaZX`, `DLS Wavetable` | live |
 | ↳ Bank set | bank list | live |
 | **General Sound** | `Off`, `General Sound`, `NeoGS` | reboot |
-| ↳ Clock | depends on the mode | live |
+| ↳ Clock | `12` … `24 MHz` (classic GS only) | live |
 | ↳ RAM | `512 KB`, `2 MB`, `4 MB` | reboot |
 | **Volume boost** | `+0` … `+64` | persist only |
+| **Pico-Zx-Player** › | `Loop count`, `Fade time` | next track |
 
 Master volume is the **Volume** row in the root menu (range −16…0) or the
 **F9 / F10** keys.
@@ -38,7 +39,7 @@ once at start.
   The letters give the channel order from left to right; `CBA` mirrors `ABC`.
   `BAC` and `CBA` were added to main after 1.0.7.
 * **TurboSound** — [a second AY](https://speccy.info/Turbo_Sound) (two chips, selected through `#FFFD`).
-* **TurboSound FM** — the [TSFM board](https://speccy.info/TurboSound_FM): **two [YM2203](https://en.wikipedia.org/wiki/Yamaha_YM2203)**, i.e. two "AY + FM" pairs.
+* **TurboSound FM(2xYM2203)** (the row was *TurboSound FM* before 1.0.10) — the [TSFM board](https://speccy.info/TurboSound_FM): **two [YM2203](https://en.wikipedia.org/wiki/Yamaha_YM2203)**, i.e. two "AY + FM" pairs.
   Chip and mode selection go through the NedoPC `%11111frc` pseudo-registers
   (`#F8`…`#FF`), plus `#F0`/`#F1`, the scheme the VGM plugin uses.
 
@@ -174,16 +175,10 @@ PSRAM is required (the row is absent without it). **NeoGS is offered only on
 boards with QSPI (butter) PSRAM**: the card firmware *executes* from its physical
 pages 0 and 1, which needs real pointers — something SPI PSRAM cannot hand out.
 
-* **Clock** — two different rows sharing one label, mutually exclusive by
-  visibility:
-  * classic GS: `12`, `13`, `14`, `20`, `24 MHz`;
-  * NeoGS: `Auto (fw)`, `24`, `20`, `12`, `10 MHz`. `Auto` is the real behaviour —
-    the card's own firmware picks the clock. Forcing a lower one emulates a card
-    clocked down: the 37.5 kHz DAC tick is a divider of the clock, so **pitch and
-    tempo do not move**, only the firmware's T-state budget per sample. That is
-    genuinely useful: the emulated GS-Z80 needs the whole of core1 to sustain
-    24 MHz at a 504 MHz system clock and cannot reach it at 378 — a starved
-    producer crackles, a slower card does not.
+* **Clock** (classic GS only) — `12`, `13`, `14`, `20`, `24 MHz`. NeoGS has no
+  Clock row since 1.0.10: it always runs on Auto — the card's own firmware picks
+  the clock (CKSEL), as on the real card. A forced rate saved by an older build is
+  reset to Auto at boot.
 * **RAM** (NeoGS only) — `512 KB` / `2 MB` / `4 MB`; firmware 1.11 auto-detects
   the size. **On TS-Conf the ceiling is 2 MB**: the machine's fixed 4 MB of RAM
   and the card's sample RAM live on the same butter PSRAM chip, and 4 MB each
@@ -196,6 +191,25 @@ flushed); **F11** resets the card fully.
 ## Volume boost
 
 Extra amplification, 0…64, for quiet output configurations.
+
+## Pico-Zx-Player
+
+The submenu (1.0.10) of the [built-in music player](EN-Pico-Zx-Player); present when
+the player is (butter PSRAM and a mounted SD card). Two knobs borrowed from VGMPlay
+(`LoopCount` / `FadeTime`):
+
+| Row | Values | Default |
+|---|---|---|
+| **Loop count** | `1`, `2`, `3`, `4`, `5`, `8`, `Forever` | `2` |
+| **Fade time** | `Off`, `1 s`, `2 s`, `3 s`, `5 s`, `8 s`, `10 s` | `5 s` |
+
+They apply to every song with a loop point — VGM/VGZ, PT2/PT3, STC/STP/SQT,
+E-Tracker, PSC/PT1/ASC/FTC/FLS/GTR/FXM/PSM/VTX, MOD/S3M/XM/IT, TFD/TFC/TFE: the
+looped part plays N times, then fades out over the *Fade time* as it starts once more. The shown length is
+the first pass + the further passes + the fade (unknown with `Forever`). Songs
+without a loop point (`.ay`, MIDI, MP3, a VGM without a loop) play once, as before.
+The values are read when a track opens; inside the player **L** and **F** change
+them on the fly.
 
 ---
 

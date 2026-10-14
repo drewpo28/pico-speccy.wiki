@@ -30,12 +30,26 @@ already playing. Modes:
 
 * **Auto** — play the next track when one ends (on by default);
 * **Shuffle** — random order; "previous" walks back through a short history;
-* **Repeat** — replay the current track.
+* **Repeat** — replay the current track. With `Forever` loops a looping track
+  never ends, so Repeat has nothing to do: its legend row is dimmed then.
 
 The playlist, volume and modes last until a reboot: coming back to the player
-returns to the same folder and track, but nothing is written to the settings.
+returns to the same folder and track, but nothing of this is written to the settings (only the loop count and fade time are, see below).
 
 The screen shows the track name and format, time, volume and per-channel meters.
+
+## Loops and fade
+
+Since 1.0.10 a song with a loop point (VGM/VGZ, PT2/PT3, STC/STP/SQT, E-Tracker,
+PSC/PT1/ASC/FTC/FLS/GTR/FXM/PSM/VTX, MOD/S3M/XM/IT, TFD/TFC/TFE) plays its looped
+part N times and then, as it starts once more, fades out over the fade time, like VGMPlay. N and the fade
+length are *Audio → Pico-Zx-Player → Loop count / Fade time* (default 2 and 5 s,
+see [EN-Menu-Audio](EN-Menu-Audio#pico-zx-player)); the **L** and **F** keys cycle
+them right here, applied live to the playing track (a fade already running
+finishes), and they are saved when the player closes. The header shows the
+current pair as `L2 F5` (`L*` = forever). The shown length is the first pass + the
+further passes + the fade (no length with forever). Songs without a loop point
+(`.ay`, MIDI, MP3, a VGM without a loop) play once.
 
 ## Keys
 
@@ -54,7 +68,9 @@ hidden an `F1 Help` hint sits in the bottom-right corner.
 | **S** | Shuffle |
 | **A** | Auto |
 | **R** | Repeat |
-| **F5** / **Tab** / **F** | file browser (the music keeps playing) |
+| **L** | loop count: 1 2 3 4 5 8 forever |
+| **F** | fade time: off 1 2 3 5 8 10 s |
+| **F5** / **Tab** | file browser (the music keeps playing); **F** is no longer an alias since 1.0.10 |
 | **F1** | show / hide the legend |
 | **Esc** | close the player |
 

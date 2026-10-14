@@ -17,8 +17,7 @@ game continues exactly where it was — with the same disks, tape and joystick.
   and from the **F5** file browser, from anywhere on the card. A `.pss` copied over
   from another board loads the same way.
 * Old-format slots (`persistN.sna` + `persistN.esp`) still load. A slot holds one
-  or the other: a save deletes the file of the other format. On **ALF TV Game** the
-  slots are still written in the old format.
+  or the other: a save deletes the file of the other format.
 
 Saving into an empty slot suggests the name of the last file you **started**: a
 snapshot, tape, disk, cartridge or HDD image (a `.pss` supplies its own name). If
@@ -27,9 +26,18 @@ drive A.
 
 ## Machines
 
-| Saved as `.pss` | Not |
-|---|---|
-| Spectrum 48K / 128K / +2 / +3 / +3e / +3 DivIDE, Timex TC2048 / TC2068, Didaktik, Byte, Pentagon 128 / 512 / 1024 (with Murmuzavr), Scorpion (every revision, GMX, ProfROM, ScorpEvo), Nemo KAY, ZXM-Phoenix, Profi and Karabas-Pro, ATM-Turbo 1 / 2 / 2+ / 3, ZX Evolution (BaseConf, TS-Conf) | ALF TV Game |
+Every machine is saved as `.pss`: Spectrum 48K / 128K / +2 / +3 / +3e / +3 DivIDE,
+Timex TC2048 / TC2068, Didaktik, Byte, Pentagon 128 / 512 / 1024 (with Murmuzavr),
+Scorpion (every revision, GMX, ProfROM, ScorpEvo), Nemo KAY, ZXM-Phoenix, Profi and
+Karabas-Pro, ATM-Turbo 1 / 2 / 2+ / 3, ZX Evolution (BaseConf, TS-Conf) and ALF TV
+Game.
+
+On **ALF TV Game** the snapshot also keeps the selected ROM bank (the system ROM or
+a cartridge bank) and the cartridge's hidden RAM. The cartridge itself is not copied
+into the file: the snapshot remembers its path on the SD card, and a load mounts it
+(through a reboot when another cartridge is in the slot). If the cartridge file is
+gone, or the settings are not applied, the game runs with whatever is in the slot.
+ALF snapshots cannot be exported to `.szx` / `.z80` / `.sna`.
 
 A snapshot of a machine this board cannot run (no ATM-Turbo without QSPI PSRAM,
 say) is refused with `PSS: <machine> <ROM> is not available on this board`.
@@ -49,14 +57,30 @@ say) is refused with `PSS: <machine> <ROM> is not available on this board`.
   NeoGS** card with its memory.
 * **Video** — ULA+ (when on), the Timex SCLD registers.
 * **DivMMC** — the control register and all sixteen 8 KB banks.
+* **Disk controllers** — the WD1793 (Betadisk, MB-02) with every drive's head
+  position, including a command in flight (on load a seek lands on its track, a
+  read or write ends as Lost Data and the program retries, as after a real
+  interrupted transfer); the uPD765 of the +3 — registers, phase, head positions.
+* **Tape** — the current block, and while the tape plays, the whole pulse state
+  and the file offset: a game saved mid-load goes on loading — also when it was
+  saved with *Fast tape load* off and loaded with it on.
+* **IDE / ATAPI** — the register file and the sector buffer of a transfer in
+  progress.
+* **SD cards** — the SPI state of the DivMMC / esxDOS and Z-Controller card and
+  the NeoGS SD interface.
+* **Media** — the size and date of every mounted image, to spot a file changed
+  after the save (see *Loading*).
 * **Settings** — the full emulator settings at save time, including the mounted
-  disks A–D, +3 disks, tape, IDE and esxDOS images.
+  disks A–D, +3 disks, tape, IDE and esxDOS images and the drives' write-protect
+  flags.
 * **Joystick** — the profile name, type and map, see below.
 
-**Not** stored: the tape position, the disk controller registers (WD1793, uPD765),
-the FT812 (VDAC2) state, the ZX-Evo AVR keyboard log, the Z-Controller and IDE
-registers, the MP3 stream inside NeoGS, the PQ-DOS keyboard queue and the Profi
-mouse.
+Before saving, every mounted image (disks, +3 disks, IDE, the esxDOS card) is
+written out, so the files on the card match the RAM in the snapshot.
+
+**Not** stored: the FT812 (VDAC2) state, the ZX-Evo AVR keyboard log, the MP3
+stream inside NeoGS, the PQ-DOS keyboard queue, the Profi mouse, and MB-02's own
+state beyond its WD1793. A WAV / MP3 tape is not remounted by a load.
 
 ## Loading
 
@@ -69,9 +93,16 @@ mouse.
    * **No** — load the state on the current settings. The machine still switches
      to the snapshot's one.
    * **Esc** — do not load.
-2. Disks A–D, +3 disks and the tape are remounted on the fly when the path differs.
-   If the file is missing from the card, the drive is left empty.
-3. The joystick profile — see below.
+2. Disks A–D, +3 disks and the tape are remounted on the fly when the path differs,
+   with their write-protect flags. If the file is missing from the card, the drive
+   is left empty.
+3. Media that do not match the snapshot are listed in a box (after a board reboot,
+   as boot notices), one line each: `<drive> <file> - not found`,
+   `<drive> <file> - not mounted`, `<drive> <file> - changed since` (the file is
+   not what it was at save time), and `Tape: <file> - position lost (file changed)`.
+   The drive is named `A:`, `MB-02 A:`, `+3 A:`, `Tape:`, `IDE 0:`, `esxDOS:`,
+   `DOCK:`, `ALF:` and so on.
+4. The joystick profile — see below.
 
 UI, network and theme settings from a snapshot are never applied.
 
@@ -171,6 +202,12 @@ blocks are skipped, so newer firmware can add its own.
 | `RAMP`, `PSRP`, `PSPF` | a 16 KB RAM page; a page numbered ≥ 256; a page filled with one byte |
 | `PSCH` | the hidden Pentagon 512/1024 cache pages |
 | `PSGS`, `PSGP`, `PSGF` | General Sound / NeoGS: state and memory |
+| `PSBD` | WD1793 (Betadisk / MB-02): registers, command in flight, head positions |
+| `PSUP` | uPD765 (+3): registers, phase, head positions |
+| `PSTP` | tape: block, and while playing the pulse state and file offset |
+| `PSID` | IDE / ATAPI: register file and sector buffer |
+| `PSSD`, `PSNS` | the DivMMC / Z-Controller SD card SPI state; the NeoGS SD interface |
+| `PSMD` | path, size and date of every mounted image |
 
 Pages are stored uncompressed. The file is first written to a temporary `.tmp`
 and renamed afterwards, so a power cut during a save does not damage the previous

@@ -23,6 +23,24 @@ instead of a blind address prompt.
 The enhanced debugger: up to 20 breakpoints, a memory editor, port read/write
 breakpoints. Hot key: **Alt+F5**.
 
+**F1** inside the debugger lists its keys. Stepping:
+
+| Key | Action |
+|---|---|
+| **Space** | step one instruction |
+| **Alt+Space** | step over: `CALL`/`CALL cc`, `RST`, `HALT`, `DJNZ` and the block repeats (`LDIR`/`CPIR`/`INIR`/`OTIR` and the like) run until the next line; any other instruction is a plain step (before, `PUSH` and the like ran 64K steps under Alt+Space) |
+| **Shift+Enter** | run to the line under the cursor, stopping **before** it; does nothing on the PC line. The stop checks the memory page in that window (and the ROM in window 0), so the same address in another bank does not trigger it |
+
+After every step the right panel **marks what changed**: registers (per byte —
+`LD A` marks `A`, not `F`), flags per bit, and stack words pushed or rewritten
+since the last step. PC and R are not marked — they move on every step.
+
+On the **720×480 / 720×576** modes the debugger uses the full width and height:
+the right panel moves over, mnemonics get 21 columns, the memory view shows 12 hex /
+26 ASCII bytes per row; on 576 lines the disassembly gets 20 lines and a `-Stack-`
+block (SP and the words above it) appears between Regs and Flags. F2 (memory dump)
+uses every row. 640×480 and DS80 keep the old layout.
+
 ## Input poke
 
 Enter a poke (address/value) for the running game. Hot key: **Alt+F9**.

@@ -106,6 +106,31 @@ What follows from that:
   the IDE scheme to `IDEDOS` and turns ZiFi NIC off, `+3 DivIDE` sets it to
   `DivIDE`, Timex video is forced on for the TC2048/TC2068, and the 90/75 Hz video
   modes need a 378 MHz CPU clock and force V-Sync off.
+* **Timex Gfx mode** and **SAA1099** share port `#FF`, so turning one on switches
+  the other off at the moment of the pick, with a message ("SAA1099 turned off:
+  Timex needs it off" / "Timex turned off: SAA1099 needs it off") — not only when
+  the menu is closed.
+
+### The Description block
+
+Under the option list in the right pane some rows show a **Description** block for
+the option under the cursor (or the chosen one while the cursor is in the left
+pane). One format throughout: a subheader with the parameter and its current value
+(`CPU  now 378 MHz`) — green when the requirement is met, red when it is not — and
+indented rules under it; a rule that does not apply right now is greyed. The values
+come from this session's uncommitted edits, so the block follows, say, a new clock
+picked in *Overclock* straight away. An option with nothing to say draws no block.
+
+| Row | What the block says |
+|---|---|
+| **Machine** (ZX Evolution TS-Conf and BaseConf) | the CPU clock must be ≥504 MHz |
+| **Machine** (any machine with rules) | `Turns on` (green) / `Turns off` (red) — what picking the machine switches on and off by itself: Betadisk, Z-Controller, Timex, esxDOS, MB-02+, YM2413/SN76489, 16col, Murmuzavr, SAA1099, ZiFi NIC and so on. ZiFi NIC goes off on Profi/Karabas only on boards without PSRAM — with PSRAM the network card stays on |
+| **General Sound** = classic GS, and its **Clock** row | the allowed GS clock: 12–14 MHz with CPU <504, 12–20 MHz with CPU ≥504 |
+| **General Sound** = NeoGS | the CPU clock must be ≥504 MHz (NeoGS has no Clock row: the card firmware always picks the rate, Auto) |
+| **V-Sync** = Yes | the video mode refresh: 50 Hz is normal speed, 60 Hz runs faster |
+| **Screen position** | how many border rows above/below and which Pentagon raster lines stay visible |
+| **Timex Gfx mode** / **SAA1099** = Yes | the machines where it is not available, and that the other one goes off (port `#FF`) |
+| **CPU frequency**, **Core voltage**, **Flash frequency**, **PSRAM frequency** | `Warning`: the chip may not start after the reboot |
 
 ---
 

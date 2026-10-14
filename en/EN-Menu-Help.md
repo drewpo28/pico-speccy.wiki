@@ -15,7 +15,7 @@ Any page closes with **Enter**, **Esc**, **F1** or **←**.
 | **About** | version, authors, components used |
 | **Chip info** | chip model, cores, frequency, VREG voltage, die temperature (live, 1 Hz) |
 | **Board info** | flash, PSRAM, SDK version, the SD card, the audio path, the keyboard pins; with a USB keyboard attached a `USB kbd rsync` row reports its state-resync counters (`live=0` with `unpr` climbing means a keyboard that always answers "nothing held" — the auto-repeat killer) |
-| **Memory info** | live SRAM/PSRAM/flash occupancy and the Buffer tier pools |
+| **Memory info** | live SRAM/PSRAM/flash occupancy and the Buffer tier pools; the `Machine RAM` row reads `N of M KB` — how much the running machine can address (48 KB on a 48K, 128 KB on a Pentagon 128, 4096 KB on TS-Conf) out of the page strip sized for the biggest machine of its class (1 MB by default, which is why Pentagon 128 ↔ 1024 / Scorpion / ATM switch without a reboot) |
 | **Emulator info** | the current configuration: machine, video, sound, input, storage (IDE scheme, +3 drives, the CMOS + NVRAM clock, UART console state, the `SNTP at boot` line); on a Scorpion a separate `SMUC card` row says which half of the card is in use |
 | **HID devices** | attached USB/PS-2 devices; for a mouse, a `wheel rpt id=/len=/proto=` line with the parsed wheel layout, or `wheel: none (boot mouse)` |
 | **Speed test** › | benchmarks, see below |

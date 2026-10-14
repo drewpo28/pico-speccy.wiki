@@ -1,8 +1,8 @@
 # pico-speccy
 
 Эмулятор компьютеров семейства ZX Spectrum для плат на RP2350 (Murmulator 1.x
-и 2.0 — с Pico 2 или с модулем Waveshare RP2350B-Plus-W, Olimex Pico PC,
-Pimoroni Pico DV, Waveshare RP2350-PiZero). Машины: Spectrum 48K/128K/+2/+3/+3e,
+и 2.0, Olimex Pico PC, Pimoroni Pico DV — с Pico 2 / Pico Plus 2 или с WiFi-модулями
+Pimoroni Pico Plus 2 W и Waveshare RP2350B-Plus-W; Waveshare RP2350-PiZero). Машины: Spectrum 48K/128K/+2/+3/+3e,
 Pentagon 128/512/1024, Scorpion ZS-256/ZS-1024/GMX/ProfROM, ZX Evolution
 (BaseConf, TS-Conf, ScorpEvo),
 ATM-Turbo 1/2/2+/3, Nemo KAY 256/1024, ZXM-Phoenix, Timex TC2048/TC2068,
@@ -13,22 +13,24 @@ Didaktik Gama 89, Profi, Karabas-Pro, Byte, ALF TV Game.
 *A ZX Spectrum family emulator for RP2350 boards. English pages are prefixed
 `EN-`; start with [EN-Menu](EN-Menu).*
 
-Документация сверена с `main` на 6 октября 2026: **1.0.9 в разработке**, коммит
-[`b849279`](https://github.com/drewpo28/pico-speccy/commit/b8492790).
-Изменения после релиза 1.0.8 описаны отдельно в [истории](Change-History#v109):
-ZX Evolution (BaseConf, ScorpEvo, VDAC2), снимки [PSS](PSS), записи [RZX](RZX),
-профили джойстика и Fast menu (**Alt+F7**).
+Документация сверена с `main` на 14 октября 2026: **1.0.10 в разработке**, коммит
+[`8283532`](https://github.com/drewpo28/pico-speccy/commit/82835326).
+Изменения после релиза 1.0.9 описаны отдельно в [истории](Change-History#v1010):
+большие видеорежимы (800x600, 1024x768, 16:9), CPU 540 МГц, *Screen position*,
+образы для Pimoroni Pico Plus 2 W, Swap buttons для мыши, повторы и затухание в
+[Pico-Zx-Player](Pico-Zx-Player).
 
-Для **Olimex PICO-PC, Murmulator 2.0 и Murmulator 2.0 + Waveshare RP2350B-Plus-W**
-добавлены образы `…-VGA-HDMI-HSTX-….uf2`: HDMI и VGA используют HSTX RP2350.
+Для **Olimex PICO-PC и Murmulator 2.0** (с Pico 2 и с W-модулями: `PCp2w`/`PCp2ws`,
+`m2p2w`/`m2p2ws`) есть образы `…-VGA-HDMI-HSTX-….uf2`: HDMI и VGA используют HSTX RP2350.
 Обычные `…-VGA-HDMI-….uf2` используют PIO. Различия настроек, PWM-цвет VGA и
 ограничения режимов описаны в [Video](Menu-Video) / [EN-Video](EN-Menu-Video).
 
-*Updated for main, 1.0.9 in development (`b849279`), 6 October 2026; see
-[the changes since 1.0.8](EN-Change-History#v109): ZX Evolution (BaseConf,
-ScorpEvo, VDAC2), [PSS](EN-PSS) snapshots, [RZX](EN-RZX) playback, joystick
-profiles and the Fast menu (**Alt+F7**). HSTX images are available
-for PICO_PC, MURM2 and MURM2_W; plain VGA-HDMI images retain PIO.*
+*Updated for main, 1.0.10 in development (`8283532`), 14 October 2026; see
+[the changes since 1.0.9](EN-Change-History#v1010): big video modes (800x600,
+1024x768, 16:9), a 540 MHz CPU clock, *Screen position*, Pimoroni Pico Plus 2 W
+images, mouse Swap buttons, loops and fade in [Pico-Zx-Player](EN-Pico-Zx-Player).
+HSTX images are available for PICO_PC, PICO_PC_W/_WS, MURM2 and MURM2_W/_WS; plain
+VGA-HDMI images retain PIO.*
 
 ## История изменений
 

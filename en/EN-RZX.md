@@ -25,7 +25,10 @@ notifications cover it for a while. Profi DS80 has no top border, so the counter
 not shown there.
 
 While a recording plays, fast tape loading and the ROM traps are off: the program
-must read the tape exactly as it did when recorded.
+must read the tape exactly as it did when recorded. **esxDOS** (DivMMC) is taken
+off the bus for the whole replay — no recording was made with it, and its automap
+would only break the replay; it comes back when playback stops. The *Devices →
+esxDOS* setting itself is not changed.
 
 ## Snapshots menu
 
@@ -47,9 +50,23 @@ After a board reboot the recording does not resume by itself.
 
 * RZX versions **0.12** and **0.13**, input and snapshot blocks — zlib-compressed
   ones too.
-* The embedded snapshot is **`.sna`** or **`.z80`**. An external snapshot (a file
-  next to the `.rzx`) works too. A recording with no snapshot starts from the
-  current machine state.
+* The embedded snapshot is **`.sna`** or **`.z80`**.
+* An **external snapshot** — the recording names a `.z80` / `.sna` file instead of
+  carrying it. The name is looked up next to the `.rzx`, and when the `.rzx` came
+  out of a `.zip`, inside that same `.zip` (the folders the recorder wrote into the
+  name are ignored).
+* A recording **with no snapshot at all** starts from a snapshot that sits next to
+  it with a matching name: `into-the-eagles-nest-1.rzx` picks
+  `into-the-eagles-nest.z80` from the same folder or the same `.zip` (the longest
+  name that the recording's name starts with). The border shows
+  `RZX: from <name>`. If there is none, playback starts from the current machine
+  state.
+* Interrupt timing follows the program that made the recording: files from **SPIN**
+  and **Fuse** use their own rule (the interrupt is taken at the frame boundary
+  when enabled), files from **Spectaculator** use its own interrupt timing, others
+  use the machine's interrupt pulse (on +2A / +3 it is 32 T long). The NMOS Z80
+  quirk of an interrupt taken right after `LD A,I` / `LD A,R` is reproduced too.
+  Nothing to set — it is read from the file.
 * Several snapshots in one recording: the next one loads at a frame boundary.
 * Recordings are streamed: about 32 KB for the inflate window plus one frame of
   input, whatever the file size.
@@ -75,7 +92,6 @@ hint:
 
 | Hint | What to do |
 |---|---|
-| `esxDOS is on: recordings are made without it - turn it off` | turn *Devices → esxDOS* off |
 | `inside TR-DOS <version> - try another TR-DOS ROM (Devices > Beta 128)` | the recording was made with another TR-DOS version: pick another one |
 | `The recording does not match this machine / ROM set (<ROM>)` | pick the machine the recording was made on (usually 48K or 128K) |
 

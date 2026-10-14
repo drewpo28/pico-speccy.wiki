@@ -3,22 +3,23 @@
 ← [EN-Menu](EN-Menu)
 
 This branch talks to an **ESP-01S** module running stock Espressif AT firmware
-(no reflash needed) — or, on boards with the **Waveshare RP2350B-Plus-W** module
-(`m1p2w` / `m2p2w` images), to the module's own CYW43439 radio with no ESP at all.
+(no reflash needed) — or, on boards with a W module — **Pimoroni Pico Plus 2 W**
+(`*p2w` images) or **Waveshare RP2350B-Plus-W** (`*p2ws` images) — to the
+module's own CYW43439 radio with no ESP at all.
 Wiring, per-board pin choices and the FTP/SFTP client have their own page:
 [EN-Network](EN-Network); the online catalogs are on [EN-Web-Archives](EN-Web-Archives).
 
 | Row | Values | Notes |
 |---|---|---|
 | **WiFi** | action; the row shows the state | greyed when there is no path to the ESP |
-| ↳ **Transport** | `Off`, `USB (CH340)`, `On-chip WiFi (CYW43)`, `GPIO x/y` … | the list is per board; `On-chip WiFi` only on the RP2350B-Plus-W |
-| ↳ **Baud rate** | `115200`, `230400`, `460800`, `921600` | greyed with on-chip WiFi |
+| ↳ **Transport** | `Off`, `USB (CH340)`, `On-chip WiFi (CYW43)`, `GPIO x/y` … | the list is per board; `On-chip WiFi` only on W modules |
+| ↳ **Baud rate** | `115200`, `230400`, `460800`, `921600` | with on-chip WiFi: the pace the guest is fed at |
 | **Time zone** | `UTC-12` … `UTC+14` | |
 | **Sync time (SNTP)** | action | greyed while WiFi is off |
 | ↳ **Sync at boot** | `Yes` / `No` | always editable — it is a setting for the next boot |
 | **FTP server** | action | greyed while WiFi is off |
 | **HTTP test (curl)** | action | greyed while WiFi is off |
-| **ZiFi NIC** | `Yes` / `No` | greyed while WiFi is off, and with on-chip WiFi |
+| **ZiFi NIC** | `Yes` / `No` | greyed when there is no path to the ESP |
 
 The **FTP server** and **HTTP test (curl)** rows exist only in builds with the
 network client; elsewhere they are simply absent.
@@ -67,8 +68,9 @@ How the firmware reaches the ESP:
   (CH340 / CP210x / FTDI);
 * **`GPIO x/y`** — a specific pin pair of this board. The list is built per board
   and each entry notes what it displaces (e.g. "off: NESPAD").
-* **`On-chip WiFi (CYW43)`** — only in the Waveshare RP2350B-Plus-W images
-  (`m1p2w`, `m2p2w`), where it is the default. The module's own CYW43439 radio; the
+* **`On-chip WiFi (CYW43)`** — only in the W-module images (`*p2w` — Pimoroni
+  Pico Plus 2 W, `*p2ws` — Waveshare RP2350B-Plus-W), where it is the default.
+  The module's own CYW43439 radio; the
   TCP/IP stack (lwIP) runs on the RP2350 and no board pin is claimed for an ESP —
   the NESPAD and audio stay in place. Details on [EN-Network](EN-Network).
 
@@ -79,8 +81,11 @@ reboot ("Freed pins: peripheral returns after reboot").
 
 ## Baud rate
 
-The link speed (greyed with on-chip WiFi — there is no serial link). The
-subtlety: **the live NIC and host-side sessions use different ceilings**. The link idles at a safe rate and FTP/HTTPS/SSH sessions boost it to
+The link speed. With on-chip WiFi there is no serial link, and the row sets the
+pace at which the ESP emulator feeds the guest NIC (with the same 230400
+ceiling); changing it does not drop the guest's open links.
+
+The subtlety: **the live NIC and host-side sessions use different ceilings**. The link idles at a safe rate and FTP/HTTPS/SSH sessions boost it to
 the configured one. For the live NIC (with the Z80 running) the ceiling is
 230400 — above that the receive handler starves.
 
@@ -115,11 +120,14 @@ instance). It exposes three host interfaces over the one ESP link: the ZIFI-API
 FIFO (`#00EF`…`#C7EF`), a 16550 UART window (`#F8EF`…`#FFEF`) and a ZX UNO window
 (`#FC3B`/`#FD3B`). Most real software uses the 16550 window.
 
-Two limits:
+The row does not depend on WiFi being on: with WiFi off the guest gets a plain
+UART that the firmware never writes to. Two special cases:
 
-* **with on-chip WiFi (CYW43) the row is greyed** — the NIC passes the guest's AT
-  commands through to an ESP, and on the board's own TCP/IP stack there is nothing
-  to pass them to;
+* **with on-chip WiFi (CYW43)** an ESP8266 AT emulator stands in for the ESP: the
+  firmware answers the guest's AT commands itself and runs its TCP links over
+  lwIP (TCP only, up to 5 links; UDP, SSL, server mode and `AT+CWLAP` give
+  `ERROR`; the WiFi network is chosen in the menu, the guest cannot change it).
+  Details on [EN-Network](EN-Network);
 * **on the Spectrum `+3 IDEDOS` the NIC is switched off** — the +3e IDE interface
   sits on the same `#xxEF` ports. WiFi, the catalog and FTP keep working.
 

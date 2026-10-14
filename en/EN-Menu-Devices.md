@@ -32,7 +32,7 @@ greyed and inert while the feature is off — so you can see what depends on wha
 | ↳ Images hd0 / hd1 | images |
 | ↳ Create image | create an empty image |
 | **CMOS + NVRAM** | `Yes` / `No` |
-| **Mouse sensitivity** | `x1/8` … `x4` |
+| **Mouse** › | `Swap buttons`, `Sensitivity` |
 
 ## Swapping the card or the USB drive while running
 
@@ -323,10 +323,30 @@ SMUC card is fitted there by the *IDE / HDD* row and brings its own clock.
 Time is synchronised over WiFi by SNTP: *Network → Sync time*, see
 [EN-Menu-Network](EN-Menu-Network). The clock is shown in the menu header.
 
-## Mouse sensitivity
+## Mouse
 
-The [Kempston mouse](https://speccy.info/Kempston_Mouse) sensitivity: a multiplier on the raw HID counts before
-they reach the X/Y counters.
+A submenu (1.0.10; it used to be a single *Mouse sensitivity* row) with two rows.
+
+### Swap buttons
+
+Which physical button the [Kempston mouse](https://speccy.info/Kempston_Mouse) reports on bit 0 of `#FADF`.
+Both orders live in the wild: the original Kempston interface (and Karabas-Pro,
+ZEsarUX, the ZX Next) puts the **right** button on D0, while UnrealSpeccy — and
+software tested on it — expects the **left** one there.
+
+| Value | What it is |
+|---|---|
+| `Auto (1st press = left)` | the default: the first button pressed in a session lands on D0 and is treated as left |
+| `On` | the physical left button on D0 (UnrealSpeccy convention) |
+| `Off` | the original Kempston layout: right on D0, left on D1 |
+
+`Auto` decides once per power-on session: a machine reset (F11) keeps the choice,
+**F12** reboots and decides again. So with `Auto` simply click the button the
+program should see as left first.
+
+### Sensitivity
+
+A multiplier on the raw HID counts before they reach the X/Y counters.
 
 | Value | What it is |
 |---|---|
@@ -348,8 +368,9 @@ hardware — and the **wheel** is not scaled either: one notch is one step of th
 
 The wheel works **on every machine** with the standard layout (Karabas-Pro, the
 "Bit/XXL" DIY interface from DonNews #19, the ZX Next): in the `#FADF` byte bit 0
-is the right button, bit 1 the left, bit 2 the middle (all active low), bit 3 is
-tied to 1, and the high nibble is a 4-bit wheel counter.
+is the right button, bit 1 the left (as seen with `Swap buttons` = `Off`), bit 2
+the middle (all active low), bit 3 is tied to 1, and the high nibble is a 4-bit
+wheel counter.
 
 The counter powers up at `0x0F`, so an untouched wheel mouse answers `#FADF` with
 exactly `0xFF` — bit-identical to a two-button mouse, so software like Workbench,
