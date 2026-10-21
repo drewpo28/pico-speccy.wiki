@@ -24,8 +24,8 @@ and indication moved to [EN-Menu-Interface](EN-Menu-Interface).
 
 | Row | Values |
 |---|---|
-| **CPU frequency** | `252 MHz`, `378 MHz`, `504 MHz`, `540 MHz`, `630 MHz` |
-| **Core voltage** | `1.15 V` … `1.80 V`, `1.90 V`, `2.00 V` |
+| **CPU frequency** | `252 MHz`, `378 MHz`, `504 MHz`, `540 MHz` (`630 MHz` — through `storage.nvs` only, see below) |
+| **Core voltage** | `1.15 V` … `1.80 V` (11 steps; `1.90 V` and `2.00 V` — through `storage.nvs` only) |
 | **Flash frequency** | `33`, `66`, `84`, `100`, `133`, `166 MHz` |
 | **PSRAM frequency** | `66`, `84`, `100`, `133`, `166 MHz` |
 
@@ -47,10 +47,22 @@ to 27 MHz pixel-clock timings there, and `1024x768` runs at 59 Hz. Since 1.1.0
 HDMI only on this board" refusal is gone. Which video modes exist at which clock
 is listed in [EN-Menu-Video](EN-Menu-Video).
 
-`630 MHz` is new in 1.1.0 (in development), in the PIO HDMI/VGA builds without
-PIO-USB. Picking it raises *Core voltage* to `1.90 V` by itself; the `1.90 V` and
-`2.00 V` steps were added for it. 630 MHz is **not proven on hardware** at any
-voltage — an experiment at your own risk.
+**630 MHz and the 1.90 / 2.00 V steps are not offered in the menu** (1.1.0, in
+development): 630 MHz is **not proven on hardware** at any voltage — an experiment
+at your own risk. The clock exists only in the PIO HDMI/VGA builds without
+PIO-USB and is set by editing the settings file on the SD card,
+`/.config/pico-speccy/<version>/<board>/storage.nvs` (`key=value` lines):
+
+```ini
+cpu_mhz=630
+vreq_voltage=1_90
+```
+
+(`vreq_voltage=2_00` for 2.00 V.) Set **both lines**: editing the file does not
+raise the voltage by itself the way picking a clock in the menu does. While such a value is in force the menu
+row shows it ticked and you can step off it to a regular one — but once off, the
+menu offers no way back to it. If the board will not start at 630 MHz, do a
+factory reset by holding **R** at power-on.
 
 Higher flash and PSRAM frequencies raise the risk
 that the board will not come up; the way back is *Reset → Reset to defaults*, or

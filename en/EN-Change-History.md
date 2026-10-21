@@ -24,7 +24,7 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ## v1.1.0
 
-**in development** · changes on `main` after the `v1.0.10` release, through commit [`3b1d653`](https://github.com/drewpo28/pico-speccy/commit/3b1d65386a7c3d0724825651554945d23c519ef3).
+**in development** · changes on `main` after the `v1.0.10` release, through commit [`0c5ef56`](https://github.com/drewpo28/pico-speccy/commit/0c5ef56ca2539bd11e7bc4b0e150229a88b4e3ff).
 No release carries them yet — the 1.0.10 firmware does not include them.
 
 - **Added the ZX Spectrum Next** — *Machine → Spectrum Next* → `NextZXOS`: Z80N, NextReg, the 8K MMU over up to 1.75 MB of RAM, NextZXOS booted from the SD card directly or through the genuine TBBLUE.FW chain (config menu, 48K / 128K / +3 / Pentagon personalities), DivMMC on the real card, Multiface, the DS1307 clock, the Next keyboard (Alt+~) and joysticks. Video: ULA / ULANext / ULA+ / LoRes / Timex hi-res, Layer 2 256x192, 320x256 and 640x256x4, the tilemap, 128 sprites and the copper; sound: TurboSound Next and the DACs; the zxnDMA and the interrupt controller with CTC timers. Needs a QSPI (butter) PSRAM of 2 MB or more. **What to put on the SD card**: [EN-Spectrum-Next](EN-Spectrum-Next#what-goes-on-the-sd-card).
@@ -34,7 +34,7 @@ No release carries them yet — the 1.0.10 firmware does not include them.
 - **Added ZX Interface 2 cartridges** — *Machine → Interface 2 cartridge* (`Insert cartridge` / `Eject cartridge`) or Enter on a `.rom` / `.bin` of up to 16 KB plugs the cartridge into a stock 48K and starts it; F1 tells an IF2 cartridge from a 48K system ROM or an ALF cartridge; esxDOS is off while a cartridge is in. A set of 23 cartridges is in [EN-Menu-Machine](EN-Menu-Machine#interface-2-cartridge).
 - **Added CSW tapes** — `.csw` v1.01 (RLE) and v2 (Z-RLE) load in real time from the tape browser; Stop/Play resumes, F1 shows the header.
 - **Added cancelling network operations** — Esc or F1 during a catalog listing, connect, download or upload asks `Cancel the network operation?`; a partial file is deleted, and the transfer title shows the file size. See [EN-Web-Archives](EN-Web-Archives).
-- **Added 630 MHz** — *Options → Overclock → CPU frequency* = `630 MHz` (PIO HDMI/VGA builds without PIO-USB) raises Core voltage to 1.90 V; new `1.90 V` and `2.00 V` steps. Not proven on hardware. The HSTX VGA output now accepts 540 MHz. See [EN-Menu-Options](EN-Menu-Options).
+- **Added an experimental 630 MHz clock** — PIO HDMI/VGA builds without PIO-USB; not proven on hardware, so neither it nor the 1.90 / 2.00 V steps are in the menu: set it only by editing `storage.nvs` (`cpu_mhz=630`, `vreq_voltage=1_90` / `2_00`). The HSTX VGA output now accepts 540 MHz. See [EN-Menu-Options](EN-Menu-Options).
 - ***Machine → TS-Conf options* renamed to *Options*** — same rows, still under *ZX Evolution*.
 - **ZX-Evo BaseConf: #EFF7 bit 0 turns on the Pentagon 16-colour mode** — Still Alive shows its colours.
 - **Fixed ZXZVM losing glyph pixels** on two-colour screens.

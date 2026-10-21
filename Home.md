@@ -15,10 +15,10 @@ Didaktik Gama 89, Profi, Karabas-Pro, Byte, ALF TV Game, ZX Spectrum Next.
 
 Документация сверена с `main` на 21 октября 2026: последний релиз —
 [1.0.10](Change-History#v1010) (16 октября), **1.1.0 в разработке**, коммит
-[`3b1d653`](https://github.com/drewpo28/pico-speccy/commit/3b1d65386a7c3d0724825651554945d23c519ef3).
+[`0c5ef56`](https://github.com/drewpo28/pico-speccy/commit/0c5ef56ca2539bd11e7bc4b0e150229a88b4e3ff).
 Что нового после 1.0.10 — в [истории](Change-History#v110): **ZX Spectrum Next**
 (что записать на SD-карту — [Spectrum-Next](Spectrum-Next)), картриджи
-**ZX Interface 2**, ленты CSW, отмена сетевых операций, 630 МГц. Что положить на
+**ZX Interface 2**, ленты CSW, отмена сетевых операций, экспериментальные 630 МГц. Что положить на
 карту для **esxDOS** и как починить LFN Browser — [esxDOS](esxDOS).
 
 Для **Olimex PICO-PC и Murmulator 2.0** (с Pico 2 и с W-модулями: `PCp2w`/`PCp2ws`,
@@ -28,9 +28,9 @@ Didaktik Gama 89, Profi, Karabas-Pro, Byte, ALF TV Game, ZX Spectrum Next.
 
 *Updated for main on 21 October 2026: the latest release is
 [1.0.10](EN-Change-History#v1010) (16 October), 1.1.0 is in development
-(`3b1d653`); see [the changes since 1.0.10](EN-Change-History#v110): the **ZX
+(`0c5ef56`); see [the changes since 1.0.10](EN-Change-History#v110): the **ZX
 Spectrum Next** (what to put on the SD card: [EN-Spectrum-Next](EN-Spectrum-Next)),
-**ZX Interface 2** cartridges, CSW tapes, cancelling network operations, 630 MHz.
+**ZX Interface 2** cartridges, CSW tapes, cancelling network operations, an experimental 630 MHz.
 What the card needs for **esxDOS** and the LFN Browser fixes: [EN-esxDOS](EN-esxDOS).*
 HSTX images are available for PICO_PC, PICO_PC_W/_WS, MURM2 and MURM2_W/_WS; plain
 VGA-HDMI images retain PIO.*

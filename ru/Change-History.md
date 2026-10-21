@@ -25,7 +25,7 @@
 
 ## v1.1.0
 
-**в разработке** · изменения `main` после релиза `v1.0.10`, по коммит [`3b1d653`](https://github.com/drewpo28/pico-speccy/commit/3b1d65386a7c3d0724825651554945d23c519ef3).
+**в разработке** · изменения `main` после релиза `v1.0.10`, по коммит [`0c5ef56`](https://github.com/drewpo28/pico-speccy/commit/0c5ef56ca2539bd11e7bc4b0e150229a88b4e3ff).
 Релиза с этими изменениями ещё нет — в прошивках 1.0.10 их нет.
 
 - **Добавлен ZX Spectrum Next** — *Machine → Spectrum Next* → `NextZXOS`: Z80N, NextReg, MMU 8K и до 1,75 МБ ОЗУ, NextZXOS с SD-карты — напрямую или через штатную цепочку TBBLUE.FW (меню конфигурации, «личности» 48K / 128K / +3 / Pentagon), DivMMC на настоящей карте, Multiface, часы DS1307, клавиатура Next (Alt+~) и джойстики. Видео: ULA / ULANext / ULA+ / LoRes / Timex hi-res, Layer 2 256x192, 320x256 и 640x256x4, тайлмап, 128 спрайтов и копер; звук: TurboSound Next и DAC; zxnDMA и контроллер прерываний с таймерами CTC. Нужна QSPI (butter) PSRAM от 2 МБ. **Что положить на SD-карту**: [Spectrum-Next](Spectrum-Next#что-положить-на-sd-карту).
@@ -35,7 +35,7 @@
 - **Добавлены картриджи ZX Interface 2** — *Machine → Interface 2 cartridge* (`Insert cartridge` / `Eject cartridge`) или Enter на `.rom` / `.bin` до 16 КБ вставляет картридж в обычный 48K и запускает его; F1 отличает картридж IF2 от системного ПЗУ 48K и от картриджа ALF; пока картридж вставлен, esxDOS выключен. Набор из 23 картриджей — в [Menu-Machine](Menu-Machine#interface-2-cartridge).
 - **Добавлены ленты CSW** — `.csw` v1.01 (RLE) и v2 (Z-RLE) грузятся в реальном времени из браузера ленты; Stop/Play продолжает с места, F1 показывает заголовок.
 - **Добавлена отмена сетевых операций** — Esc или F1 во время загрузки списка, соединения, скачивания или выгрузки спрашивает `Cancel the network operation?`; недокачанный файл удаляется, в заголовке окна передачи виден размер файла. См. [Web-Archives](Web-Archives).
-- **Добавлена частота 630 МГц** — *Options → Overclock → CPU frequency* = `630 MHz` (сборки HDMI/VGA на PIO без PIO-USB) поднимает Core voltage до 1,90 В; новые ступени `1.90 V` и `2.00 V`. На железе не проверено. Выход VGA на HSTX теперь принимает 540 МГц. См. [Menu-Options](Menu-Options).
+- **Добавлена экспериментальная частота 630 МГц** — сборки HDMI/VGA на PIO без PIO-USB; на железе не проверена, поэтому в меню её нет, как и напряжений 1,90 / 2,00 В: включается только правкой `storage.nvs` (`cpu_mhz=630`, `vreq_voltage=1_90` / `2_00`). Выход VGA на HSTX теперь принимает 540 МГц. См. [Menu-Options](Menu-Options).
 - ***Machine → TS-Conf options* переименована в *Options*** — те же строки, по-прежнему под *ZX Evolution*.
 - **ZX-Evo BaseConf: бит 0 порта #EFF7 включает 16-цветный режим Pentagon** — Still Alive показывает свои цвета.
 - **Исправлена потеря точек в символах ZXZVM** на двухцветных экранах.
