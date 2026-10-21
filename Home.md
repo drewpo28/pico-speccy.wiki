@@ -6,29 +6,32 @@ Pimoroni Pico Plus 2 W и Waveshare RP2350B-Plus-W; Waveshare RP2350-PiZero). М
 Pentagon 128/512/1024, Scorpion ZS-256/ZS-1024/GMX/ProfROM, ZX Evolution
 (BaseConf, TS-Conf, ScorpEvo),
 ATM-Turbo 1/2/2+/3, Nemo KAY 256/1024, ZXM-Phoenix, Timex TC2048/TC2068,
-Didaktik Gama 89, Profi, Karabas-Pro, Byte, ALF TV Game.
+Didaktik Gama 89, Profi, Karabas-Pro, Byte, ALF TV Game, ZX Spectrum Next.
 Исходники и прошивки — [drewpo28/pico-speccy](https://github.com/drewpo28/pico-speccy),
 готовые сборки — на странице [Releases](https://github.com/drewpo28/pico-speccy/releases).
 
 *A ZX Spectrum family emulator for RP2350 boards. English pages are prefixed
 `EN-`; start with [EN-Menu](EN-Menu).*
 
-Документация сверена с `main` на 14 октября 2026: **1.0.10 в разработке**, коммит
-[`8283532`](https://github.com/drewpo28/pico-speccy/commit/82835326).
-Изменения после релиза 1.0.9 описаны отдельно в [истории](Change-History#v1010):
-большие видеорежимы (800x600, 1024x768, 16:9), CPU 540 МГц, *Screen position*,
-образы для Pimoroni Pico Plus 2 W, Swap buttons для мыши, повторы и затухание в
-[Pico-Zx-Player](Pico-Zx-Player).
+Документация сверена с `main` на 21 октября 2026: последний релиз —
+[1.0.10](Change-History#v1010) (16 октября), **1.1.0 в разработке**, коммит
+[`3b1d653`](https://github.com/drewpo28/pico-speccy/commit/3b1d65386a7c3d0724825651554945d23c519ef3).
+Что нового после 1.0.10 — в [истории](Change-History#v110): **ZX Spectrum Next**
+(что записать на SD-карту — [Spectrum-Next](Spectrum-Next)), картриджи
+**ZX Interface 2**, ленты CSW, отмена сетевых операций, 630 МГц. Что положить на
+карту для **esxDOS** и как починить LFN Browser — [esxDOS](esxDOS).
 
 Для **Olimex PICO-PC и Murmulator 2.0** (с Pico 2 и с W-модулями: `PCp2w`/`PCp2ws`,
 `m2p2w`/`m2p2ws`) есть образы `…-VGA-HDMI-HSTX-….uf2`: HDMI и VGA используют HSTX RP2350.
 Обычные `…-VGA-HDMI-….uf2` используют PIO. Различия настроек, PWM-цвет VGA и
 ограничения режимов описаны в [Video](Menu-Video) / [EN-Video](EN-Menu-Video).
 
-*Updated for main, 1.0.10 in development (`8283532`), 14 October 2026; see
-[the changes since 1.0.9](EN-Change-History#v1010): big video modes (800x600,
-1024x768, 16:9), a 540 MHz CPU clock, *Screen position*, Pimoroni Pico Plus 2 W
-images, mouse Swap buttons, loops and fade in [Pico-Zx-Player](EN-Pico-Zx-Player).
+*Updated for main on 21 October 2026: the latest release is
+[1.0.10](EN-Change-History#v1010) (16 October), 1.1.0 is in development
+(`3b1d653`); see [the changes since 1.0.10](EN-Change-History#v110): the **ZX
+Spectrum Next** (what to put on the SD card: [EN-Spectrum-Next](EN-Spectrum-Next)),
+**ZX Interface 2** cartridges, CSW tapes, cancelling network operations, 630 MHz.
+What the card needs for **esxDOS** and the LFN Browser fixes: [EN-esxDOS](EN-esxDOS).*
 HSTX images are available for PICO_PC, PICO_PC_W/_WS, MURM2 and MURM2_W/_WS; plain
 VGA-HDMI images retain PIO.*
 
@@ -44,6 +47,8 @@ VGA-HDMI images retain PIO.*
 | Горячие клавиши | [Hot-keys](Hot-keys) | [EN-Hot-keys](EN-Hot-keys) |
 | Сеть: ESP-01S или встроенный WiFi, распайка, пины по платам, FTP/SFTP | [Network](Network) | [EN-Network](EN-Network) |
 | Web Archives: онлайн-каталоги, что внутри и как собираются | [Web-Archives](Web-Archives) | [EN-Web-Archives](EN-Web-Archives) |
+| ZX Spectrum Next: что и откуда записать на SD-карту, запуск, клавиши | [Spectrum-Next](Spectrum-Next) | [EN-Spectrum-Next](EN-Spectrum-Next) |
+| esxDOS: что и откуда скопировать на SD-карту, LFN Browser | [esxDOS](esxDOS) | [EN-esxDOS](EN-esxDOS) |
 | Образы дисков: форматы esxDOS и IDE/HDD, как их создавать и править | [Disk-Images](Disk-Images) | [EN-Disk-Images](EN-Disk-Images) |
 | MIDI: внешний вывод и банк GM.DLS | [MIDI](MIDI) | [EN-MIDI](EN-MIDI) |
 | Pico-Zx-Player: встроенный музыкальный плеер | [Pico-Zx-Player](Pico-Zx-Player) | [EN-Pico-Zx-Player](EN-Pico-Zx-Player) |
@@ -74,4 +79,5 @@ VGA-HDMI images retain PIO.*
   файл `<плата>-speccy-*.uf2`.
 - Открыть меню на плате — **F1**; что где лежит, описано в [Menu](Menu).
 - Выбрать машину — [Menu-Machine](Menu-Machine); подключить дисковод или
-  esxDOS — [Menu-Devices](Menu-Devices).
+  esxDOS — [Menu-Devices](Menu-Devices), файлы esxDOS на карте — [esxDOS](esxDOS).
+- Запустить ZX Spectrum Next — сначала подготовить карту: [Spectrum-Next](Spectrum-Next).

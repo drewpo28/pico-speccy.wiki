@@ -18,6 +18,8 @@ Settings menu
 
 Topics
 
+- [ZX Spectrum Next — SD card](EN-Spectrum-Next)
+- [esxDOS — SD card, LFN Browser](EN-esxDOS)
 - [Networking (ESP-01S / WiFi)](EN-Network)
 - [Web Archives](EN-Web-Archives)
 - [Disk images](EN-Disk-Images)

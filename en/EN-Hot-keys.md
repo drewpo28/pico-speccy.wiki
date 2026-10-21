@@ -78,6 +78,11 @@ On **Profi/Karabas** plain **PrtScr** toggles the XT keyboard (which is the only
 way to reach that setting — it has no menu row), so screen capture moves to
 **Alt+PrtScr** there, and the XT toggle is also available as **Alt+~**.
 
+On the **Spectrum Next** **Alt+~** toggles the Next layout (`Next keyboard ON` /
+`OFF`): left Alt = EXTEND, right Alt = GRAPH, Tab = TRUE VIDEO, `\` = INV VIDEO;
+**Alt+F10** there is the Multiface NMI or the DivMMC Drive button, depending on the
+personality. See [EN-Spectrum-Next](EN-Spectrum-Next#keyboard-and-hot-keys).
+
 On **TS-Conf** the same two keys toggle something else: who gets **F1-F10**,
 Ins/Del, Home/End and PgUp/PgDn — the menu or the guest. Usually there is nothing
 to decide: a program that reads the AVR scancode log (which is how a ZX-Evo
@@ -138,7 +143,7 @@ make the line flicker.
 | → | Into the right pane / into a submenu |
 | ← | Back to the left pane / up one level |
 | Enter | Select / run |
-| Esc, F1 | Close the menu (edits are committed) |
+| Esc, F1 | Close the menu (edits are committed). During a network operation (catalog listing, connect, download, upload) — ask `Cancel the network operation?` and stop it; a partly downloaded file is deleted |
 | F2 | Drive list — write protect; IDE — edit CHS; file browser — refresh the listing |
 | F3 | Snapshot slots and config profiles — load; file browser — incremental name search |
 | F4 | Snapshot slots and config profiles — save |

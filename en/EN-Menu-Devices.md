@@ -61,7 +61,7 @@ A card always wins over a stick.
 
 | Row | What it does |
 |---|---|
-| **Select file** | pick a [`.tap`](https://sinclair.wiki.zxnet.co.uk/wiki/TAP_format) / [`.tzx`](https://sinclair.wiki.zxnet.co.uk/wiki/TZX_format) / [`.pzx`](https://sinclair.wiki.zxnet.co.uk/wiki/PZX_format) |
+| **Select file** | pick a [`.tap`](https://sinclair.wiki.zxnet.co.uk/wiki/TAP_format) / [`.tzx`](https://sinclair.wiki.zxnet.co.uk/wiki/TZX_format) / [`.pzx`](https://sinclair.wiki.zxnet.co.uk/wiki/PZX_format) / [`.csw`](https://sinclair.wiki.zxnet.co.uk/wiki/CSW_format) |
 | **Play / Stop** | start/stop the tape (same as F6) |
 | **Tape browser** | block list with jump-to-block (F7); **F8** ejects the tape |
 | **Player mode** | `Emulated` — normal operation; `Player` — tape-player mode: AY and SAA are disabled and the volume is forced to maximum |
@@ -159,18 +159,22 @@ For [Byte](https://speccy.info/%D0%91%D0%B0%D0%B9%D1%82) 48K the interface is sw
 `DivSD` uses no images, so *Images hd0 / hd1* stays greyed there. Reboot-class.
 
 Emulating the interface loads nothing by itself: esxDOS needs its system files
-from the official site, [esxdos.org](https://esxdos.org/index.html) — the `BIN`
-and `SYS` folders from the distribution archive. For `DivMMC` / `DivIDE` save
+from the official site, [esxdos.org](https://esxdos.org/index.html) — the `BIN`,
+`SYS` and `TMP` folders from the distribution archive. For `DivMMC` / `DivIDE` save
 them into the MMC / IDE image (hd0); for `DivSD` put them straight into the root
 of the SD card. Without them esxDOS starts but reports an error and offers
-neither its commands nor the browser. How to build such an image and put files
-into it on a PC: [EN-Disk-Images](EN-Disk-Images).
+neither its commands nor the browser. **What to copy to the card and where to get
+it, step by step**, is on the [EN-esxDOS](EN-esxDOS) page; how to build an image
+and put files into it on a PC: [EN-Disk-Images](EN-Disk-Images).
 
 The esxDOS file browser is entered via NMI — **Alt+F10** (see
 [EN-Hot-keys](EN-Hot-keys)); on Profi/Karabas **Menu+F12** works as well. The
 stock browser is worth swapping for [Bob Fossil](http://www.thefossilrecord.co.uk/)'s
 [LFN Browser](http://www.thefossilrecord.co.uk/wp-content/uploads/zx/BROWSE_latest.zip) — it shows long file names and
-goes into `\BIN\SYS`.
+goes into `/BIN` (plus its own `NMI.SYS` into `/SYS`). If it exits at once, run
+`.brwscfg` and turn on *Advanced → Auto detect device*; if the card root shows
+`TBUFILE <DIR>` or garbage, replace `BROWSE.BIN` with the fixed one. Both fixes are
+on [EN-esxDOS](EN-esxDOS#lfn-browser).
 
 For **MIDI files** there is the **PLAYMID** dot command: put the `PLAYMID` file
 into `\BIN` and run `.playmid tune.mid` (or launch it from the browser via an

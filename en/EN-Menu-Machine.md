@@ -17,6 +17,7 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | Row | ROM options | Notes |
 |---|---|---|
 | **Spectrum** | `48K`, `48K Spanish`, `128K`, `128K Spanish`, `+2`, `+2 Spanish`, `+3`, `+3 IDEDOS`, `+3 DivIDE`, `ZX81+`, `Custom 48K`, `Custom 128K` | [Sinclair 48K](https://en.wikipedia.org/wiki/ZX_Spectrum) and [128K](https://en.wikipedia.org/wiki/ZX_Spectrum#ZX_Spectrum_128); `ZX81+` is Paul Farrow's IF2 ROM for the [ZX81](https://en.wikipedia.org/wiki/ZX81), loads `.P` files; the three `+3` romsets are described below |
+| ↳ **Interface 2 cartridge** | `Insert cartridge` / `Eject cartridge` | shown while a 48K is running; ZX Interface 2 cartridges up to 16 KB, see below |
 | **Timex** | `TC2048`, `TC2068` | the Timex machines, whose ULA is the [SCLD](https://en.wikipedia.org/wiki/Timex_Sinclair_2068); Timex video is forced on there, see below |
 | ↳ **Cartridge (DOCK)** | `Insert` / `Eject` | shown while the TC2068 is selected |
 | **Didaktik** | `48K (Gama 89)` | [Didaktik Gama](https://en.wikipedia.org/wiki/Didaktik) — the Czechoslovak 48K with its own ROM: the Czech character set and a printer driver, see below |
@@ -30,8 +31,9 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | **Karabas** | `Main`, `PQDOS`, `Flash Tool`, `FDImage` | same Profi hardware, but the four ROMSET slots of the real [Karabas-Pro](https://github.com/andykarpov/karabas-pro) board, see below |
 | **ATM-Turbo** | `ATM-Turbo 1 (BIOS 1.04rs)`, `ATM-Turbo 2 (BIOS 1.06.02)`, `ATM-Turbo 2+ (BIOS 1.07.13)`, `ATM-Turbo 2+ (xBIOS 1.37)`, `ATM-Turbo 3 (BIOS 1.07.13EC)`, `ATM-Turbo 3 (xBIOS 1.37)` | the ATM-Turbo with its memory manager, EGA/hires/text video modes and CP/M: needs a module with QSPI (butter) PSRAM of 1 MB or more and a VGA/HDMI build, see below |
 | **ZX Evolution** | `BaseConf`, `TSConf: TS-BIOS`, `TSConf: TS-BIOS + Mr Gluk`, `ScorpEvo` | [ZX Evolution](http://nedopc.com/zxevo/zxevo_eng.php) with three FPGA configurations: needs a module with at least 1 MB of QSPI (butter) PSRAM and a VGA/HDMI build, see below |
-| ↳ **TS-Conf options** | `CPU cap`, `VDAC2 (FT812)`, `VDAC2 smooth`, `VDAC2 adaptive palette` | shown while TSConf is selected |
+| ↳ **Options** | `CPU cap`, `VDAC2 (FT812)`, `VDAC2 smooth`, `VDAC2 adaptive palette` | shown while TSConf is selected |
 | ↳ **BaseConf options** | `Raster` | shown while BaseConf is selected |
+| **Spectrum Next** | `NextZXOS` | [ZX Spectrum Next](https://www.specnext.com/): needs a QSPI (butter) PSRAM module of 2 MB or more, the system comes from the SD card — see [EN-Spectrum-Next](EN-Spectrum-Next) |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): cartridges up to 1 MB are loaded from SD into flash |
 | **Other** | `ZXM-Phoenix 2 MB` | boards that fit no family row; for now just the ZXM-Phoenix, see the KAY section below |
 | **Pico-Scwong** | — | the built-in game; no machine needed |
@@ -120,6 +122,84 @@ but **they are full of authoring errors** (menu entries without their program,
 files never copied, a full directory) — what exactly, and how to audit an image in
 advance, is in the "HDF images from spectrum3.es" section of
 [EN-Web-Archives](EN-Web-Archives).
+
+## Interface 2 cartridge
+
+*New in 1.1.0 (in development).* The [ZX Interface 2](https://en.wikipedia.org/wiki/ZX_Interface_2)
+is Sinclair's add-on with two joystick ports and a cartridge slot: the cartridge's
+16 KB ROM replaces the 48K ROM, and the game starts right at power-on.
+
+The *Machine → Interface 2 cartridge* row is shown while a 48K is running (or
+staged):
+
+| Row | What it does |
+|---|---|
+| **Insert cartridge** | pick a file (`Select IF2 cartridge (16K .rom)`): the machine switches to a stock 48K and starts from the cartridge at `#0000` |
+| **Eject cartridge** | put the 48K ROM back and restart the machine |
+
+A cartridge can also be plugged in straight from the file browser (**F5**):
+**Enter** on a `.rom` / `.bin` file of **up to 16 KB** (or on one inside a
+`.zip`). The size decides what it is: up to 16 KB is an IF2 cartridge, anything
+larger an [ALF](https://speccy.info/ALF_TV_Game) cartridge. **F1** on such a file shows the type,
+the CRC32 and whether the cartridge has its own IM 1 interrupt handler:
+
+| F1 shows | What it is |
+|---|---|
+| `ZX Interface 2 cartridge` | an IF2 cartridge: `Enter: plug in, restart as 48K` |
+| `48K system ROM (BASIC)` | exactly 16 KB and opens like the 48K ROM (`F3 AF 11 FF FF`) — most likely a system ROM, not a game |
+| `ALF cartridge, N x 16K banks` | larger than 16 KB — an ALF cartridge: `Enter: plug in, machine -> ALF` |
+
+How it works:
+
+* The file stays on the SD card — nothing is written to flash and the board does
+  not reboot. Program writes to the cartridge area are ignored.
+* The cartridge path is remembered — it is plugged in again after a reboot.
+* The cartridge comes out by itself on **F11** (the `Cartridge ejected` toast) and
+  when switching to any machine other than a stock 48K.
+* While a cartridge is in, **esxDOS is taken off the bus** (its automap would hit
+  the cartridge's vectors) and comes back after the eject; the TR-DOS `#3Dxx` trap
+  and fast tape loading do not work.
+* Only one of an IF2 or an ALF cartridge is in at a time.
+* The Interface 2 joysticks are *Sinclair 1* / *Sinclair 2* in
+  [EN-Menu-Joystick](EN-Menu-Joystick).
+
+### A cartridge set
+
+A ready set of 23 16 KB cartridges (the Spanish collection "Juegos de cartucho de
+16K") — **[roms.zip](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/roms.zip)**.
+Unpack it to the card and plug them in with *Insert cartridge* or Enter in the
+browser. The checksums below were verified against the files in the archive.
+
+Some of the games came out on Sinclair cartridges originally (Psion, Ultimate,
+Parker), others are 48K games squeezed into a 16 KB ROM. Who adapted them is
+stated in the archive's `readme.txt`: **Antonio Villena**, a well-known Spanish
+developer of ZX hardware and software.
+
+| File | CRC32 | Game | Publisher | Year | Note |
+|---|---|---|---|---|---|
+| `Backgammon.rom` | `40E78B48` | Backgammon | Psion | 1983 |  |
+| `Chess.rom` | `08C6A8C6` | Chess | Psion & Mikro-Gen | 1983 |  |
+| `Cookie.rom` | `7108E9A8` | Cookie | Ultimate | 1983 |  |
+| `Deathchase.rom` | `144EF070` | Deathchase | Micromega | 1983 | 16K game adapted by Antonio Villena |
+| `Gyruss.rom` | `0DD3BCEB` | Gyruss | Parker Software | 1984 |  |
+| `HoraceSpiders.rom` | `8CE28FFE` | Horace & the Spiders | Psion | 1983 |  |
+| `HungryHorace.rom` | `BEF35699` | Hungry Horace | Psion & Melbourne House | 1982 | F1 shows `48K system ROM (BASIC)` — the file opens like the 48K ROM; Enter still plugs it in |
+| `JetPac.rom` | `1D194E5B` | Jetpac | Ultimate | 1983 |  |
+| `JetSetWilly.rom` | `3CDDE27A` | Jet Set Willy | Software Projects | 1984 | 48K game adapted to a 16K cartridge by Antonio Villena |
+| `LalaPrologue.rom` | `6BEDB1E5` | Lala Prologue | Ubhres Productions | 2010 | 48K game adapted to a 16K cartridge by Antonio Villena |
+| `LocoMotion.rom` | `33B8AE50` | Loco Motion | Amazon Software | 1984 |  |
+| `ManicMiner.rom` | `6D851F07` | Manic Miner | Bug-Byte | 1983 | 48K game adapted to a 16K cartridge by Antonio Villena |
+| `MiscoJones.rom` | `8D6B43C5` | Misco Jones | Radastan | 2013 | 48K game adapted to a 16K cartridge by Antonio Villena |
+| `PanamaJoe.rom` | `FF8D7DC3` | Montezuma's Revenge | Parker Software | 1984 |  |
+| `Planetoids.rom` | `06E43FA2` | Planetoids | Psion | 1982 |  |
+| `Popeye.rom` | `85C189C1` | Popeye | Parker Software | 1984 |  |
+| `Pssst.rom` | `464CD4F6` | Pssst | Ultimate | 1983 |  |
+| `QBert.rom` | `5DE868DB` | Q*bert | Parker Software | 1984 |  |
+| `ReturnJedi.rom` | `5F5BF622` | Return of the Jedi — Death Star Battle | Parker Software | 1984 |  |
+| `ShadowUnicorn.rom` | `7085A0FD` | Shadow of the Unicorn | Ross, Fraser | 2001 | loader only (*sólo cargador*) — the ROM shipped with the game, the game itself loads from tape |
+| `SpaceRaiders.rom` | `A570BD3D` | Space Raiders | Psion | 1982 |  |
+| `StarWars.rom` | `732C6F5D` | Star Wars | Parker Software | 1984 |  |
+| `TranzAm.rom` | `03DA9BE7` | Tranz Am | Ultimate | 1983 |  |
 
 ## Timex TC2048 and TC2068
 
@@ -637,7 +717,7 @@ So it is worth raising *Options → Overclock* (see [EN-Menu-Options](EN-Menu-Op
 Note that at 504 MHz the **90/75 Hz video modes are unavailable** — they exist only
 at 378 MHz (see [EN-Menu-Video](EN-Menu-Video)). If the board cannot hold 504 MHz,
 TS-Conf still runs at a lower clock, but heavy demos and games will drop frames;
-the *Machine → TS-Conf options → CPU cap* row below takes some of that back.
+the *Machine → Options → CPU cap* row below takes some of that back.
 
 #### ROM options
 
@@ -652,7 +732,7 @@ and its TR-DOS 5.04T are byte-identical in both.
 Both sets **share one CMOS file**: its owner is page 0, which is identical in
 both, so switching sets does not throw away what you configured in Setup.
 
-#### TS-Conf options
+#### Options
 
 | Row | Values | What it is |
 |---|---|---|
@@ -758,6 +838,15 @@ Notes:
   *Video → VGA → Colour depth*, see [EN-Menu-Video](EN-Menu-Video). The standard 16
   ZX colours always stay solid.
 * **esxDOS is switched off on TS-Conf** — it collides on port `#AF`.
+
+## Spectrum Next
+
+*New in 1.1.0 (in development).* The **Spectrum Next** → `NextZXOS` row emulates
+the ZX Spectrum Next. It needs a QSPI (butter) PSRAM module of 2 MB or more (the
+row is hidden otherwise), and switching to the Next and back reboots the board.
+The Next ROMs and system come from the SD card — **what to put on it and where to
+get it**, the keys, running `.nex` files and the limitations are on a page of
+their own: [EN-Spectrum-Next](EN-Spectrum-Next).
 
 ## Pico-Scwong
 

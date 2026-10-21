@@ -18,6 +18,8 @@
 
 Разделы
 
+- [ZX Spectrum Next — SD-карта](Spectrum-Next)
+- [esxDOS — SD-карта, LFN Browser](esxDOS)
 - [Сеть (ESP-01S / WiFi)](Network)
 - [Web Archives](Web-Archives)
 - [Образы дисков](Disk-Images)

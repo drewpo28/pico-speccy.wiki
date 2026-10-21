@@ -7,7 +7,8 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.0.10](#v1010) | in development | big video modes, 540 MHz, Pico Plus 2 W |
+| [1.1.0](#v110) | in development | ZX Spectrum Next, Interface 2, CSW |
+| [1.0.10](#v1010) | 16 Oct 2026 | big video modes, 540 MHz, Pico Plus 2 W |
 | [1.0.9](#v109) | 9 Oct 2026 | ZX Evolution, PSS, RZX, joystick profiles |
 | [1.0.8](#v108) | 30 Sep 2026 | ATM-Turbo, KAY, Pico-Zx-Player |
 | [1.0.7](#v107) | 24 Sep 2026 | HSTX, VGA PWM, input fixes |
@@ -21,28 +22,56 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ---
 
+## v1.1.0
+
+**in development** · changes on `main` after the `v1.0.10` release, through commit [`3b1d653`](https://github.com/drewpo28/pico-speccy/commit/3b1d65386a7c3d0724825651554945d23c519ef3).
+No release carries them yet — the 1.0.10 firmware does not include them.
+
+- **Added the ZX Spectrum Next** — *Machine → Spectrum Next* → `NextZXOS`: Z80N, NextReg, the 8K MMU over up to 1.75 MB of RAM, NextZXOS booted from the SD card directly or through the genuine TBBLUE.FW chain (config menu, 48K / 128K / +3 / Pentagon personalities), DivMMC on the real card, Multiface, the DS1307 clock, the Next keyboard (Alt+~) and joysticks. Video: ULA / ULANext / ULA+ / LoRes / Timex hi-res, Layer 2 256x192, 320x256 and 640x256x4, the tilemap, 128 sprites and the copper; sound: TurboSound Next and the DACs; the zxnDMA and the interrupt controller with CTC timers. Needs a QSPI (butter) PSRAM of 2 MB or more. **What to put on the SD card**: [EN-Spectrum-Next](EN-Spectrum-Next#what-goes-on-the-sd-card).
+- **Added Next programs and snapshots** — `.nex`, `.snx` and NextBASIC `.bas` start from the F5 browser (a `.nex` opened on another machine reboots into the Next), `.pss` saves the whole Next, and the debugger shows Z80N mnemonics.
+- **Added itch.io Next games to the Web catalog** — *ZX Spectrum Next (itch.io)*: about 215 free games and demos, unpacked to `/tmp/next/<id>/` with their folders and started through NextZXOS. See [EN-Web-Archives](EN-Web-Archives).
+- **Faster Next** — Atic Atac Remake and "2048" run at 50 FPS, Layer 2 320x256 games and SD-streamed video are faster.
+- **Added ZX Interface 2 cartridges** — *Machine → Interface 2 cartridge* (`Insert cartridge` / `Eject cartridge`) or Enter on a `.rom` / `.bin` of up to 16 KB plugs the cartridge into a stock 48K and starts it; F1 tells an IF2 cartridge from a 48K system ROM or an ALF cartridge; esxDOS is off while a cartridge is in. A set of 23 cartridges is in [EN-Menu-Machine](EN-Menu-Machine#interface-2-cartridge).
+- **Added CSW tapes** — `.csw` v1.01 (RLE) and v2 (Z-RLE) load in real time from the tape browser; Stop/Play resumes, F1 shows the header.
+- **Added cancelling network operations** — Esc or F1 during a catalog listing, connect, download or upload asks `Cancel the network operation?`; a partial file is deleted, and the transfer title shows the file size. See [EN-Web-Archives](EN-Web-Archives).
+- **Added 630 MHz** — *Options → Overclock → CPU frequency* = `630 MHz` (PIO HDMI/VGA builds without PIO-USB) raises Core voltage to 1.90 V; new `1.90 V` and `2.00 V` steps. Not proven on hardware. The HSTX VGA output now accepts 540 MHz. See [EN-Menu-Options](EN-Menu-Options).
+- ***Machine → TS-Conf options* renamed to *Options*** — same rows, still under *ZX Evolution*.
+- **ZX-Evo BaseConf: #EFF7 bit 0 turns on the Pentagon 16-colour mode** — Still Alive shows its colours.
+- **Fixed ZXZVM losing glyph pixels** on two-colour screens.
+- **Fixed ULA timing** — the INT pulse lasts 32 T on 48K/+3 and 36 T on 128K/Pentagon, mid-raster screen flips (the "Insult" demo) and Gigascreen border blending are right; the border is no longer 4 pixels off in 720x576 / 720x480 on 48K/128K; the beeper no longer glitches when the CPU clock changes mid-frame.
+- **Improved SD access for DivSD and Z-Controller** — adaptive read-ahead with cached windows, correct data-token timing and no stale sectors after a failed read.
+- **Fixed Z80 DMA / zxnDMA** — block length, mode latch and read-back.
+- **HDMI encodes identical colours identically** — equal colours now always get the same TMDS code pair.
+- **ZiFi resolves long hostnames** — names over 64 bytes, which ESP-AT cannot take, are resolved by the emulator through public DNS.
+- **esxDOS page and LFN Browser fixes** — a new [EN-esxDOS](EN-esxDOS) page says what to copy to the card; LFN Browser v1.02 that exits at once is fixed with `.brwscfg` → *Auto detect device*, and its root-directory bug on defragmented FAT32 cards with a [patched BROWSE.BIN](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/LFN-browser/browser.zip). `tools/defrag.sh` rewrites single files contiguously without moving the root.
+
+---
+
 ## v1.0.10
 
-**in development** · changes on `main` after the `v1.0.9` release, through commit [`8283532`](https://github.com/drewpo28/pico-speccy/commit/82835326).
-No release carries them yet — the 1.0.9 firmware does not include them.
+**16 Oct 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.0.10)
 
-- **Added big video modes** — 800x600 (Bx2 / Bx3) and 1024x768 (Bx3 / Bx4) on HDMI and VGA, and the 16:9 HDMI modes 1280x720 @50/@60, 1440x576 @50, 1440x480 @60 and 720x576 @50 16:9 (HSTX). Each is listed only at the CPU clocks that can produce its pixel clock; every row of *Video → Mode* now reads `<W>x<H> @<Hz> <clock> Bx<n> <aspect>`. See [EN-Menu-Video](EN-Menu-Video#800x600-1024x768-and-the-169-modes).
-- **Added a 540 MHz CPU clock** — *Options → Overclock → CPU frequency* = `540 MHz` (VGA/HDMI builds) raises Core voltage to 1.80 V by itself; on the HSTX VGA output it falls back to 504. Fixed PSRAM corruption above 504 MHz. See [EN-Menu-Options](EN-Menu-Options).
-- **Added *Video → Screen position*** — `Even (48/192/48)`, `Middle (60/192/36)`, `Full top (64/192/32)`: which 288 of the Pentagon's 304 lines the 288-line modes show on Pentagon 128/512/1024, TS-Conf and ZX Evolution, so effects in the top border (Across the Edge) are no longer cut. See [EN-Menu-Video](EN-Menu-Video#screen-position).
-- **Added a palette preview** — *Video → Palette* shows normal and BRIGHT swatches of the preset under the cursor before it is picked.
-- **Added the Description block** — option lists explain the option under the cursor: what it requires (CPU clock, machine) in green or red, and what it turns on or off. Timex Gfx mode and SAA1099 now switch each other off at the moment of the pick, with a message. See [EN-Menu](EN-Menu#the-description-block).
-- **Added *Devices → Mouse → Swap buttons*** — `Off`, `On`, `Auto (1st press = left)` (the default) for software that expects the left button on D0; *Mouse sensitivity* moved to *Devices → Mouse → Sensitivity*. See [EN-Menu-Devices](EN-Menu-Devices#mouse).
-- **Added loop count and fade time to Pico-Zx-Player** — *Audio → Pico-Zx-Player → Loop count* / *Fade time* (VGMPlay's, default 2 loops + 5 s) for every format with a loop point; **L** and **F** cycle them in the player. **F** is no longer an alias of F5. See [EN-Pico-Zx-Player](EN-Pico-Zx-Player#loops-and-fade).
-- **Added Pimoroni Pico Plus 2 W images** — `m1p2w` / `m2p2w` / `DVp2w` / `PCp2w` are now Murmulator 1.x / 2.0, Pico DV Demo Base and Olimex PICO-PC with a Pico Plus 2 W; the Waveshare RP2350B-Plus-W images are renamed `*p2ws`. The two are not interchangeable — up to 1.0.9 `m1p2w` / `m2p2w` meant the Waveshare module. See [EN-Network](EN-Network#on-chip-wifi-w-modules).
-- **ZiFi NIC on on-chip WiFi** — the guest gets an emulated ESP8266 AT command set (TCP, up to 5 links), so MRF and other ZiFi software work without an ESP module. The radio is brought up once per session; a module that does not answer shows `WiFi radio not found: wrong W image?`. See [EN-Menu-Network](EN-Menu-Network).
-- **Improved PSS snapshots** — mounted images are flushed before saving; the snapshot keeps the WD1793 and +3 uPD765 controllers (a command in flight included), the tape position and pulse state, IDE/ATAPI, the DivMMC / Z-Controller and NeoGS SD interfaces and the drives' write protection. A load reports media that is missing or has changed since. See [EN-PSS](EN-PSS).
-- **Fixed fast tape load after a snapshot** — a `.pss` saved mid-load with Fast tape load off and loaded with it on continues with the right block; a tape with nothing fast-loadable left plays in real time instead of hanging the ROM.
-- **Improved RZX** — esxDOS is taken off the bus for the whole replay and restored afterwards; the "turn esxDOS off" hint is gone. See [EN-RZX](EN-RZX).
-- **Improved the debugger** — **Alt+Space** steps over CALL/RST/DJNZ/HALT and block instructions, **Shift+Enter** runs to the cursor line; changed registers, flags and stack words are marked after each step; the 720-wide modes get a wider layout and a stack view. See [EN-Menu-Debug](EN-Menu-Debug#debugger).
-- **Faster rendering** — GMX no longer draws every line twice (6.7 → 3.8 ms a frame), ATM EGA uses a pixel-pair table, TS-Conf renders lines on both cores and gains the fast memory path.
-- ***Help → Memory info*** shows `Machine RAM` as "N of M KB".
-- **NeoGS has no Clock row** — it always runs on the card firmware's own pick; *Clock* is for classic GS only.
-- **Renamed menu rows** — `TurboSound FM(2xYM2203)`; *Video → DMA*: `Z80 DMA`, `zxnDMA`.
+- **Added big HDMI and VGA video modes** — 1024x768 (x4 at 540 MHz, x3), 800x600 (x3, x2), 1280x720 and 1440x576 / 1440x480 (16:9, 50 and 60 Hz) and a 16:9 720x576, each offered only at the CPU clocks that can drive it. See [EN-Menu-Video](EN-Menu-Video#800x600-1024x768-and-the-169-modes).
+- **Added 540 MHz overclock** — a new CPU frequency step; PSRAM timing is now correct above 504 MHz, where it used to corrupt memory. See [EN-Menu-Options](EN-Menu-Options).
+- **Improved menu, overlays and dialogs in the big modes** — the menu, joystick mapping, debugger, ZX keyboard page, About page, F8 stats, volume box, LED panel, FDD lamp, paused badge and notifications all fit the visible window in 1024x768 x4 and 800x600 x3.
+- **Added Video > Screen position** — on Pentagon 128/512/1024 picks which 288 of the 304 visible lines are shown (even, middle or full top border), so effects drawn in the top border lines are no longer cut off. See [EN-Menu-Video](EN-Menu-Video#screen-position).
+- **Added Video > Palette preview** — the palette options show their colours before one is picked.
+- **Added option descriptions in the menu** — radio and Yes/No options show what each choice does, what it needs and what it turns off, and conflicting options switch each other off with a notice. See [EN-Menu](EN-Menu#the-description-block).
+- **Added Pimoroni Pico Plus 2 W images** — `*p2w` firmware for the stock Pico 2 W layout on Murmulator 1/2, Pico DV and Olimex PICO-PC; the Waveshare RP2350B-Plus-W images are renamed `*p2ws`. See [EN-Network](EN-Network#on-chip-wifi-w-modules).
+- **Added Olimex PICO-PC and Pico DV with the Waveshare RP2350B-Plus-W** — on-chip WiFi on two more carriers, HSTX video included on PICO-PC.
+- **Added ZiFi network interface over on-chip WiFi** — on W boards guest programs that speak ESP8266 AT commands (MRF browser, NedoOS network tools) work through the built-in radio. See [EN-Menu-Network](EN-Menu-Network).
+- **Fixed W boards with a radio that does not answer** — the screen comes up and a boot notice says so, instead of the radio retrying with the display dark.
+- **Improved debugger** — Alt+Space steps over calls, RST and loops, Shift+Enter runs to the cursor line, changed registers, flags and stack words are highlighted after a step, and the 720-wide modes get more code lines, a wider memory view and a stack view. See [EN-Menu-Debug](EN-Menu-Debug#debugger).
+- **Improved Kempston mouse** — Swap buttons has an Auto mode that decides from the first button pressed, and a Sensitivity setting was added. See [EN-Menu-Devices](EN-Menu-Devices#mouse).
+- **Improved RZX playback** — recordings made with SPIN and Fuse replay without desync, esxDOS is switched off for the replay, and a recording that refers to an external snapshot finds it by name next to the .rzx or in the same zip. See [EN-RZX](EN-RZX).
+- **Improved .pss snapshots** — disk controllers, tape playback, IDE, SD card interfaces and the TS-Conf VDAC2 (FT812) chip are saved and restored, and loading reports mounted media that is missing or has changed. See [EN-PSS](EN-PSS).
+- **Fixed fast tape loading after a snapshot or a mid-load switch** — a tape already playing continues from the right block, and tapes with no fast-loadable blocks play in real time instead of stalling.
+- **Added Pico-Zx-Player loop count and fade time** — every looping format (VGM, PT2/PT3, STC and other AY formats, MOD/S3M/XM/IT, TFD/TFC/TFE) plays the chosen number of loops and fades out; L and F change them while a track plays. See [EN-Pico-Zx-Player](EN-Pico-Zx-Player#loops-and-fade).
+- **Improved Scorpion GMX, ATM-Turbo and TS-Conf rendering speed** — GMX lines are no longer drawn twice, EGA and text modes render faster, and TS-Conf can render lines on both cores.
+- **Improved free memory** — on boards with QSPI PSRAM most ZX pages move to PSRAM and give their SRAM to the framebuffer, and Memory Info shows the guest RAM.
+- **Fixed enabling Z80 DMA or MB-02+ from the menu** — the machine no longer crashes right after the switch.
+- **Fixed reboot from a Web catalog launch** — a launch that needs a machine-layout reboot no longer crashes instead of rebooting.
+- **Fixed ZERO2 UART console with MIDI and the PCM DAC** — the console, MIDI and the DAC no longer fight over the same pins.
 
 ---
 

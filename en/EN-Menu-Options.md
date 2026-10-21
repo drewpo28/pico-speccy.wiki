@@ -24,8 +24,8 @@ and indication moved to [EN-Menu-Interface](EN-Menu-Interface).
 
 | Row | Values |
 |---|---|
-| **CPU frequency** | `252 MHz`, `378 MHz`, `504 MHz`, `540 MHz` |
-| **Core voltage** | `1.15 V` … `1.80 V` (11 steps) |
+| **CPU frequency** | `252 MHz`, `378 MHz`, `504 MHz`, `540 MHz`, `630 MHz` |
+| **Core voltage** | `1.15 V` … `1.80 V`, `1.90 V`, `2.00 V` |
 | **Flash frequency** | `33`, `66`, `84`, `100`, `133`, `166 MHz` |
 | **PSRAM frequency** | `66`, `84`, `100`, `133`, `166 MHz` |
 
@@ -42,10 +42,15 @@ see [EN-Menu-Machine](EN-Menu-Machine).
 `540 MHz` is new in 1.0.10 (VGA/HDMI builds). Picking it raises *Core voltage*
 to `1.80 V` by itself — at lower voltages SRAM was corrupted under heavy TS-Conf
 scenes; you may lower it again afterwards. On HDMI the standard video modes switch
-to 27 MHz pixel-clock timings there, and `1024x768` runs at 59 Hz. The HSTX VGA
-output cannot use 540: the clock is set back to `504 MHz` with "540 MHz is HDMI
-only on this board". Which video modes exist at which clock is listed in
-[EN-Menu-Video](EN-Menu-Video).
+to 27 MHz pixel-clock timings there, and `1024x768` runs at 59 Hz. Since 1.1.0
+(in development) the HSTX VGA output takes 540 MHz as well — the old "540 MHz is
+HDMI only on this board" refusal is gone. Which video modes exist at which clock
+is listed in [EN-Menu-Video](EN-Menu-Video).
+
+`630 MHz` is new in 1.1.0 (in development), in the PIO HDMI/VGA builds without
+PIO-USB. Picking it raises *Core voltage* to `1.90 V` by itself; the `1.90 V` and
+`2.00 V` steps were added for it. 630 MHz is **not proven on hardware** at any
+voltage — an experiment at your own risk.
 
 Higher flash and PSRAM frequencies raise the risk
 that the board will not come up; the way back is *Reset → Reset to defaults*, or

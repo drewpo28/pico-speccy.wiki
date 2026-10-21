@@ -17,6 +17,7 @@
 | Строка | Варианты ROM | Примечание |
 |---|---|---|
 | **Spectrum** | `48K`, `48K Spanish`, `128K`, `128K Spanish`, `+2`, `+2 Spanish`, `+3`, `+3 IDEDOS`, `+3 DivIDE`, `ZX81+`, `Custom 48K`, `Custom 128K` | [Sinclair 48K](https://speccy.info/ZX_Spectrum) и [128K](https://speccy.info/ZX_Spectrum_128K); `ZX81+` — IF2-ROM Пола Фэрроу для [ZX81](https://speccy.info/Sinclair_ZX81), грузит файлы `.P`; три варианта `+3` — см. ниже |
+| ↳ **Interface 2 cartridge** | `Insert cartridge` / `Eject cartridge` | видна, когда запущен 48K; картриджи ZX Interface 2 до 16 КБ, см. ниже |
 | **Timex** | `TC2048`, `TC2068` | машины Timex с ULA [SCLD](https://ru.wikipedia.org/wiki/Timex_Sinclair_2068); режим Timex на них включён всегда, см. ниже |
 | ↳ **Cartridge (DOCK)** | `Insert` / `Eject` | видна, когда выбран TC2068 |
 | **Didaktik** | `48K (Gama 89)` | [Didaktik Gama](https://ru.wikipedia.org/wiki/Didaktik) — чехословацкая 48K со своим ПЗУ: чешский знакогенератор и драйвер принтера, см. ниже |
@@ -30,8 +31,9 @@
 | **Karabas** | `Main`, `PQDOS`, `Flash Tool`, `FDImage` | то же железо Profi, но четыре ROMSET-слота реальной платы [Karabas-Pro](https://github.com/andykarpov/karabas-pro), см. ниже |
 | **ATM-Turbo** | `ATM-Turbo 1 (BIOS 1.04rs)`, `ATM-Turbo 2 (BIOS 1.06.02)`, `ATM-Turbo 2+ (BIOS 1.07.13)`, `ATM-Turbo 2+ (xBIOS 1.37)`, `ATM-Turbo 3 (BIOS 1.07.13EC)`, `ATM-Turbo 3 (xBIOS 1.37)` | ATM-Turbo с диспетчером памяти, видеорежимами EGA/hires/текст и CP/M: нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI, см. ниже |
 | **ZX Evolution** | `BaseConf`, `TSConf: TS-BIOS`, `TSConf: TS-BIOS + Mr Gluk`, `ScorpEvo` | [ZX Evolution](http://nedopc.com/zxevo/zxevo.php) с тремя конфигурациями ПЛИС: нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI, см. ниже |
-| ↳ **TS-Conf options** | `CPU cap`, `VDAC2 (FT812)`, `VDAC2 smooth`, `VDAC2 adaptive palette` | видна, когда выбран TSConf |
+| ↳ **Options** | `CPU cap`, `VDAC2 (FT812)`, `VDAC2 smooth`, `VDAC2 adaptive palette` | видна, когда выбран TSConf |
 | ↳ **BaseConf options** | `Raster` | видна, когда выбран BaseConf |
+| **Spectrum Next** | `NextZXOS` | [ZX Spectrum Next](https://www.specnext.com/): нужен модуль с QSPI (butter) PSRAM от 2 МБ, система берётся с SD-карты — см. [Spectrum-Next](Spectrum-Next) |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): картриджи до 1 МБ грузятся с SD во flash |
 | **Other** | `ZXM-Phoenix 2 MB` | платы вне семейств; пока одна — ZXM-Phoenix, см. раздел о KAY ниже |
 | **Pico-Scwong** | — | встроенная игра, машина не нужна |
@@ -115,6 +117,83 @@ IDEDOS **`.hdf`** в *Devices → IDE / HDD*: при выборе +3e схема
 **они полны авторских ошибок** (пункты меню без программы, недокопированные
 файлы, переполненный каталог) — что именно и как проверить образ заранее, см.
 раздел «Образы HDF со spectrum3.es» на странице [Web-Archives](Web-Archives).
+
+## Interface 2 cartridge
+
+*Новое в 1.1.0 (в разработке).* [ZX Interface 2](https://speccy.info/ZX_Interface_2)
+— приставка Sinclair с двумя джойстиками и разъёмом для картриджей: 16-КБ ПЗУ
+картриджа подменяет ПЗУ 48K, и игра стартует сразу при включении.
+
+Строка *Machine → Interface 2 cartridge* видна, когда запущен (или выбран) 48K:
+
+| Строка | Что делает |
+|---|---|
+| **Insert cartridge** | выбор файла (`Select IF2 cartridge (16K .rom)`): машина переключается на обычный 48K и стартует с картриджа с адреса `#0000` |
+| **Eject cartridge** | вернуть ПЗУ 48K и перезапустить машину |
+
+Картридж можно вставить и прямо из файлового браузера (**F5**): **Enter** на файле
+`.rom` / `.bin` размером **до 16 КБ** (или на нём же внутри `.zip`). Размер и
+решает, что это: до 16 КБ — картридж IF2, больше — 
+[ALF](https://speccy.info/ALF_TV_Game). **F1** на таком файле показывает тип, CRC32 и есть ли у
+картриджа свой обработчик прерывания IM 1:
+
+| F1 показывает | Что это |
+|---|---|
+| `ZX Interface 2 cartridge` | картридж IF2: `Enter: plug in, restart as 48K` |
+| `48K system ROM (BASIC)` | ровно 16 КБ и начинается как ПЗУ 48K (`F3 AF 11 FF FF`) — скорее всего, системное ПЗУ, а не игра |
+| `ALF cartridge, N x 16K banks` | больше 16 КБ — картридж ALF: `Enter: plug in, machine -> ALF` |
+
+Как это работает:
+
+* Файл остаётся на SD-карте — во flash ничего не пишется и плата не
+  перезагружается. Запись программы в область картриджа игнорируется.
+* Путь к картриджу запоминается — после перезагрузки он вставляется снова.
+* Картридж извлекается сам при **F11** (тост `Cartridge ejected`) и при
+  переходе на любую машину, кроме обычного 48K.
+* Пока картридж вставлен, **esxDOS снимается с шины** (его автомап попадал бы в
+  векторы картриджа) и возвращается после извлечения; ловушка TR-DOS `#3Dxx` и
+  быстрая загрузка ленты не работают.
+* Одновременно вставлен либо картридж IF2, либо картридж ALF.
+* Джойстики Interface 2 — это *Sinclair 1* / *Sinclair 2* в
+  [Menu-Joystick](Menu-Joystick).
+
+### Набор картриджей
+
+Готовый набор из 23 картриджей 16 КБ (испанский сборник «Juegos de cartucho de
+16K») — **[roms.zip](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/roms.zip)**.
+Распакуйте на карту и вставляйте через *Insert cartridge* или Enter в браузере.
+Контрольные суммы ниже сверены с файлами архива.
+
+Часть игр выходила на картриджах Sinclair изначально (Psion, Ultimate, Parker),
+а часть — 48K-игры, ужатые в 16-КБ ПЗУ. Кто их адаптировал, указано в
+`readme.txt` архива: это **Антонио Вильена** (Antonio Villena) — известный
+испанский разработчик ZX-железа и софта.
+
+| Файл | CRC32 | Игра | Издатель | Год | Примечание |
+|---|---|---|---|---|---|
+| `Backgammon.rom` | `40E78B48` | Backgammon | Psion | 1983 |  |
+| `Chess.rom` | `08C6A8C6` | Chess | Psion & Mikro-Gen | 1983 |  |
+| `Cookie.rom` | `7108E9A8` | Cookie | Ultimate | 1983 |  |
+| `Deathchase.rom` | `144EF070` | Deathchase | Micromega | 1983 | адаптация 16K-игры — Антонио Вильена (Antonio Villena) |
+| `Gyruss.rom` | `0DD3BCEB` | Gyruss | Parker Software | 1984 |  |
+| `HoraceSpiders.rom` | `8CE28FFE` | Horace & the Spiders | Psion | 1983 |  |
+| `HungryHorace.rom` | `BEF35699` | Hungry Horace | Psion & Melbourne House | 1982 | F1 показывает `48K system ROM (BASIC)` — начало файла совпадает с ПЗУ 48K; Enter всё равно вставляет картридж |
+| `JetPac.rom` | `1D194E5B` | Jetpac | Ultimate | 1983 |  |
+| `JetSetWilly.rom` | `3CDDE27A` | Jet Set Willy | Software Projects | 1984 | адаптация 48K-игры под 16K-картридж — Антонио Вильена (Antonio Villena) |
+| `LalaPrologue.rom` | `6BEDB1E5` | Lala Prologue | Ubhres Productions | 2010 | адаптация 48K-игры под 16K-картридж — Антонио Вильена (Antonio Villena) |
+| `LocoMotion.rom` | `33B8AE50` | Loco Motion | Amazon Software | 1984 |  |
+| `ManicMiner.rom` | `6D851F07` | Manic Miner | Bug-Byte | 1983 | адаптация 48K-игры под 16K-картридж — Антонио Вильена (Antonio Villena) |
+| `MiscoJones.rom` | `8D6B43C5` | Misco Jones | Radastan | 2013 | адаптация 48K-игры под 16K-картридж — Антонио Вильена (Antonio Villena) |
+| `PanamaJoe.rom` | `FF8D7DC3` | Montezuma's Revenge | Parker Software | 1984 |  |
+| `Planetoids.rom` | `06E43FA2` | Planetoids | Psion | 1982 |  |
+| `Popeye.rom` | `85C189C1` | Popeye | Parker Software | 1984 |  |
+| `Pssst.rom` | `464CD4F6` | Pssst | Ultimate | 1983 |  |
+| `QBert.rom` | `5DE868DB` | Q*bert | Parker Software | 1984 |  |
+| `ReturnJedi.rom` | `5F5BF622` | Return of the Jedi — Death Star Battle | Parker Software | 1984 |  |
+| `ShadowUnicorn.rom` | `7085A0FD` | Shadow of the Unicorn | Ross, Fraser | 2001 | только загрузчик (*sólo cargador*) — ПЗУ из комплекта игры, сама игра грузится с ленты |
+| `SpaceRaiders.rom` | `A570BD3D` | Space Raiders | Psion | 1982 |  |
+| `StarWars.rom` | `732C6F5D` | Star Wars | Parker Software | 1984 |  |
+| `TranzAm.rom` | `03DA9BE7` | Tranz Am | Ultimate | 1983 |  |
 
 ## Timex TC2048 и TC2068
 
@@ -623,7 +702,7 @@ TS-Conf — самая тяжёлая машина в прошивке: пост
 Учтите: на 504 МГц **недоступны видеорежимы 90/75 Гц** — они существуют только на
 378 МГц (см. [Menu-Video](Menu-Video)). Если плата не вытягивает 504 МГц,
 работать TS-Conf будет и на меньшей частоте, но тяжёлые демо и игры станут
-проседать; частично это лечится строкой *Machine → TS-Conf options → CPU cap* ниже.
+проседать; частично это лечится строкой *Machine → Options → CPU cap* ниже.
 
 #### Варианты ROM
 
@@ -639,7 +718,7 @@ TS-Conf — самая тяжёлая машина в прошивке: пост
 одинаковая в обоих, поэтому переключение набора не стирает то, что настроено в
 Setup.
 
-#### TS-Conf options
+#### Options
 
 | Строка | Значения | Что это |
 |---|---|---|
@@ -745,6 +824,14 @@ MJPEG-плеер. Программа TS-Conf говорит с ним через
   в *Video → VGA → Colour depth*, см. [Menu-Video](Menu-Video). Стандартные 16
   цветов ZX при этом всегда остаются сплошными.
 * **esxDOS на TS-Conf выключается** — пересечение по порту `#AF`.
+
+## Spectrum Next
+
+*Новое в 1.1.0 (в разработке).* Строка **Spectrum Next** → `NextZXOS` — эмуляция
+ZX Spectrum Next. Нужен модуль QSPI (butter) PSRAM от 2 МБ (без него строки нет),
+переход на Next и обратно перезагружает плату. ПЗУ и система Next берутся с
+SD-карты — **что и откуда на неё записать**, а также клавиши, запуск `.nex` и
+ограничения описаны на отдельной странице [Spectrum-Next](Spectrum-Next).
 
 ## Pico-Scwong
 

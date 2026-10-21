@@ -31,10 +31,16 @@ on the source:
 | **ATM-Turbo (atmturbo.nedopc.com)** | [atmturbo.nedopc.com](http://atmturbo.nedopc.com/) | ATM-Turbo 1/2/2+ software: `TR-DOS/`, `CP-M/`, `iS-DOS/` shelves | mirrored (the site is HTTP-only); `.zip` bundles with `.trd`/`.scl`/`.fdi` images that the board unpacks itself. Run them on *Machine → ATM-Turbo* (see [EN-Menu-Machine](EN-Menu-Machine#atm-turbo)) |
 | **RZX Archive** | [rzxarchive.co.uk](https://www.rzxarchive.co.uk/) | ≈4000 game walkthrough recordings in folders `0-9`, `A`–`Z`; a line reads `TITLE .RZX  SUBMITTER  NOTE` | files from the site itself; ≈860 are `.zip` bundles with one recording per level. Enter starts playback, see [EN-RZX](EN-RZX) |
 | **ZXTunes** | [zxtunes.com](https://zxtunes.com/) | AY/YM music by author: `<author>/<track>`, only formats the firmware plays | files from the site itself; Enter plays it in [EN-Pico-Zx-Player](EN-Pico-Zx-Player) |
+| **ZX Spectrum Next (itch.io)** | [ZX Spectrum Next DB](https://leonisx.itch.io/zx-spectrum-next-db) | ≈215 free Next games and demos from itch.io | the itch.io archive is unpacked to `/tmp/next/<id>/` with all its folders and started through NextZXOS; a game already unpacked starts without a new download. Needs the *Spectrum Next* machine with NextZXOS on the card, see [EN-Spectrum-Next](EN-Spectrum-Next) |
 
 Names with Cyrillic, spaces and brackets are shown as they are; when saving to
 the card the characters FAT forbids (`\ / : * ? " < > |`) become `-`, so
 downloading a whole folder under its real pack name does not fail.
+
+A network operation — fetching a listing, connecting, downloading — can be stopped:
+**Esc** or **F1** asks `Cancel the network operation?` (Yes by default), then shows
+`Cancelled`, and a partly downloaded file is deleted. The transfer window title
+shows the file size.
 
 ## How it works
 
