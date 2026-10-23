@@ -74,6 +74,7 @@ NextZXOS.
 | `dot/NEXLOAD` | `NextZXOS /dot/NEXLOAD is missing` при запуске `.nex` |
 | `nextzxos/tapload.bas` | `NextZXOS /nextzxos/tapload.bas is missing` при запуске ленты из Web-каталога |
 | `machines/next/esxmmc.bin` | «личности» 48K / 128K / +2 / TC2048 / Pentagon стартуют без esxDOS |
+| `DivmmcROM = YES` в меню конфигурации TBBLUE.FW | то же самое — DivMMC в «личностях» выключен, esxDOS не грузится, см. [ниже](#esxdos-для-личностей-48k--128k--pentagon) |
 
 ПЗУ эмулятор ищет сначала в `/roms/next/`, потом в `/machines/next/`, так что
 минимальной карте для прямой загрузки хватит
@@ -92,6 +93,14 @@ Wonderful, Looking Glass, Timex TC2048, Pentagon 128K), включают DivMMC 
 2. Оттуда же скопируйте в корень карты `BIN`, `SYS`, `TMP` — это системные файлы,
    которые грузит esxDOS (подробно — [esxDOS](esxDOS)). С файлами дистрибутива
    Next они не пересекаются: в `/SYS` спокойно уживаются `ESXDOS.SYS` и `RTC.SYS`.
+3. **Включите DivMMC в меню конфигурации TBBLUE.FW.** На экране загрузки нажмите
+   **Space**, в разделе *Options (not used by NextZXOS)* переведите **`DivmmcROM`**
+   в `YES` (курсоры — выбор, **Space** — переключить, **Enter** — сохранить).
+   По умолчанию стоит `NO` (`divmmc=0` в `/machines/next/config.ini`), и
+   «личности» стартуют без esxDOS, даже если `esxmmc.bin` и папки на месте.
+   `Divmmc HW` должно остаться `YES`.
+
+![Меню конфигурации TBBLUE.FW: DivmmcROM = YES](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/next/tbblue-divmmcrom.png)
 
 В такой «личности» **Alt+F10** — кнопка Drive DivMMC, открывается NMI-браузер
 esxDOS (или [LFN Browser](esxDOS#lfn-browser) — работа проверена на железе в

@@ -73,6 +73,7 @@ What a missing file looks like:
 | `dot/NEXLOAD` | `NextZXOS /dot/NEXLOAD is missing` when a `.nex` starts |
 | `nextzxos/tapload.bas` | `NextZXOS /nextzxos/tapload.bas is missing` when a tape starts from the Web catalog |
 | `machines/next/esxmmc.bin` | the 48K / 128K / +2 / TC2048 / Pentagon personalities start without esxDOS |
+| `DivmmcROM = YES` in the TBBLUE.FW config menu | the same — DivMMC is off in the personalities and esxDOS never loads, see [below](#esxdos-for-the-48k--128k--pentagon-personalities) |
 
 The emulator looks for the ROMs in `/roms/next/` first, then in
 `/machines/next/`, so a minimal card for a direct boot only needs
@@ -91,6 +92,14 @@ Wonderful, Looking Glass, Timex TC2048, Pentagon 128K) turn DivMMC on with the
 2. Copy `BIN`, `SYS`, `TMP` from the same archive to the card root — the system
    files esxDOS loads (details: [EN-esxDOS](EN-esxDOS)). They do not collide with
    the Next distribution: `ESXDOS.SYS` and `RTC.SYS` live happily in one `/SYS`.
+3. **Turn DivMMC on in the TBBLUE.FW config menu.** Press **Space** on the boot
+   screen and, under *Options (not used by NextZXOS)*, set **`DivmmcROM`** to
+   `YES` (cursors move, **Space** toggles, **Enter** saves). The default is `NO`
+   (`divmmc=0` in `/machines/next/config.ini`), and with it the personalities
+   start without esxDOS even when `esxmmc.bin` and the folders are in place.
+   Leave `Divmmc HW` at `YES`.
+
+![TBBLUE.FW config menu: DivmmcROM = YES](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/next/tbblue-divmmcrom.png)
 
 In such a personality **Alt+F10** is the DivMMC Drive button and opens the esxDOS
 NMI browser (or the [LFN Browser](EN-esxDOS#lfn-browser) — confirmed on real
