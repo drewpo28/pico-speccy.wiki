@@ -28,7 +28,8 @@ IDE, часы. Раньше это были два раздела (Storage и De
 | ↳ Fast disk | `Yes` / `No` |
 | ↳ Speedlock protection | `Yes` / `No` |
 | **Z-Controller** | `Yes` / `No` |
-| **IDE / HDD** | `Off`, `NEMO`, `PROFI`, `SMUC`, `IDEDOS`, `DivIDE`, `ATM` |
+| **SAM drives** | приводы 1 / 2 (только на SAM Coupé, см. [SAM-Coupe](SAM-Coupe#диски)) |
+| **IDE / HDD** | `Off`, `NEMO`, `PROFI`, `SMUC`, `IDEDOS`, `DivIDE`, `ATM`, `Atom Lite` |
 | ↳ Images hd0 / hd1 | образы |
 | ↳ Create image | создать пустой образ |
 | **CMOS + NVRAM** | `Yes` / `No` |
@@ -254,6 +255,7 @@ NEMO, PROFI, SMUC, IDEDOS, DivIDE и ATM — раньше пустая схем�
 | `SMUC` | **SMUC** — контроллер HDD/NVRAM/RTC для **Scorpion**: IDE-диски на `#xxBE`, NVRAM 24LC16 (2 КБ, порт `#FFBA`), часы MC146818 на `#DFBA`. Эта строка отвечает только за **диск на карте**; сама карта включается строкой *CMOS + NVRAM* (см. ниже) — поэтому выбор `SMUC` включает её сам, с пометкой «CMOS + NVRAM on: the SMUC HDD is on that card». Есть также на **TS-Conf**, где карта вставляется именно этой строкой (подробности ниже); на прочих машинах меню напомнит «SMUC is a Scorpion / TS-Conf card» |
 | `IDEDOS` | 8-битный IDE-интерфейс **+3e** (порты `#xxEF`). Не выбирается руками: схема ставится сама при переходе на `+3 IDEDOS` и снимается на любой другой машине; на +3e схемы NEMO/PROFI недостижимы и переводятся в IDEDOS. `Off` при этом допустим и сохраняется |
 | `DivIDE` | карта **divIDE** для romset `+3 DivIDE` (порты `#A3`…`#BF`, 16-битная шина). Так же не выбирается руками и так же снимается на другой машине. Хочет **полносекторные** `.hdf` — в отличие от «полусекторных» у IDEDOS, см. [Menu-Machine](Menu-Machine). Пока она активна, **General Sound недоступен**: его порты `#B3`/`#BB` — это регистры divIDE |
+| `Atom Lite` | IDE-интерфейс **Atom Lite** для **SAM Coupé** на портах второго дисковода (`#F0`-`#F7`). На SAM другие схемы сами меняются на неё («IDE set to the Atom Lite»), на других машинах она снимается. См. [SAM-Coupe](SAM-Coupe) |
 | `ATM` | встроенный IDE-контроллер **ATM-Turbo 2+** и **ATM-Turbo 3**. Ставится сам при выборе такой машины (пометка «IDE: ATM-Turbo controller») и снимается на любой другой («ATM IDE needs an ATM-Turbo 2+»). У ATM-Turbo 1 и ATM-Turbo 2 (BIOS 1.06.02) IDE нет — схема сбрасывается в `Off` («This ATM-Turbo has no IDE»). На ATM-Turbo 3 допустим также `NEMO`: ядро NedoOS для ATM3 собрано с NEMO IDE. См. [Menu-Machine](Menu-Machine#atm-turbo) |
 
 **На TS-Conf** эта же карта живёт на шине ZXBUS и отвечает **с открытыми

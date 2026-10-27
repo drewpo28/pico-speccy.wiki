@@ -18,7 +18,9 @@
 
 Разделы
 
+- [Прошивки: 4 МБ / 16 МБ](Firmware)
 - [ZX Spectrum Next — SD-карта](Spectrum-Next)
+- [SAM Coupé](SAM-Coupe)
 - [esxDOS — SD-карта, LFN Browser](esxDOS)
 - [Сеть (ESP-01S / WiFi)](Network)
 - [Web Archives](Web-Archives)

@@ -23,6 +23,7 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | **Didaktik** | `48K (Gama 89)` | [Didaktik Gama](https://en.wikipedia.org/wiki/Didaktik) — the Czechoslovak 48K with its own ROM: the Czech character set and a printer driver, see below |
 | **Pentagon** | `128K`, `128K + Mr Gluk`, `512K`, `512K + Mr Gluk`, `1024K`, `1024K + Mr Gluk`, `Custom` | [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29): no [contention](https://sinclair.wiki.zxnet.co.uk/wiki/Contended_memory), 71680 T/frame. The 512K and 1024K options appear only with PSRAM or an SD card; the 1024K has port `#EFF7` (16 colours, cache, turbo) |
 | ↳ **Murmuzavr mode** | see below | Pentagon family only, and only with an SD card |
+| **SAM Coupé** | `256K`, `512K`, `512K + 1 MB`, `512K + 2 MB`, `512K + 4 MB` | [MGT SAM Coupé](https://www.worldofsam.org/) (1.1.1, in development): needs a QSPI (butter) PSRAM module of 1 MB or more and a VGA/HDMI build — see [EN-SAM-Coupe](EN-SAM-Coupe) |
 | **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://en.wikipedia.org/wiki/Scorpion_ZS-256): v2.95 ROM or the ProfROM firmware; needs PSRAM or SD |
 | **Kay** | `KAY256 Turbo`, `KAY1024`, `KAY1024 v2010/v2018` | the St. Petersburg Nemo KAY boards — a Scorpion-family machine with its own paging; needs PSRAM or SD, see below |
 | **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [Byte («Байт»)](https://zxbyte.org/) (BEMZ, Brest) is not an architecture of its own — a ROM set and port quirks over 48K/128K, see below |
@@ -125,7 +126,7 @@ advance, is in the "HDF images from spectrum3.es" section of
 
 ## Interface 2 cartridge
 
-*New in 1.1.0 (in development).* The [ZX Interface 2](https://en.wikipedia.org/wiki/ZX_Interface_2)
+*New in 1.1.0.* The [ZX Interface 2](https://en.wikipedia.org/wiki/ZX_Interface_2)
 is Sinclair's add-on with two joystick ports and a cartridge slot: the cartridge's
 16 KB ROM replaces the 48K ROM, and the game starts right at power-on.
 
@@ -841,12 +842,22 @@ Notes:
 
 ## Spectrum Next
 
-*New in 1.1.0 (in development).* The **Spectrum Next** → `NextZXOS` row emulates
+*New in 1.1.0.* The **Spectrum Next** → `NextZXOS` row emulates
 the ZX Spectrum Next. It needs a QSPI (butter) PSRAM module of 2 MB or more (the
 row is hidden otherwise), and switching to the Next and back reboots the board.
 The Next ROMs and system come from the SD card — **what to put on it and where to
 get it**, the keys, running `.nex` files and the limitations are on a page of
 their own: [EN-Spectrum-Next](EN-Spectrum-Next).
+
+## SAM Coupé
+
+*New in 1.1.1 (in development).* The **SAM Coupé** row emulates the MGT SAM Coupé;
+the option sets the memory: `256K`, `512K`, or `512K` plus 1, 2 or 4 MB external.
+ROM 3.0 is built into the firmware; it needs a QSPI (butter) PSRAM module of 1 MB
+or more and a VGA/HDMI build. Disks (`.mgt`, `.sad`, `.dsk`) go in *Devices → SAM
+drives*, and Enter on an image in the F5 browser switches the machine and types
+`BOOT` by itself. Disks, tape, keys and peripherals are covered on a page of their
+own: [EN-SAM-Coupe](EN-SAM-Coupe).
 
 ## Pico-Scwong
 

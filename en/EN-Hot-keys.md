@@ -102,6 +102,12 @@ the state goes back to `AUTO`. **F11** and **F12** stay with the firmware either
 way, and screen capture is on **Alt+PrtScr**. Every change is announced in the top
 border, and the live state is in *Help → Hardware info*.
 
+On the **SAM Coupé** (1.1.1, in development) the same rule covers the SAM's
+**F0-F9** (the PC's numeric keypad and F1-F10): `ON` / `OFF` / `AUTO`, and in
+`AUTO` the keys go to the guest while a program reads the F-key row itself. The
+border shows `F-keys: ON` / `OFF` / `AUTO`. See
+[EN-SAM-Coupe](EN-SAM-Coupe#keyboard-and-mouse).
+
 ## Karabas-Pro: Menu (Win) key combos
 
 Available on the Profi/Karabas machine only, and also not remappable.

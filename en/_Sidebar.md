@@ -18,7 +18,9 @@ Settings menu
 
 Topics
 
+- [Firmware: 4 MB / 16 MB](EN-Firmware)
 - [ZX Spectrum Next — SD card](EN-Spectrum-Next)
+- [SAM Coupé](EN-SAM-Coupe)
 - [esxDOS — SD card, LFN Browser](EN-esxDOS)
 - [Networking (ESP-01S / WiFi)](EN-Network)
 - [Web Archives](EN-Web-Archives)

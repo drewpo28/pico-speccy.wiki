@@ -163,6 +163,10 @@ tools/defrag.sh /media/sd/games/next/ATICATAC.NEX /media/sd/esxdos.hdf
   в `/BIN`, см. [MIDI](MIDI).
 * **Плагин VGM-плеера** для NMI-браузера — в `/BIN/BPLUGINS`, см.
   [Menu-Audio](Menu-Audio) («VGM chips»).
+* **Tracker player** (AlexZor) — плагин NMI-браузера для MOD / S3M / XM / IT / MID
+  через карту PI-CARD MUSICA: пять файлов из
+  [Tracker-player-0.2.zip](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PICARD-MUSICA/Tracker-player-0.2.zip) в `/BIN/BPLUGINS`, плюс *Audio → PI-CARD MUSICA*
+  (1.1.1, в разработке). См. [Menu-Audio](Menu-Audio#pi-card-musica).
 
 ## Ссылки
 
@@ -170,3 +174,4 @@ tools/defrag.sh /media/sd/games/next/ATICATAC.NEX /media/sd/esxdos.hdf
 - [The Fossil Record](http://www.thefossilrecord.co.uk/) — LFN Browser (Bob Fossil)
 - [Disk-Images](Disk-Images) — образы MMC / HDF и как их наполнять
 - [Menu-Devices](Menu-Devices#esxdos) — режимы DivMMC / DivIDE / DivSD
+- [Плагины esxDOS для PI-CARD MUSICA](https://t.me/pentadiv/1/4290) — Telegram, PentaDiv

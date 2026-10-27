@@ -1,0 +1,90 @@
+# Firmware: which .uf2 to flash (4 MB and 16 MB)
+
+← [Home](Home)
+
+Prebuilt firmware is on the
+[Releases](https://github.com/drewpo28/pico-speccy/releases) page. A file name is
+built like this:
+
+```
+<board>-speccy-<output>[-16MB]-<version>.uf2
+```
+
+* **board** — carrier + module: `m1p2`, `m2p2`, `PCp2`, `DVp2`, `z0p2`, and with
+  the WiFi modules `…p2w` (Pimoroni Pico Plus 2 W) and `…p2ws` (Waveshare
+  RP2350B-Plus-W);
+* **output** — `VGA-HDMI`, `VGA-HDMI-HSTX`, `TV-SOFT`, `ILI9341`, `ST7789`,
+  `VGA-HDMI-PIOUSB` (video outputs: [EN-Menu-Video](EN-Menu-Video));
+* **`-16MB`** — the image for a module with **16 MB of flash** (from **1.1.1**,
+  in development; 1.1.0 and older had one image per board).
+
+![Which image to flash: 4 MB, 16 MB, W module](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/firmware/flash-4mb-16mb-en.svg)
+
+## Two flash types
+
+Every board without WiFi ships in two variants:
+
+| Module | Flash | Image |
+|---|---|---|
+| Raspberry Pi Pico 2, Waveshare RP2350-PiZero | 4 MB | plain: `DVp2-speccy-VGA-HDMI-<ver>.uf2` |
+| Pimoroni Pico Plus 2 | 16 MB | `-16MB`: `DVp2-speccy-VGA-HDMI-16MB-<ver>.uf2` |
+| Pimoroni Pico Plus 2 W, Waveshare RP2350B-Plus-W | 16 MB | `-16MB` **only**: `DVp2w-speccy-VGA-HDMI-16MB-<ver>.uf2` |
+
+* A **`-16MB` image does not fit a 4 MB module** — do not flash it there.
+* The plain (4 MB) image runs on a 16 MB module, but without the extras of the
+  `-16MB` one (below) — take `-16MB`.
+* The W module images are always 16 MB: a plain Raspberry Pi Pico 2 W (4 MB of
+  flash) is not supported. `*p2w` and `*p2ws` are **not interchangeable** — the
+  two modules wire the radio, audio and LED to different pins (see
+  [EN-Network](EN-Network)).
+
+*Help → Board info* shows how much flash the module has (see
+[EN-Menu-Help](EN-Menu-Help)).
+
+### Only in the -16MB image
+
+| | 4 MB | 16 MB |
+|---|---|---|
+| YRW801 ROM (2 MB) for the [ZXM-MoonSound](EN-Menu-Audio#zxm-moonsound-opl4) | from the SD card: `/pico-speccy/roms/yrw801.rom` | built into flash |
+| GM.DLS bank for [DLS Wavetable](EN-MIDI) | from the SD card only (`gm_bank.bin`) | built in, the `Built-in GM.DLS` row, works with no card; your own bank from the card still works |
+| Flash region for your own GM.DLS bank | ≈ 1.7 MB | ≈ 14 MB |
+
+Everything else — machines, video, sound — is the same in both images.
+
+## Per board
+
+| Board (carrier + module) | Chip | Images |
+|---|---|---|
+| Murmulator 1.x + Pi Pico 2 | RP2350A | `m1p2-speccy-VGA-HDMI-<ver>.uf2`, `-TV-SOFT-`, `-ILI9341-`, `-ST7789-` |
+| Murmulator 2.0 + Pi Pico 2 | RP2350A | `m2p2-speccy-VGA-HDMI-<ver>.uf2`, `-VGA-HDMI-HSTX-`, `-TV-SOFT-`, `-ILI9341-`, `-ST7789-` |
+| Olimex RP2040-PICO-PC + Pi Pico 2 | RP2350A | `PCp2-speccy-VGA-HDMI-<ver>.uf2`, `-VGA-HDMI-HSTX-` |
+| Pimoroni Pico DV Demo Base + Pi Pico 2 / Pico Plus 2 | RP2350A / RP2350B | `DVp2-speccy-VGA-HDMI-<ver>.uf2` |
+| Waveshare RP2350-PiZero | RP2350B | `z0p2-speccy-VGA-HDMI-<ver>.uf2`, `-VGA-HDMI-PIOUSB-` |
+| Murmulator 1.x / 2.0, Pico DV, PICO-PC + Pimoroni Pico Plus 2 W | RP2350B + CYW43439 | `m1p2w-` / `m2p2w-` / `DVp2w-` / `PCp2w-speccy-VGA-HDMI-16MB-<ver>.uf2` (`m2p2w` and `PCp2w` also `-VGA-HDMI-HSTX-16MB-`) |
+| the same + Waveshare RP2350B-Plus-W | RP2350B + CYW43439 | `m1p2ws-` / `m2p2ws-` / `DVp2ws-` / `PCp2ws-speccy-VGA-HDMI-16MB-<ver>.uf2` (`m2p2ws` and `PCp2ws` also `-VGA-HDMI-HSTX-16MB-`) |
+
+On the boards without WiFi every image in the table has a twin with `-16MB`
+before the version.
+
+## Flashing
+
+1. Hold **BOOTSEL** on the module and plug it into the computer over USB — an
+   `RP2350` drive appears.
+2. Copy the `.uf2` onto it. The module reboots by itself.
+
+The settings (`storage.nvs`) and the SD card files survive a reflash. A GM.DLS
+bank written to flash is reinstalled from the card after a firmware update (see
+[EN-MIDI](EN-MIDI#where-the-bank-lives)).
+
+---
+
+## Links
+
+- [Releases](https://github.com/drewpo28/pico-speccy/releases) — prebuilt firmware
+- [Project README](https://github.com/drewpo28/pico-speccy#readme) — build options, including `-DFLASH_16MB=ON`
+- [Pimoroni Pico Plus 2](https://shop.pimoroni.com/products/pimoroni-pico-plus-2) — RP2350B module with 16 MB flash and 8 MB PSRAM
+- [EN-Change-History](EN-Change-History#v111) — when the 4 MB / 16 MB split arrived
+
+<!-- Add links for this section here. One line each:
+     - [Title](URL) — what it is, briefly.
+     Order: hardware docs and descriptions first, then software and images. -->

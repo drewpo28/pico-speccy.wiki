@@ -163,6 +163,10 @@ count before and after. It never touches the root. It needs `filefrag`
   file into `/BIN`, see [EN-MIDI](EN-MIDI).
 * **The VGM player plugin** for the NMI browser — into `/BIN/BPLUGINS`, see
   [EN-Menu-Audio](EN-Menu-Audio) ("VGM chips").
+* **Tracker player** (AlexZor) — an NMI browser plugin for MOD / S3M / XM / IT / MID
+  through the PI-CARD MUSICA card: the five files of
+  [Tracker-player-0.2.zip](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PICARD-MUSICA/Tracker-player-0.2.zip) into `/BIN/BPLUGINS`, plus *Audio → PI-CARD
+  MUSICA* (1.1.1, in development). See [EN-Menu-Audio](EN-Menu-Audio#pi-card-musica).
 
 ## Links
 
@@ -170,3 +174,4 @@ count before and after. It never touches the root. It needs `filefrag`
 - [The Fossil Record](http://www.thefossilrecord.co.uk/) — LFN Browser (Bob Fossil)
 - [EN-Disk-Images](EN-Disk-Images) — MMC / HDF images and how to fill them
 - [EN-Menu-Devices](EN-Menu-Devices#esxdos) — the DivMMC / DivIDE / DivSD modes
+- [esxDOS plugins for the PI-CARD MUSICA](https://t.me/pentadiv/1/4290) — Telegram, PentaDiv

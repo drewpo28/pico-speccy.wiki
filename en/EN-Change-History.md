@@ -7,7 +7,8 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.1.0](#v110) | in development | ZX Spectrum Next, Interface 2, CSW |
+| [1.1.1](#v111) | in development | SAM Coupé, MoonSound, PI-CARD MUSICA, 4/16 MB images |
+| [1.1.0](#v110) | 21 Oct 2026 | ZX Spectrum Next, Interface 2, CSW |
 | [1.0.10](#v1010) | 16 Oct 2026 | big video modes, 540 MHz, Pico Plus 2 W |
 | [1.0.9](#v109) | 9 Oct 2026 | ZX Evolution, PSS, RZX, joystick profiles |
 | [1.0.8](#v108) | 30 Sep 2026 | ATM-Turbo, KAY, Pico-Zx-Player |
@@ -22,28 +23,49 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ---
 
+## v1.1.1
+
+**in development** · changes on `main` after the `v1.1.0` release, through commit [`68fe9b5`](https://github.com/drewpo28/pico-speccy/commit/68fe9b55504835e0186b82cf9f50bbe25fb699a1).
+No release carries them yet — the 1.1.0 firmware does not include them.
+
+- **Two firmware images per board: 4 MB and 16 MB** — every board without WiFi now ships a plain image for a 4 MB flash module (Raspberry Pi Pico 2, RP2350-PiZero) and a `-16MB` one for a 16 MB module (Pimoroni Pico Plus 2), e.g. `DVp2-speccy-VGA-HDMI-16MB-<ver>.uf2`. The W/WS module images are 16 MB only and are now named `…-16MB-…` too. A `-16MB` image does not fit a 4 MB module. Which one to take: [EN-Firmware](EN-Firmware).
+- **Added a built-in GM.DLS bank to the 16 MB firmware** — *DLS Wavetable* plays with no SD card: the bank is built into flash and is the first row of the picker (`Built-in GM.DLS`); a bank from the card still loads into PSRAM. See [EN-MIDI](EN-MIDI).
+- **Added the SAM Coupé** — *Machine → SAM Coupé* (`256K`, `512K`, `512K` + 1/2/4 MB): built-in ROM 3.0, all four screen modes with the 128-colour palette, line interrupts, SimCoupe contention, the SAA1099, two drives (`.mgt`, `.sad`, `.dsk` — a SAM disk is recognised by content) with an automatic `BOOT` from the F5 browser and the Web catalog, fast tape loading, the mouse, SAMVox, the SAMBUS/Dallas clocks, MIDI OUT, Atom Lite IDE and `.pss` snapshots. Needs a QSPI (butter) PSRAM of 1 MB or more and a VGA/HDMI build. See [EN-SAM-Coupe](EN-SAM-Coupe).
+- **Added the ZXM-MoonSound (OPL4)** — *Audio → ZXM-MoonSound (OPL4)*: Mick's YMF278B card — the FM half (OPL3) on `#C4`-`#C7` and 24 sample channels on `#7E`/`#7F` with the YRW801 ROM and 1 MB of RAM, both synthesized on the second core. The ROM is built into the 16 MB firmware and read from the card on the 4 MB one (`/pico-speccy/roms/yrw801.rom`). MoonService identifies the card's flash. Needs a QSPI (butter) PSRAM. See [EN-Menu-Audio](EN-Menu-Audio#zxm-moonsound-opl4).
+- **Added the PI-CARD MUSICA** — *Audio → PI-CARD MUSICA* (ports `#63`/`#67`): AlexZor's esxDOS Tracker player plugin hands MOD / S3M / XM / IT / MID files to the card, which plays them on top of the machine's sound. Needs a QSPI (butter) PSRAM. The plugin: [Tracker-player-0.2.zip](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PICARD-MUSICA/Tracker-player-0.2.zip); see [EN-Menu-Audio](EN-Menu-Audio#pi-card-musica).
+- **Pico-Zx-Player plays YMF278B (OPL4) VGMs** — both halves of the chip, including a sample ROM carried in the file (arcade rips). See [EN-Pico-Zx-Player](EN-Pico-Zx-Player).
+- **Fixed HDMI sync loss on the W modules** — on the Next at 720x576 with the on-chip WiFi every Web catalog action blanked the monitor; the radio no longer disturbs the HDMI output, and the download speed is unchanged.
+- **Improved WiFi connecting** — longer waits for the access point join and the DHCP lease.
+- **Fixed Next multicolour** — a line's attributes are captured as the beam passes: Shock and other demos show their multicolour correctly.
+- **Fixed tape loading** — a playing tape drives EAR alone, without the MIC/border feedback (Wizball no longer resets halfway through loading); a long TAP/PZX block is played on in real time from where the ROM stopped after a fast load (Byte's Buran); F11 during a JJ animated load no longer turns off fast load and auto-start.
+
+---
+
 ## v1.1.0
 
-**in development** · changes on `main` after the `v1.0.10` release, through commit [`0c5ef56`](https://github.com/drewpo28/pico-speccy/commit/0c5ef56ca2539bd11e7bc4b0e150229a88b4e3ff).
-No release carries them yet — the 1.0.10 firmware does not include them.
+**21 Oct 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.1.0)
 
-- **Added the ZX Spectrum Next** — *Machine → Spectrum Next* → `NextZXOS`: Z80N, NextReg, the 8K MMU over up to 1.75 MB of RAM, NextZXOS booted from the SD card directly or through the genuine TBBLUE.FW chain (config menu, 48K / 128K / +3 / Pentagon personalities), DivMMC on the real card, Multiface, the DS1307 clock, the Next keyboard (Alt+~) and joysticks. Video: ULA / ULANext / ULA+ / LoRes / Timex hi-res, Layer 2 256x192, 320x256 and 640x256x4, the tilemap, 128 sprites and the copper; sound: TurboSound Next and the DACs; the zxnDMA and the interrupt controller with CTC timers. Needs a QSPI (butter) PSRAM of 2 MB or more. **What to put on the SD card**: [EN-Spectrum-Next](EN-Spectrum-Next#what-goes-on-the-sd-card).
-- **Added Next programs and snapshots** — `.nex`, `.snx` and NextBASIC `.bas` start from the F5 browser (a `.nex` opened on another machine reboots into the Next), `.pss` saves the whole Next, and the debugger shows Z80N mnemonics.
-- **Added itch.io Next games to the Web catalog** — *ZX Spectrum Next (itch.io)*: about 215 free games and demos, unpacked to `/tmp/next/<id>/` with their folders and started through NextZXOS. See [EN-Web-Archives](EN-Web-Archives).
-- **Faster Next** — Atic Atac Remake and "2048" run at 50 FPS, Layer 2 320x256 games and SD-streamed video are faster.
-- **Added ZX Interface 2 cartridges** — *Machine → Interface 2 cartridge* (`Insert cartridge` / `Eject cartridge`) or Enter on a `.rom` / `.bin` of up to 16 KB plugs the cartridge into a stock 48K and starts it; F1 tells an IF2 cartridge from a 48K system ROM or an ALF cartridge; esxDOS is off while a cartridge is in. A set of 23 cartridges is in [EN-Menu-Machine](EN-Menu-Machine#interface-2-cartridge).
-- **Added CSW tapes** — `.csw` v1.01 (RLE) and v2 (Z-RLE) load in real time from the tape browser; Stop/Play resumes, F1 shows the header.
-- **Added cancelling network operations** — Esc or F1 during a catalog listing, connect, download or upload asks `Cancel the network operation?`; a partial file is deleted, and the transfer title shows the file size. See [EN-Web-Archives](EN-Web-Archives).
-- **Added an experimental 630 MHz clock** — PIO HDMI/VGA builds without PIO-USB; not proven on hardware, so neither it nor the 1.90 / 2.00 V steps are in the menu: set it only by editing `storage.nvs` (`cpu_mhz=630`, `vreq_voltage=1_90` / `2_00`). The HSTX VGA output now accepts 540 MHz. See [EN-Menu-Options](EN-Menu-Options).
-- ***Machine → TS-Conf options* renamed to *Options*** — same rows, still under *ZX Evolution*.
-- **ZX-Evo BaseConf: #EFF7 bit 0 turns on the Pentagon 16-colour mode** — Still Alive shows its colours.
-- **Fixed ZXZVM losing glyph pixels** on two-colour screens.
-- **Fixed ULA timing** — the INT pulse lasts 32 T on 48K/+3 and 36 T on 128K/Pentagon, mid-raster screen flips (the "Insult" demo) and Gigascreen border blending are right; the border is no longer 4 pixels off in 720x576 / 720x480 on 48K/128K; the beeper no longer glitches when the CPU clock changes mid-frame.
-- **Improved SD access for DivSD and Z-Controller** — adaptive read-ahead with cached windows, correct data-token timing and no stale sectors after a failed read.
-- **Fixed Z80 DMA / zxnDMA** — block length, mode latch and read-back.
-- **HDMI encodes identical colours identically** — equal colours now always get the same TMDS code pair.
-- **ZiFi resolves long hostnames** — names over 64 bytes, which ESP-AT cannot take, are resolved by the emulator through public DNS.
-- **esxDOS page and LFN Browser fixes** — a new [EN-esxDOS](EN-esxDOS) page says what to copy to the card; LFN Browser v1.02 that exits at once is fixed with `.brwscfg` → *Auto detect device*, and its root-directory bug on defragmented FAT32 cards with a [patched BROWSE.BIN](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/LFN-browser/browser.zip). `tools/defrag.sh` rewrites single files contiguously without moving the root.
+- **Added ZX Spectrum Next** — new machine (*Machine → Spectrum Next*) with Z80N, the NextReg registers, 8K MMU, NextZXOS booted from the SD card directly or through the TBBLUE.FW boot chain with its BIOS personalities (48K / 128K / +3 / Pentagon), DivMMC on the real SD card, Multiface, the DS1307 clock and the NextZXOS Browser; needs a board with QSPI PSRAM of at least 2 MB. **What to put on the SD card**: [EN-Spectrum-Next](EN-Spectrum-Next#what-goes-on-the-sd-card).
+- **Added Next video** — ULA / ULANext / ULA+ / LoRes / Timex hi-res, Layer 2 256x192, 320x256 and 640x256x4, the 40- and 80-column tilemap, 128 sprites and the copper, with 640-wide screens shown at full resolution and per-T-state border effects.
+- **Added Next sound and hardware** — TurboSound Next (three AYs with panning), the DAC ports, the zxnDMA, the interrupt controller with CTC timers, contention and floating bus in the classic timings, and a selectable CPU cap up to 28 MHz.
+- **Added Next file launching** — .nex, .snx and NextBASIC .bas files start straight from the F5 browser, and .pss snapshots save the whole Next machine.
+- **Improved Next performance** — heavy titles (STNICCC, NXModPlayer, NextBench, Atic Atac Remake, 2048, Adventures in Videoland, Alien Neoplasma, GetOut and others) now run at or near a full 50 FPS, and games waiting for a key or joystick fire no longer slow the emulator.
+- **Added itch.io Spectrum Next games to Web Archives** — a Next game is downloaded, unpacked with its folders and launched through NextZXOS. See [EN-Web-Archives](EN-Web-Archives).
+- **Added CSW tapes** — .csw files (v1 RLE and v2 Z-RLE) load in real time from the F5 browser, with Play/Stop and tape wear.
+- **Added ZX Interface 2 cartridges** — a .rom/.bin of up to 16 KB is plugged into a stock 48K and started, and F1 on such a file tells an IF2 cartridge from a 48K system ROM or an ALF cartridge. A set of 23 cartridges is in [EN-Menu-Machine](EN-Menu-Machine#interface-2-cartridge).
+- **Added 630 MHz CPU clock and 1.90/2.00 V core voltage** — a new Overclock step that raises the voltage itself, with matching video timings on HSTX boards and VGA on HSTX at 540 and 630 MHz. 630 MHz and 1.90/2.00 V are not shown in the menu — `storage.nvs` only, see [EN-Menu-Options](EN-Menu-Options).
+- **Added network cancel** — Esc during a listing, download or connect in the F5 browser asks whether to cancel it.
+- **Added Z80 DMA chip choice** — outside the Next the DMA menu picks a Zilog Z80 DMA or a zxnDMA, each with its own block-length rule; enabling Z80 DMA now applies after a reboot instead of failing silently.
+- **Added ZX Evolution BaseConf Pentagon 16-colour mode** — #EFF7 bit 0 now turns on the 16-colour screen (Still Alive and other players).
+- **Improved debugger** — Z80N mnemonics, Alt+Space steps over only CALL/RST/DJNZ/block repeats, Shift+Enter runs to the cursor line, changed registers, flags and stack words are highlighted, and the layout grows with the 720-wide and big HDMI modes.
+- **Improved SD card access** — Z-Controller and DivSD reads run in the background with smarter read-ahead and a faster INIR transfer, so loading no longer costs frames on TS-Conf, ATM, ZX-Evo and the Next, and NextZXOS file writes no longer drop the frame rate.
+- **Improved WiFi on long host names** — host names longer than the ESP-AT limit are resolved on the RP2350, so such downloads no longer fail.
+- **Fixed border alignment in 720x576 / 720x480** — border effects now line up with the paper on 48K/128K timings.
+- **Fixed SD card read protocol** — data tokens now follow the card's real timing, which fixes TBBLUE.FW boot, Wild Commander video playback and Next titles that read the card directly.
+- **Fixed crash enabling Z80 DMA on some memory layouts** — a heap allocation could overwrite resident DMA code and crash at the first DMA command.
+- **Fixed UI pages in the big HDMI modes** — the joystick mapping page, the debugger, the ZX keyboard page and the About logo now fit the 800x600 and 1024x768 windows.
+- **Fixed Next TurboSound after power-on** — the third AY now exists from a cold boot, so TurboSound music no longer comes out garbled until the first F11.
+- **Fixed Next raster effects in titles that stream from the SD card** — a game reading the card inside an interrupt handler no longer loses its next line interrupt (Pogie's parallax background no longer jumps every half second).
 
 ---
 

@@ -23,6 +23,7 @@
 | **Didaktik** | `48K (Gama 89)` | [Didaktik Gama](https://ru.wikipedia.org/wiki/Didaktik) — чехословацкая 48K со своим ПЗУ: чешский знакогенератор и драйвер принтера, см. ниже |
 | **Pentagon** | `128K`, `128K + Mr Gluk`, `512K`, `512K + Mr Gluk`, `1024K`, `1024K + Mr Gluk`, `Custom` | [Pentagon](https://speccy.info/Pentagon): без контенции, 71680 такт/кадр. Варианты 512K и 1024K появляются, только если есть PSRAM или SD; у 1024K работает порт `#EFF7` (16 цветов, cache, turbo) |
 | ↳ **Murmuzavr mode** | см. ниже | только для Pentagon и только при наличии SD |
+| **SAM Coupé** | `256K`, `512K`, `512K + 1 MB`, `512K + 2 MB`, `512K + 4 MB` | [MGT SAM Coupé](https://www.worldofsam.org/) (1.1.1, в разработке): нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI — см. [SAM-Coupe](SAM-Coupe) |
 | **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://speccy.info/Scorpion): ROM v2.95 либо прошивка ProfROM; нужна PSRAM или SD |
 | **Kay** | `KAY256 Turbo`, `KAY1024`, `KAY1024 v2010/v2018` | петербургские Nemo KAY — семейство Scorpion с другой схемой страниц; нужна PSRAM или SD, см. ниже |
 | **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [«Байт»](https://zxbyte.org/) (БЭМЗ, Брест) — не отдельная архитектура, а набор ROM и особенности портов поверх 48K/128K, см. ниже |
@@ -120,7 +121,7 @@ IDEDOS **`.hdf`** в *Devices → IDE / HDD*: при выборе +3e схема
 
 ## Interface 2 cartridge
 
-*Новое в 1.1.0 (в разработке).* [ZX Interface 2](https://speccy.info/ZX_Interface_2)
+*Новое в 1.1.0.* [ZX Interface 2](https://speccy.info/ZX_Interface_2)
 — приставка Sinclair с двумя джойстиками и разъёмом для картриджей: 16-КБ ПЗУ
 картриджа подменяет ПЗУ 48K, и игра стартует сразу при включении.
 
@@ -827,11 +828,20 @@ MJPEG-плеер. Программа TS-Conf говорит с ним через
 
 ## Spectrum Next
 
-*Новое в 1.1.0 (в разработке).* Строка **Spectrum Next** → `NextZXOS` — эмуляция
+*Новое в 1.1.0.* Строка **Spectrum Next** → `NextZXOS` — эмуляция
 ZX Spectrum Next. Нужен модуль QSPI (butter) PSRAM от 2 МБ (без него строки нет),
 переход на Next и обратно перезагружает плату. ПЗУ и система Next берутся с
 SD-карты — **что и откуда на неё записать**, а также клавиши, запуск `.nex` и
 ограничения описаны на отдельной странице [Spectrum-Next](Spectrum-Next).
+
+## SAM Coupé
+
+*Новое в 1.1.1 (в разработке).* Строка **SAM Coupé** — эмуляция MGT SAM Coupé;
+вариант задаёт память: `256K`, `512K` или `512K` плюс 1, 2 или 4 МБ внешней.
+ROM 3.0 встроено в прошивку, нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка
+VGA/HDMI. Диски (`.mgt`, `.sad`, `.dsk`) — в *Devices → SAM drives*, Enter на
+образе в браузере F5 сам переключает машину и набирает `BOOT`. Всё о дисках, ленте,
+клавишах и периферии — на отдельной странице [SAM-Coupe](SAM-Coupe).
 
 ## Pico-Scwong
 

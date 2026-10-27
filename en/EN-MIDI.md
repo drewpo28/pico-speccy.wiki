@@ -34,7 +34,12 @@ time.
 
 ## DLS Wavetable: bring your own General MIDI bank
 
-This mode needs a packed `gm_bank.bin` on the SD card. **It is not included** —
+> **The `-16MB` firmware (from 1.1.1, in development) brings its own bank.** It is
+> built into flash, plays from there and is the first row of the bank picker —
+> `Built-in GM.DLS`; it is the default and needs no SD card. A bank picked from
+> the card still loads into PSRAM. On 4 MB vs 16 MB: [EN-Firmware](EN-Firmware).
+
+On the plain (4 MB) firmware this mode needs a packed `gm_bank.bin` on the SD card. **It is not included** —
 you prepare the bank yourself on a PC with the bundled pure-Python tools (no
 dependencies). Pack it at the emulator's own rate, 31250 Hz:
 
@@ -69,6 +74,7 @@ firmware decides:
 |---|---|
 | with QSPI (butter) PSRAM | in the butter arena: reloaded from the card at every boot, and a bank swap applies live with no reboot |
 | without it | in the flash partition: survives reboots and a missing card, written in early boot |
+| `-16MB` firmware, the `Built-in GM.DLS` row | the built-in bank, read straight from flash, nothing is written |
 
 Where the bank actually landed is reported in *Help → Memory info*.
 
@@ -116,6 +122,7 @@ The synth resets to its power-on state on a **General MIDI System On** message.
 - [embedded-midi-synth](https://github.com/xrip/embedded-midi-synth) — the wavetable engine and the original bank conversion tools (thanks to [@xrip](https://github.com/xrip))
 - [freepats](https://freepats.zenvoid.org/) — a freely licensed GUS patch set
 - [EN-Menu-Audio](EN-Menu-Audio) — the Audio menu rows, MIDI included
+- [EN-Firmware](EN-Firmware) — the 4 MB and 16 MB firmware; the latter has a GM.DLS bank built in
 - [zxmidip3_3byDrew.trd](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/zxmidip3_3byDrew.trd) — a MIDI player: a fork of [UzixLS/zx-midiplayer](https://github.com/UzixLS/zx-midiplayer) (v3byDrew) that plays MIDI files larger than 64 KB on the Pentagon 512/1024 and Profi 1024
 - [PLAYMID](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PLAYMID) — the esxDOS dot command, MID type 0 and 1 (see [EN-Menu-Devices](EN-Menu-Devices))
 

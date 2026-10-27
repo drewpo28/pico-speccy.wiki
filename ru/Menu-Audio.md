@@ -11,6 +11,8 @@
 | **TurboSound FM(2xYM2203)** | `Yes` / `No` | требует памяти |
 | **SAA1099** | `Yes` / `No` | требует памяти |
 | **VGM chips** › | подменю | требует памяти |
+| **ZXM-MoonSound (OPL4)** | `Yes` / `No` | перезагрузка |
+| **PI-CARD MUSICA** | `Yes` / `No` | перезагрузка |
 | **Covox port** | `Off`, `#FB`, `#DD` | требует памяти |
 | **SounDrive** | `Auto (Profi only)`, `On`, `Off` | требует памяти |
 | **MIDI** | `Off`, `AY`, `ShamaZX`, `DLS Wavetable` | сразу |
@@ -125,6 +127,72 @@ esxDOS.
 [Web Archives](Network), `.vgz` распаковывается при скачивании, — либо готовая
 подборка [flash_pentadiv.rar](https://zxaaa.net/ARHIVE/flash_pentadiv.rar).
 
+## ZXM-MoonSound (OPL4)
+
+*С 1.1.1 (в разработке).* Эмуляция карты [ZXM-MoonSound](http://micklab.ru/My%20Soundcard/ZXMMoonSound.htm)
+(Mick) на чипе [YMF278B (OPL4)](https://en.wikipedia.org/wiki/Yamaha_YMF278). Чип
+состоит из двух половин:
+
+![ZXM-MoonSound: FM-половина на #C4-#C7, волновая на #7E/#7F, ПЗУ YRW801 и 1 МБ ОЗУ сэмплов](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/audio/zxm-moonsound.svg)
+
+| Половина | Порты | Что это |
+|---|---|---|
+| FM | `#C4`-`#C7` | тот же OPL3 (18 FM-каналов), что и строка *VGM chips → YMF262 (OPL3)*; включается вместе с картой |
+| Wavetable | `#7E` / `#7F` (вне TR-DOS) | 24 канала сэмплов: ПЗУ **YRW801** (2 МБ, General MIDI-набор Yamaha) + 1 МБ ОЗУ сэмплов |
+
+Обе половины синтезируются на втором ядре (core1) и подмешиваются к остальному
+звуку машины.
+
+**Что нужно:**
+
+* модуль с **QSPI (butter) PSRAM** — в ней живут 1 МБ ОЗУ карты, а в 4 МБ-прошивке
+  ещё и ПЗУ; без неё строки в меню нет;
+* **ПЗУ YRW801**: в прошивке `-16MB` оно встроено, в обычной (4 МБ) его нужно
+  положить на SD-карту как **`/pico-speccy/roms/yrw801.rom`** (дамп 2 097 152 байт).
+  Какая у вас прошивка — см. [Firmware](Firmware).
+
+Состояние карты показывает строка `MoonSound` в *Help → Emulator info*: `On (#C4-#C7, #7E/#7F)`,
+`On, ROM from SD`, `No PSRAM` или `No yrw801.rom`.
+
+Что запускать: **MoonService** (тест и прошивальщик карты — эмуляция отвечает на
+автоопределение flash AM29F016, сама прошивка в ПЗУ не пишется), плеер **MWM** от
+Mick (`moonsound_14.trd`), на TS-Conf — `VGMPLAY.WMF` из Wild Commander (VGM для
+OPL4). Встроенный [Pico-Zx-Player](Pico-Zx-Player) тоже играет VGM для YMF278B.
+
+## PI-CARD MUSICA
+
+*С 1.1.1 (в разработке).* Эмуляция карты **PI-CARD** с прошивкой
+[PI-MUSICA](https://github.com/demyanenko-d/PICARD-MUSICA) (HRDY): Спектрум не
+декодирует музыку сам, а передаёт файл карте, и та играет его поверх звука машины.
+
+![PI-CARD MUSICA: плагин передаёт файл по портам #63/#67, карта декодирует и подмешивает звук](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/audio/picard-musica.svg)
+
+* Порты: `#63` — код команды, `#67` — кадры с аргументами и данными файла (с
+  контрольной суммой).
+* Форматы: **MOD, S3M, XM, IT** и **MID**. Декодируют их те же декодеры, что и во
+  встроенном [Pico-Zx-Player](Pico-Zx-Player); звук идёт с общей громкостью вместе
+  с ZX и General Sound.
+* Нужен модуль с **QSPI (butter) PSRAM** (файл карты лежит в ней) — как и для
+  Pico-Zx-Player. На Profi карты нет.
+* Включение — *Audio → PI-CARD MUSICA* = `Yes`, применяется после перезагрузки.
+  Состояние — строка `PI-CARD MUSICA` в *Help → Emulator info*.
+
+### Плагин Tracker player
+
+Карту «гоняет» плагин **Tracker player** (AlexZor) для NMI-браузера esxDOS:
+
+1. Скачать [Tracker-player-0.2.zip](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PICARD-MUSICA/Tracker-player-0.2.zip) (v0.2, 18 октября 2026) — в архиве
+   файлы `IT`, `MID`, `MOD`, `S3M`, `XM` (по одному на расширение) и `readme.txt`.
+2. Скопировать эти пять файлов на SD-карту (или в образ DivMMC/DivIDE) в
+   **`/BIN/BPLUGINS`**.
+3. Включить esxDOS ([Menu-Devices](Menu-Devices#esxdos)) и *Audio → PI-CARD MUSICA*,
+   перезагрузиться.
+4. Открыть NMI-браузер, выбрать файл `.mod` / `.s3m` / `.xm` / `.it` / `.mid` —
+   плагин начинает играть. В v0.2 есть пауза, перемотка вперёд и полоса прогресса.
+
+Плагин — альфа-версия. Обновления и плагины для других карт — в Telegram-канале
+[PentaDiv](https://t.me/pentadiv/1/4290).
+
 ## Covox и SounDrive
 
 * **Covox port** — 8-битный [ЦАП Covox](https://speccy.info/Covox) на порт `#FB` или `#DD`.
@@ -223,6 +291,11 @@ E-Tracker, PSC/PT1/ASC/FTC/FLS/GTR/FXM/PSM/VTX, MOD/S3M/XM/IT, TFD/TFC/TFE:
 - [embedded-midi-synth](https://github.com/xrip/embedded-midi-synth) — движок wavetable и инструменты конвертации банков
 - [PCM5122 Audio Board](https://www.waveshare.com/wiki/PCM5122-Audio-Board-A) — плата ЦАП, вариант Audio driver
 - [MIDI](MIDI) — страница вики: банк GM.DLS и его конвертация
+- [ZXM-MoonSound](http://micklab.ru/My%20Soundcard/ZXMMoonSound.htm) — карта Mick на YMF278B (OPL4): схема, прошивка, софт
+- [Yamaha YMF278](https://en.wikipedia.org/wiki/Yamaha_YMF278) — описание чипа OPL4
+- [PICARD-MUSICA](https://github.com/demyanenko-d/PICARD-MUSICA) — прошивка PI-MUSICA для PI-CARD (HRDY), [релизы](https://github.com/demyanenko-d/PICARD-MUSICA/releases)
+- [Tracker-player-0.2.zip](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PICARD-MUSICA/Tracker-player-0.2.zip) — плагин NMI-браузера esxDOS для PI-CARD MUSICA (AlexZor), в `/BIN/BPLUGINS`
+- [Плагины esxDOS для PI-CARD MUSICA](https://t.me/pentadiv/1/4290) — Telegram, PentaDiv
 
 <!-- Добавляйте сюда ссылки по этому разделу. Формат строки:
      - [Название](URL) — коротко, что это.

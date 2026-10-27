@@ -1,0 +1,87 @@
+# Прошивки: какой .uf2 выбрать (4 МБ и 16 МБ)
+
+← [Home](Home)
+
+Готовые прошивки лежат на странице
+[Releases](https://github.com/drewpo28/pico-speccy/releases). Имя файла
+собирается так:
+
+```
+<плата>-speccy-<вывод>[-16MB]-<версия>.uf2
+```
+
+* **плата** — несущая плата + модуль: `m1p2`, `m2p2`, `PCp2`, `DVp2`, `z0p2`, а с
+  WiFi-модулями — `…p2w` (Pimoroni Pico Plus 2 W) и `…p2ws` (Waveshare
+  RP2350B-Plus-W);
+* **вывод** — `VGA-HDMI`, `VGA-HDMI-HSTX`, `TV-SOFT`, `ILI9341`, `ST7789`,
+  `VGA-HDMI-PIOUSB` (о выводе изображения — [Menu-Video](Menu-Video));
+* **`-16MB`** — образ для модуля с **16 МБ flash** (с версии **1.1.1**, сейчас в
+  разработке; в 1.1.0 и раньше был один образ на плату).
+
+![Какой образ прошивать: 4 МБ, 16 МБ, W-модуль](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/firmware/flash-4mb-16mb-ru.svg)
+
+## Два типа flash
+
+Каждая плата без WiFi выходит в двух вариантах:
+
+| Модуль | Flash | Какой образ |
+|---|---|---|
+| Raspberry Pi Pico 2, Waveshare RP2350-PiZero | 4 МБ | обычный: `DVp2-speccy-VGA-HDMI-<ver>.uf2` |
+| Pimoroni Pico Plus 2 | 16 МБ | `-16MB`: `DVp2-speccy-VGA-HDMI-16MB-<ver>.uf2` |
+| Pimoroni Pico Plus 2 W, Waveshare RP2350B-Plus-W | 16 МБ | **только** `-16MB`: `DVp2w-speccy-VGA-HDMI-16MB-<ver>.uf2` |
+
+* Образ **`-16MB` в модуль на 4 МБ не помещается** — прошивать его туда нельзя.
+* Обычный (4 МБ) образ на модуле с 16 МБ работает, но без того, что есть только
+  в `-16MB` (см. ниже) — лучше брать `-16MB`.
+* Образы W-модулей всегда 16 МБ: обычный Raspberry Pi Pico 2 W (4 МБ flash) не
+  поддерживается. `*p2w` и `*p2ws` **не взаимозаменяемы** — радио, звук и
+  светодиод у этих модулей на разных выводах (см. [Network](Network)).
+
+Сколько flash на модуле, видно в *Help → Board info* (см. [Menu-Help](Menu-Help)).
+
+### Что есть только в образе -16MB
+
+| | 4 МБ | 16 МБ |
+|---|---|---|
+| ПЗУ YRW801 (2 МБ) для [ZXM-MoonSound](Menu-Audio#zxm-moonsound-opl4) | с SD-карты: `/pico-speccy/roms/yrw801.rom` | встроено во flash |
+| Банк GM.DLS для [DLS Wavetable](MIDI) | только с SD-карты (`gm_bank.bin`) | встроенный, строка `Built-in GM.DLS`, работает без карты; свой банк с карты — по-прежнему можно |
+| Раздел flash под свой банк GM.DLS | ≈ 1,7 МБ | ≈ 14 МБ |
+
+Всё остальное — машины, видео, звук — в обоих образах одинаково.
+
+## Таблица по платам
+
+| Плата (несущая + модуль) | Чип | Образы |
+|---|---|---|
+| Murmulator 1.x + Pi Pico 2 | RP2350A | `m1p2-speccy-VGA-HDMI-<ver>.uf2`, `-TV-SOFT-`, `-ILI9341-`, `-ST7789-` |
+| Murmulator 2.0 + Pi Pico 2 | RP2350A | `m2p2-speccy-VGA-HDMI-<ver>.uf2`, `-VGA-HDMI-HSTX-`, `-TV-SOFT-`, `-ILI9341-`, `-ST7789-` |
+| Olimex RP2040-PICO-PC + Pi Pico 2 | RP2350A | `PCp2-speccy-VGA-HDMI-<ver>.uf2`, `-VGA-HDMI-HSTX-` |
+| Pimoroni Pico DV Demo Base + Pi Pico 2 / Pico Plus 2 | RP2350A / RP2350B | `DVp2-speccy-VGA-HDMI-<ver>.uf2` |
+| Waveshare RP2350-PiZero | RP2350B | `z0p2-speccy-VGA-HDMI-<ver>.uf2`, `-VGA-HDMI-PIOUSB-` |
+| Murmulator 1.x / 2.0, Pico DV, PICO-PC + Pimoroni Pico Plus 2 W | RP2350B + CYW43439 | `m1p2w-` / `m2p2w-` / `DVp2w-` / `PCp2w-speccy-VGA-HDMI-16MB-<ver>.uf2` (у `m2p2w` и `PCp2w` ещё `-VGA-HDMI-HSTX-16MB-`) |
+| те же + Waveshare RP2350B-Plus-W | RP2350B + CYW43439 | `m1p2ws-` / `m2p2ws-` / `DVp2ws-` / `PCp2ws-speccy-VGA-HDMI-16MB-<ver>.uf2` (у `m2p2ws` и `PCp2ws` ещё `-VGA-HDMI-HSTX-16MB-`) |
+
+У плат без WiFi к каждому образу из таблицы есть пара с `-16MB` перед версией.
+
+## Как прошить
+
+1. Зажать **BOOTSEL** на модуле и подключить его к компьютеру по USB — появится
+   диск `RP2350`.
+2. Скопировать на него нужный `.uf2`. Модуль перезагрузится сам.
+
+Настройки (`storage.nvs`) и файлы на SD-карте при перепрошивке не теряются. Банк
+GM.DLS, записанный во flash, после обновления прошивки ставится с карты заново
+(см. [MIDI](MIDI#где-хранится-банк)).
+
+---
+
+## Ссылки
+
+- [Releases](https://github.com/drewpo28/pico-speccy/releases) — готовые прошивки
+- [README проекта](https://github.com/drewpo28/pico-speccy#readme) — опции сборки, в том числе `-DFLASH_16MB=ON`
+- [Pimoroni Pico Plus 2](https://shop.pimoroni.com/products/pimoroni-pico-plus-2) — модуль RP2350B с 16 МБ flash и 8 МБ PSRAM
+- [Change-History](Change-History#v111) — когда появилось разделение на 4 МБ / 16 МБ
+
+<!-- Добавляйте сюда ссылки по этому разделу. Формат строки:
+     - [Название](URL) — коротко, что это.
+     Порядок: сначала документация и описания железа, потом софт и образы. -->

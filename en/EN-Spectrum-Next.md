@@ -2,7 +2,7 @@
 
 ← [EN-Menu-Machine](EN-Menu-Machine)
 
-**New in 1.1.0 (in development).** Emulation of the
+**New in 1.1.0.** Emulation of the
 [ZX Spectrum Next](https://www.specnext.com/): the Z80N CPU, the NextReg register
 file, an MMU with 8 KB pages over up to 1.75 MB of RAM, NextZXOS booted from the
 SD card (directly, or through the genuine TBBLUE.FW chain with its config menu and

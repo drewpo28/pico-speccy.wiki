@@ -11,6 +11,8 @@
 | **TurboSound FM(2xYM2203)** | `Yes` / `No` | needs memory |
 | **SAA1099** | `Yes` / `No` | needs memory |
 | **VGM chips** › | submenu | needs memory |
+| **ZXM-MoonSound (OPL4)** | `Yes` / `No` | reboot |
+| **PI-CARD MUSICA** | `Yes` / `No` | reboot |
 | **Covox port** | `Off`, `#FB`, `#DD` | needs memory |
 | **SounDrive** | `Auto (Profi only)`, `On`, `Off` | needs memory |
 | **MIDI** | `Off`, `AY`, `ShamaZX`, `DLS Wavetable` | live |
@@ -128,6 +130,75 @@ from [EN-Network](EN-Network), where `.vgz` is unpacked on the way in — or the
 ready-made [flash_pentadiv.rar](https://zxaaa.net/ARHIVE/flash_pentadiv.rar)
 collection.
 
+## ZXM-MoonSound (OPL4)
+
+*From 1.1.1 (in development).* Emulates Mick's
+[ZXM-MoonSound](http://micklab.ru/My%20Soundcard/ZXMMoonSound.htm) card built on the
+[YMF278B (OPL4)](https://en.wikipedia.org/wiki/Yamaha_YMF278). The chip has two
+halves:
+
+![ZXM-MoonSound: the FM half on #C4-#C7, the wave half on #7E/#7F, the YRW801 ROM and 1 MB of sample RAM](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/audio/zxm-moonsound.svg)
+
+| Half | Ports | What it is |
+|---|---|---|
+| FM | `#C4`-`#C7` | the same OPL3 (18 FM channels) as *VGM chips → YMF262 (OPL3)*; comes up with the card |
+| Wavetable | `#7E` / `#7F` (outside TR-DOS) | 24 sample channels: the **YRW801** ROM (2 MB, Yamaha's General MIDI set) + 1 MB of sample RAM |
+
+Both halves are synthesized on the second core (core1) and mixed with the rest of
+the machine's sound.
+
+**What it needs:**
+
+* a module with **QSPI (butter) PSRAM** — it holds the card's 1 MB of RAM, and on
+  the 4 MB firmware the ROM as well; without it the row is not shown;
+* the **YRW801 ROM**: built into the `-16MB` firmware; the plain (4 MB) one reads
+  it from the SD card as **`/pico-speccy/roms/yrw801.rom`** (a 2 097 152-byte dump).
+  Which firmware you have: [EN-Firmware](EN-Firmware).
+
+The `MoonSound` line of *Help → Emulator info* shows the state: `On (#C4-#C7, #7E/#7F)`,
+`On, ROM from SD`, `No PSRAM` or `No yrw801.rom`.
+
+What to run: **MoonService** (the card's test and flasher — the emulation answers
+the AM29F016 flash autoselect, but nothing is written to the ROM), Mick's **MWM**
+player (`moonsound_14.trd`), and on TS-Conf `VGMPLAY.WMF` from Wild Commander
+(OPL4 VGMs). The built-in [EN-Pico-Zx-Player](EN-Pico-Zx-Player) plays YMF278B VGMs too.
+
+## PI-CARD MUSICA
+
+*From 1.1.1 (in development).* Emulates the **PI-CARD** with HRDY's
+[PI-MUSICA](https://github.com/demyanenko-d/PICARD-MUSICA) firmware: the Spectrum
+does not decode the music itself, it hands the file to the card, which plays it on
+top of the machine's sound.
+
+![PI-CARD MUSICA: the plugin sends the file over #63/#67, the card decodes it and mixes the sound in](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/audio/picard-musica.svg)
+
+* Ports: `#63` — command code, `#67` — checksummed frames with the arguments and
+  the file data.
+* Formats: **MOD, S3M, XM, IT** and **MID**, decoded by the same decoders as the
+  built-in [EN-Pico-Zx-Player](EN-Pico-Zx-Player); the sound follows the master
+  volume together with the ZX and General Sound.
+* Needs a module with **QSPI (butter) PSRAM** (the card's file lives there), as the
+  Pico-Zx-Player does. Not available on the Profi.
+* Turn it on with *Audio → PI-CARD MUSICA* = `Yes`; applied after a reboot. The
+  `PI-CARD MUSICA` line of *Help → Emulator info* shows the state.
+
+### The Tracker player plugin
+
+The card is driven by AlexZor's **Tracker player** plugin for the esxDOS NMI
+browser:
+
+1. Download [Tracker-player-0.2.zip](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PICARD-MUSICA/Tracker-player-0.2.zip) (v0.2, 18 October 2026) — it holds
+   `IT`, `MID`, `MOD`, `S3M`, `XM` (one per extension) and `readme.txt`.
+2. Copy the five files to the SD card (or into the DivMMC/DivIDE image) under
+   **`/BIN/BPLUGINS`**.
+3. Turn on esxDOS ([EN-Menu-Devices](EN-Menu-Devices#esxdos)) and *Audio → PI-CARD
+   MUSICA*, reboot.
+4. Open the NMI browser and pick a `.mod` / `.s3m` / `.xm` / `.it` / `.mid` file —
+   the plugin starts playing. v0.2 has pause, fast-forward and a progress bar.
+
+The plugin is an alpha. Updates and plugins for other cards are posted in the
+[PentaDiv](https://t.me/pentadiv/1/4290) Telegram channel.
+
 ## Covox and SounDrive
 
 * **Covox port** — an 8-bit [Covox DAC](https://speccy.info/Covox) on port `#FB` or `#DD`.
@@ -225,6 +296,11 @@ them on the fly.
 - [embedded-midi-synth](https://github.com/xrip/embedded-midi-synth) — the wavetable engine and bank conversion tools
 - [PCM5122 Audio Board](https://www.waveshare.com/wiki/PCM5122-Audio-Board-A) — the DAC board, an Audio driver option
 - [EN-MIDI](EN-MIDI) — wiki page: the GM.DLS bank and its conversion
+- [ZXM-MoonSound](http://micklab.ru/My%20Soundcard/ZXMMoonSound.htm) — Mick's YMF278B (OPL4) card: schematic, firmware, software (Russian)
+- [Yamaha YMF278](https://en.wikipedia.org/wiki/Yamaha_YMF278) — the OPL4 chip
+- [PICARD-MUSICA](https://github.com/demyanenko-d/PICARD-MUSICA) — HRDY's PI-MUSICA firmware for the PI-CARD, [releases](https://github.com/demyanenko-d/PICARD-MUSICA/releases)
+- [Tracker-player-0.2.zip](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PICARD-MUSICA/Tracker-player-0.2.zip) — AlexZor's esxDOS NMI browser plugin for the PI-CARD MUSICA, goes to `/BIN/BPLUGINS`
+- [esxDOS plugins for the PI-CARD MUSICA](https://t.me/pentadiv/1/4290) — Telegram, PentaDiv
 - [AY-3-8912](https://sinclair.wiki.zxnet.co.uk/wiki/AY-3-8912) — the AY on real machines: ports `#FFFD`/`#BFFD` and the clock of each model
 
 <!-- Add links for this section here. One line each:

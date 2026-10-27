@@ -43,7 +43,7 @@ see [EN-Menu-Machine](EN-Menu-Machine).
 to `1.80 V` by itself — at lower voltages SRAM was corrupted under heavy TS-Conf
 scenes; you may lower it again afterwards. On HDMI the standard video modes switch
 to 27 MHz pixel-clock timings there, and `1024x768` runs at 59 Hz. Since 1.1.0
-(in development) the HSTX VGA output takes 540 MHz as well — the old "540 MHz is
+the HSTX VGA output takes 540 MHz as well — the old "540 MHz is
 HDMI only on this board" refusal is gone. Which video modes exist at which clock
 is listed in [EN-Menu-Video](EN-Menu-Video).
 

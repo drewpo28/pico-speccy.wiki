@@ -33,7 +33,12 @@
 
 ## DLS Wavetable: свой банк General MIDI
 
-Режиму нужен упакованный файл `gm_bank.bin` на SD-карте. **В поставку он не
+> **Прошивка `-16MB` (с 1.1.1, в разработке) приносит банк с собой.** Он встроен во
+> flash, играет прямо оттуда и стоит первой строкой выбора банка —
+> `Built-in GM.DLS`; это банк по умолчанию, SD-карта для него не нужна. Банк,
+> выбранный с карты, по-прежнему грузится в PSRAM. Про 4 МБ / 16 МБ — [Firmware](Firmware).
+
+В обычной (4 МБ) прошивке режиму нужен упакованный файл `gm_bank.bin` на SD-карте. **В поставку он не
 входит** — банк готовится самостоятельно, на компьютере, входящими в проект
 скриптами на чистом Python (без зависимостей). Упаковывать нужно на рабочей
 частоте эмулятора, 31250 Гц:
@@ -69,6 +74,7 @@ python3 tools/gus_pack.py timidity.cfg gm_bank.bin 31250
 |---|---|
 | с QSPI (butter) PSRAM | в «butter»-арене: перечитывается с карты при каждой загрузке, смена банка применяется сразу, без перезагрузки |
 | без неё | в разделе flash: переживает перезагрузку и отсутствие карты, пишется на раннем этапе загрузки |
+| прошивка `-16MB`, строка `Built-in GM.DLS` | встроенный банк, читается прямо из flash, ничего не пишется |
 
 Куда банк лёг в действительности, видно в *Help → Memory info*.
 
@@ -120,6 +126,7 @@ System On**.
 - [embedded-midi-synth](https://github.com/xrip/embedded-midi-synth) — движок wavetable и исходные инструменты конвертации банков (спасибо [@xrip](https://github.com/xrip))
 - [freepats](https://freepats.zenvoid.org/) — свободный набор патчей GUS
 - [Menu-Audio](Menu-Audio) — строки меню Audio, включая MIDI
+- [Firmware](Firmware) — прошивки 4 МБ и 16 МБ: во второй банк GM.DLS встроен
 - [zxmidip3_3byDrew.trd](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/zxmidip3_3byDrew.trd) — MIDI-плеер: форк [UzixLS/zx-midiplayer](https://github.com/UzixLS/zx-midiplayer) (v3byDrew), играет MIDI-файлы больше 64 КБ на Pentagon 512/1024 и Profi 1024
 - [PLAYMID](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PLAYMID) — dot-команда esxDOS, MID type 0 и 1 (см. [Menu-Devices](Menu-Devices))
 
