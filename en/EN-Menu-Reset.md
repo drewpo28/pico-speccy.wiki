@@ -7,8 +7,8 @@ reboot.
 
 | Row | What it does |
 |---|---|
-| **Soft ZX reset** | a warm reset of the emulated machine |
-| **Hard ZX reset** | a full machine reset (like a power cycle) |
+| **Soft reset (warm)** | a warm reset of the emulated machine |
+| **Hard reset (cold)** | a full machine reset (like a power cycle; on the Enterprise an EXOS cold start) |
 | **Hard RP2350 reset** | reboots the board itself (through the watchdog) |
 | **MurmulatorOS** | remove MurmulatorOS and reboot (the row exists only when MOS is found) |
 | **Reset to defaults** | reset all settings and reboot |
@@ -24,15 +24,15 @@ one "my" configuration (see [EN-Menu-Options](EN-Menu-Options)).
 
 | Keys | Action |
 |---|---|
-| **F11** | Hard ZX reset |
+| **F11** | reset (the machine's reset button) |
 | **F12** | reboot the RP2350 |
-| **Alt+F11** | Reset to… (a chooser: TR-DOS, 128K, 48K, service monitor, `+3` / `48 BASIC` on the +3, their own lists on TS-Conf, KAY and ATM-Turbo — depends on the machine) |
+| **Alt+F11** | Reset to… (a chooser: TR-DOS, 128K, 48K, service monitor, `+3` / `48 BASIC` on the +3, their own lists on TS-Conf, KAY and ATM-Turbo — depends on the machine; on the Enterprise and with DivMMC: Soft reset (warm) / Hard reset (cold)) |
 | **Alt+F10** | NMI (the "[magic button](https://en.wikipedia.org/wiki/Multiface)") |
 | **Alt+F12** | reboot into USB firmware update mode |
 
 ## What F11 resets, and what it keeps
 
-**F11** (Hard ZX reset) behaves like the reset button of a real machine: RAM is
+**F11** behaves like the reset button of a real machine: RAM is
 **kept**. The power-on screen garbage — the real DRAM wake-up checkerboard
 (КР565РУ5/4164) that the ROM then clears — appears only on a cold start, i.e.
 power-on or a board reboot (F12, *Hard RP2350 reset*).
