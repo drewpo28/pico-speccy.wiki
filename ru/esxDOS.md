@@ -57,6 +57,11 @@ DivMMC и DivSD, `v0.8.9-DivIDE` для DivIDE). Прошивать интерф
 > **Если прошивка загрузилась с USB-флешки**, DivSD видит **флешку**, а не
 > SD-карту — тогда `BIN` / `SYS` / `TMP` кладут на флешку.
 
+С 1.1.2 (в разработке) DivSD (и `hd0` у DivIDE) можно отдать не всю карту, а **один её
+раздел** или окно в секторах — *Devices → esxDOS → Disks hd0 / hd1*, Enter на строке
+`SD card`. Тогда `BIN` / `SYS` / `TMP` кладут в корень этого раздела. Остальные разделы
+карты прошивка показывает как том `SD2:`. Подробно — [Menu-Devices](Menu-Devices#disks-hd0--hd1).
+
 ## По шагам (DivSD)
 
 1. Отформатируйте карту в **FAT32** (FAT16 тоже подойдёт; esxDOS понимает обе).
@@ -64,7 +69,7 @@ DivMMC и DivSD, `v0.8.9-DivIDE` для DivIDE). Прошивать интерф
    и прошивка друг другу не мешают.
 2. Скачайте `esxdos089.zip` и скопируйте из него `BIN`, `SYS` и `TMP` в корень
    карты.
-3. Вставьте карту, откройте меню (**F1**) → *Devices → esxDOS* = `DivSD`.
+3. Вставьте карту, откройте меню (**F1**) → *Devices → esxDOS → Interface* = `DivSD`.
    Настройка применяется при старте — согласитесь на перезагрузку.
 4. При сбросе машины esxDOS показывает заставку с версией и найденной картой и
    выходит в BASIC. Проверка: `.ls` в BASIC выводит каталог, **Alt+F10**
@@ -166,7 +171,7 @@ tools/defrag.sh /media/sd/games/next/ATICATAC.NEX /media/sd/esxdos.hdf
 * **Tracker player** (AlexZor) — плагин NMI-браузера для MOD / S3M / XM / IT / MID
   через карту PI-CARD MUSICA: пять файлов из
   [Tracker-player-0.2.zip](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PICARD-MUSICA/Tracker-player-0.2.zip) в `/BIN/BPLUGINS`, плюс *Audio → PI-CARD MUSICA*
-  (1.1.1, в разработке). См. [Menu-Audio](Menu-Audio#pi-card-musica).
+  (с 1.1.1). См. [Menu-Audio](Menu-Audio#pi-card-musica).
 
 ## Ссылки
 

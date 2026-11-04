@@ -12,6 +12,11 @@ row each, and the specific machine is the option inside that row. That is why th
 menu subheader names both halves of the choice:
 `Machine: Pentagon (128K+Gluk)`.
 
+The menu **opens on the running machine**: its family row, with its indented rows,
+comes first, drawn in green and ruled off from the rest (from 1.1.2, in development).
+The order does not change while the menu is open — picking another machine does not
+reshuffle the list under the cursor.
+
 Changing the machine restarts the emulated computer, like a power cycle.
 
 | Row | ROM options | Notes |
@@ -21,9 +26,12 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | **Timex** | `TC2048`, `TC2068` | the Timex machines, whose ULA is the [SCLD](https://en.wikipedia.org/wiki/Timex_Sinclair_2068); Timex video is forced on there, see below |
 | ↳ **Cartridge (DOCK)** | `Insert` / `Eject` | shown while the TC2068 is selected |
 | **Didaktik** | `48K (Gama 89)` | [Didaktik Gama](https://en.wikipedia.org/wiki/Didaktik) — the Czechoslovak 48K with its own ROM: the Czech character set and a printer driver, see below |
+| **Leningrad** | `Leningrad-1 (48K)`, `Leningrad-2 (48K)` | Leningrad 48K clones with their own timings (from 1.1.2, in development), see below |
+| **Quorum** | `Quorum 64 (CP/M)`, `Quorum 64 (TR-DOS)`, `Quorum 128`, `Quorum 128+ (AY)`, `Quorum 256 (AY)`, `Quorum 1024 (AY)` | [Quorum](https://speccy.info/Quorum) (from 1.1.2, in development); 256 and 1024 only with PSRAM or an SD card, see below |
 | **Pentagon** | `128K`, `128K + Mr Gluk`, `512K`, `512K + Mr Gluk`, `1024K`, `1024K + Mr Gluk`, `Custom` | [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29): no [contention](https://sinclair.wiki.zxnet.co.uk/wiki/Contended_memory), 71680 T/frame. The 512K and 1024K options appear only with PSRAM or an SD card; the 1024K has port `#EFF7` (16 colours, cache, turbo) |
 | ↳ **Murmuzavr mode** | see below | Pentagon family only, and only with an SD card |
-| **SAM Coupé** | `256K`, `512K`, `512K + 1 MB`, `512K + 2 MB`, `512K + 4 MB` | [MGT SAM Coupé](https://www.worldofsam.org/) (1.1.1, in development): needs a QSPI (butter) PSRAM module of 1 MB or more and a VGA/HDMI build — see [EN-SAM-Coupe](EN-SAM-Coupe) |
+| **SAM Coupé** | `256K`, `512K`, `512K + 1 MB`, `512K + 2 MB`, `512K + 4 MB` | [MGT SAM Coupé](https://www.worldofsam.org/) (from 1.1.1): needs a QSPI (butter) PSRAM module of 1 MB or more and a VGA/HDMI build — see [EN-SAM-Coupe](EN-SAM-Coupe) |
+| **Enterprise** | `64`, `128` | [Enterprise • Elan](https://www.ep128.hu/) (from 1.1.2, in development): a VGA/HDMI build, no PSRAM needed — see [EN-Enterprise](EN-Enterprise) |
 | **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://en.wikipedia.org/wiki/Scorpion_ZS-256): v2.95 ROM or the ProfROM firmware; needs PSRAM or SD |
 | **Kay** | `KAY256 Turbo`, `KAY1024`, `KAY1024 v2010/v2018` | the St. Petersburg Nemo KAY boards — a Scorpion-family machine with its own paging; needs PSRAM or SD, see below |
 | **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [Byte («Байт»)](https://zxbyte.org/) (BEMZ, Brest) is not an architecture of its own — a ROM set and port quirks over 48K/128K, see below |
@@ -565,7 +573,7 @@ on this machine.
 | **Mouse** | Kempston (`#FADF`/`#FBDF`/`#FFDF`) with the wheel and middle button, plus the COM mouse in CP/M |
 | **Keyboard** | the ordinary matrix and the **XT mode**, toggled with **PrtScr** (it has no menu row), which is why the screenshot key moved to **Alt+PrtScr** here; the same toggle is also **Alt+~** |
 | **Clock** | both paths at once — the Mr Gluk-style `#DFF7`/`#BFF7` and Karabas's own `#FF`/`#BF` (address) and `#DF`/`#9F` (data). Enabled by *Devices → CMOS + NVRAM*; switched off they still answer statically, or ROMain's boot hangs waiting for the UIP bit |
-| **SD card** | Z-Controller and DivMMC (*Devices → esxDOS*) |
+| **SD card** | Z-Controller; from 1.1.2 esxDOS is forced off on the Profi — its automap and `#EB` decoding broke the machine |
 | **Networking** | the ZX UNO UART for an ESP8266 and the ZiFi API — see [EN-Network](EN-Network) |
 
 The **Menu** (Win) key carries the rest of the board's combinations: Turbo FDC, AY
@@ -851,13 +859,61 @@ their own: [EN-Spectrum-Next](EN-Spectrum-Next).
 
 ## SAM Coupé
 
-*New in 1.1.1 (in development).* The **SAM Coupé** row emulates the MGT SAM Coupé;
+*New in 1.1.1.* The **SAM Coupé** row emulates the MGT SAM Coupé;
 the option sets the memory: `256K`, `512K`, or `512K` plus 1, 2 or 4 MB external.
 ROM 3.0 is built into the firmware; it needs a QSPI (butter) PSRAM module of 1 MB
 or more and a VGA/HDMI build. Disks (`.mgt`, `.sad`, `.dsk`) go in *Devices → SAM
 drives*, and Enter on an image in the F5 browser switches the machine and types
 `BOOT` by itself. Disks, tape, keys and peripherals are covered on a page of their
 own: [EN-SAM-Coupe](EN-SAM-Coupe).
+
+## Leningrad
+
+*New in 1.1.2 (in development).* The **Leningrad** row holds two Leningrad 48K clones:
+`Leningrad-1 (48K)` and `Leningrad-2 (48K)`. Both run the stock Sinclair 48K ROM, and
+everything that sets them apart from the original machine is taken from their
+schematics: a 224 T × 312-line frame like the 48K, but **no contention** (the clones
+have no ULA to hold the CPU up) and **no floating bus**, each board's own interrupt
+position (on the Leningrad-1 — at the start of the bottom border), /WAIT alignment and
+port decoding. The Leningrad-1 reproduces its well-known shift-register glitch — some
+characters and lines drawn distorted, as on the real board. Neither has snow.
+
+Programs with T-state-exact border effects written for the original 48K look different
+on a Leningrad — just as they do on a real clone.
+
+## Quorum
+
+*New in 1.1.2 (in development).* The **Quorum** row is the [Quorum](https://speccy.info/Quorum) family:
+
+| Option | What it is |
+|---|---|
+| `Quorum 64 (CP/M)` | the Quorum 64 with its original ROM (CP/M); **Alt+F10** (NMI) runs the ROM's disk loader |
+| `Quorum 64 (TR-DOS)` | the Quorum 64 with the TR-DOS ROM |
+| `Quorum 128` | the Quorum 128: CP/M from floppies (`.cpm`, `.fdi`), TR-DOS, 128K |
+| `Quorum 128+ (AY)` | the same with an AY |
+| `Quorum 256 (AY)` | the V4.2 ROM; needs PSRAM or an SD card |
+| `Quorum 1024 (AY)` | ROM-MENU V5.0; needs PSRAM or an SD card |
+
+Emulated: port `#00` (shadow RAM over the ROM, the system ROM, write protect, the
+TR-DOS ROM), the WD1793 on `#80`-`#83`/`#85`, the extended keyboard on `#7E` (keys the
+Spectrum matrix lacks), up to 1 MB via `#7FFD`, and the Gluk clock with CMOS and NVRAM —
+turned on by *Devices → CMOS + NVRAM*. The Betadisk is built in on the Quorum.
+
+* The Quorum 64 and 128 have a raster of their own — 312 lines; on the Quorum 1024
+  bit D2 of port `#00` switches it to the Pentagon raster on the fly (ROM-MENU picks it).
+* On the Quorum 64 **F11** is a warm reset by the ROM (RAM is kept); hold Caps Shift
+  for a cold one.
+* The Quorum 128 and up cannot have their timings recovered from the schematic (they
+  live inside the ULA-M), so they use the Pentagon timings — as UnrealSpeccy and ZXMAK2 do.
+
+## Enterprise
+
+*New in 1.1.2 (in development).* The **Enterprise** row — `64` (EXOS 2.0) and `128`
+(EXOS 2.1). It needs a VGA/HDMI build, no PSRAM, and the ROMs are built into the
+firmware. EXDOS disks go in *Devices → Enterprise drives*, and Enter on a `.com` /
+`.128` / `.bas` / tape / image in the F5 browser switches the machine and types `LOAD`
+by itself. Starting programs, disks, tape and keys are covered on a page of their own:
+[EN-Enterprise](EN-Enterprise).
 
 ## Pico-Scwong
 

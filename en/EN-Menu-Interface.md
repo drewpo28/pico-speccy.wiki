@@ -11,6 +11,7 @@ rows used to live in Options, mixed in with machine preferences.
 | ↳ **VGA colors** | `Solid 2:2:2`, `Dithered` | live, visible on the spot |
 | **Corners** | `Rounded`, `Square` | live, visible on the spot |
 | **Menu sound** | `Off`, `Low`, `Normal`, `Loud` | live |
+| **Key repeat delay** | `250 ms`, `500 ms`, `750 ms`, `1000 ms` | live |
 | **Remap hot keys** | action list | live |
 | **LED indicators** | `Yes` / `No` | live |
 | ↳ **Solid background** | `Yes` / `No` | live |
@@ -56,6 +57,16 @@ How loud the menu's own click is. It is played on top of the machine's audio at
 full scale, so it gets its own attenuation rather than following the emulator
 volume: `Loud` is what the firmware always did, `Normal` (the default) is half
 that, `Low` a quarter, `Off` skips the click.
+
+## Key repeat delay
+
+*From 1.1.2 (in development).* A held key in the firmware's menu, file browser and
+dialogs repeats like a PC keyboard: after the delay set here (`500 ms` by default)
+it repeats about 30 times a second. Repeats never pile up: a new one is not added
+while the last is unread, so the cursor stops the moment the key is released. It
+used to be a 600-750 ms delay and about 7 repeats a second.
+
+The emulated machine is not affected: the ZX does its own auto-repeat in ROM.
 
 ## Remap hot keys
 

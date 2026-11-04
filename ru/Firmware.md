@@ -15,8 +15,8 @@
   RP2350B-Plus-W);
 * **вывод** — `VGA-HDMI`, `VGA-HDMI-HSTX`, `TV-SOFT`, `ILI9341`, `ST7789`,
   `VGA-HDMI-PIOUSB` (о выводе изображения — [Menu-Video](Menu-Video));
-* **`-16MB`** — образ для модуля с **16 МБ flash** (с версии **1.1.1**, сейчас в
-  разработке; в 1.1.0 и раньше был один образ на плату).
+* **`-16MB`** — образ для модуля с **16 МБ flash** (с версии **1.1.1**;
+  в 1.1.0 и раньше был один образ на плату).
 
 ![Какой образ прошивать: 4 МБ, 16 МБ, W-модуль](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/firmware/flash-4mb-16mb-ru.svg)
 

@@ -6,34 +6,38 @@ Pimoroni Pico Plus 2 W и Waveshare RP2350B-Plus-W; Waveshare RP2350-PiZero). М
 Pentagon 128/512/1024, Scorpion ZS-256/ZS-1024/GMX/ProfROM, ZX Evolution
 (BaseConf, TS-Conf, ScorpEvo),
 ATM-Turbo 1/2/2+/3, Nemo KAY 256/1024, ZXM-Phoenix, Timex TC2048/TC2068,
-Didaktik Gama 89, Profi, Karabas-Pro, Byte, ALF TV Game, ZX Spectrum Next, SAM Coupé.
+Didaktik Gama 89, Profi, Karabas-Pro, Byte, ALF TV Game, ZX Spectrum Next, SAM Coupé, Enterprise 64/128, Quorum,
+Ленинград-1/2.
 Исходники и прошивки — [drewpo28/pico-speccy](https://github.com/drewpo28/pico-speccy),
 готовые сборки — на странице [Releases](https://github.com/drewpo28/pico-speccy/releases).
 
 *A ZX Spectrum family emulator for RP2350 boards. English pages are prefixed
 `EN-`; start with [EN-Menu](EN-Menu).*
 
-Документация сверена с `main` на 27 октября 2026: последний релиз —
-[1.1.0](Change-History#v110) (21 октября: ZX Spectrum Next, картриджи Interface 2,
-ленты CSW), **1.1.1 в разработке**, коммит
-[`68fe9b5`](https://github.com/drewpo28/pico-speccy/commit/68fe9b55504835e0186b82cf9f50bbe25fb699a1).
-Что нового после 1.1.0 — в [истории](Change-History#v111): **SAM Coupé**
-([SAM-Coupe](SAM-Coupe)), звуковые карты **ZXM-MoonSound (OPL4)** и **PI-CARD MUSICA**
-([Menu-Audio](Menu-Audio)) и **две прошивки на плату — для модуля с 4 МБ и с 16 МБ
-flash**: какую брать, описано в [Firmware](Firmware).
+Документация сверена с `main` на 4 ноября 2026: последний релиз —
+[1.1.1](Change-History#v111) (27 октября: SAM Coupé, ZXM-MoonSound (OPL4),
+PI-CARD MUSICA, прошивки на 4 и 16 МБ — какую брать, описано в [Firmware](Firmware)),
+**1.1.2 в разработке**, коммит
+[`cb02840`](https://github.com/drewpo28/pico-speccy/commit/cb02840f6a4996e419eb0aecb1a857a41e287f04).
+Что нового после 1.1.1 — в [истории](Change-History#v112): **Enterprise 64/128**
+([Enterprise](Enterprise)), **Quorum** и **Ленинград** ([Menu-Machine](Menu-Machine)),
+**Bluetooth** на W-модулях ([Menu-Bluetooth](Menu-Bluetooth)), esxDOS и Z-Controller
+на одной машине и SD-карта как IDE-диск ([Menu-Devices](Menu-Devices)).
 
 Для **Olimex PICO-PC и Murmulator 2.0** (с Pico 2 и с W-модулями: `PCp2w`/`PCp2ws`,
 `m2p2w`/`m2p2ws`) есть образы `…-VGA-HDMI-HSTX-….uf2`: HDMI и VGA используют HSTX RP2350.
 Обычные `…-VGA-HDMI-….uf2` используют PIO. Различия настроек, PWM-цвет VGA и
 ограничения режимов описаны в [Video](Menu-Video) / [EN-Video](EN-Menu-Video).
 
-*Updated for main on 27 October 2026: the latest release is
-[1.1.0](EN-Change-History#v110) (21 October: ZX Spectrum Next, Interface 2
-cartridges, CSW tapes), 1.1.1 is in development (`68fe9b5`); see
-[the changes since 1.1.0](EN-Change-History#v111): the **SAM Coupé**
-([EN-SAM-Coupe](EN-SAM-Coupe)), the **ZXM-MoonSound (OPL4)** and **PI-CARD MUSICA**
-sound cards ([EN-Menu-Audio](EN-Menu-Audio)) and **two images per board, for 4 MB
-and 16 MB flash modules** — which one to take: [EN-Firmware](EN-Firmware).
+*Updated for main on 4 November 2026: the latest release is
+[1.1.1](EN-Change-History#v111) (27 October: SAM Coupé, ZXM-MoonSound (OPL4),
+PI-CARD MUSICA, 4 MB and 16 MB images — which one to take: [EN-Firmware](EN-Firmware)),
+1.1.2 is in development (`cb02840`); see
+[the changes since 1.1.1](EN-Change-History#v112): the **Enterprise 64/128**
+([EN-Enterprise](EN-Enterprise)), the **Quorum** and **Leningrad** clones
+([EN-Menu-Machine](EN-Menu-Machine)), **Bluetooth** on the W modules
+([EN-Menu-Bluetooth](EN-Menu-Bluetooth)), esxDOS and the Z-Controller on one machine
+and the SD card as an IDE disk ([EN-Menu-Devices](EN-Menu-Devices)).
 HSTX images are available for PICO_PC, PICO_PC_W/_WS, MURM2 and MURM2_W/_WS; plain
 VGA-HDMI images retain PIO.*
 
@@ -52,6 +56,7 @@ VGA-HDMI images retain PIO.*
 | Web Archives: онлайн-каталоги, что внутри и как собираются | [Web-Archives](Web-Archives) | [EN-Web-Archives](EN-Web-Archives) |
 | ZX Spectrum Next: что и откуда записать на SD-карту, запуск, клавиши | [Spectrum-Next](Spectrum-Next) | [EN-Spectrum-Next](EN-Spectrum-Next) |
 | SAM Coupé: память, диски, лента, клавиши, периферия | [SAM-Coupe](SAM-Coupe) | [EN-SAM-Coupe](EN-SAM-Coupe) |
+| Enterprise 64/128: EXOS, запуск программ, диски EXDOS, лента | [Enterprise](Enterprise) | [EN-Enterprise](EN-Enterprise) |
 | esxDOS: что и откуда скопировать на SD-карту, LFN Browser | [esxDOS](esxDOS) | [EN-esxDOS](EN-esxDOS) |
 | Образы дисков: форматы esxDOS и IDE/HDD, как их создавать и править | [Disk-Images](Disk-Images) | [EN-Disk-Images](EN-Disk-Images) |
 | MIDI: внешний вывод и банк GM.DLS | [MIDI](MIDI) | [EN-MIDI](EN-MIDI) |
@@ -73,6 +78,7 @@ VGA-HDMI images retain PIO.*
 | Options | [Menu-Options](Menu-Options) | [EN-Menu-Options](EN-Menu-Options) |
 | Interface | [Menu-Interface](Menu-Interface) | [EN-Menu-Interface](EN-Menu-Interface) |
 | Network | [Menu-Network](Menu-Network) | [EN-Menu-Network](EN-Menu-Network) |
+| Bluetooth — колонки, клавиатуры, мыши, геймпады (W-модули) | [Menu-Bluetooth](Menu-Bluetooth) | [EN-Menu-Bluetooth](EN-Menu-Bluetooth) |
 | Debug | [Menu-Debug](Menu-Debug) | [EN-Menu-Debug](EN-Menu-Debug) |
 | Reset | [Menu-Reset](Menu-Reset) | [EN-Menu-Reset](EN-Menu-Reset) |
 | Help — справка и диагностика | [Menu-Help](Menu-Help) | [EN-Menu-Help](EN-Menu-Help) |

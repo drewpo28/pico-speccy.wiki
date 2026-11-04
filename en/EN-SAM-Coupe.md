@@ -2,7 +2,7 @@
 
 ← [EN-Menu-Machine](EN-Menu-Machine)
 
-*From 1.1.1 (in development).* The [MGT SAM Coupé](https://www.worldofsam.org/) is a
+*From 1.1.1.* The [MGT SAM Coupé](https://www.worldofsam.org/) is a
 1989 British 8-bit computer, the Spectrum's "big brother": a 6 MHz Z80B, 256 or
 512 KB of RAM (plus 1-4 MB external), an ASIC with four screen modes and a
 128-colour palette, an SAA1099 for sound and VL1772 floppy drives. The machine

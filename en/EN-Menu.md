@@ -17,6 +17,7 @@ Pages by section:
 | Options | [EN-Menu-Options](EN-Menu-Options) |
 | Interface | [EN-Menu-Interface](EN-Menu-Interface) |
 | Network | [EN-Menu-Network](EN-Menu-Network) |
+| Bluetooth (W modules) | [EN-Menu-Bluetooth](EN-Menu-Bluetooth) |
 | Debug | [EN-Menu-Debug](EN-Menu-Debug) |
 | Reset | [EN-Menu-Reset](EN-Menu-Reset) |
 | Pico-Zx-Player — the music player | [EN-Pico-Zx-Player](EN-Pico-Zx-Player) |
@@ -57,7 +58,7 @@ Pages by section:
 | Enter | Open a submenu, run an action, pick an option |
 | Esc | Close the menu (edits are committed) |
 | F1 | Same as Esc — close the menu |
-| PgUp / PgDn, Home / End | Fast scrolling in long lists |
+| PgUp / PgDn, Home / End | Fast scrolling in long lists; a level with more rows than the left pane holds shows a scroll bar beside them |
 | A letter or digit | Jump to the next row starting with it — in the menu (in whichever pane the cursor is in) and in the file browser alike. Pressing it again cycles through the matches |
 
 Joystick and gamepad work as first-class input: D-pad = arrows, Fire = Enter.
@@ -72,7 +73,8 @@ Rows come in three flavours:
   switched off. `Drives A-D` is greyed while `Betadisk = No`. This is deliberate —
   you can see the setting exists and what it depends on;
 * **hidden** — not applicable to this board or machine at all (`TFT panel` only
-  exists in TFT builds, `Pentagon 512K` only with PSRAM or an SD card present).
+  exists in TFT builds, `Pentagon 512K` only with PSRAM or an SD card present). *Devices*
+  works the same way: interfaces the selected machine does not have are not listed at all.
 
 ## How settings are applied
 

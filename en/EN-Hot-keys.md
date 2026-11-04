@@ -102,11 +102,14 @@ the state goes back to `AUTO`. **F11** and **F12** stay with the firmware either
 way, and screen capture is on **Alt+PrtScr**. Every change is announced in the top
 border, and the live state is in *Help → Hardware info*.
 
-On the **SAM Coupé** (1.1.1, in development) the same rule covers the SAM's
+On the **SAM Coupé** (from 1.1.1) the same rule covers the SAM's
 **F0-F9** (the PC's numeric keypad and F1-F10): `ON` / `OFF` / `AUTO`, and in
 `AUTO` the keys go to the guest while a program reads the F-key row itself. The
 border shows `F-keys: ON` / `OFF` / `AUTO`. See
 [EN-SAM-Coupe](EN-SAM-Coupe#keyboard-and-mouse).
+
+On the **Enterprise** (from 1.1.2, in development) the machine's **F1-F8** — the
+PC's F1-F8 — are shared the same way. See [EN-Enterprise](EN-Enterprise#keyboard-and-joysticks).
 
 ## Karabas-Pro: Menu (Win) key combos
 
@@ -150,12 +153,13 @@ make the line flicker.
 | ← | Back to the left pane / up one level |
 | Enter | Select / run |
 | Esc, F1 | Close the menu (edits are committed). During a network operation (catalog listing, connect, download, upload) — ask `Cancel the network operation?` and stop it; a partly downloaded file is deleted |
-| F2 | Drive list — write protect; IDE — edit CHS; file browser — refresh the listing |
+| F2 | Drive list, IDE, esxDOS and Z-Controller — write protect; file browser — refresh the listing |
 | F3 | Snapshot slots and config profiles — load; file browser — incremental name search |
 | F4 | Snapshot slots and config profiles — save |
 | F6 | Rename (snapshot slots, profiles), "all defaults" (hot key remapping); config-folder browser — rename a file |
 | F7 | Config-folder browser — new folder |
 | F8 | Eject (drives, and the tape in the tape browser), remove (slots, profiles, files), clear a binding |
+| F9 | IDE — edit CHS or the SD card window, esxDOS and Z-Controller — the card window; file browser — create a blank image |
 | A letter or digit | Jump to the next row starting with it — in the menu and in the browser alike |
 
 On a music file in the file browser **Enter** / **F2** open it in

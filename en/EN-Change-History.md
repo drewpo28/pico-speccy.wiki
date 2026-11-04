@@ -7,7 +7,8 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.1.1](#v111) | in development | SAM Coupé, MoonSound, PI-CARD MUSICA, 4/16 MB images |
+| [1.1.2](#v112) | in development | Enterprise 64/128, Quorum, Leningrad, Bluetooth |
+| [1.1.1](#v111) | 27 Oct 2026 | SAM Coupé, MoonSound, PI-CARD MUSICA, 4/16 MB images |
 | [1.1.0](#v110) | 21 Oct 2026 | ZX Spectrum Next, Interface 2, CSW |
 | [1.0.10](#v1010) | 16 Oct 2026 | big video modes, 540 MHz, Pico Plus 2 W |
 | [1.0.9](#v109) | 9 Oct 2026 | ZX Evolution, PSS, RZX, joystick profiles |
@@ -23,21 +24,44 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ---
 
+## v1.1.2
+
+**in development** · changes on `main` after the `v1.1.1` release, through commit [`cb02840`](https://github.com/drewpo28/pico-speccy/commit/cb02840f6a4996e419eb0aecb1a857a41e287f04).
+No release carries them yet — the 1.1.1 firmware does not include them.
+
+- **Added the Enterprise 64/128** — *Machine → Enterprise* (`64`, `128`): EXOS 2.0 / 2.1 with IS-BASIC, the Nick video chip (128 colours) and the Dave sound chip, joysticks on `#B6`, the `FILE:` device on the SD card, EXDOS with a WD1770 and FAT12 disk images (*Devices → Enterprise drives*), tape — EPTE and ep128emu `.tap` or WAV, with the Dave remote, fast load and SAVE to a new `.tap`. `.com` / `.128` / `.bas` programs start from the F5 browser and the Web catalog by a typed `LOAD`; `.pss` snapshots. VGA/HDMI builds only, no PSRAM needed. See [EN-Enterprise](EN-Enterprise).
+- **Added the Quorum** — *Machine → Quorum*: Quorum 64 (TR-DOS and original CP/M ROMs), Quorum 128 / 128+ and — with PSRAM or an SD card — Quorum 256 and Quorum 1024 with ROM-MENU V5.0: port `#00` (shadow RAM, ROM, write protect), the WD1793 on `#80`-`#85`, the extended keyboard on `#7E`, up to 1 MB via `#7FFD`, the Gluk clock. See [EN-Menu-Machine](EN-Menu-Machine#quorum).
+- **Added the Leningrad-1 and Leningrad-2** — *Machine → Leningrad*: 48K clones on the stock 48K ROM with timings taken from the schematics: no contention or floating bus, each board's own INT position and port decoding, the Leningrad-1 shift-register glitch. See [EN-Menu-Machine](EN-Menu-Machine#leningrad).
+- **Added Bluetooth on the W modules** — a new *Bluetooth* menu: *Audio* sends the sound to a Bluetooth speaker or headphones (A2DP), *Input* connects Bluetooth Classic and BLE keyboards, mice and gamepads; up to 8 remembered devices of each kind, *Add new...* searches, Enter connects/disconnects, F8 forgets. See [EN-Menu-Bluetooth](EN-Menu-Bluetooth).
+- **Added esxDOS and the Z-Controller on one machine** — each gets its own medium: the whole card, an MBR/EBR partition 1-8, a start/length window or an image; F2 write-protects, F9 edits the card window, overlapping windows ask first. esxDOS no longer turns off IDE / HDD or MB-02+. See [EN-Menu-Devices](EN-Menu-Devices#esxdos).
+- **Added the SD2: volume** — the SD card's other partitions show up as `SD2:` in the F5 browser, the file pickers and the network folder pickers.
+- **Added the SD card as an IDE disk** — Enter on hd0 / hd1 offers the image, the whole card, each MBR partition or a manual window; the card is mounted read-only, and F2 enables writes after a confirmation. See [EN-Menu-Devices](EN-Menu-Devices#ide--hdd).
+- **Changed the Devices menu** — only the selected machine's devices are listed; Betadisk, +3DOS, esxDOS, MB-02+, Z-Controller and IDE / HDD are one row each with their own level and the current value beside it; the IDE scheme list holds only what the machine can reach. See [EN-Menu-Devices](EN-Menu-Devices).
+- **Changed the Machine menu** — it opens on the running machine: its row comes first, drawn in green and ruled off; long lists get a scroll bar. See [EN-Menu-Machine](EN-Menu-Machine).
+- **Added GZIP-wrapped images** — a `.gz` (or any file with the gzip signature) is unpacked and started like the file inside. See [EN-Disk-Images](EN-Disk-Images).
+- **Added Interface → Key repeat delay** — 250 / 500 / 750 / 1000 ms before auto-repeat, then ~30 repeats a second like a PC keyboard; it used to be 600-750 ms and 6.7 a second. See [EN-Menu-Interface](EN-Menu-Interface).
+- **Improved USB gamepads** — pads without a dedicated driver are decoded by their HID report descriptor: the Logitech Precision, Betop / ShanWan / GameSir G3w and others now work. See [EN-Menu-Joystick](EN-Menu-Joystick).
+- **Changed reset** — *Soft reset (warm)* / *Hard reset (cold)*, F11 is the machine's RESET button, Alt+F11 on the Enterprise and with DivMMC offers a warm or a cold reset, the SAM Coupé resets directly. See [EN-Menu-Reset](EN-Menu-Reset).
+- **Fixed the LED indicators on the SAM Coupé and the Enterprise** — they no longer blink and disappear.
+- **Fixed the Profi** — esxDOS is forced off on the Profi (it broke the machine), and the `PROFI` IDE scheme comes and goes with the machine.
+- **Added a PC version** — the same emulator on SDL2 for Linux and Windows: a folder as the SD card, CRT filter and scanlines, networking and SDL gamepads. Built from source, see [host/README.md](https://github.com/drewpo28/pico-speccy/blob/main/host/README.md).
+
+---
+
 ## v1.1.1
 
-**in development** · changes on `main` after the `v1.1.0` release, through commit [`68fe9b5`](https://github.com/drewpo28/pico-speccy/commit/68fe9b55504835e0186b82cf9f50bbe25fb699a1).
-No release carries them yet — the 1.1.0 firmware does not include them.
+**27 Oct 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.1.1)
 
-- **Two firmware images per board: 4 MB and 16 MB** — every board without WiFi now ships a plain image for a 4 MB flash module (Raspberry Pi Pico 2, RP2350-PiZero) and a `-16MB` one for a 16 MB module (Pimoroni Pico Plus 2), e.g. `DVp2-speccy-VGA-HDMI-16MB-<ver>.uf2`. The W/WS module images are 16 MB only and are now named `…-16MB-…` too. A `-16MB` image does not fit a 4 MB module. Which one to take: [EN-Firmware](EN-Firmware).
-- **Added a built-in GM.DLS bank to the 16 MB firmware** — *DLS Wavetable* plays with no SD card: the bank is built into flash and is the first row of the picker (`Built-in GM.DLS`); a bank from the card still loads into PSRAM. See [EN-MIDI](EN-MIDI).
-- **Added the SAM Coupé** — *Machine → SAM Coupé* (`256K`, `512K`, `512K` + 1/2/4 MB): built-in ROM 3.0, all four screen modes with the 128-colour palette, line interrupts, SimCoupe contention, the SAA1099, two drives (`.mgt`, `.sad`, `.dsk` — a SAM disk is recognised by content) with an automatic `BOOT` from the F5 browser and the Web catalog, fast tape loading, the mouse, SAMVox, the SAMBUS/Dallas clocks, MIDI OUT, Atom Lite IDE and `.pss` snapshots. Needs a QSPI (butter) PSRAM of 1 MB or more and a VGA/HDMI build. See [EN-SAM-Coupe](EN-SAM-Coupe).
-- **Added the ZXM-MoonSound (OPL4)** — *Audio → ZXM-MoonSound (OPL4)*: Mick's YMF278B card — the FM half (OPL3) on `#C4`-`#C7` and 24 sample channels on `#7E`/`#7F` with the YRW801 ROM and 1 MB of RAM, both synthesized on the second core. The ROM is built into the 16 MB firmware and read from the card on the 4 MB one (`/pico-speccy/roms/yrw801.rom`). MoonService identifies the card's flash. Needs a QSPI (butter) PSRAM. See [EN-Menu-Audio](EN-Menu-Audio#zxm-moonsound-opl4).
-- **Added the PI-CARD MUSICA** — *Audio → PI-CARD MUSICA* (ports `#63`/`#67`): AlexZor's esxDOS Tracker player plugin hands MOD / S3M / XM / IT / MID files to the card, which plays them on top of the machine's sound. Needs a QSPI (butter) PSRAM. The plugin: [Tracker-player-0.2.zip](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PICARD-MUSICA/Tracker-player-0.2.zip); see [EN-Menu-Audio](EN-Menu-Audio#pi-card-musica).
-- **Pico-Zx-Player plays YMF278B (OPL4) VGMs** — both halves of the chip, including a sample ROM carried in the file (arcade rips). See [EN-Pico-Zx-Player](EN-Pico-Zx-Player).
-- **Fixed HDMI sync loss on the W modules** — on the Next at 720x576 with the on-chip WiFi every Web catalog action blanked the monitor; the radio no longer disturbs the HDMI output, and the download speed is unchanged.
-- **Improved WiFi connecting** — longer waits for the access point join and the DHCP lease.
-- **Fixed Next multicolour** — a line's attributes are captured as the beam passes: Shock and other demos show their multicolour correctly.
-- **Fixed tape loading** — a playing tape drives EAR alone, without the MIC/border feedback (Wizball no longer resets halfway through loading); a long TAP/PZX block is played on in real time from where the ROM stopped after a fast load (Byte's Buran); F11 during a JJ animated load no longer turns off fast load and auto-start.
+- **Added MGT SAM Coupé** — new machine (256K–4 MB) with ROM 3.0, line interrupts, all four screen modes incl. 512-px mode 3, memory contention, VL1772 drives with MGT/SAD/EDSK disks and auto-BOOT launch, fast tape load, SAM mouse, SAMVox/Paula sound, Atom Lite IDE, SAMBUS/Dallas clocks, MIDI OUT and .pss snapshots.
+- **Added 16 MB firmware images** — every board now ships a 4 MB and a 16 MB build; the 16 MB images carry the YRW801 MoonSound ROM and a built-in GM.DLS bank that plays without an SD card.
+- **Added ZXM-MoonSound (YMF278B / OPL4)** — FM plus 24-channel wavetable on #7E/#7F, synthesized on the second core; the 4 MB images read the YRW801 ROM from the SD card, and MoonService identifies the card's flash ROM.
+- **Added PI-CARD MUSICA emulation** — AlexZor's esxDOS "Tracker player" plugin now plays MOD, S3M, XM, IT and MIDI files through the emulated card.
+- **Added OPL4 VGM playback in Pico-Zx-Player** — YMF278B VGMs play, including arcade rips that carry their own sample ROM.
+- **Fixed HDMI sync loss with the on-chip WiFi radio** — the CYW43 radio no longer starves the HDMI output, so the picture stays stable during network transfers.
+- **Improved WiFi connection stability** — longer join timeout and DHCP grace period.
+- **Fixed Spectrum Next multicolour** — attribute and bitmap rows are captured at the beam, so 8x1 multicolour effects and their scrollers (e.g. Shock) render correctly, while ordinary games keep their full speed.
+- **Fixed tape loading** — tape signal polarity no longer depends on the border output, blocks longer than requested continue loading in real time, and a reset during a JJ animated-screen load no longer disables fast load.
+- **Improved file browser text** — names with é are shown correctly.
 
 ---
 

@@ -26,7 +26,7 @@
 |---|---|
 | **F11** | сброс (кнопка RESET машины) |
 | **F12** | перезагрузка RP2350 |
-| **Alt+F11** | Reset to… (меню выбора: TR-DOS, 128K, 48K, сервис-монитор, у +3 — `+3` / `48 BASIC`, у TS-Conf, KAY и ATM-Turbo — свои списки; зависит от машины; у Enterprise и с DivMMC — Soft reset (warm) / Hard reset (cold)) |
+| **Alt+F11** | Reset to… (меню выбора: TR-DOS, 128K, 48K, сервис-монитор, у +3 — `+3` / `48 BASIC`, у TS-Conf, KAY и ATM-Turbo — свои списки; зависит от машины; у Quorum — `ROM-MENU` / `TR-DOS` / `128K` / `48K`, у Quorum 64 — `TR-DOS` / `48K`; у Enterprise и с DivMMC — Soft reset (warm) / Hard reset (cold)) |
 | **Alt+F10** | NMI («[магическая кнопка](https://speccy.info/Multiface)») |
 | **Alt+F12** | перезагрузка в режим прошивки по USB |
 

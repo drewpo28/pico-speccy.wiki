@@ -34,7 +34,7 @@ time.
 
 ## DLS Wavetable: bring your own General MIDI bank
 
-> **The `-16MB` firmware (from 1.1.1, in development) brings its own bank.** It is
+> **The `-16MB` firmware (from 1.1.1) brings its own bank.** It is
 > built into flash, plays from there and is the first row of the bank picker —
 > `Built-in GM.DLS`; it is the default and needs no SD card. A bank picked from
 > the card still loads into PSRAM. On 4 MB vs 16 MB: [EN-Firmware](EN-Firmware).

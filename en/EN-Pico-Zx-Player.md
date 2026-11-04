@@ -22,7 +22,7 @@ images and decoder state live in PSRAM; without it the row is not in the menu.
 | MIDI | MID, MIDI, KAR, RMI |
 | Tracker modules | MOD, S3M, XM, IT |
 
-**YMF278B (OPL4)** VGMs (1.1.1, in development) play on both halves of the chip —
+**YMF278B (OPL4)** VGMs (from 1.1.1) play on both halves of the chip —
 FM and the 24 sample channels. They need the YRW801 ROM: built into the `-16MB`
 firmware, read from the card on the 4 MB one (`/pico-speccy/roms/yrw801.rom`, see
 [EN-Menu-Audio](EN-Menu-Audio#zxm-moonsound-opl4)). Arcade rips that carry their own

@@ -15,8 +15,8 @@ built like this:
   RP2350B-Plus-W);
 * **output** — `VGA-HDMI`, `VGA-HDMI-HSTX`, `TV-SOFT`, `ILI9341`, `ST7789`,
   `VGA-HDMI-PIOUSB` (video outputs: [EN-Menu-Video](EN-Menu-Video));
-* **`-16MB`** — the image for a module with **16 MB of flash** (from **1.1.1**,
-  in development; 1.1.0 and older had one image per board).
+* **`-16MB`** — the image for a module with **16 MB of flash** (from **1.1.1**;
+  1.1.0 and older had one image per board).
 
 ![Which image to flash: 4 MB, 16 MB, W module](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/firmware/flash-4mb-16mb-en.svg)
 

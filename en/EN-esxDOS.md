@@ -58,6 +58,12 @@ card with any file manager. How to make and fill an image for DivMMC / DivIDE
 > **If the firmware booted from a USB stick**, DivSD sees the **stick**, not the
 > SD card — then `BIN` / `SYS` / `TMP` go on the stick.
 
+From 1.1.2 (in development) DivSD (and DivIDE's `hd0`) can be given **one partition**
+of the card or a sector window instead of the whole card — *Devices → esxDOS → Disks
+hd0 / hd1*, Enter on the `SD card` row. `BIN` / `SYS` / `TMP` then go in that
+partition's root. The firmware shows the card's other partitions as the `SD2:` volume.
+Details: [EN-Menu-Devices](EN-Menu-Devices#disks-hd0--hd1).
+
 ## Step by step (DivSD)
 
 1. Format the card as **FAT32** (FAT16 works too; esxDOS reads both). It can be
@@ -65,7 +71,7 @@ card with any file manager. How to make and fill an image for DivMMC / DivIDE
    firmware do not get in each other's way.
 2. Download `esxdos089.zip` and copy `BIN`, `SYS` and `TMP` from it to the card
    root.
-3. Insert the card, open the menu (**F1**) → *Devices → esxDOS* = `DivSD`. The
+3. Insert the card, open the menu (**F1**) → *Devices → esxDOS → Interface* = `DivSD`. The
    setting is applied at boot — accept the reboot.
 4. On machine reset esxDOS shows its banner with the version and the card found,
    then drops to BASIC. To check: `.ls` in BASIC lists the folder, **Alt+F10**
@@ -166,7 +172,7 @@ count before and after. It never touches the root. It needs `filefrag`
 * **Tracker player** (AlexZor) — an NMI browser plugin for MOD / S3M / XM / IT / MID
   through the PI-CARD MUSICA card: the five files of
   [Tracker-player-0.2.zip](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/PICARD-MUSICA/Tracker-player-0.2.zip) into `/BIN/BPLUGINS`, plus *Audio → PI-CARD
-  MUSICA* (1.1.1, in development). See [EN-Menu-Audio](EN-Menu-Audio#pi-card-musica).
+  MUSICA* (from 1.1.1). See [EN-Menu-Audio](EN-Menu-Audio#pi-card-musica).
 
 ## Links
 

@@ -129,7 +129,7 @@ esxDOS.
 
 ## ZXM-MoonSound (OPL4)
 
-*С 1.1.1 (в разработке).* Эмуляция карты [ZXM-MoonSound](http://micklab.ru/My%20Soundcard/ZXMMoonSound.htm)
+*С 1.1.1.* Эмуляция карты [ZXM-MoonSound](http://micklab.ru/My%20Soundcard/ZXMMoonSound.htm)
 (Mick) на чипе [YMF278B (OPL4)](https://en.wikipedia.org/wiki/Yamaha_YMF278). Чип
 состоит из двух половин:
 
@@ -161,7 +161,7 @@ OPL4). Встроенный [Pico-Zx-Player](Pico-Zx-Player) тоже играе
 
 ## PI-CARD MUSICA
 
-*С 1.1.1 (в разработке).* Эмуляция карты **PI-CARD** с прошивкой
+*С 1.1.1.* Эмуляция карты **PI-CARD** с прошивкой
 [PI-MUSICA](https://github.com/demyanenko-d/PICARD-MUSICA) (HRDY): Спектрум не
 декодирует музыку сам, а передаёт файл карте, и та играет его поверх звука машины.
 

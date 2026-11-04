@@ -10,7 +10,7 @@ how to build or edit such images on a PC.
 
 | Interface | Images | Where it mounts |
 |---|---|---|
-| **esxDOS → DivMMC** | `.mmc` — a sector-level card image (FAT16/FAT32) | *Devices → esxDOS → Images*, slot hd0 |
+| **esxDOS → DivMMC** | `.mmc` — a sector-level card image (FAT16/FAT32) | *Devices → esxDOS → Disks hd0 / hd1*, slot hd0 |
 | **esxDOS → DivIDE** | `.hdf` (RS-IDE), **Fixed** `.vhd`, raw `.hdd` / `.img` (FAT inside) | same rows, hd0 (master) and hd1 (slave) |
 | **esxDOS → DivSD** | no image — the guest sees the **real SD card** | — |
 | **IDE / HDD** | `.hdf` (RS-IDE, half-sector images included), raw `.hdd` / `.img`, **Fixed** `.vhd`, `.iso` (ATAPI CD-ROM) | *Devices → IDE / HDD → Images*, hd0 / hd1 |
@@ -47,7 +47,7 @@ them esxDOS boots but finds neither dot commands nor the NMI browser.
 
 With an empty slot the emulator tries `/esxdos.mmc` (DivMMC) or `/esxdos.hdf`
 (DivIDE) in the card root. Your own file is picked in
-*Devices → esxDOS → Images hd0 / hd1*: **Enter** mounts, **F8** ejects.
+*Devices → esxDOS → Disks hd0 / hd1*: **Enter** mounts, **F8** ejects.
 In the file browser, **Enter** mounts an image in hd0; **F5** on the file opens
 the slot picker. DivMMC uses `.mmc`; DivIDE accepts `.hdf`, Fixed `.vhd`,
 `.hdd` and `.img`.
@@ -88,9 +88,9 @@ The format is detected from the file's content, not from its extension.
 | **ISO** | `CD001` at offset `0x8000` | not applicable | mounted as an **ATAPI CD-ROM**, 2048-byte blocks, read-only |
 | **Raw** `.hdd` / `.img` | everything else | synthesised: H=16, S=63, C from the file size | no header, data from byte 0 |
 
-**Geometry can be set by hand**: *Devices → IDE / HDD → Images*, **F2** on an
-image row edits C/H/S for that slot (an HDD has no write protect, so F2 does
-this instead). Zeroes mean auto-detect. This is the way out when the guest
+**Geometry can be set by hand**: *Devices → IDE / HDD → Images*, **F9** on an
+image row edits C/H/S for that slot (before 1.1.2 this was F2; F2 is now write
+protect, as on the floppy drives). Zeroes mean auto-detect. This is the way out when the guest
 expects one geometry and the file size implies another.
 
 **Half sectors (+3e).** The +3e's 8-bit interface only ever sees the low byte of
@@ -105,6 +105,18 @@ bus, so it wants **plain** `.hdf` files — 512 bytes per sector, no half-sector
 flag. IDEDOS disks are often released in two editions, 8-bit and 16-bit: the first
 is for `+3 IDEDOS`, the second for `+3 DivIDE`. Mount the wrong edition and IDEDOS
 sees garbage — that is the hardware being faithful, not an emulation bug.
+
+
+**No image — straight off the SD card** (from 1.1.2, in development). An IDE slot,
+DivIDE's `hd0` and the Z-Controller can be given the whole card, one of its
+partitions or a sector window — see [EN-Menu-Devices](EN-Menu-Devices#the-sd-card-as-a-disk).
+That way one card holds both the firmware's files and a partition the guest sees as
+its own hard disk.
+
+**Compressed images.** An image inside a ZIP opens from the F5 browser as is. From
+1.1.2 (in development) **GZIP**-wrapped images work too — a `.gz`, or any file with
+the gzip signature, is unpacked to a temporary file under its original name and
+started or mounted like the file inside.
 
 ---
 

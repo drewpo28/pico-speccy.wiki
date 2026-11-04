@@ -6,34 +6,28 @@ Everything the emulated machine is plugged into: tape, disk interfaces, IDE, the
 clock. This used to be two top-level menus (Storage and Devices), which split one
 question across two places.
 
-The pattern of this menu: **the feature itself is a `Yes`/`No` row, and its own
-settings sit indented below it**. Those settings are always visible but stay
-greyed and inert while the feature is off — so you can see what depends on what.
+From 1.1.2 (in development) the menu lists **only the selected machine's devices**:
+interfaces it does not have are absent rather than greyed. Each disk interface is
+**one row with a level of its own**, and the current value shows beside the chevron
+(`DivMMC`, `NEMO`, `Yes`…). Inside a level the old pattern holds: **the feature is the
+first row and its settings sit below**; while the feature is off its settings stay
+greyed, so you can see what depends on what.
 
-| Row | Values |
-|---|---|
-| **Tape** › | submenu, see below |
-| **Betadisk** | `Yes` / `No` |
-| ↳ Drives A-D | drive list |
-| ↳ Fast mode | `Yes` / `No` |
-| ↳ Sound and LED | `Off`, `LED`, `Sound`, `Sound + LED` |
-| ↳ TR-DOS ROM | `5.03`, `5.04T`, `5.04TM`, `5.05D`, `6.11e`, `Custom` |
-| ↳ Auto-boot | `Yes` / `No` |
-| **esxDOS** | `Off`, `DivMMC`, `DivIDE`, `DivSD` |
-| ↳ Images hd0 / hd1 | images (DivMMC/DivIDE) |
-| **MB-02+** | `Yes` / `No` |
-| ↳ Drives 1-4 | drive list |
-| ↳ Sound and LED | as Betadisk |
-| **+3DOS** | drives `A:` / `B:` (Spectrum +3 only) |
-| ↳ Fast disk | `Yes` / `No` |
-| ↳ Speedlock protection | `Yes` / `No` |
-| **Z-Controller** | `Yes` / `No` |
-| **SAM drives** | drives 1 / 2 (SAM Coupé only, see [EN-SAM-Coupe](EN-SAM-Coupe#disks)) |
-| **IDE / HDD** | `Off`, `NEMO`, `PROFI`, `SMUC`, `IDEDOS`, `DivIDE`, `ATM`, `Atom Lite` |
-| ↳ Images hd0 / hd1 | images |
-| ↳ Create image | create an empty image |
-| **CMOS + NVRAM** | `Yes` / `No` |
-| **Mouse** › | `Swap buttons`, `Sensitivity` |
+| Row | What is inside | Where |
+|---|---|---|
+| **Tape** › | the tape, see below | everywhere |
+| **Betadisk** › | `Betadisk` (`Yes` / `No`), `Drives A-D`, `Fast mode`, `Sound and LED`, `TR-DOS ROM`, `Auto-boot` | machines on the Spectrum bus except the +3 and the Byte 48K; the Pentagon, Profi, Scorpion, ATM, ZX-Evo and Quorum have the Betadisk built in and no on/off row |
+| **+3DOS** › | `Drives A-B`, `Fast disk`, `Speedlock protection` | the Spectrum +3 |
+| **SAM drives** | drives 1 / 2 | the SAM Coupé, see [EN-SAM-Coupe](EN-SAM-Coupe#disks) |
+| **Enterprise drives** | drives A: / B: (EXDOS) | the Enterprise, see [EN-Enterprise](EN-Enterprise#disks-exdos) |
+| **esxDOS** › | `Interface` (`Off`, `DivMMC`, `DivIDE`, `DivSD`), `Disks hd0 / hd1` | 48K/128K machines, Pentagon, Scorpion, Byte, Spectrum Next; not on the Profi, +3, TS-Conf, ATM or TC2068 |
+| **MB-02+** › | `MB-02+` (`Yes` / `No`), `Drives 1-4`, `Sound and LED` | 48K/128K machines without a built-in Betadisk |
+| **Z-Controller** › | `Z-Controller` (`Yes` / `No`), `SD card / image` | machines on the Spectrum bus except the +3 |
+| **IDE / HDD** › | `Interface` (the scheme), `Images hd0 / hd1`, `Create image` | everywhere except the Enterprise and the Next; the scheme list holds only what the machine can reach |
+| **CMOS + NVRAM** | `Yes` / `No` | machines with a clock (not the 48K/128K, not the Enterprise) |
+| **Mouse** › | `Swap buttons`, `Sensitivity` | everywhere |
+
+Rows that need an SD card (esxDOS, Z-Controller, IDE / HDD) are not shown without one.
 
 ## Swapping the card or the USB drive while running
 
@@ -157,7 +151,35 @@ For [Byte](https://speccy.info/%D0%91%D0%B0%D0%B9%D1%82) 48K the interface is sw
 | `DivIDE` | two images (hd0 + hd1): HDF, Fixed VHD, raw HDD/IMG |
 | `DivSD` | raw access to the real SD card (SDHC, sector-addressed) |
 
-`DivSD` uses no images, so *Images hd0 / hd1* stays greyed there. Reboot-class.
+### Disks hd0 / hd1
+
+The level with esxDOS's disks. What it holds depends on the mode:
+
+| Mode | Rows | Enter |
+|---|---|---|
+| `DivMMC` | `hd0` | pick an image |
+| `DivIDE` | `hd0`, `hd1` | on `hd0` an image **or part of the SD card** (see below), on `hd1` an image |
+| `DivSD` | `SD card` | which part of the card esxDOS sees |
+
+The part of the card comes from the **Disk source** list: `SD card: whole card`, each
+partition of the MBR table including the logical partitions 5-8 of an extended one
+(`SD card: part 2  FAT32 1.9 GB`), or `SD card: manual window...` — a start and a
+length in sectors. That way one card can keep a partition of its own for esxDOS.
+
+| Key | Action |
+|---|---|
+| Enter | pick an image or a part of the card |
+| F2 | write protect; on a DivIDE `hd0` given the card — enable writes (after the `Raw SD write` confirmation, default No) |
+| F9 | edit the card window (start / length) |
+| F8 | eject the image; in `DivSD` — back to the whole card |
+
+The card on a DivIDE `hd0` starts **read-only**: writes go straight to the card's
+sectors, past its file system, and a bad window can damage it. Changing the mode needs
+a reboot.
+
+From 1.1.2 esxDOS **no longer turns off IDE / HDD or MB-02+**: they run beside it, and
+IDE schemes whose ports collide with esxDOS are simply not offered on such machines.
+esxDOS and the Z-Controller also share one machine — see [Z-Controller](#z-controller).
 
 Emulating the interface loads nothing by itself: esxDOS needs its system files
 from the official site, [esxdos.org](https://esxdos.org/index.html) — the `BIN`,
@@ -200,7 +222,9 @@ esxDOS already off and nothing reverts it.
 ## MB-02+
 
 The MB-02+ interface: WD2797 FDC, Z80-DMA, 512 KB paged SRAM, BS-DOS 308, **MBD**
-images, four drives, its own NMI menu. Mutually exclusive with Z-Controller.
+images, four drives, its own NMI menu. From 1.1.2 it works **beside esxDOS**: the
+card's boot ROM takes page 0 only with a disk in drive A:, and once BS-DOS has booted
+the NMI belongs to the card.
 
 ## +3DOS (the Spectrum +3 disk drive)
 
@@ -235,8 +259,31 @@ menu has no "create blank disk" yet — format any image from +3 BASIC with
 
 ## Z-Controller
 
-Raw SD card access through ports `#57`/`#77`. Mutually exclusive with esxDOS and
-MB-02+ — the menu resolves that itself.
+Raw SD card access through ports `#57`/`#77` (the way Wild Commander, NedoOS and
+ZX-Evo software reach the card). The `SD card / image` row says **what exactly the
+controller sees**:
+
+* the whole card, an MBR/EBR partition 1-8 or a start/length window — picked from the
+  same *Disk source* list as esxDOS's (row `Card  SD`);
+* or a card **image** — a file on the SD (row `Card  image`).
+
+| Key | Action |
+|---|---|
+| Enter | pick a part of the card or an image |
+| F2 | write protect |
+| F9 | edit the card window |
+| F8 | eject the image / back to the whole card |
+
+From 1.1.2 (in development) **the Z-Controller and esxDOS run on one machine** — as
+two separate cards, each on its own medium: esxDOS on one partition, say, and the
+Z-Controller on another or on an image. If the two windows overlap the menu asks
+`One card, two guests` (default No): reading the same sectors is fine, but two file
+systems writing one volume corrupt it. Such rows are tagged `shared`.
+
+### The SD2: volume
+
+The card's other partitions (besides the one the firmware runs from) show up as the
+`SD2:` volume in the F5 browser, the file pickers and the network folder pickers.
 
 ## IDE / HDD
 
@@ -252,7 +299,7 @@ present a controller with no disks behind it, and software tripped over it.
 | Scheme | What it is |
 |---|---|
 | `NEMO` | [NEMO IDE](https://speccy.info/Nemo_IDE) — the classic controller for the Pentagon and friends |
-| `PROFI` | the Profi / Karabas controller |
+| `PROFI` | the Profi / Karabas controller; set by itself on entering the Profi and cleared on any other machine |
 | `SMUC` | **SMUC** — the HDD/NVRAM/RTC controller for the **Scorpion**: IDE disks on `#xxBE`, a 24LC16 NVRAM (2 KB, port `#FFBA`), an MC146818 clock on `#DFBA`. This row only decides whether a **disk hangs on the card**; the card itself is fitted by the *CMOS + NVRAM* row (below) — which is why picking `SMUC` switches it on for you, with a "CMOS + NVRAM on: the SMUC HDD is on that card" note. Also present on **TS-Conf**, where this very row is what fits the card (details below); elsewhere the menu notes "SMUC is a Scorpion / TS-Conf card" |
 | `IDEDOS` | the 8-bit IDE interface of the **+3e** (ports `#xxEF`). Not picked by hand: the scheme is set on entering `+3 IDEDOS` and cleared on any other machine; on a +3e NEMO/PROFI are unreachable and become IDEDOS. `Off` is allowed there and sticks |
 | `DivIDE` | the **divIDE** card of the `+3 DivIDE` romset (ports `#A3`…`#BF`, a 16-bit bus). Set and cleared by the romset in the same way. It wants **full-sector** `.hdf` images, unlike IDEDOS's half-sector ones — see [EN-Menu-Machine](EN-Menu-Machine). While it is live, **General Sound is unavailable**: its host ports `#B3`/`#BB` are divIDE registers |
@@ -290,9 +337,23 @@ On an image row:
 
 | Key | Action |
 |---|---|
-| Enter | mount an image |
-| F2 | edit the CHS override (an HDD has no write protect, so F2 does this instead) |
-| F8 | eject |
+| Enter | pick the disk source: an image or the SD card (see below) |
+| F2 | write protect; on a slot on the card — enable writes (after a confirmation) |
+| F9 | edit the image's CHS geometry or the card window |
+| F8 | detach |
+
+### The SD card as a disk
+
+*From 1.1.2 (in development).* Enter on `hd0` / `hd1` opens the **Disk source** list:
+`Image file...`, `SD card: whole card`, each MBR partition (`SD card: part N  FAT32 …`)
+and `SD card: manual window...`. The chosen part of the card is handed to the guest as
+a hard disk — sector by sector, no image. The slot row reads `SD card`, `SD part N` or
+`SD window`.
+
+A slot on the card starts **read-only**. **F2** enables writes after the
+`Raw SD write` warning (default No): the guest writes straight to the card's sectors,
+past its file system, and a wrong window or a bad write can damage the card and the
+files on it.
 
 **Create image** is a helper: slot, size (10 / 32 / 64 / 128 MB), name. What you
 get is a raw, zero-filled `.hdd` — no partition table, no filesystem; the guest

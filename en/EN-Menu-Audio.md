@@ -132,7 +132,7 @@ collection.
 
 ## ZXM-MoonSound (OPL4)
 
-*From 1.1.1 (in development).* Emulates Mick's
+*From 1.1.1.* Emulates Mick's
 [ZXM-MoonSound](http://micklab.ru/My%20Soundcard/ZXMMoonSound.htm) card built on the
 [YMF278B (OPL4)](https://en.wikipedia.org/wiki/Yamaha_YMF278). The chip has two
 halves:
@@ -165,7 +165,7 @@ player (`moonsound_14.trd`), and on TS-Conf `VGMPLAY.WMF` from Wild Commander
 
 ## PI-CARD MUSICA
 
-*From 1.1.1 (in development).* Emulates the **PI-CARD** with HRDY's
+*From 1.1.1.* Emulates the **PI-CARD** with HRDY's
 [PI-MUSICA](https://github.com/demyanenko-d/PICARD-MUSICA) firmware: the Spectrum
 does not decode the music itself, it hands the file to the card, which plays it on
 top of the machine's sound.

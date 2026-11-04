@@ -26,7 +26,7 @@ one "my" configuration (see [EN-Menu-Options](EN-Menu-Options)).
 |---|---|
 | **F11** | reset (the machine's reset button) |
 | **F12** | reboot the RP2350 |
-| **Alt+F11** | Reset to… (a chooser: TR-DOS, 128K, 48K, service monitor, `+3` / `48 BASIC` on the +3, their own lists on TS-Conf, KAY and ATM-Turbo — depends on the machine; on the Enterprise and with DivMMC: Soft reset (warm) / Hard reset (cold)) |
+| **Alt+F11** | Reset to… (a chooser: TR-DOS, 128K, 48K, service monitor, `+3` / `48 BASIC` on the +3, their own lists on TS-Conf, KAY and ATM-Turbo — depends on the machine; on the Quorum `ROM-MENU` / `TR-DOS` / `128K` / `48K`, on the Quorum 64 `TR-DOS` / `48K`; on the Enterprise and with DivMMC: Soft reset (warm) / Hard reset (cold)) |
 | **Alt+F10** | NMI (the "[magic button](https://en.wikipedia.org/wiki/Multiface)") |
 | **Alt+F12** | reboot into USB firmware update mode |
 
