@@ -29,11 +29,12 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | **Leningrad** | `Leningrad-1 (48K)`, `Leningrad-2 (48K)` | Leningrad 48K clones with their own timings (from 1.1.2, in development), see below |
 | **Quorum** | `Quorum 64 (CP/M)`, `Quorum 64 (TR-DOS)`, `Quorum 128`, `Quorum 128+ (AY)`, `Quorum 256 (AY)`, `Quorum 1024 (AY)` | [Quorum](https://speccy.info/Quorum) (from 1.1.2, in development); 256 and 1024 only with PSRAM or an SD card, see below |
 | **Pentagon** | `128K`, `128K + Mr Gluk`, `512K`, `512K + Mr Gluk`, `1024K`, `1024K + Mr Gluk`, `Custom` | [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29): no [contention](https://sinclair.wiki.zxnet.co.uk/wiki/Contended_memory), 71680 T/frame. The 512K and 1024K options appear only with PSRAM or an SD card; the 1024K has port `#EFF7` (16 colours, cache, turbo) |
-| ↳ **Murmuzavr mode** | see below | Pentagon family only, and only with an SD card |
+| ↳ **Murmuzavr mode** | see below | Pentagon family only (not the Quorum 128 / 256 / 1024), and only with an SD card |
 | **SAM Coupé** | `256K`, `512K`, `512K + 1 MB`, `512K + 2 MB`, `512K + 4 MB` | [MGT SAM Coupé](https://www.worldofsam.org/) (from 1.1.1): needs a QSPI (butter) PSRAM module of 1 MB or more and a VGA/HDMI build — see [EN-SAM-Coupe](EN-SAM-Coupe) |
-| **Enterprise** | `64`, `128` | [Enterprise • Elan](https://www.ep128.hu/) (from 1.1.2, in development): a VGA/HDMI build, no PSRAM needed — see [EN-Enterprise](EN-Enterprise) |
+| **Enterprise** | `EP64`, `EP128` | [Enterprise • Elan](https://www.ep128.hu/) (from 1.1.2, in development): a VGA/HDMI build, no PSRAM needed — see [EN-Enterprise](EN-Enterprise) |
 | **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://en.wikipedia.org/wiki/Scorpion_ZS-256): v2.95 ROM or the ProfROM firmware; needs PSRAM or SD |
 | **Kay** | `KAY256 Turbo`, `KAY1024`, `KAY1024 v2010/v2018` | the St. Petersburg Nemo KAY boards — a Scorpion-family machine with its own paging; needs PSRAM or SD, see below |
+| **ZXM-Phoenix** | `ZXM-Phoenix 2MB` | the 2 MB ZXM-Phoenix board — the KAY paging scheme; needs PSRAM or SD, see the KAY section below |
 | **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [Byte («Байт»)](https://zxbyte.org/) (BEMZ, Brest) is not an architecture of its own — a ROM set and port quirks over 48K/128K, see below |
 | ↳ **COBMECT. mode** | `Yes` / `No` | shown while Byte is selected |
 | **Profi** | `Original` | [Profi](https://speccy.info/Profi): needs PSRAM **and** a VGA/HDMI build (DS80 mode), see below |
@@ -44,7 +45,6 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | ↳ **BaseConf options** | `Raster` | shown while BaseConf is selected |
 | **Spectrum Next** | `NextZXOS` | [ZX Spectrum Next](https://www.specnext.com/): needs a QSPI (butter) PSRAM module of 2 MB or more, the system comes from the SD card — see [EN-Spectrum-Next](EN-Spectrum-Next) |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): cartridges up to 1 MB are loaded from SD into flash |
-| **Other** | `ZXM-Phoenix 2 MB` | boards that fit no family row; for now just the ZXM-Phoenix, see the KAY section below |
 | **Pico-Scwong** | — | the built-in game; no machine needed |
 
 ## ROM options
@@ -295,7 +295,8 @@ own level.
 | `16 MB` | 1024 | |
 | `32 MB` | 2048 | |
 
-* Pentagon family only. On another machine the live count is clamped off at boot
+* Pentagon family only, except the Quorum 128 / 256 / 1024: they have their own
+  port map and no `#AFF7` latch. On another machine the live count is clamped off at boot
   anyway, so the row is simply not offered there, and switching the staged machine
   forces the value to `Off` with a note.
 * Pages live in PSRAM as far as the budget reaches, and in the SD swap file beyond
@@ -461,7 +462,7 @@ page bits. The menu subheader reads `Machine: Kay (1024)`.
 | `KAY256 Turbo` | 256 KB | `#1FFD` D4 | the 1994 Nemo KAY-256 ROM, no service ROM |
 | `KAY1024` | 1 MB | `#1FFD` D4/D7 and `#7FFD` D7 | JV Kramis V0.3 2000 |
 | `KAY1024 v2010/v2018` | 1 MB | as KAY1024 | Reset Service V0.2d with the 2002 BASIC/TR-DOS |
-| `ZXM-Phoenix 2 MB` (*Machine → Other*) | 2 MB | `#1FFD` D4/D6/D7 and `#7FFD` D7 | ZXM BIOS 5.04T, no service ROM |
+| `ZXM-Phoenix 2MB` (*Machine → ZXM-Phoenix*) | 2 MB | `#1FFD` D4/D6/D7 and `#7FFD` D7 | ZXM BIOS 5.04T, no service ROM |
 
 Common to all of them:
 
@@ -474,7 +475,7 @@ Common to all of them:
 
 The **ZXM-Phoenix** is not a KAY (there never was a "KAY2048"), but it is the
 same paging family grown to 2 MB, so it is emulated here; in the menu it has a
-row of its own, *Other*.
+row of its own, *ZXM-Phoenix*, right under *Kay* (before 1.1.2 it was *Other*).
 
 ## Profi and Karabas-Pro
 

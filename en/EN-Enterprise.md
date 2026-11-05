@@ -22,11 +22,11 @@ stereo). The machine model follows István Varga's
 
 | Option | What it is |
 |---|---|
-| `64` | Enterprise 64: EXOS 2.0 + IS-BASIC 2.0, 64 KB of RAM |
-| `128` | Enterprise 128: EXOS 2.1 + IS-BASIC 2.1, 128 KB of RAM |
+| `EP64` | Enterprise 64: EXOS 2.0 + IS-BASIC 2.0, 64 KB of RAM |
+| `EP128` | Enterprise 128: EXOS 2.1 + IS-BASIC 2.1, 128 KB of RAM |
 
 The machine starts with the EXOS logo and drops into IS-BASIC. Some programs need
-128 KB (Amaurote, for one) — on the `64` they stop halfway through loading.
+128 KB (Amaurote, for one) — on the `EP64` they stop halfway through loading.
 
 ## Starting programs
 
@@ -103,7 +103,7 @@ mounted disks. See [EN-PSS](EN-PSS).
 
 Checked on the board: boot, IS-BASIC, `.com` launch, games from an EXDOS image,
 ep128emu tapes and fast load. Only in the PC emulator so far: disk writes, drive B:,
-a disk change on the fly, EXDOS on the `64` and `EXDOS.INI` auto-start. If something
+a disk change on the fly, EXDOS on the `EP64` and `EXDOS.INI` auto-start. If something
 misbehaves, an [issue](https://github.com/drewpo28/pico-speccy/issues) naming the
 program helps a lot.
 

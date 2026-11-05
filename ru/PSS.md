@@ -26,7 +26,7 @@ ZX Evolution, память Murmuzavr, General Sound. В `.pss` снимок хр
 ## Какие машины
 
 В `.pss` сохраняются все машины: Spectrum 48K / 128K / +2 / +3 / +3e / +3 DivIDE,
-Timex TC2048 / TC2068, Didaktik, Byte, Pentagon 128 / 512 / 1024 (с Murmuzavr),
+Timex TC2048 / TC2068, Didaktik, Byte, Pentagon 128 / 512 / 1024 (с Murmuzavr), Quorum 64 / 128 / 256 / 1024,
 Scorpion (все ревизии, GMX, ProfROM, ScorpEvo), Nemo KAY, ZXM-Phoenix, Profi и
 Karabas-Pro, ATM-Turbo 1 / 2 / 2+ / 3, ZX Evolution (BaseConf, TS-Conf) и ALF TV
 Game.
@@ -37,6 +37,12 @@ Game.
 слоте другой картридж). Если файла картриджа нет или настройки не применены, игра
 пойдёт с тем, что стоит в слоте. Выгрузить снимок ALF в `.szx` / `.z80` / `.sna`
 нельзя.
+
+На **Quorum** снимок хранит ещё состояние портов `#00`, `#80FD`, `#7FFD` и `#85` и
+все страницы ОЗУ машины, поэтому снимок, сделанный в SYS-меню, в теневом ОЗУ или
+в эмуляторе TR-DOS, продолжается там же (с 1.1.2, в разработке). Старые снимки
+Quorum загружаются как раньше. При выгрузке в `.szx` / `.z80` / `.sna` состояние
+Quorum и ОЗУ выше 128K теряются.
 
 Если снимок сделан на машине, которой нет на этой плате (например, на плате без
 QSPI PSRAM нет ATM-Turbo), загрузка откажет:

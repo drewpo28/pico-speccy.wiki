@@ -29,11 +29,12 @@
 | **Leningrad** | `Leningrad-1 (48K)`, `Leningrad-2 (48K)` | ленинградские 48K-клоны со своими таймингами (с 1.1.2, в разработке), см. ниже |
 | **Quorum** | `Quorum 64 (CP/M)`, `Quorum 64 (TR-DOS)`, `Quorum 128`, `Quorum 128+ (AY)`, `Quorum 256 (AY)`, `Quorum 1024 (AY)` | [Quorum](https://speccy.info/Quorum) (с 1.1.2, в разработке); 256 и 1024 — только при PSRAM или SD, см. ниже |
 | **Pentagon** | `128K`, `128K + Mr Gluk`, `512K`, `512K + Mr Gluk`, `1024K`, `1024K + Mr Gluk`, `Custom` | [Pentagon](https://speccy.info/Pentagon): без контенции, 71680 такт/кадр. Варианты 512K и 1024K появляются, только если есть PSRAM или SD; у 1024K работает порт `#EFF7` (16 цветов, cache, turbo) |
-| ↳ **Murmuzavr mode** | см. ниже | только для Pentagon и только при наличии SD |
+| ↳ **Murmuzavr mode** | см. ниже | только для Pentagon (не для Quorum 128 / 256 / 1024) и только при наличии SD |
 | **SAM Coupé** | `256K`, `512K`, `512K + 1 MB`, `512K + 2 MB`, `512K + 4 MB` | [MGT SAM Coupé](https://www.worldofsam.org/) (с 1.1.1): нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI — см. [SAM-Coupe](SAM-Coupe) |
-| **Enterprise** | `64`, `128` | [Enterprise • Elan](https://www.ep128.hu/) (с 1.1.2, в разработке): сборка VGA/HDMI, PSRAM не нужна — см. [Enterprise](Enterprise) |
+| **Enterprise** | `EP64`, `EP128` | [Enterprise • Elan](https://www.ep128.hu/) (с 1.1.2, в разработке): сборка VGA/HDMI, PSRAM не нужна — см. [Enterprise](Enterprise) |
 | **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://speccy.info/Scorpion): ROM v2.95 либо прошивка ProfROM; нужна PSRAM или SD |
 | **Kay** | `KAY256 Turbo`, `KAY1024`, `KAY1024 v2010/v2018` | петербургские Nemo KAY — семейство Scorpion с другой схемой страниц; нужна PSRAM или SD, см. ниже |
+| **ZXM-Phoenix** | `ZXM-Phoenix 2MB` | плата ZXM-Phoenix на 2 МБ — та же схема страниц, что у KAY; нужна PSRAM или SD, см. раздел о KAY ниже |
 | **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [«Байт»](https://zxbyte.org/) (БЭМЗ, Брест) — не отдельная архитектура, а набор ROM и особенности портов поверх 48K/128K, см. ниже |
 | ↳ **COBMECT. mode** | `Yes` / `No` | видна, когда выбран Byte |
 | **Profi** | `Original` | [Profi](https://speccy.info/Profi): нужна PSRAM **и** сборка VGA/HDMI (режим DS80), см. ниже |
@@ -44,7 +45,6 @@
 | ↳ **BaseConf options** | `Raster` | видна, когда выбран BaseConf |
 | **Spectrum Next** | `NextZXOS` | [ZX Spectrum Next](https://www.specnext.com/): нужен модуль с QSPI (butter) PSRAM от 2 МБ, система берётся с SD-карты — см. [Spectrum-Next](Spectrum-Next) |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): картриджи до 1 МБ грузятся с SD во flash |
-| **Other** | `ZXM-Phoenix 2 MB` | платы вне семейств; пока одна — ZXM-Phoenix, см. раздел о KAY ниже |
 | **Pico-Scwong** | — | встроенная игра, машина не нужна |
 
 ## Варианты ROM
@@ -288,7 +288,8 @@ IDEDOS **`.hdf`** в *Devices → IDE / HDD*: при выборе +3e схема
 | `16 MB` | 1024 | |
 | `32 MB` | 2048 | |
 
-* Только семейство Pentagon. На другой машине счётчик всё равно будет сброшен при
+* Только семейство Pentagon, кроме Quorum 128 / 256 / 1024: у них своя карта портов
+  и нет защёлки `#AFF7`. На другой машине счётчик всё равно будет сброшен при
   старте, поэтому пункт там просто не показывается, а при переключении машины в
   меню значение принудительно уходит в `Off` с пояснением.
 * Страницы размещаются в PSRAM, насколько хватает бюджета, дальше — в swap-файле
@@ -452,7 +453,7 @@ Mr Gluk, ProfROM и GMX больше не заканчивается «CMOS chec
 | `KAY256 Turbo` | 256 КБ | `#1FFD` D4 | Nemo KAY-256 1994 года, без сервисного ПЗУ |
 | `KAY1024` | 1 МБ | `#1FFD` D4/D7 и `#7FFD` D7 | JV Kramis V0.3 2000 |
 | `KAY1024 v2010/v2018` | 1 МБ | как у KAY1024 | Reset Service V0.2d с BASIC/TR-DOS 2002 года |
-| `ZXM-Phoenix 2 MB` (*Machine → Other*) | 2 МБ | `#1FFD` D4/D6/D7 и `#7FFD` D7 | ZXM BIOS 5.04T, без сервисного ПЗУ |
+| `ZXM-Phoenix 2MB` (*Machine → ZXM-Phoenix*) | 2 МБ | `#1FFD` D4/D6/D7 и `#7FFD` D7 | ZXM BIOS 5.04T, без сервисного ПЗУ |
 
 Общее для всех:
 
@@ -464,8 +465,8 @@ Mr Gluk, ProfROM и GMX больше не заканчивается «CMOS chec
   SMUC (*Devices → IDE / HDD → SMUC*, см. [Menu-Devices](Menu-Devices)).
 
 **ZXM-Phoenix** — не KAY (никакого «KAY2048» не существовало), но та же
-схема страниц, выросшая до 2 МБ, поэтому эмулируется здесь же; в меню она живёт
-в отдельной строке *Other*.
+схема страниц, выросшая до 2 МБ, поэтому эмулируется здесь же; в меню у неё своя
+строка *ZXM-Phoenix* сразу под *Kay* (до 1.1.2 — *Other*).
 
 ## Profi и Karabas-Pro
 
