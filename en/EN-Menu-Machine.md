@@ -973,6 +973,7 @@ Second entrance: hold **S** during the boot-time R/M probe window.
 - [ZX Evolution at nedopc.com](http://nedopc.com/zxevo/zxevo_eng.php) — the board's page: description, schematics, firmware
 - [The pentevo repository](http://svn.zxevo.ru/listing.php?repname=pentevo) — sources of the ZX-Evo FPGA configurations (BaseConf, ScorpEvo), ROMs and docs
 - [EVO Reset Service manual](http://svn.zxevo.ru/filedetails.php?repname=pentevo&path=%2Fdocs%2F%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81-%D0%BF%D1%80%D0%BE%D1%88%D0%B8%D0%B2%D0%BA%D0%B8%20%27%27EVO%20Reset%20Service%27%27.pdf) — the BaseConf service firmware (PDF, in Russian)
+- [t.me/zxevo](https://t.me/zxevo) — the ZX Evolution Telegram chat
 - [Dune II for ZX-Evo](https://github.com/lordamot/retro-game-zxevo-dune) — the game ported to BaseConf
 - [Zuma Deluxe VDAC2](https://github.com/andrewinsidelazarev/Zuna-Deluxe-VDAC2-FT812) and [R-Type Arcade VDAC2](https://github.com/andrewinsidelazarev/R-Type-Arcade-VDAC2-FT812) — TS-Conf games for the VDAC2 (FT812) video board
 - [atmturbo.nedopc.com](http://atmturbo.nedopc.com/) — the ATM-Turbo site: machines, BIOS, software (also in [EN-Web-Archives](EN-Web-Archives))

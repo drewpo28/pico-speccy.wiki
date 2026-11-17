@@ -954,6 +954,7 @@ CMOS и NVRAM — включаются строкой *Devices → CMOS + NVRAM*
 - [ZX Evolution на nedopc.com](http://nedopc.com/zxevo/zxevo.php) — страница платы: описание, схемы, прошивки ([English](http://nedopc.com/zxevo/zxevo_eng.php))
 - [Репозиторий pentevo](http://svn.zxevo.ru/listing.php?repname=pentevo) — исходники ПЛИС-конфигураций ZX-Evo (BaseConf, ScorpEvo), ПЗУ и документация
 - [Описание EVO Reset Service](http://svn.zxevo.ru/filedetails.php?repname=pentevo&path=%2Fdocs%2F%D0%9E%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81-%D0%BF%D1%80%D0%BE%D1%88%D0%B8%D0%B2%D0%BA%D0%B8%20%27%27EVO%20Reset%20Service%27%27.pdf) — сервисная прошивка BaseConf (PDF)
+- [t.me/zxevo](https://t.me/zxevo) — Telegram-чат о ZX Evolution
 - [Dune II для ZX-Evo](https://github.com/lordamot/retro-game-zxevo-dune) — порт игры под BaseConf
 - [Zuma Deluxe VDAC2](https://github.com/andrewinsidelazarev/Zuna-Deluxe-VDAC2-FT812) и [R-Type Arcade VDAC2](https://github.com/andrewinsidelazarev/R-Type-Arcade-VDAC2-FT812) — игры для TS-Conf с видеоплатой VDAC2 (FT812)
 - [atmturbo.nedopc.com](http://atmturbo.nedopc.com/) — сайт ATM-Turbo: описание машин, BIOS, софт (есть и в [Web Archives](Web-Archives))
