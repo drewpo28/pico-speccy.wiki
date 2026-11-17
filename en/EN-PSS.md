@@ -27,7 +27,7 @@ drive A.
 ## Machines
 
 Every machine is saved as `.pss`: Spectrum 48K / 128K / +2 / +3 / +3e / +3 DivIDE,
-Timex TC2048 / TC2068, Didaktik, Byte, Pentagon 128 / 512 / 1024 (with Murmuzavr), Quorum 64 / 128 / 256 / 1024,
+Timex TC2048 / TC2068, Didaktik, Byte, Pentagon 128 / 512 / 1024 (with Murmuzavr), Quorum 64 / 128 / 256 / 1024, Navigator 256, PK Hobbit,
 Scorpion (every revision, GMX, ProfROM, ScorpEvo), Nemo KAY, ZXM-Phoenix, Profi and
 Karabas-Pro, ATM-Turbo 1 / 2 / 2+ / 3, ZX Evolution (BaseConf, TS-Conf) and ALF TV
 Game.
@@ -41,9 +41,16 @@ ALF snapshots cannot be exported to `.szx` / `.z80` / `.sna`.
 
 On the **Quorum** the snapshot also keeps ports `#00`, `#80FD`, `#7FFD` and `#85` and
 every RAM page of the machine, so a snapshot taken in the SYS menu, the shadow RAM
-or the TR-DOS emulator resumes right there (from 1.1.2, in development). Older Quorum
+or the TR-DOS emulator resumes right there (from 1.1.2). Older Quorum
 snapshots load as before. Exporting to `.szx` / `.z80` / `.sna` drops the Quorum
 state and the RAM above 128K.
+
+On the **PK Hobbit** (from 1.1.3, in development) the snapshot keeps the `#0F`
+configuration register, the shadow RAM, the `#E000` screen mode, the NMI, DOS
+flip-flop and 8251 state — a snapshot taken in SYSTEM PAGE or FORTH resumes right
+there. A plain 48K snapshot loads on a Hobbit into the BASIC configuration and leaves
+the shadow RAM alone. Export to `.szx` / `.z80` / `.sna` drops `#0F` and the shadow
+RAM. See [EN-Hobbit](EN-Hobbit).
 
 A snapshot of a machine this board cannot run (no ATM-Turbo without QSPI PSRAM,
 say) is refused with `PSS: <machine> <ROM> is not available on this board`.

@@ -58,7 +58,7 @@ card with any file manager. How to make and fill an image for DivMMC / DivIDE
 > **If the firmware booted from a USB stick**, DivSD sees the **stick**, not the
 > SD card — then `BIN` / `SYS` / `TMP` go on the stick.
 
-From 1.1.2 (in development) DivSD (and DivIDE's `hd0`) can be given **one partition**
+From 1.1.2 DivSD (and DivIDE's `hd0`) can be given **one partition**
 of the card or a sector window instead of the whole card — *Devices → esxDOS → Disks
 hd0 / hd1*, Enter on the `SD card` row. `BIN` / `SYS` / `TMP` then go in that
 partition's root. The firmware shows the card's other partitions as the `SD2:` volume.

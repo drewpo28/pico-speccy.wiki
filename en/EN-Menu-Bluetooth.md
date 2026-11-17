@@ -2,7 +2,7 @@
 
 ← [EN-Menu](EN-Menu)
 
-*From 1.1.2 (in development).* This menu exists only in the firmware for the
+*From 1.1.2.* This menu exists only in the firmware for the
 **W modules** — the Pimoroni Pico Plus 2 W (`*p2w`) and the Waveshare RP2350B-Plus-W
 (`*p2ws`): Bluetooth runs on the same on-chip CYW43439 radio as WiFi (see
 [EN-Network](EN-Network#on-chip-wifi-w-modules)). WiFi and Bluetooth work at the same

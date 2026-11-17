@@ -83,6 +83,10 @@ On the **Spectrum Next** **Alt+~** toggles the Next layout (`Next keyboard ON` /
 **Alt+F10** there is the Multiface NMI or the DivMMC Drive button, depending on the
 personality. See [EN-Spectrum-Next](EN-Spectrum-Next#keyboard-and-hot-keys).
 
+On the **PK Hobbit** (from 1.1.3, in development) **Alt+~** cycles the Hobbit key
+mode (Backspace and arrows / plus F1-F8 and Ins-PgDn / plain 48K combos), and
+**Alt+F10** opens the SYSTEM PAGE shadow menu. See [EN-Hobbit](EN-Hobbit#keyboard).
+
 On **TS-Conf** the same two keys toggle something else: who gets **F1-F10**,
 Ins/Del, Home/End and PgUp/PgDn — the menu or the guest. Usually there is nothing
 to decide: a program that reads the AVR scancode log (which is how a ZX-Evo
@@ -108,7 +112,7 @@ On the **SAM Coupé** (from 1.1.1) the same rule covers the SAM's
 border shows `F-keys: ON` / `OFF` / `AUTO`. See
 [EN-SAM-Coupe](EN-SAM-Coupe#keyboard-and-mouse).
 
-On the **Enterprise** (from 1.1.2, in development) the machine's **F1-F8** — the
+On the **Enterprise** (from 1.1.2) the machine's **F1-F8** — the
 PC's F1-F8 — are shared the same way. See [EN-Enterprise](EN-Enterprise#keyboard-and-joysticks).
 
 ## Karabas-Pro: Menu (Win) key combos

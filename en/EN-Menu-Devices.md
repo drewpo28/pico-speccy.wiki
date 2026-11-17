@@ -6,7 +6,7 @@ Everything the emulated machine is plugged into: tape, disk interfaces, IDE, the
 clock. This used to be two top-level menus (Storage and Devices), which split one
 question across two places.
 
-From 1.1.2 (in development) the menu lists **only the selected machine's devices**:
+From 1.1.2 the menu lists **only the selected machine's devices**:
 interfaces it does not have are absent rather than greyed. Each disk interface is
 **one row with a level of its own**, and the current value shows beside the chevron
 (`DivMMC`, `NEMO`, `Yes`…). Inside a level the old pattern holds: **the feature is the
@@ -116,6 +116,14 @@ Worth knowing:
 (read and write); **[SCL](https://sinclair.wiki.zxnet.co.uk/wiki/SCL_format)** and **TD0** (Teledisk) are read-only. An `.scl` is never
 rewritten: the first write attempt creates a `.trd` with the same content beside
 it and carries on there (`SCL->TRD: creating ...` in the log).
+
+From 1.1.3 (in development) **raw CP/M floppy images** with no header mount too — the
+SteinBlume set: `.pro` and `.cpm` (as before), `.atm` and `.sco` (ATM-Turbo and Scorpion
+CP/M, 16 × 256 bytes), `.kdi` (Korvet / Byte-01), `.odi` / `.od2` (Orion), `.qdi`
+(Quorum), `.fdd` (Vector-06C) and `.xdi`. The geometry comes from the file size, the
+format's native one tried first (`.atm` 16 × 256, the rest 5 × 1024; up to 85
+cylinders). Such a disk gets no TR-DOS boot loader, and an ATM-Turbo boots straight
+into CP/M from it. The images show up in the F5 browser and are read and written.
 
 How to build and edit these images on a PC: [EN-Disk-Images](EN-Disk-Images).
 
@@ -274,7 +282,7 @@ controller sees**:
 | F9 | edit the card window |
 | F8 | eject the image / back to the whole card |
 
-From 1.1.2 (in development) **the Z-Controller and esxDOS run on one machine** — as
+From 1.1.2 **the Z-Controller and esxDOS run on one machine** — as
 two separate cards, each on its own medium: esxDOS on one partition, say, and the
 Z-Controller on another or on an image. If the two windows overlap the menu asks
 `One card, two guests` (default No): reading the same sectors is fine, but two file
@@ -344,7 +352,7 @@ On an image row:
 
 ### The SD card as a disk
 
-*From 1.1.2 (in development).* Enter on `hd0` / `hd1` opens the **Disk source** list:
+*From 1.1.2.* Enter on `hd0` / `hd1` opens the **Disk source** list:
 `Image file...`, `SD card: whole card`, each MBR partition (`SD card: part N  FAT32 …`)
 and `SD card: manual window...`. The chosen part of the card is handed to the guest as
 a hard disk — sector by sector, no image. The slot row reads `SD card`, `SD part N` or

@@ -60,7 +60,7 @@ that, `Low` a quarter, `Off` skips the click.
 
 ## Key repeat delay
 
-*From 1.1.2 (in development).* A held key in the firmware's menu, file browser and
+*From 1.1.2.* A held key in the firmware's menu, file browser and
 dialogs repeats like a PC keyboard: after the delay set here (`500 ms` by default)
 it repeats about 30 times a second. Repeats never pile up: a new one is not added
 while the last is unread, so the cursor stops the moment the key is released. It

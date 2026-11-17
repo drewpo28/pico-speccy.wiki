@@ -64,7 +64,8 @@ Everything else — machines, video, sound — is the same in both images.
 | the same + Waveshare RP2350B-Plus-W | RP2350B + CYW43439 | `m1p2ws-` / `m2p2ws-` / `DVp2ws-` / `PCp2ws-speccy-VGA-HDMI-16MB-<ver>.uf2` (`m2p2ws` and `PCp2ws` also `-VGA-HDMI-HSTX-16MB-`) |
 
 On the boards without WiFi every image in the table has a twin with `-16MB`
-before the version.
+before the version. (In 1.1.2 `z0p2` had only the `-16MB` image; from 1.1.3 there is a
+4 MB one again.)
 
 ## Flashing
 

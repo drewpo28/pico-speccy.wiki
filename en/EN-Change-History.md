@@ -7,7 +7,8 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.1.2](#v112) | in development | Enterprise 64/128, Quorum, Leningrad, Bluetooth |
+| [1.1.3](#v113) | in development | PK Hobbit, Navigator 256, CP/M images, faster Next |
+| [1.1.2](#v112) | 5 Nov 2026 | Enterprise 64/128, Quorum, Leningrad, Bluetooth |
 | [1.1.1](#v111) | 27 Oct 2026 | SAM Coupé, MoonSound, PI-CARD MUSICA, 4/16 MB images |
 | [1.1.0](#v110) | 21 Oct 2026 | ZX Spectrum Next, Interface 2, CSW |
 | [1.0.10](#v1010) | 16 Oct 2026 | big video modes, 540 MHz, Pico Plus 2 W |
@@ -24,29 +25,47 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ---
 
+## v1.1.3
+
+**in development** · changes on `main` after the `v1.1.2` release, through commit [`9a4c1cf`](https://github.com/drewpo28/pico-speccy/commit/9a4c1cfaff5b552d33e905363711b5f5b1ba19a7).
+No release carries them yet — the 1.1.2 firmware does not include them.
+
+- **Added the PK Hobbit** — *Machine → Hobbit*: the InterCompex 48K clone with its shadow ROM, three romsets — `Hobbit (LOGO)` (4.4, the Russian LOGO-R), `Hobbit (FORTH)` and, on 16 MB images only, `Hobbit (TR-DOS 5.03)` (2.9). Configurations via port `#0F`, the shadow API and its 28 interception addresses, SYSTEM PAGE and MAGIC OPTION on **Alt+F10**, the WD1793 in every configuration, CP/M (menu item 3) from a raw `.cpm` on the `#E000` screen, timings from the PLM dumps. The Hobbit keyboard on a PC one: Backspace and the arrows are its own keys, Right Alt is Rus/Lat (the signs follow it), Shift combinations give the signs, **Alt+~** cycles the key modes. `.pss` snapshots, tape auto-run from F5. A CP/M image and the game BUILDING to download are on [EN-Hobbit](EN-Hobbit).
+- **Added the Navigator 256** — *Machine → Quorum → Navigator 256 (AY)*: the Navigator 256 (NOVA, 1998) on a Pentagon 128 base — the NAVIGATOR v5.08 service ROM behind port `#00`, TR-DOS 6.04T on the stock Beta Disk ports, 256 KB via `#7FFD` D7 and the D5 lock. Needs PSRAM or an SD card. See [EN-Menu-Machine](EN-Menu-Machine#quorum).
+- **Added raw CP/M floppy images** — `.atm`, `.kdi`, `.odi`, `.od2`, `.qdi`, `.fdd`, `.sco`, `.xdi` (the SteinBlume formats: ATM-Turbo, Korvet / Byte-01, Orion, Quorum, Vector-06C, Scorpion) mount in the Betadisk, show up in the F5 browser and are read and written; the geometry comes from the file size, and an ATM-Turbo boots straight into CP/M from such a disk. See [EN-Menu-Devices](EN-Menu-Devices#betadisk).
+- **Added a Browser row to the menu** — above *Snapshots*: it opens the file browser, same as **F5**. See [EN-Menu](EN-Menu).
+- **Faster Spectrum Next** — the Next's Z80 loop is rewritten (up to −21 % ARM instructions on game code), AY register writes and the hot-page pool stay in SRAM, tiles, sprites and Layer 2 draw faster, and EI / RETI no longer end the time slice. Fluid with music runs clean, some titles are clearly faster; at 504 MHz 28 MHz runs at full speed. See [EN-Spectrum-Next](EN-Spectrum-Next).
+- **Fixed +2A / +3 timings** — the gate array contends memory cycles only: I/O and no-MREQ cycles on the +3 are no longer delayed, `OUT (#7FFD)` and uPD765 reads take the full 4 T. The `ula128+3.tap` test draws its whole border picture.
+- **Added SNES pad X / Y / L / R** — on the Murmulator NES/SNES connector they reach the pad map and *Joystick → Test* like the USB pads' extra buttons. See [EN-Menu-Joystick](EN-Menu-Joystick).
+- **Fixed an F5 browser crash** — the extension list is no longer built on the heap, so the browser no longer panics on fragmented memory (Spectrum Next + NeoGS + WiFi).
+- **4 MB image for ZERO2 again** — `z0p2` has both a 4 MB and a 16 MB image again: some boards get a 4 MB flash. See [EN-Firmware](EN-Firmware).
+- **Every 4 MB image keeps every machine** — to fit Navigator 256 and the Hobbit (LOGO + FORTH) beside the GM.DLS bank, the menu fonts are packed and the empty Profi Doctor Max ROM bank is built in RAM.
+
+---
+
 ## v1.1.2
 
-**in development** · changes on `main` after the `v1.1.1` release, through commit [`c1d6c19`](https://github.com/drewpo28/pico-speccy/commit/c1d6c19f).
-No release carries them yet — the 1.1.1 firmware does not include them.
+**5 Nov 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.1.2)
 
-- **Added the Enterprise 64/128** — *Machine → Enterprise* (`EP64`, `EP128`): EXOS 2.0 / 2.1 with IS-BASIC, the Nick video chip (128 colours) and the Dave sound chip, joysticks on `#B6`, the `FILE:` device on the SD card, EXDOS with a WD1770 and FAT12 disk images (*Devices → Enterprise drives*), tape — EPTE and ep128emu `.tap` or WAV, with the Dave remote, fast load and SAVE to a new `.tap`. `.com` / `.128` / `.bas` programs start from the F5 browser and the Web catalog by a typed `LOAD`; `.pss` snapshots. VGA/HDMI builds only, no PSRAM needed. See [EN-Enterprise](EN-Enterprise).
-- **Added the Quorum** — *Machine → Quorum*: Quorum 64 (TR-DOS and original CP/M ROMs), Quorum 128 / 128+ and — with PSRAM or an SD card — Quorum 256 and Quorum 1024 with ROM-MENU V5.0: port `#00` (shadow RAM, ROM, write protect), the WD1793 on `#80`-`#85`, the extended keyboard on `#7E`, up to 1 MB via `#7FFD`, the Gluk clock; `.pss` snapshots keep the Quorum ports and all of its pages, so a snapshot taken in the SYS menu, the shadow RAM or TR-DOS resumes there. The Quorum 128 / 256 / 1024 have no *Murmuzavr mode* row. See [EN-Menu-Machine](EN-Menu-Machine#quorum).
-- **Added the Leningrad-1 and Leningrad-2** — *Machine → Leningrad*: 48K clones on the stock 48K ROM with timings taken from the schematics: no contention or floating bus, each board's own INT position and port decoding, the Leningrad-1 shift-register glitch. See [EN-Menu-Machine](EN-Menu-Machine#leningrad).
-- **Added Bluetooth on the W modules** — a new *Bluetooth* menu: *Audio* sends the sound to a Bluetooth speaker or headphones (A2DP), *Input* connects Bluetooth Classic and BLE keyboards, mice and gamepads; up to 8 remembered devices of each kind, *Add new...* searches, Enter connects/disconnects, F8 forgets. See [EN-Menu-Bluetooth](EN-Menu-Bluetooth).
-- **Added esxDOS and the Z-Controller on one machine** — each gets its own medium: the whole card, an MBR/EBR partition 1-8, a start/length window or an image; F2 write-protects, F9 edits the card window, overlapping windows ask first. esxDOS no longer turns off IDE / HDD or MB-02+. See [EN-Menu-Devices](EN-Menu-Devices#esxdos).
-- **Added the SD2: volume** — the SD card's other partitions show up as `SD2:` in the F5 browser, the file pickers and the network folder pickers.
-- **Added the SD card as an IDE disk** — Enter on hd0 / hd1 offers the image, the whole card, each MBR partition or a manual window; the card is mounted read-only, and F2 enables writes after a confirmation. See [EN-Menu-Devices](EN-Menu-Devices#ide--hdd).
-- **Changed the Devices menu** — only the selected machine's devices are listed; Betadisk, +3DOS, esxDOS, MB-02+, Z-Controller and IDE / HDD are one row each with their own level and the current value beside it; the IDE scheme list holds only what the machine can reach. See [EN-Menu-Devices](EN-Menu-Devices).
-- **Changed the Machine menu** — it opens on the running machine: its row comes first, drawn in green and ruled off; long lists get a scroll bar. The ZXM-Phoenix moved from the *Other* row to a row of its own, *ZXM-Phoenix* (`ZXM-Phoenix 2MB`), under *Kay*; the Enterprise variants are named `EP64` / `EP128`. See [EN-Menu-Machine](EN-Menu-Machine).
-- **Added GZIP-wrapped images** — a `.gz` (or any file with the gzip signature) is unpacked and started like the file inside. See [EN-Disk-Images](EN-Disk-Images).
-- **Added Interface → Key repeat delay** — 250 / 500 / 750 / 1000 ms before auto-repeat, then ~30 repeats a second like a PC keyboard; it used to be 600-750 ms and 6.7 a second. See [EN-Menu-Interface](EN-Menu-Interface).
-- **Improved USB gamepads** — pads without a dedicated driver are decoded by their HID report descriptor: the Logitech Precision, Betop / ShanWan / GameSir G3w and others now work. See [EN-Menu-Joystick](EN-Menu-Joystick).
-- **Changed reset** — *Soft reset (warm)* / *Hard reset (cold)*, F11 is the machine's RESET button, Alt+F11 on the Enterprise and with DivMMC offers a warm or a cold reset, the SAM Coupé resets directly. See [EN-Menu-Reset](EN-Menu-Reset).
-- **Sped up the NeoGS** — the card's hottest 16 KB pages are copied into SRAM, so heavy modules (the 16-colour dragon in TheLink) no longer crackle or drop frames; the cache stays off on the Spectrum Next.
-- **More SRAM for the ZX** — when memory allows, pages 4 and 6 stay in internal SRAM instead of going to PSRAM (the Next has its own, higher threshold).
-- **Fixed the LED indicators on the SAM Coupé and the Enterprise** — they no longer blink and disappear.
-- **Fixed the Profi** — esxDOS is forced off on the Profi (it broke the machine), and the `PROFI` IDE scheme comes and goes with the machine.
-- **Added a PC version** — the same emulator on SDL2 for Linux and Windows: a folder as the SD card, CRT filter and scanlines, networking and SDL gamepads. Built from source, see [host/README.md](https://github.com/drewpo28/pico-speccy/blob/main/host/README.md).
+- **Added Enterprise 64/128** — new machine with EXOS, Dave sound, joysticks, EXDOS disk drives (FAT12 images), FILE: device, .com/.bas/.128 launch from F5 and the Web catalog, .pss snapshots, warm Soft reset and cold Hard reset.
+- **Added Enterprise tape** — EPTE, ep128emu .tap and WAV tapes with Dave remote control and fast load, plus tape SAVE to a new tape file.
+- **Added Quorum 64 / 128 / 128+ / 256 / 1024** — new machine family with its own ROMs, shadow RAM, disk controller, Gluk clock and ROM-MENU V5.0 on the Quorum 1024.
+- **Added Leningrad-1 and Leningrad-2** — 48K clones with their own timings, ports and the Leningrad-1 shift-register glitch.
+- **Added PC version** — the emulator now runs on Linux and Windows (SDL2) with a folder as the SD card, gamepads, networking, CRT filter and scanlines.
+- **Added Bluetooth on W modules** — audio speakers/headphones and BLE/classic input devices, with device lists, live details and battery level.
+- **Added two SD cards and SD2: partitions** — esxDOS and Z-Controller each get their own medium (card, partition, window or image), and other card partitions show up as SD2: in the file browser.
+- **Added raw SD card for IDE slots** — an IDE drive can use the whole card, an MBR partition or a manual window instead of an image file.
+- **Added GZIP-wrapped images** — .gz files open directly in the file browser.
+- **Added Key repeat delay setting** — keyboard auto-repeat now follows PC typematic timing with a selectable delay.
+- **Improved USB gamepads** — generic pads are decoded from their report descriptor, so many more controllers work (e.g. Logitech Precision, GameSir G3w).
+- **Improved Bluetooth audio** — fixed stream collapse, start-up race with WiFi and underruns while the guest is busy.
+- **Improved menu** — Machine opens on the running machine, long lists get a scroll bar, and Devices shows only the selected machine's devices.
+- **Improved NeoGS speed** — the card's hot memory pages are cached in SRAM, fixing distorted sound in demanding demos such as TheLink.
+- **Improved memory use** — ZX pages 4/6 stay in fast SRAM when there is enough free memory.
+- **Fixed Quorum snapshots** — .pss files now keep the Quorum memory state and resume correctly.
+- **Fixed Murmuzavr mode on Quorum** — the option is no longer offered on Quorum 128/256/1024.
+- **Fixed Profi IDE and esxDOS** — the PROFI IDE scheme follows the machine and esxDOS no longer breaks the Profi.
+- **Fixed LED indicators on SAM Coupe and Enterprise** — the indicator strip no longer blinks or disappears.
 
 ---
 

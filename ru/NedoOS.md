@@ -11,7 +11,7 @@ ZX Evolution **BaseConf** и видит **SD-карту самой платы** 
 Дистрибутив — на сайте [nedoos.ru](http://nedoos.ru/):
 <http://nedoos.ru/images/release.zip>.
 
-**Нужна прошивка 1.0.8** для ATM-Turbo и **1.0.9** (в разработке, см.
+**Нужна прошивка 1.0.8** для ATM-Turbo и **1.0.9** (см.
 [Change-History](Change-History#v109)) для ZX Evolution BaseConf.
 
 ## Загрузочные дискеты

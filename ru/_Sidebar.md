@@ -23,6 +23,7 @@
 - [ZX Spectrum Next — SD-карта](Spectrum-Next)
 - [SAM Coupé](SAM-Coupe)
 - [Enterprise 64/128](Enterprise)
+- [ПК «Хоббит»](Hobbit)
 - [esxDOS — SD-карта, LFN Browser](esxDOS)
 - [Сеть (ESP-01S / WiFi)](Network)
 - [Web Archives](Web-Archives)

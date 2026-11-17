@@ -11,7 +11,7 @@ card** through the Z-Controller as drive `M:`.
 The distribution is on [nedoos.ru](http://nedoos.ru/):
 <http://nedoos.ru/images/release.zip>.
 
-**You need firmware 1.0.8** for the ATM-Turbo and **1.0.9** (in development, see
+**You need firmware 1.0.8** for the ATM-Turbo and **1.0.9** (see
 [EN-Change-History](EN-Change-History#v109)) for ZX Evolution BaseConf.
 
 ## Boot disks

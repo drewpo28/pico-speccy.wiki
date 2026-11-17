@@ -9,6 +9,7 @@
 |---|---|
 | Help | [Menu-Help](Menu-Help) |
 | Machine | [Menu-Machine](Menu-Machine) |
+| Browser | файловый браузер — то же, что **F5** (с 1.1.3, в разработке), см. [Hot-keys](Hot-keys) |
 | Snapshots | [Menu-Snapshots](Menu-Snapshots) |
 | Devices | [Menu-Devices](Menu-Devices) |
 | Video | [Menu-Video](Menu-Video) |

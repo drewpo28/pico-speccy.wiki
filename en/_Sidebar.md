@@ -23,6 +23,7 @@ Topics
 - [ZX Spectrum Next — SD card](EN-Spectrum-Next)
 - [SAM Coupé](EN-SAM-Coupe)
 - [Enterprise 64/128](EN-Enterprise)
+- [PK Hobbit](EN-Hobbit)
 - [esxDOS — SD card, LFN Browser](EN-esxDOS)
 - [Networking (ESP-01S / WiFi)](EN-Network)
 - [Web Archives](EN-Web-Archives)

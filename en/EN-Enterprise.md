@@ -2,7 +2,7 @@
 
 ← [EN-Menu-Machine](EN-Menu-Machine)
 
-*From 1.1.2 (in development).* The **Enterprise • Elan** is a British 8-bit computer
+*From 1.1.2.* The **Enterprise • Elan** is a British 8-bit computer
 from 1985 (the Enterprise 64 and 128), popular in Hungary: a 4 MHz Z80, the EXOS
 operating system in ROM, the **Nick** video chip (up to 640 pixels a line, 256
 colours — 128 here) and the **Dave** sound chip (three tone channels and noise,

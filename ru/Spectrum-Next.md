@@ -27,7 +27,7 @@ NextZXOS.
   такой PSRAM строки *Spectrum Next* в меню нет, а `.nex` / `.pss` для Next
   отвечают `Spectrum Next needs 2MB+ PSRAM`.
 * Процессор Next работает без ограничения частоты — до 28 МГц, если программа их
-  включает; 28 МГц эмулируются «по возможности», не всегда в реальном времени.
+  включает; на 504 МГц 28 МГц идут в полную скорость.
   Отдельной строки *CPU cap* у Next нет.
 * Next работает на 50 или 60 Гц — как выберет NextZXOS. Если включена V-Sync, а
   видеорежим не совпадает, появится подсказка
@@ -186,3 +186,4 @@ Next всегда работает с **настоящей SD-картой** ч�
 - [NextBench](https://zxnext.uk/nextbench/) — оконная оболочка и файловый менеджер для Next (`NextBench.nex`; архив распаковывается в корень карты)
 - [zxnext.uk/docs](https://zxnext.uk/docs/) — документация NextBuild Studio (разработка под Next)
 - [esxDOS](esxDOS) — esxDOS и LFN Browser
+- [t.me/specnext](https://t.me/specnext) — Telegram-чат о ZX Spectrum Next

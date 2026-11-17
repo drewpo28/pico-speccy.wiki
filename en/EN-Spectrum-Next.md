@@ -26,8 +26,8 @@ the card first**, as described below.
 * An **RP2350** with a **QSPI (butter) PSRAM module of 2 MB or more** and a
   VGA/HDMI build. Without that PSRAM the *Spectrum Next* row is not in the menu,
   and Next `.nex` / `.pss` files answer `Spectrum Next needs 2MB+ PSRAM`.
-* The Next CPU runs uncapped — up to 28 MHz when a program asks for it; 28 MHz is
-  best effort, not always real time. The Next has no *CPU cap* row.
+* The Next CPU runs uncapped — up to 28 MHz when a program asks for it; at 504 MHz
+  28 MHz runs at full speed. The Next has no *CPU cap* row.
 * The Next runs at 50 or 60 Hz, whichever NextZXOS picks. With V-Sync on and a
   video mode that does not match you get
   `Next runs 60 Hz: pick a 60 Hz video mode` (or 50 Hz).
@@ -187,3 +187,4 @@ Everything else is as usual, see [EN-Hot-keys](EN-Hot-keys).
 - [NextBench](https://zxnext.uk/nextbench/) — a windowed desktop and file manager for the Next (`NextBench.nex`; unpack the archive into the card root)
 - [zxnext.uk/docs](https://zxnext.uk/docs/) — the NextBuild Studio documentation (developing for the Next)
 - [EN-esxDOS](EN-esxDOS) — esxDOS and the LFN Browser
+- [t.me/specnext](https://t.me/specnext) — the ZX Spectrum Next Telegram chat

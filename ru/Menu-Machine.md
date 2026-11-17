@@ -14,7 +14,7 @@
 
 Меню **открывается на запущенной машине**: её строка семейства вместе с
 относящимися к ней строками с отступом стоит первой, выделена зелёным и отчёркнута
-линией от остальных (с 1.1.2, в разработке). Порядок не меняется, пока меню открыто, —
+линией от остальных (с 1.1.2). Порядок не меняется, пока меню открыто, —
 выбор другой машины не перетасовывает список под курсором.
 
 Смена машины перезапускает эмулируемый компьютер (как включение питания).
@@ -26,12 +26,13 @@
 | **Timex** | `TC2048`, `TC2068` | машины Timex с ULA [SCLD](https://ru.wikipedia.org/wiki/Timex_Sinclair_2068); режим Timex на них включён всегда, см. ниже |
 | ↳ **Cartridge (DOCK)** | `Insert` / `Eject` | видна, когда выбран TC2068 |
 | **Didaktik** | `48K (Gama 89)` | [Didaktik Gama](https://ru.wikipedia.org/wiki/Didaktik) — чехословацкая 48K со своим ПЗУ: чешский знакогенератор и драйвер принтера, см. ниже |
-| **Leningrad** | `Leningrad-1 (48K)`, `Leningrad-2 (48K)` | ленинградские 48K-клоны со своими таймингами (с 1.1.2, в разработке), см. ниже |
-| **Quorum** | `Quorum 64 (CP/M)`, `Quorum 64 (TR-DOS)`, `Quorum 128`, `Quorum 128+ (AY)`, `Quorum 256 (AY)`, `Quorum 1024 (AY)` | [Quorum](https://speccy.info/Quorum) (с 1.1.2, в разработке); 256 и 1024 — только при PSRAM или SD, см. ниже |
+| **Leningrad** | `Leningrad-1 (48K)`, `Leningrad-2 (48K)` | ленинградские 48K-клоны со своими таймингами (с 1.1.2), см. ниже |
+| **Quorum** | `Quorum 64 (CP/M)`, `Quorum 64 (TR-DOS)`, `Quorum 128`, `Quorum 128+ (AY)`, `Quorum 256 (AY)`, `Navigator 256 (AY)`, `Quorum 1024 (AY)` | [Quorum](https://speccy.info/Quorum) (с 1.1.2; Navigator 256 — с 1.1.3, в разработке); 256 и 1024 — только при PSRAM или SD, см. ниже |
+| **Hobbit** | `Hobbit (LOGO)`, `Hobbit (FORTH)`, `Hobbit (TR-DOS 5.03)` | ПК «Хоббит» СП «ИнтерКомпекс» с теневым ПЗУ, LOGO / FORTH и CP/M (с 1.1.3, в разработке); `TR-DOS 5.03` — только в образах 16 МБ, см. [Hobbit](Hobbit) |
 | **Pentagon** | `128K`, `128K + Mr Gluk`, `512K`, `512K + Mr Gluk`, `1024K`, `1024K + Mr Gluk`, `Custom` | [Pentagon](https://speccy.info/Pentagon): без контенции, 71680 такт/кадр. Варианты 512K и 1024K появляются, только если есть PSRAM или SD; у 1024K работает порт `#EFF7` (16 цветов, cache, turbo) |
-| ↳ **Murmuzavr mode** | см. ниже | только для Pentagon (не для Quorum 128 / 256 / 1024) и только при наличии SD |
+| ↳ **Murmuzavr mode** | см. ниже | только для Pentagon (не для Quorum 128 / 256 / 1024 и Navigator 256) и только при наличии SD |
 | **SAM Coupé** | `256K`, `512K`, `512K + 1 MB`, `512K + 2 MB`, `512K + 4 MB` | [MGT SAM Coupé](https://www.worldofsam.org/) (с 1.1.1): нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI — см. [SAM-Coupe](SAM-Coupe) |
-| **Enterprise** | `EP64`, `EP128` | [Enterprise • Elan](https://www.ep128.hu/) (с 1.1.2, в разработке): сборка VGA/HDMI, PSRAM не нужна — см. [Enterprise](Enterprise) |
+| **Enterprise** | `EP64`, `EP128` | [Enterprise • Elan](https://www.ep128.hu/) (с 1.1.2): сборка VGA/HDMI, PSRAM не нужна — см. [Enterprise](Enterprise) |
 | **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://speccy.info/Scorpion): ROM v2.95 либо прошивка ProfROM; нужна PSRAM или SD |
 | **Kay** | `KAY256 Turbo`, `KAY1024`, `KAY1024 v2010/v2018` | петербургские Nemo KAY — семейство Scorpion с другой схемой страниц; нужна PSRAM или SD, см. ниже |
 | **ZXM-Phoenix** | `ZXM-Phoenix 2MB` | плата ZXM-Phoenix на 2 МБ — та же схема страниц, что у KAY; нужна PSRAM или SD, см. раздел о KAY ниже |
@@ -288,7 +289,7 @@ IDEDOS **`.hdf`** в *Devices → IDE / HDD*: при выборе +3e схема
 | `16 MB` | 1024 | |
 | `32 MB` | 2048 | |
 
-* Только семейство Pentagon, кроме Quorum 128 / 256 / 1024: у них своя карта портов
+* Только семейство Pentagon, кроме Quorum 128 / 256 / 1024 и Navigator 256: у них своя карта портов
   и нет защёлки `#AFF7`. На другой машине счётчик всё равно будет сброшен при
   старте, поэтому пункт там просто не показывается, а при переключении машины в
   меню значение принудительно уходит в `Off` с пояснением.
@@ -854,7 +855,7 @@ VGA/HDMI. Диски (`.mgt`, `.sad`, `.dsk`) — в *Devices → SAM drives*, E
 
 ## Leningrad
 
-*Новое в 1.1.2 (в разработке).* Строка **Leningrad** — два ленинградских 48K-клона:
+*Новое в 1.1.2.* Строка **Leningrad** — два ленинградских 48K-клона:
 `Leningrad-1 (48K)` и `Leningrad-2 (48K)`. Оба работают на стоковом ПЗУ Sinclair 48K,
 а всё, чем они отличаются от фирменной машины, снято с их принципиальных схем: кадр
 224 такта × 312 строк, как у 48K, но **без contention** (у клонов нет ULA, тормозящей
@@ -868,7 +869,7 @@ VGA/HDMI. Диски (`.mgt`, `.sad`, `.dsk`) — в *Devices → SAM drives*, E
 
 ## Quorum
 
-*Новое в 1.1.2 (в разработке).* Строка **Quorum** — семейство [Quorum](https://speccy.info/Quorum):
+*Новое в 1.1.2.* Строка **Quorum** — семейство [Quorum](https://speccy.info/Quorum):
 
 | Вариант | Что это |
 |---|---|
@@ -877,6 +878,7 @@ VGA/HDMI. Диски (`.mgt`, `.sad`, `.dsk`) — в *Devices → SAM drives*, E
 | `Quorum 128` | Quorum 128: CP/M с дискет (`.cpm`, `.fdi`), TR-DOS, 128K |
 | `Quorum 128+ (AY)` | то же с AY |
 | `Quorum 256 (AY)` | ПЗУ V4.2; нужна PSRAM или SD |
+| `Navigator 256 (AY)` | «Навигатор 256» (NOVA, 1998, набор ПЗУ из SpeccyP), с 1.1.3 (в разработке); нужна PSRAM или SD — см. ниже |
 | `Quorum 1024 (AY)` | ROM-MENU V5.0; нужна PSRAM или SD |
 
 Что эмулируется: порт `#00` (теневое ОЗУ вместо ПЗУ, системное ПЗУ, защита от записи,
@@ -892,9 +894,22 @@ CMOS и NVRAM — включаются строкой *Devices → CMOS + NVRAM*
 * Тайминги Quorum 128 и старше по схеме не восстановить (они внутри ULA-M), поэтому
   взяты тайминги Pentagon — как в UnrealSpeccy и ZXMAK2.
 
+**Navigator 256** — машина в духе Quorum на основе Pentagon 128: сервисное ПЗУ
+`NAVIGATOR` v5.08 за портом `#00`, TR-DOS 6.04T на обычных портах Beta Disk, 256 КБ
+через бит D7 порта `#7FFD` и блокировка D5. Теневого ОЗУ, дисковой платы на
+`#80`-`#85` и клавиатуры на `#7E` у неё нет; строки *Murmuzavr mode* тоже нет.
+
+## Hobbit
+
+*Новое в 1.1.3 (в разработке).* Строка **Hobbit** — ПК «Хоббит» СП «ИнтерКомпекс»: 48K с
+теневым ПЗУ, сервисной системой (SYSTEM PAGE на **Alt+F10**), LOGO или FORTH, дисками
+ВГ93 и CP/M на втором экране. Варианты `Hobbit (LOGO)` и `Hobbit (FORTH)` есть во всех
+прошивках, `Hobbit (TR-DOS 5.03)` — только в образах 16 МБ. Клавиатура, CP/M и файлы для
+скачивания — на отдельной странице [Hobbit](Hobbit).
+
 ## Enterprise
 
-*Новое в 1.1.2 (в разработке).* Строка **Enterprise** — `64` (EXOS 2.0) и `128`
+*Новое в 1.1.2.* Строка **Enterprise** — `64` (EXOS 2.0) и `128`
 (EXOS 2.1). Нужна сборка VGA/HDMI, PSRAM не нужна, ПЗУ встроены в прошивку. Диски EXDOS —
 в *Devices → Enterprise drives*, Enter на `.com` / `.128` / `.bas` / ленте / образе в
 браузере F5 сам переключает машину и набирает `LOAD`. Всё о запуске программ, дисках,
@@ -923,6 +938,7 @@ CMOS и NVRAM — включаются строкой *Devices → CMOS + NVRAM*
 - [Софт для «Байта»](https://zxbyte.org/byte_software_download.htm) — программы и игры с байтовских кассет
 - [Profi](https://speccy.info/Profi) — описание машины: память, порты, видеорежим 512×240, CP/M
 - [Profi на Хабре](https://habr.com/ru/articles/836836/) — обзорная статья о машине
+- [t.me/Profi1024](https://t.me/Profi1024) — Telegram-чат о Profi и Karabas-Pro
 - [andykarpov/karabas-pro](https://github.com/andykarpov/karabas-pro) — FPGA-реплика Profi: схемы, прошивки, руководство пользователя, наборы ПЗУ
 - [TheLink](https://www.pouet.net/prod.php?which=53778) — демо для Pentagon 1024SL + NeoGS + TSFM
 - [Софт для Scorpion GMX](https://drive.google.com/drive/folders/19-O-MY2XkgRUmUUZ98xZ83juCuaBe32I) — подборка программ и образов для GMX (Google Drive)
@@ -942,6 +958,8 @@ CMOS и NVRAM — включаются строкой *Devices → CMOS + NVRAM*
 - [Zuma Deluxe VDAC2](https://github.com/andrewinsidelazarev/Zuna-Deluxe-VDAC2-FT812) и [R-Type Arcade VDAC2](https://github.com/andrewinsidelazarev/R-Type-Arcade-VDAC2-FT812) — игры для TS-Conf с видеоплатой VDAC2 (FT812)
 - [atmturbo.nedopc.com](http://atmturbo.nedopc.com/) — сайт ATM-Turbo: описание машин, BIOS, софт (есть и в [Web Archives](Web-Archives))
 - [Timex Sinclair 2068](https://ru.wikipedia.org/wiki/Timex_Sinclair_2068) — машины Timex и их ULA SCLD
+- [t.me/Quorum1024](https://t.me/Quorum1024) — Telegram-чат о Quorum
+- [ПК «Хоббит»](Hobbit) — страница машины: клавиатура, CP/M, файлы; чат [t.me/pkhobbit](https://t.me/pkhobbit)
 
 <!-- Добавляйте сюда ссылки по этому разделу. Формат строки:
      - [Название](URL) — коротко, что это.

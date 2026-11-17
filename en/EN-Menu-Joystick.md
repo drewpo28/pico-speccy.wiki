@@ -58,10 +58,13 @@ working copy, and the previous pad is put back when you leave it.
 
 Two real joysticks (up to 8 buttons), USB gamepads (XInput — Xbox 360/One,
 DualShock 4, DualSense, and generic HID gamepads with auto-detected report
-descriptors and analog triggers) and NES pads are supported. On the W modules
+descriptors and analog triggers) and NES pads are supported. From 1.1.3 (in
+development) a SNES pad on the Murmulator connector also has its **X / Y / L / R**
+buttons — they reach the pad map and *Joystick → Test* like the USB pads' extra
+buttons (X = Joy.X, the rest unassigned by default). On the W modules
 gamepads also connect over Bluetooth — see [EN-Menu-Bluetooth](EN-Menu-Bluetooth).
 
-From 1.1.2 (in development) a USB gamepad with no dedicated driver is decoded by its
+From 1.1.2 a USB gamepad with no dedicated driver is decoded by its
 HID report descriptor: the X/Y axes, the hat and the buttons are found when it is
 plugged in; button 1 is Fire, 2 the second Fire, 3/4 X/Y, 5/6 L/R, 7/8 L2/R2,
 9 Select, 10 Start. Such pads (the Logitech Precision with its 4-byte report, for

@@ -9,6 +9,7 @@ Pages by section:
 |---|---|
 | Help | [EN-Menu-Help](EN-Menu-Help) |
 | Machine | [EN-Menu-Machine](EN-Menu-Machine) |
+| Browser | the file browser — same as **F5** (from 1.1.3, in development), see [EN-Hot-keys](EN-Hot-keys) |
 | Snapshots | [EN-Menu-Snapshots](EN-Menu-Snapshots) |
 | Devices | [EN-Menu-Devices](EN-Menu-Devices) |
 | Video | [EN-Menu-Video](EN-Menu-Video) |

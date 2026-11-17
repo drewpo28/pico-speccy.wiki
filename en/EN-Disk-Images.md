@@ -107,14 +107,14 @@ is for `+3 IDEDOS`, the second for `+3 DivIDE`. Mount the wrong edition and IDED
 sees garbage — that is the hardware being faithful, not an emulation bug.
 
 
-**No image — straight off the SD card** (from 1.1.2, in development). An IDE slot,
+**No image — straight off the SD card** (from 1.1.2). An IDE slot,
 DivIDE's `hd0` and the Z-Controller can be given the whole card, one of its
 partitions or a sector window — see [EN-Menu-Devices](EN-Menu-Devices#the-sd-card-as-a-disk).
 That way one card holds both the firmware's files and a partition the guest sees as
 its own hard disk.
 
 **Compressed images.** An image inside a ZIP opens from the F5 browser as is. From
-1.1.2 (in development) **GZIP**-wrapped images work too — a `.gz`, or any file with
+1.1.2 **GZIP**-wrapped images work too — a `.gz`, or any file with
 the gzip signature, is unpacked to a temporary file under its original name and
 started or mounted like the file inside.
 
