@@ -74,7 +74,7 @@ Item **3. CP/M** boots CP/M from the floppy in drive A: — it wants a raw 80 ×
 | File | What it is |
 |---|---|
 | [cpm-hobbit.cpm](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/Hobbit/cpm-hobbit.cpm) | CP/M 2.2 (Digital Research) with a BIOS written for the Hobbit MAME driver ([ajfa/hobbit-intercompex-mame](https://github.com/ajfa/hobbit-intercompex-mame), release v1.0, `cpm-hobbit.img` renamed to `.cpm`). No original Hobbit CP/M disk could be found. Its "Rus/Lat: F2" hint is about MAME — here Rus/Lat is Right Alt |
-| [Building (1992)(InterComplex)(RU)(en).trd](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/Hobbit/Building%20%281992%29%28InterComplex%29%28RU%29%28en%29.trd) | a TR-DOS disk with the game **BUILDING** — "Joint Venture INTERCOMPEX presents", written by Dmitriy Lebedev, St. Petersburg, 1992 |
+| [Building (1992)(InterComplex)(RU)(en).trd](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/Hobbit/Building%20%281992%29%28InterComplex%29%28RU%29%28en%29.trd) | a TR-DOS disk with the game **BUILDING** — "Joint Venture INTERCOMPEX presents", written by Dmitriy Lebedev, St. Petersburg, 1992. Checked: it loads and runs in the emulator |
 
 To start CP/M: copy `cpm-hobbit.cpm` to the SD card, pick
 *Machine → Hobbit → Hobbit (LOGO)*, mount the image in drive A (F5 → Enter → slot A)

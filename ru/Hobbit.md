@@ -74,7 +74,7 @@ H, P, I, X переключают режимы, G и Z спрашивают па
 | Файл | Что это |
 |---|---|
 | [cpm-hobbit.cpm](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/Hobbit/cpm-hobbit.cpm) | CP/M 2.2 (Digital Research) с BIOS, написанным для MAME-драйвера «Хоббита» ([ajfa/hobbit-intercompex-mame](https://github.com/ajfa/hobbit-intercompex-mame), релиз v1.0, `cpm-hobbit.img` переименован в `.cpm`). Оригинального диска CP/M «Хоббита» найти не удалось. Его подсказка «Rus/Lat: F2» относится к MAME — у нас Rus/Lat на правом Alt |
-| [Building (1992)(InterComplex)(RU)(en).trd](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/Hobbit/Building%20%281992%29%28InterComplex%29%28RU%29%28en%29.trd) | TR-DOS-диск с игрой **BUILDING** — «Joint Venture INTERCOMPEX presents», автор Дмитрий Лебедев, Санкт-Петербург, 1992 |
+| [Building (1992)(InterComplex)(RU)(en).trd](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/Hobbit/Building%20%281992%29%28InterComplex%29%28RU%29%28en%29.trd) | TR-DOS-диск с игрой **BUILDING** — «Joint Venture INTERCOMPEX presents», автор Дмитрий Лебедев, Санкт-Петербург, 1992. Проверена: запускается и работает в эмуляторе |
 
 Как запустить CP/M: скопировать `cpm-hobbit.cpm` на SD-карту, выбрать
 *Machine → Hobbit → Hobbit (LOGO)*, смонтировать образ в привод A (F5 → Enter →
