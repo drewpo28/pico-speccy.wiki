@@ -27,8 +27,8 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | ↳ **Cartridge (DOCK)** | `Insert` / `Eject` | shown while the TC2068 is selected |
 | **Didaktik** | `48K (Gama 89)` | [Didaktik Gama](https://en.wikipedia.org/wiki/Didaktik) — the Czechoslovak 48K with its own ROM: the Czech character set and a printer driver, see below |
 | **Leningrad** | `Leningrad-1 (48K)`, `Leningrad-2 (48K)` | Leningrad 48K clones with their own timings (from 1.1.2), see below |
-| **Quorum** | `Quorum 64 (CP/M)`, `Quorum 64 (TR-DOS)`, `Quorum 128`, `Quorum 128+ (AY)`, `Quorum 256 (AY)`, `Navigator 256 (AY)`, `Quorum 1024 (AY)` | [Quorum](https://speccy.info/Quorum) (from 1.1.2; Navigator 256 from 1.1.3, in development); 256 and 1024 only with PSRAM or an SD card, see below |
-| **Hobbit** | `Hobbit (LOGO)`, `Hobbit (FORTH)`, `Hobbit (TR-DOS 5.03)` | the InterCompex PK Hobbit with its shadow ROM, LOGO / FORTH and CP/M (from 1.1.3, in development); `TR-DOS 5.03` only on 16 MB images, see [EN-Hobbit](EN-Hobbit) |
+| **Quorum** | `Quorum 64 (CP/M)`, `Quorum 64 (TR-DOS)`, `Quorum 128`, `Quorum 128+ (AY)`, `Quorum 256 (AY)`, `Navigator 256 (AY)`, `Quorum 1024 (AY)` | [Quorum](https://speccy.info/Quorum) (from 1.1.2; Navigator 256 from 1.1.3); 256 and 1024 only with PSRAM or an SD card, see below |
+| **Hobbit** | `Hobbit (LOGO)`, `Hobbit (FORTH)`, `Hobbit (TR-DOS 5.03)` | the InterCompex PK Hobbit with its shadow ROM, LOGO / FORTH and CP/M (from 1.1.3); `TR-DOS 5.03` only on 16 MB images, see [EN-Hobbit](EN-Hobbit) |
 | **Pentagon** | `128K`, `128K + Mr Gluk`, `512K`, `512K + Mr Gluk`, `1024K`, `1024K + Mr Gluk`, `Custom` | [Pentagon](https://en.wikipedia.org/wiki/Pentagon_%28computer%29): no [contention](https://sinclair.wiki.zxnet.co.uk/wiki/Contended_memory), 71680 T/frame. The 512K and 1024K options appear only with PSRAM or an SD card; the 1024K has port `#EFF7` (16 colours, cache, turbo) |
 | ↳ **Murmuzavr mode** | see below | Pentagon family only (not the Quorum 128 / 256 / 1024 or the Navigator 256), and only with an SD card |
 | **SAM Coupé** | `256K`, `512K`, `512K + 1 MB`, `512K + 2 MB`, `512K + 4 MB` | [MGT SAM Coupé](https://www.worldofsam.org/) (from 1.1.1): needs a QSPI (butter) PSRAM module of 1 MB or more and a VGA/HDMI build — see [EN-SAM-Coupe](EN-SAM-Coupe) |
@@ -45,6 +45,7 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | ↳ **Options** | `CPU cap`, `VDAC2 (FT812)`, `VDAC2 smooth`, `VDAC2 adaptive palette` | shown while TSConf is selected |
 | ↳ **BaseConf options** | `Raster` | shown while BaseConf is selected |
 | **Spectrum Next** | `NextZXOS` | [ZX Spectrum Next](https://www.specnext.com/): needs a QSPI (butter) PSRAM module of 2 MB or more, the system comes from the SD card — see [EN-Spectrum-Next](EN-Spectrum-Next) |
+| **eLeMeNt ZX** | `ZX Spectrum 48`, `ZX Spectrum 128/+2`, `ZX Spectrum +2A`, `Pentagon 128`, `Pentagon 512`, `Pentagon 1024`, `Pentagon 4096`, `Didaktik Gama 80` | [eLeMeNt ZX](https://sites.google.com/view/elementzx/home) (since 1.1.4, in development) — the board's personalities; needs at least 4 MB of butter PSRAM and a VGA/HDMI build. The board's SetUp settings — **F11 held for longer than 1.5 s**, see [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX) |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): cartridges up to 1 MB are loaded from SD into flash |
 | **Pico-Scwong** | — | the built-in game; no machine needed |
 
@@ -894,7 +895,7 @@ on a Leningrad — just as they do on a real clone.
 | `Quorum 128` | the Quorum 128: CP/M from floppies (`.cpm`, `.fdi`), TR-DOS, 128K |
 | `Quorum 128+ (AY)` | the same with an AY |
 | `Quorum 256 (AY)` | the V4.2 ROM; needs PSRAM or an SD card |
-| `Navigator 256 (AY)` | the Navigator 256 (NOVA, 1998, SpeccyP's ROM set), from 1.1.3 (in development); needs PSRAM or an SD card — see below |
+| `Navigator 256 (AY)` | the Navigator 256 (NOVA, 1998, SpeccyP's ROM set), from 1.1.3; needs PSRAM or an SD card — see below |
 | `Quorum 1024 (AY)` | ROM-MENU V5.0; needs PSRAM or an SD card |
 
 Emulated: port `#00` (shadow RAM over the ROM, the system ROM, write protect, the
@@ -916,7 +917,7 @@ ports, 256 KB via bit D7 of `#7FFD` and the D5 lock. It has no shadow RAM, no
 
 ## Hobbit
 
-*New in 1.1.3 (in development).* The **Hobbit** row is the InterCompex PK Hobbit: a 48K
+*New in 1.1.3.* The **Hobbit** row is the InterCompex PK Hobbit: a 48K
 with a shadow ROM, a service system (SYSTEM PAGE on **Alt+F10**), LOGO or FORTH, WD1793
 disks and CP/M on a second screen. `Hobbit (LOGO)` and `Hobbit (FORTH)` are in every
 image, `Hobbit (TR-DOS 5.03)` only in the 16 MB ones. The keyboard, CP/M and the files
@@ -930,6 +931,16 @@ firmware. EXDOS disks go in *Devices → Enterprise drives*, and Enter on a `.co
 `.128` / `.bas` / tape / image in the F5 browser switches the machine and types `LOAD`
 by itself. Starting programs, disks, tape and keys are covered on a page of their own:
 [EN-Enterprise](EN-Enterprise).
+
+## eLeMeNt ZX
+
+*New in 1.1.4 (in development).* The **eLeMeNt ZX** row — the FPGA Spectrum with HGFX
+graphics, URAM, FastDMA, SoundDMA and SID; the row's options are the board's eight
+personalities. It needs a VGA/HDMI build and at least 4 MB of butter PSRAM. The board's
+own settings (**SetUp**) open by **holding F11 for longer than 1.5 seconds** (a short press
+is a plain reset) or via **Alt+F11 → SetUp (firmware)**; **Win+F11** is the EXTRA
+button. SetUp, esxDOS, the graphics and links to documentation and software are on a page
+of their own: [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
 
 ## Pico-Scwong
 
@@ -979,6 +990,7 @@ Second entrance: hold **S** during the boot-time R/M probe window.
 - [atmturbo.nedopc.com](http://atmturbo.nedopc.com/) — the ATM-Turbo site: machines, BIOS, software (also in [EN-Web-Archives](EN-Web-Archives))
 - [t.me/Quorum1024](https://t.me/Quorum1024) — the Quorum Telegram chat
 - [PK Hobbit](EN-Hobbit) — the machine's page: keyboard, CP/M, files; chat [t.me/pkhobbit](https://t.me/pkhobbit)
+- [eLeMeNt ZX](EN-eLeMeNt-ZX) — the machine's page: SetUp (long F11), esxDOS, links to the documentation ([Programmer's Reference](https://element.zxfiles.net/prog/eLeMeNt%20ZX%20-%20Programmer's%20Reference.pdf), [INFO](https://element.zxfiles.net/DOCS/INFO.HTM)), [Download](https://sites.google.com/view/elementzx/download) and software ([zxfiles.net](https://zxfiles.net/zxmb03.php))
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

@@ -27,8 +27,8 @@
 | ↳ **Cartridge (DOCK)** | `Insert` / `Eject` | видна, когда выбран TC2068 |
 | **Didaktik** | `48K (Gama 89)` | [Didaktik Gama](https://ru.wikipedia.org/wiki/Didaktik) — чехословацкая 48K со своим ПЗУ: чешский знакогенератор и драйвер принтера, см. ниже |
 | **Leningrad** | `Leningrad-1 (48K)`, `Leningrad-2 (48K)` | ленинградские 48K-клоны со своими таймингами (с 1.1.2), см. ниже |
-| **Quorum** | `Quorum 64 (CP/M)`, `Quorum 64 (TR-DOS)`, `Quorum 128`, `Quorum 128+ (AY)`, `Quorum 256 (AY)`, `Navigator 256 (AY)`, `Quorum 1024 (AY)` | [Quorum](https://speccy.info/Quorum) (с 1.1.2; Navigator 256 — с 1.1.3, в разработке); 256 и 1024 — только при PSRAM или SD, см. ниже |
-| **Hobbit** | `Hobbit (LOGO)`, `Hobbit (FORTH)`, `Hobbit (TR-DOS 5.03)` | ПК «Хоббит» СП «ИнтерКомпекс» с теневым ПЗУ, LOGO / FORTH и CP/M (с 1.1.3, в разработке); `TR-DOS 5.03` — только в образах 16 МБ, см. [Hobbit](Hobbit) |
+| **Quorum** | `Quorum 64 (CP/M)`, `Quorum 64 (TR-DOS)`, `Quorum 128`, `Quorum 128+ (AY)`, `Quorum 256 (AY)`, `Navigator 256 (AY)`, `Quorum 1024 (AY)` | [Quorum](https://speccy.info/Quorum) (с 1.1.2; Navigator 256 — с 1.1.3); 256 и 1024 — только при PSRAM или SD, см. ниже |
+| **Hobbit** | `Hobbit (LOGO)`, `Hobbit (FORTH)`, `Hobbit (TR-DOS 5.03)` | ПК «Хоббит» СП «ИнтерКомпекс» с теневым ПЗУ, LOGO / FORTH и CP/M (с 1.1.3); `TR-DOS 5.03` — только в образах 16 МБ, см. [Hobbit](Hobbit) |
 | **Pentagon** | `128K`, `128K + Mr Gluk`, `512K`, `512K + Mr Gluk`, `1024K`, `1024K + Mr Gluk`, `Custom` | [Pentagon](https://speccy.info/Pentagon): без контенции, 71680 такт/кадр. Варианты 512K и 1024K появляются, только если есть PSRAM или SD; у 1024K работает порт `#EFF7` (16 цветов, cache, turbo) |
 | ↳ **Murmuzavr mode** | см. ниже | только для Pentagon (не для Quorum 128 / 256 / 1024 и Navigator 256) и только при наличии SD |
 | **SAM Coupé** | `256K`, `512K`, `512K + 1 MB`, `512K + 2 MB`, `512K + 4 MB` | [MGT SAM Coupé](https://www.worldofsam.org/) (с 1.1.1): нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI — см. [SAM-Coupe](SAM-Coupe) |
@@ -45,6 +45,7 @@
 | ↳ **Options** | `CPU cap`, `VDAC2 (FT812)`, `VDAC2 smooth`, `VDAC2 adaptive palette` | видна, когда выбран TSConf |
 | ↳ **BaseConf options** | `Raster` | видна, когда выбран BaseConf |
 | **Spectrum Next** | `NextZXOS` | [ZX Spectrum Next](https://www.specnext.com/): нужен модуль с QSPI (butter) PSRAM от 2 МБ, система берётся с SD-карты — см. [Spectrum-Next](Spectrum-Next) |
+| **eLeMeNt ZX** | `ZX Spectrum 48`, `ZX Spectrum 128/+2`, `ZX Spectrum +2A`, `Pentagon 128`, `Pentagon 512`, `Pentagon 1024`, `Pentagon 4096`, `Didaktik Gama 80` | [eLeMeNt ZX](https://sites.google.com/view/elementzx/home) (с 1.1.4, в разработке) — личности платы; нужна butter PSRAM от 4 МБ и сборка VGA/HDMI. Настройки платы SetUp — **F11, удерживаемая дольше 1,5 с**, см. [eLeMeNt-ZX](eLeMeNt-ZX) |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): картриджи до 1 МБ грузятся с SD во flash |
 | **Pico-Scwong** | — | встроенная игра, машина не нужна |
 
@@ -878,7 +879,7 @@ VGA/HDMI. Диски (`.mgt`, `.sad`, `.dsk`) — в *Devices → SAM drives*, E
 | `Quorum 128` | Quorum 128: CP/M с дискет (`.cpm`, `.fdi`), TR-DOS, 128K |
 | `Quorum 128+ (AY)` | то же с AY |
 | `Quorum 256 (AY)` | ПЗУ V4.2; нужна PSRAM или SD |
-| `Navigator 256 (AY)` | «Навигатор 256» (NOVA, 1998, набор ПЗУ из SpeccyP), с 1.1.3 (в разработке); нужна PSRAM или SD — см. ниже |
+| `Navigator 256 (AY)` | «Навигатор 256» (NOVA, 1998, набор ПЗУ из SpeccyP), с 1.1.3; нужна PSRAM или SD — см. ниже |
 | `Quorum 1024 (AY)` | ROM-MENU V5.0; нужна PSRAM или SD |
 
 Что эмулируется: порт `#00` (теневое ОЗУ вместо ПЗУ, системное ПЗУ, защита от записи,
@@ -901,7 +902,7 @@ CMOS и NVRAM — включаются строкой *Devices → CMOS + NVRAM*
 
 ## Hobbit
 
-*Новое в 1.1.3 (в разработке).* Строка **Hobbit** — ПК «Хоббит» СП «ИнтерКомпекс»: 48K с
+*Новое в 1.1.3.* Строка **Hobbit** — ПК «Хоббит» СП «ИнтерКомпекс»: 48K с
 теневым ПЗУ, сервисной системой (SYSTEM PAGE на **Alt+F10**), LOGO или FORTH, дисками
 ВГ93 и CP/M на втором экране. Варианты `Hobbit (LOGO)` и `Hobbit (FORTH)` есть во всех
 прошивках, `Hobbit (TR-DOS 5.03)` — только в образах 16 МБ. Клавиатура, CP/M и файлы для
@@ -914,6 +915,16 @@ CMOS и NVRAM — включаются строкой *Devices → CMOS + NVRAM*
 в *Devices → Enterprise drives*, Enter на `.com` / `.128` / `.bas` / ленте / образе в
 браузере F5 сам переключает машину и набирает `LOAD`. Всё о запуске программ, дисках,
 ленте и клавишах — на отдельной странице [Enterprise](Enterprise).
+
+## eLeMeNt ZX
+
+*Новое в 1.1.4 (в разработке).* Строка **eLeMeNt ZX** — Спектрум на ПЛИС с графикой
+HGFX, URAM, FastDMA, SoundDMA и SID; варианты строки — восемь «личностей» платы.
+Нужна сборка VGA/HDMI и butter PSRAM от 4 МБ. Собственные настройки платы
+(**SetUp**) открываются **удержанием F11 дольше 1,5 секунды** (короткое нажатие —
+обычный сброс) или через **Alt+F11 → SetUp (firmware)**; **Win+F11** — кнопка EXTRA.
+Всё о SetUp, esxDOS, графике и ссылки на документацию и софт — на отдельной странице
+[eLeMeNt-ZX](eLeMeNt-ZX).
 
 ## Pico-Scwong
 
@@ -961,6 +972,7 @@ CMOS и NVRAM — включаются строкой *Devices → CMOS + NVRAM*
 - [Timex Sinclair 2068](https://ru.wikipedia.org/wiki/Timex_Sinclair_2068) — машины Timex и их ULA SCLD
 - [t.me/Quorum1024](https://t.me/Quorum1024) — Telegram-чат о Quorum
 - [ПК «Хоббит»](Hobbit) — страница машины: клавиатура, CP/M, файлы; чат [t.me/pkhobbit](https://t.me/pkhobbit)
+- [eLeMeNt ZX](eLeMeNt-ZX) — страница машины: SetUp (долгое F11), esxDOS, ссылки на документацию ([Programmer's Reference](https://element.zxfiles.net/prog/eLeMeNt%20ZX%20-%20Programmer's%20Reference.pdf), [INFO](https://element.zxfiles.net/DOCS/INFO.HTM)), [Download](https://sites.google.com/view/elementzx/download) и софт ([zxfiles.net](https://zxfiles.net/zxmb03.php))
 
 <!-- Добавляйте сюда ссылки по этому разделу. Формат строки:
      - [Название](URL) — коротко, что это.

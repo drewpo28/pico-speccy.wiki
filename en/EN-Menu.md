@@ -9,7 +9,7 @@ Pages by section:
 |---|---|
 | Help | [EN-Menu-Help](EN-Menu-Help) |
 | Machine | [EN-Menu-Machine](EN-Menu-Machine) |
-| Browser | the file browser — same as **F5** (from 1.1.3, in development), see [EN-Hot-keys](EN-Hot-keys) |
+| Browser | the file browser — same as **F5** (from 1.1.3), see [EN-Hot-keys](EN-Hot-keys) |
 | Snapshots | [EN-Menu-Snapshots](EN-Menu-Snapshots) |
 | Devices | [EN-Menu-Devices](EN-Menu-Devices) |
 | Video | [EN-Menu-Video](EN-Menu-Video) |
@@ -85,7 +85,7 @@ dependency order and asks at most one "reboot?" question.
 
 | Class | What happens | Examples |
 |---|---|---|
-| Persist only | The value is read by code later, nothing to apply | `48K Issue 2`, `Frameskip`, `AY stereo mode` |
+| Persist only | The value is read by code later, nothing to apply | `48K Issue 2`, `V-Sync`, `AY stereo mode` |
 | Live | Applied on leaving the menu | `Betadisk`, `Palette`, `Profile` (joystick), `Volume` |
 | Live with preview | Visible immediately, without leaving the menu | `Palette`, `Scanlines`, `CRT filter`, `Theme`, `Corners`, `Volume` |
 | Needs memory | Rebuilds a subsystem (audio/video buffers) | `Gigascreen`, `TurboSound`, `Covox`, the VGM chips, `MB-02+` |

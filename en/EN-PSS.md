@@ -45,7 +45,7 @@ or the TR-DOS emulator resumes right there (from 1.1.2). Older Quorum
 snapshots load as before. Exporting to `.szx` / `.z80` / `.sna` drops the Quorum
 state and the RAM above 128K.
 
-On the **PK Hobbit** (from 1.1.3, in development) the snapshot keeps the `#0F`
+On the **PK Hobbit** (from 1.1.3) the snapshot keeps the `#0F`
 configuration register, the shadow RAM, the `#E000` screen mode, the NMI, DOS
 flip-flop and 8251 state — a snapshot taken in SYSTEM PAGE or FORTH resumes right
 there. A plain 48K snapshot loads on a Hobbit into the BASIC configuration and leaves

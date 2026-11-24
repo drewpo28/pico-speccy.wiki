@@ -9,7 +9,7 @@
 |---|---|
 | Help | [Menu-Help](Menu-Help) |
 | Machine | [Menu-Machine](Menu-Machine) |
-| Browser | файловый браузер — то же, что **F5** (с 1.1.3, в разработке), см. [Hot-keys](Hot-keys) |
+| Browser | файловый браузер — то же, что **F5** (с 1.1.3), см. [Hot-keys](Hot-keys) |
 | Snapshots | [Menu-Snapshots](Menu-Snapshots) |
 | Devices | [Menu-Devices](Menu-Devices) |
 | Video | [Menu-Video](Menu-Video) |
@@ -85,7 +85,7 @@ Fire = Enter. Строка **Volume** намеренно стоит в само�
 
 | Класс | Что происходит | Примеры |
 |---|---|---|
-| Только сохранение | Значение читается кодом позже, применять нечего | `48K Issue 2`, `Frameskip`, `AY stereo mode` |
+| Только сохранение | Значение читается кодом позже, применять нечего | `48K Issue 2`, `V-Sync`, `AY stereo mode` |
 | Живое | Применяется сразу при выходе из меню | `Betadisk`, `Palette`, `Profile` (джойстик), `Volume` |
 | С предпросмотром | Видно сразу, не выходя из меню | `Palette`, `Scanlines`, `CRT filter`, `Theme`, `Corners`, `Volume` |
 | Требует памяти | Пересобирает подсистему (буферы звука/видео) | `Gigascreen`, `TurboSound`, `Covox`, VGM-чипы, `MB-02+` |

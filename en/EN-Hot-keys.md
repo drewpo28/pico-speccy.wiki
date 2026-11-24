@@ -20,7 +20,7 @@ in *Interface → Remap hot keys*, see [EN-Menu-Interface](EN-Menu-Interface).
 | **F8** | CPU / tape stats |
 | **F9** | Volume down |
 | **F10** | Volume up |
-| **F11** | Hard machine reset |
+| **F11** | Hard machine reset; on the [eLeMeNt ZX](EN-eLeMeNt-ZX) holding it for longer than 1.5 s enters SetUp |
 | **F12** | Reboot the RP2350 |
 | **`** (tilde) | Max speed toggle |
 | **Pause** | Pause |
@@ -33,13 +33,18 @@ in *Interface → Remap hot keys*, see [EN-Menu-Interface](EN-Menu-Interface).
 | **Alt+F8** | LED indicators toggle |
 | **Alt+F9** | Input poke |
 | **Alt+F10** | NMI (the "magic button") |
-| **Alt+F11** | Reset to… (choose what to reset into) |
+| **Alt+F11** | Reset to… (choose what to reset into; on the eLeMeNt ZX — `SetUp (firmware)`) |
 | **Alt+F12** | USB firmware update mode |
 | **Alt+PgUp** | Gigascreen toggle |
 
 These are the **defaults** (F6 in the remap list restores exactly these). Alt and
 Ctrl may be combined; a taken combination is refused until the old one is
 cleared.
+
+The **eLeMeNt ZX** (since 1.1.4, in development) uses F11 as the board's RESET
+button: a short press resets, **holding it for longer than 1.5 seconds enters SetUp**
+(the board settings). **Win+F11** is the EXTRA button. See
+[EN-eLeMeNt-ZX](EN-eLeMeNt-ZX#setup--the-board-settings).
 
 1.0.9 drops **Alt+F6** (the insert-disk dialog — disks are mounted from
 *Devices* and the **F5** file browser) and **Alt+Ctrl+Home / Alt+Ctrl+End** (the
@@ -83,7 +88,7 @@ On the **Spectrum Next** **Alt+~** toggles the Next layout (`Next keyboard ON` /
 **Alt+F10** there is the Multiface NMI or the DivMMC Drive button, depending on the
 personality. See [EN-Spectrum-Next](EN-Spectrum-Next#keyboard-and-hot-keys).
 
-On the **PK Hobbit** (from 1.1.3, in development) **Alt+~** cycles the Hobbit key
+On the **PK Hobbit** (from 1.1.3) **Alt+~** cycles the Hobbit key
 mode (Backspace and arrows / plus F1-F8 and Ins-PgDn / plain 48K combos), and
 **Alt+F10** opens the SYSTEM PAGE shadow menu. See [EN-Hobbit](EN-Hobbit#keyboard).
 

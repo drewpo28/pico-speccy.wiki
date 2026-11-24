@@ -14,7 +14,6 @@ and indication moved to [EN-Menu-Interface](EN-Menu-Interface).
 | **Preferred rom** › | submenu | persist only |
 | **ALU timing** | `Early`, `Late` | live |
 | **48K Issue 2** | `Yes` / `No` | persist only |
-| **Frameskip** | `Off`, `1000`, `2000`, `3000` | persist only |
 | **Replace ZX rom** › | submenu (needs SD) | immediate (flash write) |
 | **Update firmware** | action | reboots into USB mode |
 
@@ -28,8 +27,14 @@ and indication moved to [EN-Menu-Interface](EN-Menu-Interface).
 | **Core voltage** | `1.15 V` … `1.80 V` (11 steps; `1.90 V` and `2.00 V` — through `storage.nvs` only) |
 | **Flash frequency** | `33`, `66`, `84`, `100`, `133`, `166 MHz` |
 | **PSRAM frequency** | `66`, `84`, `100`, `133`, `166 MHz` |
+| **SD card high speed (CMD6)** | `Yes` / `No` (default `Yes`) |
 
-All four values are read **once at start**, so changes need a reboot.
+The first four values are read **once at start**, so changes need a reboot.
+
+**SD card high speed (CMD6)** (*since 1.1.4, in development*) applies live to the
+mounted card: the PIO SD path switches to high speed (up to ~47 MHz), but only if
+the card passes a CRC16 self-test — otherwise it stays at the default speed. `No` is
+for a card that misbehaves in a way the test does not catch.
 
 Rules of thumb: 504 MHz is what the emulated GS-Z80 needs to sustain 24 MHz; at
 378 MHz it is worth clocking NeoGS down instead (see
@@ -114,14 +119,14 @@ Pentagon 128/512/1024, Scorpion). The 48K list includes `TC2048`, `TC2068` and `
 the 128K list `+3`, `+3 IDEDOS` and `+3 DivIDE`, the Scorpion list
 `ZS-1024 + ProfROM`.
 
-## ALU timing, 48K Issue 2, Frameskip
+## ALU timing, 48K Issue 2
 
 * **ALU timing** — `Early` / `Late`: when the [ULA](https://sinclair.wiki.zxnet.co.uk/wiki/The_Spectrum_ULA) samples attributes; it matters
   for multicolour effects written for a particular revision.
 * **48K Issue 2** — the [keyboard-port](https://sinclair.wiki.zxnet.co.uk/wiki/Keyboard) behaviour of early 48K machines (Issue 2 vs
   Issue 3); some old games read bits 5/6 differently.
-* **Frameskip** — throttling in microseconds, to give the firmware time on
-  tight configurations.
+The *Frameskip* row was removed in 1.1.4 — *Video → Frame skip* replaces it, see
+[EN-Menu-Video](EN-Menu-Video#frame-skip).
 
 ## Replace ZX rom
 

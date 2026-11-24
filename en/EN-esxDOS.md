@@ -14,14 +14,19 @@ NextZXOS distribution, see [EN-Spectrum-Next](EN-Spectrum-Next#what-goes-on-the-
 
 ## What the firmware already has
 
-**The esxDOS ROM is built into the firmware** — version **0.8.9** (`v0.8.9-DivMMC`
-for DivMMC and DivSD, `v0.8.9-DivIDE` for DivIDE). There is no interface to flash
+**The esxDOS ROM is built into the firmware** — up to 1.1.3 version **0.8.9**
+(`v0.8.9-DivMMC` for DivMMC and DivSD, `v0.8.9-DivIDE` for DivIDE). Since 1.1.4 (in
+development) the default is **0.9.0**, with 0.8.9 picked in *Devices → esxDOS → ROM
+version* (see [EN-Menu-Devices](EN-Menu-Devices#rom-version)); the TC2068 gets Hugo
+Pinto's 0.9.0 build. There is no interface to flash
 as on real hardware, and the archive's `ESXMMC.BIN` / `ESXIDE.BIN` / `*.TAP` are
 not needed. Only the **system files** come from the card: the `ESXDOS.SYS`
 kernel, the NMI browser, the drivers and the dot commands.
 
 Without them the ROM starts but reports `No SYSTEM` and finds neither the commands
-nor the browser. Use the **same 0.8.9** archive — the ROM and `SYS` must match.
+nor the browser. Use the archive of **the same release as the ROM** — the ROM and `SYS` must match:
+`esxdos089.zip` below for 0.8.9, the 0.9.0 archive from
+[esxdos.org](https://esxdos.org/index.html) for 0.9.0.
 
 ## What to download
 

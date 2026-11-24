@@ -46,6 +46,8 @@
 | ПЗУ YRW801 (2 МБ) для [ZXM-MoonSound](Menu-Audio#zxm-moonsound-opl4) | с SD-карты: `/pico-speccy/roms/yrw801.rom` | встроено во flash |
 | Банк GM.DLS для [DLS Wavetable](MIDI) | только с SD-карты (`gm_bank.bin`) | встроенный, строка `Built-in GM.DLS`, работает без карты; свой банк с карты — по-прежнему можно |
 | Раздел flash под свой банк GM.DLS | ≈ 1,7 МБ | ≈ 14 МБ |
+| [ПК «Хоббит»](Hobbit): набор ПЗУ `Hobbit (TR-DOS 5.03)` | нет | есть |
+| [eLeMeNt ZX](eLeMeNt-ZX): SetUp платы и esxDOS MB03+SD (с 1.1.4, в разработке) | SetUp прошивается с ленты `FlashSetUp_V2.tap` | встроены, записываются во FlashRAM сами |
 
 Всё остальное — машины, видео, звук — в обоих образах одинаково.
 

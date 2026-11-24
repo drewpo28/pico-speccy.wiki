@@ -48,6 +48,8 @@ Every board without WiFi ships in two variants:
 | YRW801 ROM (2 MB) for the [ZXM-MoonSound](EN-Menu-Audio#zxm-moonsound-opl4) | from the SD card: `/pico-speccy/roms/yrw801.rom` | built into flash |
 | GM.DLS bank for [DLS Wavetable](EN-MIDI) | from the SD card only (`gm_bank.bin`) | built in, the `Built-in GM.DLS` row, works with no card; your own bank from the card still works |
 | Flash region for your own GM.DLS bank | ≈ 1.7 MB | ≈ 14 MB |
+| [PK Hobbit](EN-Hobbit): the `Hobbit (TR-DOS 5.03)` romset | no | yes |
+| [eLeMeNt ZX](EN-eLeMeNt-ZX): the board's SetUp and MB03+SD esxDOS (since 1.1.4, in development) | SetUp is flashed from the `FlashSetUp_V2.tap` tape | built in, written into FlashRAM by themselves |
 
 Everything else — machines, video, sound — is the same in both images.
 

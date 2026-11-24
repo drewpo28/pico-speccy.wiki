@@ -21,7 +21,6 @@
 | ↳ Clock | `12` … `24 MHz` (classic GS only) | live |
 | ↳ RAM | `512 KB`, `2 MB`, `4 MB` | reboot |
 | **Volume boost** | `+0` … `+64` | persist only |
-| **Pico-Zx-Player** › | `Loop count`, `Fade time` | next track |
 
 Master volume is the **Volume** row in the root menu (range −16…0) or the
 **F9 / F10** keys.
@@ -265,22 +264,10 @@ Extra amplification, 0…64, for quiet output configurations.
 
 ## Pico-Zx-Player
 
-The submenu (1.0.10) of the [built-in music player](EN-Pico-Zx-Player); present when
-the player is (butter PSRAM and a mounted SD card). Two knobs borrowed from VGMPlay
-(`LoopCount` / `FadeTime`):
-
-| Row | Values | Default |
-|---|---|---|
-| **Loop count** | `1`, `2`, `3`, `4`, `5`, `8`, `Forever` | `2` |
-| **Fade time** | `Off`, `1 s`, `2 s`, `3 s`, `5 s`, `8 s`, `10 s` | `5 s` |
-
-They apply to every song with a loop point — VGM/VGZ, PT2/PT3, STC/STP/SQT,
-E-Tracker, PSC/PT1/ASC/FTC/FLS/GTR/FXM/PSM/VTX, MOD/S3M/XM/IT, TFD/TFC/TFE: the
-looped part plays N times, then fades out over the *Fade time* as it starts once more. The shown length is
-the first pass + the further passes + the fade (unknown with `Forever`). Songs
-without a loop point (`.ay`, MIDI, MP3, a VGM without a loop) play once, as before.
-The values are read when a track opens; inside the player **L** and **F** change
-them on the fly.
+The *Audio → Pico-Zx-Player* submenu (`Loop count`, `Fade time`) existed from 1.0.10
+to 1.1.3; since 1.1.4 (in development) it is gone. The loop count and the fade time are
+set with the **L** and **F** keys in the player itself and saved when it closes, see
+[EN-Pico-Zx-Player](EN-Pico-Zx-Player).
 
 ---
 

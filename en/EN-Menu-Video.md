@@ -15,12 +15,13 @@
 | **Scanlines** | `Off`, `1 Darkest` … `4 Lightest` | live, with preview |
 | **CRT filter** | `Off`, `Soft`, `Medium`, `Strong`, `Grille soft`, `Grille med`, `Grille hard` | live, with preview |
 | **V-Sync** | `Yes` / `No` | persist only |
+| **Frame skip** | `Yes` / `No` (default `No`) | immediate |
 | **Gigascreen** | `Off`, `On`, `Auto` | needs memory |
 | **ULA+** | `Yes` / `No` | live |
 | **Timex Gfx mode** | `Yes` / `No` | live |
 | **DMA** | `Off`, `Z80 DMA`, `zxnDMA` | needs memory |
 | **16col (Pentagon)** | `Yes` / `No` | live |
-| **TFT panel** › | submenu (TFT builds only) | reboot |
+| **TFT panel** › | submenu (TFT builds only) | reboot; *Brightness* — immediate |
 
 ## Mode
 
@@ -188,6 +189,19 @@ Two independent effects; together they make a full dot mask.
     against a display's own upscaler, and that slow horizontal moire is what a
     real tube's phosphor pitch produces — so on a monitor with non-integer
     scaling this often looks more natural than the softer profile.
+
+## Frame skip
+
+*Since 1.1.4 (in development).* When a frame starts more than 1 ms behind its time,
+the machine **emulates it but does not draw it** — up to 8 frames in a row. Game
+speed and sound hold when drawing cannot keep up (heavy HGFX demos on the
+[eLeMeNt ZX](EN-eLeMeNt-ZX), the Spectrum Next at a low CPU clock). The F8 window
+then shows the drawn frames beside the FPS.
+
+Whatever this row says, late frames are paid back by the following shorter ones on
+every machine — the average stays at 50 frames/s.
+
+Before 1.1.4 *Options* had a *Frameskip* row (a delay in microseconds) — it is gone.
 
 ## Gigascreen
 
@@ -379,6 +393,7 @@ the rows are reboot-class.
 | **Flip X** | mirror horizontally |
 | **Flip Y** | mirror vertically |
 | **Restore defaults** | the driver's own starting point: landscape, BGR, no flips |
+| **Brightness** | *since 1.1.4 (in development)* — backlight brightness, `0` … `10` (default `10`): PWM on the panel's backlight pin, applied live |
 
 Every setter re-asserts landscape orientation, which makes "Restore defaults" a
 guaranteed way back from a panel that came up mirrored or with inverted colours.

@@ -2,7 +2,7 @@
 
 ← [EN-Menu-Machine](EN-Menu-Machine)
 
-*From 1.1.3 (in development).* The **Hobbit** is a 48K-compatible computer made by the
+*From 1.1.3.* The **Hobbit** is a 48K-compatible computer made by the
 InterCompex joint venture (St. Petersburg, early 1990s), aimed first of all at school
 classrooms: next to the Sinclair 48K ROM it has a **shadow ROM** with a service system,
 a built-in language (LOGO or FORTH), a WD1793 disk system, its own 88-key keyboard, a

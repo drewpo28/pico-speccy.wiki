@@ -10,12 +10,13 @@ time; at boot Bluetooth starts once WiFi has joined the access point.
 
 | Row | What it is |
 |---|---|
-| **Audio** › | speakers and headphones: the machine's sound goes to them over A2DP |
+| **Audio out** › | speakers and headphones: the machine's sound goes to them over A2DP (called *Audio* before 1.1.4) |
 | **Input** › | keyboards, mice and gamepads — Bluetooth Classic and BLE |
+| **Tape in** › | *since 1.1.4 (in development)* — phones: a tape's sound from the phone feeds the tape input, see [below](#tape-in) |
 
 ## Device lists
 
-*Audio* and *Input* work the same way: a level listing the **added** devices (the
+*Audio out* and *Input* work the same way: a level listing the **added** devices (the
 most recently used first) with an **Add new...** row at the end. Each list remembers
 up to **8** devices, kept in the settings folder in `bt_audio.txt` and `bt_input.txt`.
 
@@ -43,12 +44,34 @@ searches again, **Esc** goes back.
 * Pairing a keyboard may ask you to type a code on it — you get a minute for that.
   **Esc** cancels the wait for a connection.
 
-## Audio
+## Audio out
 
 While a speaker is connected the emulator's sound goes to it (`Playing through
 Bluetooth.`). The speaker that was playing **reconnects by itself** after F12 and
 after a machine switch. Bluetooth audio always lags a little — for games where
 reaction matters the board's own output is the better choice.
+
+## Tape in
+
+*Since 1.1.4 (in development).* The board becomes a **Bluetooth speaker (A2DP sink)**
+for a phone: the phone plays a tape's sound (a WAV / MP3 of a `.tap`) and the emulator
+feeds it to the tape input live — like a real cassette deck, with no file on the SD card.
+
+1. *Bluetooth → Tape in → Pair new...*: the board shows up on the phone as the speaker
+   `Pico-Speccy` while that page is open. Pair from the phone.
+2. Type `LOAD ""` on the machine and start the tape recording on the phone.
+
+The *Tape in* list remembers the phones that played before (`bt_tape.txt` in the
+settings folder). Enter on a phone listens and calls it, on the connected one
+disconnects, F8 forgets it. While the board waits for a phone, *Stop listening* heads
+the list. Listening runs in the background: Esc closes the menu and the board keeps
+listening. The right pane shows the codec, bitpool, level, blocks and lost packets; the
+**F8** window the phone, a block counter, the time and the level.
+
+The same is on the *Devices → Tape → Bluetooth (phone)* row (`off` / `listening` /
+`calling` / `playing` and the phone's name): Enter calls the last phone or opens
+pairing, Enter again stops. A Bluetooth speaker that was playing is dropped: the radio
+has one A2DP link.
 
 ## Input
 

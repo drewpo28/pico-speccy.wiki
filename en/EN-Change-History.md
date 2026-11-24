@@ -7,7 +7,8 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.1.3](#v113) | in development | PK Hobbit, Navigator 256, CP/M images, faster Next |
+| [1.1.4](#v114) | in development | eLeMeNt ZX, esxDOS 0.9.0, Bluetooth tape in, Frame skip |
+| [1.1.3](#v113) | 18 Nov 2026 | PK Hobbit, Navigator 256, CP/M images, faster Next |
 | [1.1.2](#v112) | 5 Nov 2026 | Enterprise 64/128, Quorum, Leningrad, Bluetooth |
 | [1.1.1](#v111) | 27 Oct 2026 | SAM Coupé, MoonSound, PI-CARD MUSICA, 4/16 MB images |
 | [1.1.0](#v110) | 21 Oct 2026 | ZX Spectrum Next, Interface 2, CSW |
@@ -25,21 +26,47 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ---
 
+## v1.1.4
+
+**in development** · changes on `main` after the `v1.1.3` release, through commit [`c2a6b3a`](https://github.com/drewpo28/pico-speccy/commit/c2a6b3abe2e46cc1dc29230a135f17a13473d401).
+No release carries them yet — the 1.1.3 firmware does not include them.
+
+- **Added the eLeMeNt ZX** — *Machine → eLeMeNt ZX*: the FPGA Spectrum with its ZXi registers and the board's eight personalities (ZX Spectrum 48, 128/+2, +2A, Pentagon 128/512/1024/4096, Didaktik Gama 80). URAM (4 MB more with AA-SRAM), LCU, FastDMA and the Z80 DMA, HGFX 1–7, HRC, HRXC, KeyLayer, Radastan and HAM8 graphics on the second core, 8-channel SoundDMA, SID, TurboSound FM, SAA1099, the DACs, RTC72421, FlashRAM with four ROM Areas and the FRAM, the EXTRA button (**Win+F11**). The board's own **SetUp** firmware — **F11 held for longer than 1.5 s**, or **Alt+F11 → SetUp (firmware)**; the SetUp options and the menu follow each other. divSD with esxDOS (built-in or the board's MB03+SD build) and the "divSD + MB02+" mode. SetUp and the MB03+SD esxDOS are built into 16 MB images. Needs at least 4 MB of butter PSRAM and a VGA/HDMI build. See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
+- **Added esxDOS 0.9.0** — the new default ROM; 0.8.9 stays behind *Devices → esxDOS → ROM version* for a card with the old `/SYS` (the 0.9.0 ROM loads `ESXDOS.SYS` of its own release only). See [EN-esxDOS](EN-esxDOS).
+- **Added esxDOS on the TC2068** — Hugo Pinto's 0.9.0 build for the Timex: the esxDOS row is no longer hidden on the TC2068, and the DOCK cartridge and EX-ROM work beside it.
+- **Added tape loading over Bluetooth** — the board takes a phone's audio as an A2DP sink: play a tape recording on the phone and the machine loads it live. *Bluetooth → Tape in* (a list of phones) or *Devices → Tape → Bluetooth (phone)*; F8 shows the phone, the blocks and the level. *Bluetooth → Audio* is renamed *Audio out*. See [EN-Menu-Bluetooth](EN-Menu-Bluetooth#tape-in).
+- **Added Frame skip** — *Video → Frame skip*: a frame that starts late is emulated but not drawn (up to 8 in a row), so sound and game speed hold when drawing cannot keep up. Late frames are now paid back by the following short ones on every machine. The old *Options → Frameskip* row is gone. See [EN-Menu-Video](EN-Menu-Video#frame-skip).
+- **Added TFT backlight brightness** — *Video → TFT panel → Brightness*: 11 PWM steps on the backlight pin, applied live (ILI9341 / ST7789 builds). See [EN-Menu-Video](EN-Menu-Video#tft-panel).
+- **Added SD high speed** — *Options → Overclock → SD card high speed (CMD6)*: the PIO SD path runs at up to ~47 MHz after a CRC self-test; a card that fails it stays at the default speed. On by default. See [EN-Menu-Options](EN-Menu-Options#overclock).
+- **Improved the indicators** — the LED glyphs are colour icons now (*Interface → LED indicators → Icons*: `Classic` / `Colour`), SD card and HDD / CD icons sit in the top-right corner (*Interface → SD / HDD / CD icon*: blue read, red write), and they light only when a sector really moves. See [EN-Menu-Interface](EN-Menu-Interface#led-indicators).
+- **Added a virtual MBR for Z-Controller / IDE windows** — a window that starts on a partition gets a synthetic MBR in front, as Karabas ROMain expects (*D → Change drive*). See [EN-Menu-Devices](EN-Menu-Devices#z-controller).
+- **Fixed Karabas PQDOS** — the clock and the floppy accesses no longer clash in PQDOS mode.
+- **Fixed the joystick test** — *Joystick → Test* lights the D-pad and A/B for Sinclair / Cursor too.
+- **Fixed USB devices behind a hub** — devices that STALL early requests now enumerate behind a hub as well.
+- **Fixed Gigascreen colours** — the Gigascreen blend colours are rebuilt after a palette change in the *Video* menu.
+- **Faster Spectrum Next** — more Z80 opcodes (CB, DD CB / FD CB, the hot DD / FD set, LDI / LDD runs) run inline in the loop, and the raster tick no longer calls code in flash. See [EN-Spectrum-Next](EN-Spectrum-Next).
+- **Improved memory use** — on W modules the Bluetooth state moved to the heap (+11.5 KB free), the radio powers off after boot when WiFi is off; sound devices and FatFs take less SRAM.
+- **Changed Pico-Zx-Player** — the *Audio → Pico-Zx-Player* submenu is gone: the loop count and fade are set with **L** / **F** in the player itself. See [EN-Pico-Zx-Player](EN-Pico-Zx-Player).
+- **Refreshed the F8 bar** — the stats panel takes the pico-amiga look, 8-pixel aligned.
+
+---
+
 ## v1.1.3
 
-**in development** · changes on `main` after the `v1.1.2` release, through commit [`9a4c1cf`](https://github.com/drewpo28/pico-speccy/commit/9a4c1cfaff5b552d33e905363711b5f5b1ba19a7).
-No release carries them yet — the 1.1.2 firmware does not include them.
+**18 Nov 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.1.3)
 
-- **Added the PK Hobbit** — *Machine → Hobbit*: the InterCompex 48K clone with its shadow ROM, three romsets — `Hobbit (LOGO)` (4.4, the Russian LOGO-R), `Hobbit (FORTH)` and, on 16 MB images only, `Hobbit (TR-DOS 5.03)` (2.9). Configurations via port `#0F`, the shadow API and its 28 interception addresses, SYSTEM PAGE and MAGIC OPTION on **Alt+F10**, the WD1793 in every configuration, CP/M (menu item 3) from a raw `.cpm` on the `#E000` screen, timings from the PLM dumps. The Hobbit keyboard on a PC one: Backspace and the arrows are its own keys, Right Alt is Rus/Lat (the signs follow it), Shift combinations give the signs, **Alt+~** cycles the key modes. `.pss` snapshots, tape auto-run from F5. A CP/M image and the game BUILDING to download are on [EN-Hobbit](EN-Hobbit).
-- **Added the Navigator 256** — *Machine → Quorum → Navigator 256 (AY)*: the Navigator 256 (NOVA, 1998) on a Pentagon 128 base — the NAVIGATOR v5.08 service ROM behind port `#00`, TR-DOS 6.04T on the stock Beta Disk ports, 256 KB via `#7FFD` D7 and the D5 lock. Needs PSRAM or an SD card. See [EN-Menu-Machine](EN-Menu-Machine#quorum).
-- **Added raw CP/M floppy images** — `.atm`, `.kdi`, `.odi`, `.od2`, `.qdi`, `.fdd`, `.sco`, `.xdi` (the SteinBlume formats: ATM-Turbo, Korvet / Byte-01, Orion, Quorum, Vector-06C, Scorpion) mount in the Betadisk, show up in the F5 browser and are read and written; the geometry comes from the file size, and an ATM-Turbo boots straight into CP/M from such a disk. See [EN-Menu-Devices](EN-Menu-Devices#betadisk).
-- **Added a Browser row to the menu** — above *Snapshots*: it opens the file browser, same as **F5**. See [EN-Menu](EN-Menu).
-- **Faster Spectrum Next** — the Next's Z80 loop is rewritten (up to −21 % ARM instructions on game code), AY register writes and the hot-page pool stay in SRAM, tiles, sprites and Layer 2 draw faster, and EI / RETI no longer end the time slice. Fluid with music runs clean, some titles are clearly faster; at 504 MHz 28 MHz runs at full speed. See [EN-Spectrum-Next](EN-Spectrum-Next).
-- **Fixed +2A / +3 timings** — the gate array contends memory cycles only: I/O and no-MREQ cycles on the +3 are no longer delayed, `OUT (#7FFD)` and uPD765 reads take the full 4 T. The `ula128+3.tap` test draws its whole border picture.
-- **Added SNES pad X / Y / L / R** — on the Murmulator NES/SNES connector they reach the pad map and *Joystick → Test* like the USB pads' extra buttons. See [EN-Menu-Joystick](EN-Menu-Joystick).
-- **Fixed an F5 browser crash** — the extension list is no longer built on the heap, so the browser no longer panics on fragmented memory (Spectrum Next + NeoGS + WiFi).
-- **4 MB image for ZERO2 again** — `z0p2` has both a 4 MB and a 16 MB image again: some boards get a 4 MB flash. See [EN-Firmware](EN-Firmware).
-- **Every 4 MB image keeps every machine** — to fit Navigator 256 and the Hobbit (LOGO + FORTH) beside the GM.DLS bank, the menu fonts are packed and the empty Profi Doctor Max ROM bank is built in RAM.
+- **Added PK Hobbit** — new 48K machine with LOGO 4.4, FORTH and V2.9/TR-DOS romsets, CP/M from a raw .cpm image, SYSTEM PAGE (Alt+F10), MAGIC option, Rus/Lat-aware punctuation and Shift combinations (V2.9 on 16 MB images only). See [EN-Hobbit](EN-Hobbit).
+- **Added Navigator 256** — NOVA 1998 Quorum-style machine on a Pentagon 128 base with the NAVIGATOR 5.08 service ROM and TR-DOS 6.04T. See [EN-Menu-Machine](EN-Menu-Machine#quorum).
+- **Added raw CP/M floppy images** — mount headerless .atm .kdi .odi .od2 .qdi .fdd .xdi .sco images (ATM-Turbo, Korvet/Byte, Orion, Quorum, Vector-06C, Scorpion CP/M); ATM boots straight into CP/M. See [EN-Menu-Devices](EN-Menu-Devices#betadisk).
+- **Added Browser menu row** — the F5 file manager is now reachable from the main menu, before Snapshots. See [EN-Menu](EN-Menu).
+- **Added Switch Pro protocol Bluetooth pads** — 8BitDo Ultimate 2C BT and Switch-compatible pads now send input instead of staying silent. See [EN-Menu-Bluetooth](EN-Menu-Bluetooth).
+- **Added SNES pad extra buttons** — X, Y, L and R on a SNES pad now reach the joystick test and the pad mapping. See [EN-Menu-Joystick](EN-Menu-Joystick).
+- **Improved Spectrum Next performance** — faster Z80 loop, cheaper AY writes, sprite/tilemap/Layer 2 rendering shortcuts and smarter hot-page caching make heavy titles like Fluid run noticeably smoother. See [EN-Spectrum-Next](EN-Spectrum-Next).
+- **Fixed Bluetooth pairing at 504 MHz** — pairing a mouse or keyboard no longer hangs the board at 504 MHz.
+- **Fixed +3 contention timing** — +2A/+3 no longer contends I/O and no-MREQ cycles, and +3 port I/O takes the full 4 T, so border/timing tests draw correctly.
+- **Fixed running without SD card and PSRAM** — machine switching works, settings are kept in RAM, and boot shows "No SD card - settings are not saved".
+- **Fixed F5 browser crash on low memory** — opening the browser no longer panics with Spectrum Next, NeoGS and WiFi all active.
+- **Improved machine switching** — switching machines resets the CPU turbo to the native clock.
 
 ---
 

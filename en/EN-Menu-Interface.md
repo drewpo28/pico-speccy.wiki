@@ -14,9 +14,11 @@ rows used to live in Options, mixed in with machine preferences.
 | **Key repeat delay** | `250 ms`, `500 ms`, `750 ms`, `1000 ms` | live |
 | **Remap hot keys** | action list | live |
 | **LED indicators** | `Yes` / `No` | live |
+| ↳ **Icons** | `Classic`, `Colour` | live |
 | ↳ **Solid background** | `Yes` / `No` | live |
 | ↳ **LED legend** | reference page | — |
 | ↳ **Board LED on SD access** | `Yes` / `No` | live |
+| ↳ **SD / HDD / CD icon** | `Yes` / `No` (default `Yes`) | live |
 
 All three look settings apply **instantly, without leaving the menu**: the
 framebuffer stores palette indices, so re-installing the palette recolours the
@@ -105,6 +107,16 @@ tape, network (ZiFi TX/RX), sound chips and so on. Also toggled by **Alt+F8**.
   indicators are off: it is reference material, as useful before you turn them on
   as after.
 * **Board LED on SD access** — blink the board's own LED on card access.
+* **Icons** (*since 1.1.4, in development*) — the glyph style: `Classic` is the old
+  one-colour set, `Colour` the colour icons (body in the state colour, an accent per
+  icon). Available while the indicators are on.
+* **SD / HDD / CD icon** (*since 1.1.4, in development*) — the SD card and IDE drive
+  (HDD or CD) icons in the top-right corner of the screen: blue read, red write.
+  DivIDE (esxDOS in IDE mode) lights them as well.
+
+Since 1.1.4 the SD and IDE icons light only when **a sector really moves**, not on
+any port access: SD means the guest's SD interfaces only (esxDOS / DivMMC,
+Z-Controller); +3 / SAM / Enterprise floppy images show on the FDD indicator.
 
 ---
 

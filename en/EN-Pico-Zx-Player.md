@@ -49,9 +49,8 @@ The screen shows the track name and format, time, volume and per-channel meters.
 Since 1.0.10 a song with a loop point (VGM/VGZ, PT2/PT3, STC/STP/SQT, E-Tracker,
 PSC/PT1/ASC/FTC/FLS/GTR/FXM/PSM/VTX, MOD/S3M/XM/IT, TFD/TFC/TFE) plays its looped
 part N times and then, as it starts once more, fades out over the fade time, like VGMPlay. N and the fade
-length are *Audio → Pico-Zx-Player → Loop count / Fade time* (default 2 and 5 s,
-see [EN-Menu-Audio](EN-Menu-Audio#pico-zx-player)); the **L** and **F** keys cycle
-them right here, applied live to the playing track (a fade already running
+length (default 2 and 5 s) are set with the **L** and **F** keys right here (the
+*Audio → Pico-Zx-Player* submenu is gone since 1.1.4); the values apply live to the playing track (a fade already running
 finishes), and they are saved when the player closes. The header shows the
 current pair as `L2 F5` (`L*` = forever). The shown length is the first pass + the
 further passes + the fade (no length with forever). Songs without a loop point

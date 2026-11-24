@@ -24,6 +24,7 @@ Topics
 - [SAM Coupé](EN-SAM-Coupe)
 - [Enterprise 64/128](EN-Enterprise)
 - [PK Hobbit](EN-Hobbit)
+- [eLeMeNt ZX](EN-eLeMeNt-ZX)
 - [esxDOS — SD card, LFN Browser](EN-esxDOS)
 - [Networking (ESP-01S / WiFi)](EN-Network)
 - [Web Archives](EN-Web-Archives)

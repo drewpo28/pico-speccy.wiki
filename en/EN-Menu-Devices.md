@@ -61,6 +61,7 @@ A card always wins over a stick.
 | **Tape browser** | block list with jump-to-block (F7); **F8** ejects the tape |
 | **Player mode** | `Emulated` — normal operation; `Player` — tape-player mode: AY and SAA are disabled and the volume is forced to maximum |
 | **Real sound input (GPxx)** | load from a real tape recorder or any audio source through the board's audio input; the pin number is in the row label |
+| **Bluetooth (phone)** | *since 1.1.4, W modules only* — tape from a phone over Bluetooth, see [EN-Menu-Bluetooth](EN-Menu-Bluetooth#tape-in) |
 | **Fast tape load** | flashload of standard loaders |
 | **R.G. ROM timings** | Rodolfo Guerra's fast ROM routines, with on-the-fly translation of standard-speed blocks |
 | **Auto-start** | start the tape automatically after loading a file |
@@ -117,7 +118,7 @@ Worth knowing:
 rewritten: the first write attempt creates a `.trd` with the same content beside
 it and carries on there (`SCL->TRD: creating ...` in the log).
 
-From 1.1.3 (in development) **raw CP/M floppy images** with no header mount too — the
+From 1.1.3 **raw CP/M floppy images** with no header mount too — the
 SteinBlume set: `.pro` and `.cpm` (as before), `.atm` and `.sco` (ATM-Turbo and Scorpion
 CP/M, 16 × 256 bytes), `.kdi` (Korvet / Byte-01), `.odi` / `.od2` (Orion), `.qdi`
 (Quorum), `.fdd` (Vector-06C) and `.xdi`. The geometry comes from the file size, the
@@ -158,6 +159,15 @@ For [Byte](https://speccy.info/%D0%91%D0%B0%D0%B9%D1%82) 48K the interface is sw
 | `DivMMC` | one image (hd0) |
 | `DivIDE` | two images (hd0 + hd1): HDF, Fixed VHD, raw HDD/IMG |
 | `DivSD` | raw access to the real SD card (SDHC, sector-addressed) |
+
+### ROM version
+
+*Since 1.1.4 (in development).* The built-in esxDOS ROM is **0.9.0** (`0.9.0`, the
+default) or the older **0.8.9** (`0.8.9 (old /SYS)`). The 0.9.0 ROM loads `ESXDOS.SYS` of
+its own release only, so for a card whose `/SYS` is still 0.8.9 pick `0.8.9` — or update
+`/SYS`, see [EN-esxDOS](EN-esxDOS). Applied after a reboot. The row is not shown on the
+TC2068: only 0.9.0 exists there (Hugo Pinto's Timex build). A 4 MB image whose extra-ROM
+range went to the GM.DLS bank does not show it either — 0.9.0 stays.
 
 ### Disks hd0 / hd1
 
@@ -287,6 +297,12 @@ two separate cards, each on its own medium: esxDOS on one partition, say, and th
 Z-Controller on another or on an image. If the two windows overlap the menu asks
 `One card, two guests` (default No): reading the same sectors is fine, but two file
 systems writing one volume corrupt it. Such rows are tagged `shared`.
+
+Since 1.1.4 (in development) a Z-Controller or IDE window that **starts on a
+partition** gets a **virtual MBR** in front: one entry (type taken from the partition's
+boot sector), guest sector N+1 = window sector N, writes to sector 0 are dropped. That is
+how Karabas ROMain (*D → Change drive*) finds the partition — it wants an MBR with a
+FAT32 entry. Whole-card windows, images and esxDOS / DivSD windows are unchanged.
 
 ### The SD2: volume
 
