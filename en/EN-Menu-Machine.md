@@ -45,7 +45,7 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | ↳ **Options** | `CPU cap`, `VDAC2 (FT812)`, `VDAC2 smooth`, `VDAC2 adaptive palette` | shown while TSConf is selected |
 | ↳ **BaseConf options** | `Raster` | shown while BaseConf is selected |
 | **Spectrum Next** | `NextZXOS` | [ZX Spectrum Next](https://www.specnext.com/): needs a QSPI (butter) PSRAM module of 2 MB or more, the system comes from the SD card — see [EN-Spectrum-Next](EN-Spectrum-Next) |
-| **eLeMeNt ZX** | `ZX Spectrum 48`, `ZX Spectrum 128/+2`, `ZX Spectrum +2A`, `Pentagon 128`, `Pentagon 512`, `Pentagon 1024`, `Pentagon 4096`, `Didaktik Gama 80` | [eLeMeNt ZX](https://sites.google.com/view/elementzx/home) (since 1.1.4, in development) — the board's personalities; needs at least 4 MB of butter PSRAM and a VGA/HDMI build. The board's SetUp settings — **F11 held for longer than 1.5 s**, see [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX) |
+| **eLeMeNt ZX** | `ZX Spectrum 48`, `ZX Spectrum 128/+2`, `ZX Spectrum +2A`, `Pentagon 128`, `Pentagon 512`, `Pentagon 1024`, `Pentagon 4096`, `Didaktik Gama 80` | [eLeMeNt ZX](https://sites.google.com/view/elementzx/home) (since 1.1.4, in development) — the board's personalities; needs at least 4 MB of butter PSRAM, a VGA/HDMI build and a 16 MB image. The board's SetUp settings — **F11 held for longer than 1.5 s**, see [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX) |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): cartridges up to 1 MB are loaded from SD into flash |
 | **Pico-Scwong** | — | the built-in game; no machine needed |
 

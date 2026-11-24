@@ -45,7 +45,7 @@
 | ↳ **Options** | `CPU cap`, `VDAC2 (FT812)`, `VDAC2 smooth`, `VDAC2 adaptive palette` | видна, когда выбран TSConf |
 | ↳ **BaseConf options** | `Raster` | видна, когда выбран BaseConf |
 | **Spectrum Next** | `NextZXOS` | [ZX Spectrum Next](https://www.specnext.com/): нужен модуль с QSPI (butter) PSRAM от 2 МБ, система берётся с SD-карты — см. [Spectrum-Next](Spectrum-Next) |
-| **eLeMeNt ZX** | `ZX Spectrum 48`, `ZX Spectrum 128/+2`, `ZX Spectrum +2A`, `Pentagon 128`, `Pentagon 512`, `Pentagon 1024`, `Pentagon 4096`, `Didaktik Gama 80` | [eLeMeNt ZX](https://sites.google.com/view/elementzx/home) (с 1.1.4, в разработке) — личности платы; нужна butter PSRAM от 4 МБ и сборка VGA/HDMI. Настройки платы SetUp — **F11, удерживаемая дольше 1,5 с**, см. [eLeMeNt-ZX](eLeMeNt-ZX) |
+| **eLeMeNt ZX** | `ZX Spectrum 48`, `ZX Spectrum 128/+2`, `ZX Spectrum +2A`, `Pentagon 128`, `Pentagon 512`, `Pentagon 1024`, `Pentagon 4096`, `Didaktik Gama 80` | [eLeMeNt ZX](https://sites.google.com/view/elementzx/home) (с 1.1.4, в разработке) — личности платы; нужна butter PSRAM от 4 МБ, сборка VGA/HDMI, образ 16 МБ. Настройки платы SetUp — **F11, удерживаемая дольше 1,5 с**, см. [eLeMeNt-ZX](eLeMeNt-ZX) |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): картриджи до 1 МБ грузятся с SD во flash |
 | **Pico-Scwong** | — | встроенная игра, машина не нужна |
 

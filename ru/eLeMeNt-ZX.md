@@ -11,7 +11,7 @@ FastDMA, SoundDMA, SID. Вся расширенная периферия по у
 
 ## Что нужно
 
-* сборка **VGA/HDMI** на RP2350;
+* сборка **VGA/HDMI** на RP2350, образ **16 МБ** (в образах 4 МБ eLeMeNt ZX нет, см. [Firmware](Firmware));
 * модуль с **QSPI (butter) PSRAM от 4 МБ** — без неё строки *eLeMeNt ZX* в меню нет;
   для платы **AA-SRAM** (ещё 4 МБ URAM) — PSRAM от 8 МБ;
 * **SD-карта** с esxDOS (`/SYS`, `/BIN`) — софт eLeMeNt запускается из esxDOS, см.
@@ -53,10 +53,6 @@ FlashRAM (SetUp — в блок 7, esxDOS — в блок 4 областей ROM
 (`FlashSetup.tap` / `FlashSetUp_V2.tap`, `ElCoreUp.tap`) для эмулятора не нужны — разве
 что захочется поставить более новую версию SetUp, чем встроенная (20260406). Ядро ПЛИС
 (`ElCoreUp.tap`) эмулятору не нужно вообще.
-
-> Встроенный SetUp есть в образах **16 МБ**. В образе 4 МБ на него не хватило места; там
-> вход в SetUp сообщит `SetUp not flashed: run FlashSetUp_V2.tap`, и SetUp ставится
-> этой лентой, как на железе.
 
 Образ FlashRAM (четыре области ROM) лежит на SD-карте в
 `/pico-speccy/roms/element/flash.bin`, энергонезависимая FRAM (настройки SetUp,

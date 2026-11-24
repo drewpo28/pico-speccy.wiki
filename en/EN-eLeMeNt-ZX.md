@@ -11,7 +11,7 @@ program switches it on itself — so ordinary Spectrum software runs as on a Pen
 
 ## What you need
 
-* a **VGA/HDMI** build on the RP2350;
+* a **VGA/HDMI** build on the RP2350, a **16 MB** image (4 MB images have no eLeMeNt ZX, see [EN-Firmware](EN-Firmware));
 * a module with **at least 4 MB of QSPI (butter) PSRAM** — without it there is no
   *eLeMeNt ZX* row in the menu; the **AA-SRAM** board (4 MB more URAM) needs 8 MB of PSRAM;
 * an **SD card** with esxDOS (`/SYS`, `/BIN`) — eLeMeNt software is started from esxDOS,
@@ -53,10 +53,6 @@ FlashRAM on the machine's first start (SetUp into block 7, esxDOS into block 4 o
 Areas). The flashers from the board's site (`FlashSetup.tap` / `FlashSetUp_V2.tap`,
 `ElCoreUp.tap`) are not needed by the emulator — only if you want a newer SetUp than the
 built-in one (20260406). The FPGA core (`ElCoreUp.tap`) means nothing to the emulator at all.
-
-> The built-in SetUp is in the **16 MB** images. The 4 MB image has no room for it; there
-> entering SetUp reports `SetUp not flashed: run FlashSetUp_V2.tap`, and SetUp is installed
-> from that tape, as on the hardware.
 
 The FlashRAM image (the four ROM Areas) is kept on the SD card in
 `/pico-speccy/roms/element/flash.bin`, the non-volatile FRAM (SetUp settings, counters) in
