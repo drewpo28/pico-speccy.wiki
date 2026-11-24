@@ -47,11 +47,16 @@ SetUp — меню и SetUp всегда показывают одно и то �
 поменяли в SetUp, видно в меню, и наоборот. Выход из SetUp перезапускает машину, как
 на плате.
 
-SetUp хранится во FlashRAM платы (блок 7 области ROM). В образах **16 МБ** SetUp и
-esxDOS сборки MB03+SD уже встроены и сами записываются в пустые блоки при первом
-запуске. В образах **4 МБ** SetUp нужно «прошить» как на железе: запустить
-`FlashSetUp_V2.tap` из пакета обновления (см. ссылки ниже); пока он не прошит, вход в
-SetUp пишет `SetUp not flashed: run FlashSetUp_V2.tap`.
+**Ничего прошивать и скачивать не нужно.** SetUp платы и её esxDOS (сборка MB03+SD)
+**встроены в прошивку pico-speccy** и при первом запуске машины сами записываются во
+FlashRAM (SetUp — в блок 7, esxDOS — в блок 4 областей ROM). Флешеры с сайта платы
+(`FlashSetup.tap` / `FlashSetUp_V2.tap`, `ElCoreUp.tap`) для эмулятора не нужны — разве
+что захочется поставить более новую версию SetUp, чем встроенная (20260406). Ядро ПЛИС
+(`ElCoreUp.tap`) эмулятору не нужно вообще.
+
+> Встроенный SetUp есть в образах **16 МБ**. В образе 4 МБ на него не хватило места; там
+> вход в SetUp сообщит `SetUp not flashed: run FlashSetUp_V2.tap`, и SetUp ставится
+> этой лентой, как на железе.
 
 Образ FlashRAM (четыре области ROM) лежит на SD-карте в
 `/pico-speccy/roms/element/flash.bin`, энергонезависимая FRAM (настройки SetUp,
@@ -101,7 +106,7 @@ NMI-браузер). Часть софта помечена `eZX` — работ
 ## Ссылки
 
 - [eLeMeNt ZX — сайт платы](https://sites.google.com/view/elementzx/home?authuser=0) — новости и дневник автора (LMN128's Diary), ссылки на Telegram и Facebook
-- [eLeMeNt ZX — Download](https://sites.google.com/view/elementzx/download) — пакет обновления: `FlashSetup.tap` (прошивка SetUp) и `ElCoreUp.tap` (ядро ПЛИС), файлы ядер, программы; сначала обновляется SetUp
+- [eLeMeNt ZX — Download](https://sites.google.com/view/elementzx/download) — пакет обновления для настоящей платы (`FlashSetup.tap`, `ElCoreUp.tap`) и программы; эмулятору пакет не нужен — SetUp и esxDOS уже встроены
 - [Документация eLeMeNt ZX / MB03+](https://element.zxfiles.net/DOCS/INFO.HTM) — указатель: руководства, справочник программиста, утилиты esxDOS и WiFi, эмуляторы, схемы
 - [eLeMeNt ZX — Programmer's Reference](https://element.zxfiles.net/prog/eLeMeNt%20ZX%20-%20Programmer's%20Reference.pdf) — справочник программиста (PDF): ZXi-регистры, HGFX, URAM, DMA, звук
 - [ELMB-GFX.TXT](https://element.zxfiles.net/DOCS/ELZXMB/ELMB-GFX.TXT) — таблица графических режимов eLeMeNt ZX / MB03+: разрешение, цвета, размер и расширение файлов

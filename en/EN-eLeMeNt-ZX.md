@@ -47,11 +47,16 @@ The SetUp options and the emulator's settings follow each other both ways: what 
 change in SetUp shows in the menu and the other way round. Leaving SetUp restarts the
 machine, as on the board.
 
-SetUp lives in the board's FlashRAM (block 7 of the ROM Area). On **16 MB** images
-SetUp and the MB03+SD build of esxDOS are built in and written into the empty blocks by
-themselves on the first start. On **4 MB** images SetUp has to be flashed as on the
-hardware: run `FlashSetUp_V2.tap` from the update pack (see the links below); until it is
-flashed, entering SetUp shows `SetUp not flashed: run FlashSetUp_V2.tap`.
+**Nothing needs to be flashed or downloaded.** The board's SetUp and its esxDOS (the
+MB03+SD build) are **built into the pico-speccy firmware** and write themselves into the
+FlashRAM on the machine's first start (SetUp into block 7, esxDOS into block 4 of the ROM
+Areas). The flashers from the board's site (`FlashSetup.tap` / `FlashSetUp_V2.tap`,
+`ElCoreUp.tap`) are not needed by the emulator — only if you want a newer SetUp than the
+built-in one (20260406). The FPGA core (`ElCoreUp.tap`) means nothing to the emulator at all.
+
+> The built-in SetUp is in the **16 MB** images. The 4 MB image has no room for it; there
+> entering SetUp reports `SetUp not flashed: run FlashSetUp_V2.tap`, and SetUp is installed
+> from that tape, as on the hardware.
 
 The FlashRAM image (the four ROM Areas) is kept on the SD card in
 `/pico-speccy/roms/element/flash.bin`, the non-volatile FRAM (SetUp settings, counters) in
@@ -100,7 +105,7 @@ browser). Some software is marked `eZX` — it runs only on the eLeMeNt, not on 
 ## Links
 
 - [eLeMeNt ZX — board site](https://sites.google.com/view/elementzx/home?authuser=0) — news and the author's diary (LMN128's Diary), Telegram and Facebook links
-- [eLeMeNt ZX — Download](https://sites.google.com/view/elementzx/download) — the update pack: `FlashSetup.tap` (SetUp flasher) and `ElCoreUp.tap` (FPGA core), core files, programs; update SetUp first
+- [eLeMeNt ZX — Download](https://sites.google.com/view/elementzx/download) — the update pack for the real board (`FlashSetup.tap`, `ElCoreUp.tap`) and programs; the emulator does not need the pack — SetUp and esxDOS are already built in
 - [eLeMeNt ZX / MB03+ documentation](https://element.zxfiles.net/DOCS/INFO.HTM) — index: manuals, programmer's reference, esxDOS and WiFi utilities, emulators, schematics
 - [eLeMeNt ZX — Programmer's Reference](https://element.zxfiles.net/prog/eLeMeNt%20ZX%20-%20Programmer's%20Reference.pdf) — programmer's reference (PDF): ZXi registers, HGFX, URAM, DMA, sound
 - [ELMB-GFX.TXT](https://element.zxfiles.net/DOCS/ELZXMB/ELMB-GFX.TXT) — table of eLeMeNt ZX / MB03+ graphics modes: resolution, colours, file size and extension
