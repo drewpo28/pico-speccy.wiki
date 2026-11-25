@@ -29,6 +29,7 @@ Topics
 - [Networking (ESP-01S / WiFi)](EN-Network)
 - [Web Archives](EN-Web-Archives)
 - [Disk images](EN-Disk-Images)
+- [Plus D and Opus Discovery](EN-Plus-D-Opus)
 - [MIDI](EN-MIDI)
 - [Pico-Zx-Player](EN-Pico-Zx-Player)
 - [NedoOS (ATM-Turbo, ZX-Evo)](EN-NedoOS)

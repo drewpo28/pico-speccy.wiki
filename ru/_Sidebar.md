@@ -29,6 +29,7 @@
 - [Сеть (ESP-01S / WiFi)](Network)
 - [Web Archives](Web-Archives)
 - [Образы дисков](Disk-Images)
+- [Plus D и Opus Discovery](Plus-D-Opus)
 - [MIDI](MIDI)
 - [Pico-Zx-Player](Pico-Zx-Player)
 - [NedoOS (ATM-Turbo, ZX-Evo)](NedoOS)

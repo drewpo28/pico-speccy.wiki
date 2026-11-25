@@ -22,6 +22,8 @@ greyed, so you can see what depends on what.
 | **Enterprise drives** | drives A: / B: (EXDOS) | the Enterprise, see [EN-Enterprise](EN-Enterprise#disks-exdos) |
 | **esxDOS** › | `Interface` (`Off`, `DivMMC`, `DivIDE`, `DivSD`), `Disks hd0 / hd1` | 48K/128K machines, Pentagon, Scorpion, Byte, Spectrum Next; not on the Profi, +3, TS-Conf, ATM or TC2068 |
 | **MB-02+** › | `MB-02+` (`Yes` / `No`), `Drives 1-4`, `Sound and LED` | 48K/128K machines without a built-in Betadisk |
+| **Plus D** › | `Plus D` (`Yes` / `No`), `Drives 1-2` | 48K and 128K / +2, not +2A / +3, TC2068, Hobbit or Quorum 64; see [EN-Plus-D-Opus](EN-Plus-D-Opus) |
+| **Opus Discovery** › | `Opus Discovery` (`Yes` / `No`), `Drives 1-2` | 48K only; see [EN-Plus-D-Opus](EN-Plus-D-Opus) |
 | **Z-Controller** › | `Z-Controller` (`Yes` / `No`), `SD card / image` | machines on the Spectrum bus except the +3 |
 | **IDE / HDD** › | `Interface` (the scheme), `Images hd0 / hd1`, `Create image` | everywhere except the Enterprise and the Next; the scheme list holds only what the machine can reach |
 | **CMOS + NVRAM** | `Yes` / `No` | machines with a clock (not the 48K/128K, not the Enterprise) |
@@ -243,6 +245,15 @@ The MB-02+ interface: WD2797 FDC, Z80-DMA, 512 KB paged SRAM, BS-DOS 308, **MBD*
 images, four drives, its own NMI menu. From 1.1.2 it works **beside esxDOS**: the
 card's boot ROM takes page 0 only with a disk in drive A:, and once BS-DOS has booted
 the NMI belongs to the card.
+
+## Plus D and Opus Discovery
+
+The **MGT Plus D** (G+DOS, `.mgt` images) and **Opus Discovery** (`.opd` / `.opu`
+images) disk interfaces, from 1.1.4. The first row of the level turns the interface
+on, the second is `Drives 1-2`: **Enter** mounts, **F2** toggles write protection,
+**F8** ejects. One disk interface runs at a time: turning the Plus D or the Opus on
+turns Betadisk, esxDOS and MB-02+ off. The easiest way to start a disk is **Enter in
+the F5 browser**, then type `RUN` — the details are in [EN-Plus-D-Opus](EN-Plus-D-Opus).
 
 ## +3DOS (the Spectrum +3 disk drive)
 

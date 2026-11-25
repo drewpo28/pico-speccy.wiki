@@ -22,6 +22,8 @@ IDE, часы. Раньше это были два раздела (Storage и De
 | **Enterprise drives** | приводы A: / B: (EXDOS) | Enterprise, см. [Enterprise](Enterprise#диски-exdos) |
 | **esxDOS** › | `Interface` (`Off`, `DivMMC`, `DivIDE`, `DivSD`), `Disks hd0 / hd1` | 48K/128K-машины, Pentagon, Scorpion, Byte, Spectrum Next; нет на Profi, +3, TS-Conf, ATM и TC2068 |
 | **MB-02+** › | `MB-02+` (`Yes` / `No`), `Drives 1-4`, `Sound and LED` | 48K/128K-машины без встроенного Betadisk |
+| **Plus D** › | `Plus D` (`Yes` / `No`), `Drives 1-2` | 48K и 128K / +2, кроме +2A / +3, TC2068, «Хоббита» и Quorum 64; см. [Plus-D-Opus](Plus-D-Opus) |
+| **Opus Discovery** › | `Opus Discovery` (`Yes` / `No`), `Drives 1-2` | только 48K; см. [Plus-D-Opus](Plus-D-Opus) |
 | **Z-Controller** › | `Z-Controller` (`Yes` / `No`), `SD card / image` | машины на шине Спектрума, кроме +3 |
 | **IDE / HDD** › | `Interface` (схема), `Images hd0 / hd1`, `Create image` | везде, кроме Enterprise и Next; в списке схем — только доступные машине |
 | **CMOS + NVRAM** | `Yes` / `No` | машины с часами (не на 48K/128K и не на Enterprise) |
@@ -239,6 +241,15 @@ esxDOS также нужен для **плагина VGM-плеера** (NMI-б�
 организацией, BS-DOS 308, образы **MBD**, четыре привода, собственное NMI-меню.
 С 1.1.2 работает **рядом с esxDOS**: загрузочное ПЗУ карты занимает страницу 0, только
 когда в приводе A: есть диск, а после загрузки BS-DOS NMI принадлежит карте.
+
+## Plus D и Opus Discovery
+
+Дисковые интерфейсы **MGT Plus D** (G+DOS, образы `.mgt`) и **Opus Discovery**
+(образы `.opd` / `.opu`), с 1.1.4. Первая строка уровня включает интерфейс, вторая —
+`Drives 1-2`: **Enter** — смонтировать, **F2** — защита от записи, **F8** — извлечь.
+Одновременно работает один дисковый интерфейс: включение Plus D или Opus выключает
+Betadisk, esxDOS и MB-02+. Проще всего запускать диск **Enter в браузере F5** и
+затем набрать `RUN` — подробно в [Plus-D-Opus](Plus-D-Opus).
 
 ## +3DOS (дисковод Spectrum +3)
 

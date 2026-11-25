@@ -7,7 +7,7 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.1.4](#v114) | in development | eLeMeNt ZX, esxDOS 0.9.0, Bluetooth tape in, Frame skip, Olimex RP2350pc |
+| [1.1.4](#v114) | in development | eLeMeNt ZX, Plus D, Opus Discovery, esxDOS 0.9.0, Bluetooth tape in, Frame skip, Olimex RP2350pc |
 | [1.1.3](#v113) | 18 Nov 2026 | PK Hobbit, Navigator 256, CP/M images, faster Next |
 | [1.1.2](#v112) | 5 Nov 2026 | Enterprise 64/128, Quorum, Leningrad, Bluetooth |
 | [1.1.1](#v111) | 27 Oct 2026 | SAM Coupé, MoonSound, PI-CARD MUSICA, 4/16 MB images |
@@ -28,10 +28,11 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ## v1.1.4
 
-**in development** · changes on `main` after the `v1.1.3` release, through commit [`0fedb73`](https://github.com/drewpo28/pico-speccy/commit/0fedb73982ea1e357e87cc9855fc9b5b03c0136a).
+**in development** · changes on `main` after the `v1.1.3` release, through commit [`5cfa425`](https://github.com/drewpo28/pico-speccy/commit/5cfa425c70a92bbf328a85f4d2c738176035b208).
 No release carries them yet — the 1.1.3 firmware does not include them.
 
 - **Added the eLeMeNt ZX** — *Machine → eLeMeNt ZX*: the FPGA Spectrum with its ZXi registers and the board's eight personalities (ZX Spectrum 48, 128/+2, +2A, Pentagon 128/512/1024/4096, Didaktik Gama 80). URAM (4 MB more with AA-SRAM), LCU, FastDMA and the Z80 DMA, HGFX 1–7, HRC, HRXC, KeyLayer, Radastan and HAM8 graphics on the second core, 8-channel SoundDMA, SID, TurboSound FM, SAA1099, the DACs, RTC72421, FlashRAM with four ROM Areas and the FRAM, the EXTRA button (**Win+F11**). The board's own **SetUp** firmware — **F11 held for longer than 1.5 s**, or **Alt+F11 → SetUp (firmware)**; the SetUp options and the menu follow each other. divSD with esxDOS (built-in or the board's MB03+SD build) and the "divSD + MB02+" mode. SetUp and the MB03+SD esxDOS are built into the firmware — no flasher tapes from the board site needed. Needs at least 4 MB of butter PSRAM and a VGA/HDMI build. See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
+- **Added the Plus D and Opus Discovery disk interfaces** — *Devices → Plus D* (G+DOS, `.mgt` images, 48K and 128K / +2) and *Devices → Opus Discovery* (Opus 2.22, `.opd` / `.opu` images, 48K only), two drives each. **Enter** on an image in the F5 browser puts it in drive 1, turns the interface on (Betadisk, esxDOS and MB-02+ off) and resets the machine like a power-on; then type `RUN`. With the interface already on, Enter is just a disk change, no reset. An `.mgt` with Spectrum files goes to the Plus D, others to the SAM Coupé. `.pss` snapshots and an F8 disk line. See [EN-Plus-D-Opus](EN-Plus-D-Opus).
 - **Added the Olimex RP2350pc board** — its own image `PC2p2-speccy-VGA-HDMI-HSTX-16MB-<ver>.uf2` (HDMI over HSTX only, 16 MB flash, 8 MB PSRAM): the ES8311 codec over I2S plus PWM audio, SD, ZiFi on UEXT1 / UEXT2. Ported from Nicolae Muntean's fork; hardware-checked by the fork's author, this build itself not yet. See [EN-Firmware](EN-Firmware#per-board).
 - **Added the Spectrum Next board choice** — *Machine → Spectrum Next → Options → Board*: `KS1 (Issue 2)` (default), `KS2 (Issue 4)`, `KS3 (Issue 5)`. It sets the board id NextZXOS and programs see; KS2 / KS3 add the XADC (temperature from the RP2350 sensor) and DNA, KS3 the 4 MB config-mode RAM (2 MB more butter PSRAM); a change reboots the board. The KS3 factory test (`KS3TEST.NEX`) now runs. See [EN-Spectrum-Next](EN-Spectrum-Next#board-ks1--ks2--ks3).
 - **Fixed FPGA core flashing in TBBLUE.FW** — *Select Core → Flash* no longer stops on a red "Flash timeout!": the flash runs through without storing anything and shows `Flashing FPGA cores is not supported`, and starting a core shows `FPGA core N: not supported` (other FPGA cores cannot run here). See [EN-Spectrum-Next](EN-Spectrum-Next#limitations).
