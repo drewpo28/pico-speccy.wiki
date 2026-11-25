@@ -10,7 +10,7 @@ built like this:
 <board>-speccy-<output>[-16MB]-<version>.uf2
 ```
 
-* **board** — carrier + module: `m1p2`, `m2p2`, `PCp2`, `DVp2`, `z0p2`, and with
+* **board** — carrier + module: `m1p2`, `m2p2`, `PCp2`, `DVp2`, `z0p2`, `PC2p2` (since 1.1.4), and with
   the WiFi modules `…p2w` (Pimoroni Pico Plus 2 W) and `…p2ws` (Waveshare
   RP2350B-Plus-W);
 * **output** — `VGA-HDMI`, `VGA-HDMI-HSTX`, `TV-SOFT`, `ILI9341`, `ST7789`,
@@ -62,12 +62,21 @@ Everything else — machines, video, sound — is the same in both images.
 | Olimex RP2040-PICO-PC + Pi Pico 2 | RP2350A | `PCp2-speccy-VGA-HDMI-<ver>.uf2`, `-VGA-HDMI-HSTX-` |
 | Pimoroni Pico DV Demo Base + Pi Pico 2 / Pico Plus 2 | RP2350A / RP2350B | `DVp2-speccy-VGA-HDMI-<ver>.uf2` |
 | Waveshare RP2350-PiZero | RP2350B | `z0p2-speccy-VGA-HDMI-<ver>.uf2`, `-VGA-HDMI-PIOUSB-` |
+| Olimex RP2350pc (since 1.1.4, in development) | RP2350B, 16 MB flash, 8 MB PSRAM | `PC2p2-speccy-VGA-HDMI-HSTX-16MB-<ver>.uf2` **only** |
 | Murmulator 1.x / 2.0, Pico DV, PICO-PC + Pimoroni Pico Plus 2 W | RP2350B + CYW43439 | `m1p2w-` / `m2p2w-` / `DVp2w-` / `PCp2w-speccy-VGA-HDMI-16MB-<ver>.uf2` (`m2p2w` and `PCp2w` also `-VGA-HDMI-HSTX-16MB-`) |
 | the same + Waveshare RP2350B-Plus-W | RP2350B + CYW43439 | `m1p2ws-` / `m2p2ws-` / `DVp2ws-` / `PCp2ws-speccy-VGA-HDMI-16MB-<ver>.uf2` (`m2p2ws` and `PCp2ws` also `-VGA-HDMI-HSTX-16MB-`) |
 
 On the boards without WiFi every image in the table has a twin with `-16MB`
 before the version. (In 1.1.2 `z0p2` had only the `-16MB` image; from 1.1.3 there is a
 4 MB one again.)
+
+The exception is the **Olimex RP2350pc** (`PC2p2`): the flash is on the board itself
+(16 MB) and its HDMI is wired so that only HSTX can drive it, so it has a single
+image — `-VGA-HDMI-HSTX-16MB-`; there is no VGA. Audio is the ES8311 codec (I2S) or
+PWM on GP26/27, ZiFi sits on the UEXT1 or UEXT2 connector. The build is ported from
+[Nicolae Muntean's fork](https://github.com/nicolaebizi/OLIMEXRP2350PC-speccy-1.1.3):
+the fork's author checked it on hardware, this build has not been checked on
+hardware yet.
 
 ## Flashing
 

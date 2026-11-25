@@ -32,6 +32,20 @@ the card first**, as described below.
   video mode that does not match you get
   `Next runs 60 Hz: pick a 60 Hz video mode` (or 50 Hz).
 
+### Board: KS1 / KS2 / KS3
+
+*New in 1.1.4 (in development).* *Machine → Spectrum Next → Options → Board* —
+which Next board revision NextZXOS and programs see. A change reboots the board.
+
+| Option | What changes |
+|---|---|
+| `KS1 (Issue 2)` | the default — the behaviour so far |
+| `KS2 (Issue 4)` | a different board id; adds the XADC (temperature from the RP2350 sensor) and the FPGA DNA |
+| `KS3 (Issue 5)` | as KS2, plus 4 MB of config-mode RAM instead of 2 MB — this takes 2 MB more butter PSRAM; if there is not enough, the upper 2 MB stay unmapped |
+
+Ordinary programs and NextZXOS do not care; `KS3` is for, say, the `KS3TEST.NEX`
+factory test, which checks all 4 MB.
+
 ## What goes on the SD card
 
 The emulator carries neither the Next ROMs nor its system — everything comes from
@@ -177,7 +191,9 @@ Everything else is as usual, see [EN-Hot-keys](EN-Hot-keys).
 * Not emulated yet: relative (unified) sprites, the copper's horizontal WAIT, the
   Next UART (apart from the ZiFi bridge), the zxnDMA prescaler.
 * The extra FPGA cores (the **C** menu) and `TBBLUE.TBU` updates are not
-  available; the ZX80 / ZX81 personalities in `menu.def` may not work.
+  available: *Select Core → Flash* runs through without storing anything and
+  shows `Flashing FPGA cores is not supported`, starting a core shows
+  `FPGA core N: not supported`; the ZX80 / ZX81 personalities in `menu.def` may not work.
 
 ## Links
 

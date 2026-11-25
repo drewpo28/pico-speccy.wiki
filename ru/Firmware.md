@@ -10,7 +10,7 @@
 <плата>-speccy-<вывод>[-16MB]-<версия>.uf2
 ```
 
-* **плата** — несущая плата + модуль: `m1p2`, `m2p2`, `PCp2`, `DVp2`, `z0p2`, а с
+* **плата** — несущая плата + модуль: `m1p2`, `m2p2`, `PCp2`, `DVp2`, `z0p2`, `PC2p2` (с 1.1.4), а с
   WiFi-модулями — `…p2w` (Pimoroni Pico Plus 2 W) и `…p2ws` (Waveshare
   RP2350B-Plus-W);
 * **вывод** — `VGA-HDMI`, `VGA-HDMI-HSTX`, `TV-SOFT`, `ILI9341`, `ST7789`,
@@ -60,11 +60,19 @@
 | Olimex RP2040-PICO-PC + Pi Pico 2 | RP2350A | `PCp2-speccy-VGA-HDMI-<ver>.uf2`, `-VGA-HDMI-HSTX-` |
 | Pimoroni Pico DV Demo Base + Pi Pico 2 / Pico Plus 2 | RP2350A / RP2350B | `DVp2-speccy-VGA-HDMI-<ver>.uf2` |
 | Waveshare RP2350-PiZero | RP2350B | `z0p2-speccy-VGA-HDMI-<ver>.uf2`, `-VGA-HDMI-PIOUSB-` |
+| Olimex RP2350pc (с 1.1.4, в разработке) | RP2350B, 16 МБ flash, 8 МБ PSRAM | **только** `PC2p2-speccy-VGA-HDMI-HSTX-16MB-<ver>.uf2` |
 | Murmulator 1.x / 2.0, Pico DV, PICO-PC + Pimoroni Pico Plus 2 W | RP2350B + CYW43439 | `m1p2w-` / `m2p2w-` / `DVp2w-` / `PCp2w-speccy-VGA-HDMI-16MB-<ver>.uf2` (у `m2p2w` и `PCp2w` ещё `-VGA-HDMI-HSTX-16MB-`) |
 | те же + Waveshare RP2350B-Plus-W | RP2350B + CYW43439 | `m1p2ws-` / `m2p2ws-` / `DVp2ws-` / `PCp2ws-speccy-VGA-HDMI-16MB-<ver>.uf2` (у `m2p2ws` и `PCp2ws` ещё `-VGA-HDMI-HSTX-16MB-`) |
 
 У плат без WiFi к каждому образу из таблицы есть пара с `-16MB` перед версией.
 (В 1.1.2 у `z0p2` был только образ `-16MB`; с 1.1.3 снова есть и образ на 4 МБ.)
+
+Исключение — **Olimex RP2350pc** (`PC2p2`): у этой платы flash на самой плате
+(16 МБ), а HDMI разведён так, что работает только через HSTX, поэтому образ у неё
+один — `-VGA-HDMI-HSTX-16MB-`; VGA нет. Звук — кодек ES8311 (I2S) или ШИМ на
+GP26/27, ZiFi — на разъёме UEXT1 или UEXT2. Сборка перенесена из
+[форка Nicolae Muntean](https://github.com/nicolaebizi/OLIMEXRP2350PC-speccy-1.1.3):
+автор форка проверил его на железе, эту сборку на железе ещё не проверяли.
 
 ## Как прошить
 

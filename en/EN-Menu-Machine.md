@@ -860,6 +860,10 @@ The Next ROMs and system come from the SD card — **what to put on it and where
 get it**, the keys, running `.nex` files and the limitations are on a page of
 their own: [EN-Spectrum-Next](EN-Spectrum-Next).
 
+*Since 1.1.4 (in development)* an **Options → Board** submenu sits under the row
+(`KS1 (Issue 2)` / `KS2 (Issue 4)` / `KS3 (Issue 5)`) — the Next board revision, see
+[EN-Spectrum-Next](EN-Spectrum-Next#board-ks1--ks2--ks3).
+
 ## SAM Coupé
 
 *New in 1.1.1.* The **SAM Coupé** row emulates the MGT SAM Coupé;

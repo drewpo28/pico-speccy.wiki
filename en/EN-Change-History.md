@@ -7,7 +7,7 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.1.4](#v114) | in development | eLeMeNt ZX, esxDOS 0.9.0, Bluetooth tape in, Frame skip |
+| [1.1.4](#v114) | in development | eLeMeNt ZX, esxDOS 0.9.0, Bluetooth tape in, Frame skip, Olimex RP2350pc |
 | [1.1.3](#v113) | 18 Nov 2026 | PK Hobbit, Navigator 256, CP/M images, faster Next |
 | [1.1.2](#v112) | 5 Nov 2026 | Enterprise 64/128, Quorum, Leningrad, Bluetooth |
 | [1.1.1](#v111) | 27 Oct 2026 | SAM Coupé, MoonSound, PI-CARD MUSICA, 4/16 MB images |
@@ -28,10 +28,14 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ## v1.1.4
 
-**in development** · changes on `main` after the `v1.1.3` release, through commit [`c2a6b3a`](https://github.com/drewpo28/pico-speccy/commit/c2a6b3abe2e46cc1dc29230a135f17a13473d401).
+**in development** · changes on `main` after the `v1.1.3` release, through commit [`0fedb73`](https://github.com/drewpo28/pico-speccy/commit/0fedb73982ea1e357e87cc9855fc9b5b03c0136a).
 No release carries them yet — the 1.1.3 firmware does not include them.
 
 - **Added the eLeMeNt ZX** — *Machine → eLeMeNt ZX*: the FPGA Spectrum with its ZXi registers and the board's eight personalities (ZX Spectrum 48, 128/+2, +2A, Pentagon 128/512/1024/4096, Didaktik Gama 80). URAM (4 MB more with AA-SRAM), LCU, FastDMA and the Z80 DMA, HGFX 1–7, HRC, HRXC, KeyLayer, Radastan and HAM8 graphics on the second core, 8-channel SoundDMA, SID, TurboSound FM, SAA1099, the DACs, RTC72421, FlashRAM with four ROM Areas and the FRAM, the EXTRA button (**Win+F11**). The board's own **SetUp** firmware — **F11 held for longer than 1.5 s**, or **Alt+F11 → SetUp (firmware)**; the SetUp options and the menu follow each other. divSD with esxDOS (built-in or the board's MB03+SD build) and the "divSD + MB02+" mode. SetUp and the MB03+SD esxDOS are built into the firmware — no flasher tapes from the board site needed. Needs at least 4 MB of butter PSRAM and a VGA/HDMI build. See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
+- **Added the Olimex RP2350pc board** — its own image `PC2p2-speccy-VGA-HDMI-HSTX-16MB-<ver>.uf2` (HDMI over HSTX only, 16 MB flash, 8 MB PSRAM): the ES8311 codec over I2S plus PWM audio, SD, ZiFi on UEXT1 / UEXT2. Ported from Nicolae Muntean's fork; hardware-checked by the fork's author, this build itself not yet. See [EN-Firmware](EN-Firmware#per-board).
+- **Added the Spectrum Next board choice** — *Machine → Spectrum Next → Options → Board*: `KS1 (Issue 2)` (default), `KS2 (Issue 4)`, `KS3 (Issue 5)`. It sets the board id NextZXOS and programs see; KS2 / KS3 add the XADC (temperature from the RP2350 sensor) and DNA, KS3 the 4 MB config-mode RAM (2 MB more butter PSRAM); a change reboots the board. The KS3 factory test (`KS3TEST.NEX`) now runs. See [EN-Spectrum-Next](EN-Spectrum-Next#board-ks1--ks2--ks3).
+- **Fixed FPGA core flashing in TBBLUE.FW** — *Select Core → Flash* no longer stops on a red "Flash timeout!": the flash runs through without storing anything and shows `Flashing FPGA cores is not supported`, and starting a core shows `FPGA core N: not supported` (other FPGA cores cannot run here). See [EN-Spectrum-Next](EN-Spectrum-Next#limitations).
+- **Fixed the Spectrum Next banks 5 and 7 in config mode** — the config pages under banks 5 and 7 are now a separate 32 KB, as on the real board, instead of the same banks (all boards).
 - **Added esxDOS 0.9.0** — the new default ROM; 0.8.9 stays behind *Devices → esxDOS → ROM version* for a card with the old `/SYS` (the 0.9.0 ROM loads `ESXDOS.SYS` of its own release only). See [EN-esxDOS](EN-esxDOS).
 - **Added esxDOS on the TC2068** — Hugo Pinto's 0.9.0 build for the Timex: the esxDOS row is no longer hidden on the TC2068, and the DOCK cartridge and EX-ROM work beside it.
 - **Added tape loading over Bluetooth** — the board takes a phone's audio as an A2DP sink: play a tape recording on the phone and the machine loads it live. *Bluetooth → Tape in* (a list of phones) or *Devices → Tape → Bluetooth (phone)*; F8 shows the phone, the blocks and the level. *Bluetooth → Audio* is renamed *Audio out*. See [EN-Menu-Bluetooth](EN-Menu-Bluetooth#tape-in).

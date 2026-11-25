@@ -8,7 +8,7 @@
 
 | Версия | Дата | |
 |---|---|---|
-| [1.1.4](#v114) | в разработке | eLeMeNt ZX, esxDOS 0.9.0, лента по Bluetooth, Frame skip |
+| [1.1.4](#v114) | в разработке | eLeMeNt ZX, esxDOS 0.9.0, лента по Bluetooth, Frame skip, Olimex RP2350pc |
 | [1.1.3](#v113) | 18 ноября 2026 | ПК «Хоббит», Navigator 256, образы CP/M, ускорение Next |
 | [1.1.2](#v112) | 5 ноября 2026 | Enterprise 64/128, Quorum, Ленинград, Bluetooth |
 | [1.1.1](#v111) | 27 октября 2026 | SAM Coupé, MoonSound, PI-CARD MUSICA, прошивки 4/16 МБ |
@@ -29,10 +29,14 @@
 
 ## v1.1.4
 
-**в разработке** · изменения `main` после релиза `v1.1.3`, по коммит [`c2a6b3a`](https://github.com/drewpo28/pico-speccy/commit/c2a6b3abe2e46cc1dc29230a135f17a13473d401).
+**в разработке** · изменения `main` после релиза `v1.1.3`, по коммит [`0fedb73`](https://github.com/drewpo28/pico-speccy/commit/0fedb73982ea1e357e87cc9855fc9b5b03c0136a).
 Релиза с этими изменениями ещё нет — в прошивках 1.1.3 их нет.
 
 - **Добавлен eLeMeNt ZX** — *Machine → eLeMeNt ZX*: Спектрум на ПЛИС с ZXi-регистрами и восемью личностями платы (ZX Spectrum 48, 128/+2, +2A, Pentagon 128/512/1024/4096, Didaktik Gama 80). URAM (ещё 4 МБ с AA-SRAM), LCU, FastDMA и Z80 DMA, графика HGFX 1–7, HRC, HRXC, KeyLayer, Radastan и HAM8 на втором ядре, SoundDMA на 8 каналов, SID, TurboSound FM, SAA1099, ЦАП, RTC72421, FlashRAM с четырьмя областями ROM и FRAM, кнопка EXTRA (**Win+F11**). Собственная прошивка платы **SetUp** — **F11, удерживаемая дольше 1,5 с**, или **Alt+F11 → SetUp (firmware)**; настройки SetUp и меню следуют друг за другом. divSD с esxDOS (встроенным или MB03+SD платы) и режим «divSD + MB02+». SetUp и esxDOS MB03+SD встроены в прошивку — прошивать их лентами с сайта платы не нужно. Нужна butter PSRAM от 4 МБ и сборка VGA/HDMI. См. [eLeMeNt-ZX](eLeMeNt-ZX).
+- **Добавлена плата Olimex RP2350pc** — отдельный образ `PC2p2-speccy-VGA-HDMI-HSTX-16MB-<ver>.uf2` (только HDMI через HSTX, 16 МБ flash, 8 МБ PSRAM): кодек ES8311 через I2S и ШИМ-звук, SD, ZiFi на UEXT1 / UEXT2. Перенесено из форка Nicolae Muntean; на железе проверено автором форка, сама эта сборка — ещё нет. См. [Firmware](Firmware#таблица-по-платам).
+- **Добавлен выбор платы Spectrum Next** — *Machine → Spectrum Next → Options → Board*: `KS1 (Issue 2)` (по умолчанию), `KS2 (Issue 4)`, `KS3 (Issue 5)`. Меняет идентификатор платы для NextZXOS и программ, на KS2 / KS3 появляются XADC (температура берётся с датчика RP2350) и DNA, на KS3 — 4 МБ ОЗУ режима конфигурации (ещё 2 МБ butter PSRAM); смена перезагружает плату. Заводской тест KS3 (`KS3TEST.NEX`) теперь проходит. См. [Spectrum-Next](Spectrum-Next#плата-ks1--ks2--ks3).
+- **Исправлена прошивка ядер ПЛИС в TBBLUE.FW** — *Select Core → Flash* больше не стоит на красном «Flash timeout!»: прошивка проходит вхолостую с уведомлением `Flashing FPGA cores is not supported`, а запуск ядра — `FPGA core N: not supported` (другие ядра ПЛИС здесь работать не могут). См. [Spectrum-Next](Spectrum-Next#ограничения).
+- **Исправлен Spectrum Next: банки 5 и 7 в режиме конфигурации** — страницы конфигурации под банками 5 и 7 теперь отдельные 32 КБ, как на настоящей плате, а не те же банки (все платы).
 - **Добавлен esxDOS 0.9.0** — новое ПЗУ по умолчанию; 0.8.9 осталось в *Devices → esxDOS → ROM version* для карты со старым `/SYS` (ПЗУ 0.9.0 грузит `ESXDOS.SYS` только своей версии). См. [esxDOS](esxDOS).
 - **Добавлен esxDOS на TC2068** — сборка 0.9.0 Hugo Pinto для Timex: строка esxDOS больше не скрыта на TC2068, картридж DOCK и EX-ROM работают рядом с ним.
 - **Добавлена загрузка с ленты по Bluetooth** — плата принимает звук с телефона как A2DP-приёмник: включите запись ленты на телефоне, и машина грузит её «вживую». *Bluetooth → Tape in* (список телефонов) или *Devices → Tape → Bluetooth (phone)*; F8 показывает телефон, блоки и уровень. *Bluetooth → Audio* переименован в *Audio out*. См. [Menu-Bluetooth](Menu-Bluetooth#tape-in).

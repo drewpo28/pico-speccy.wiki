@@ -845,6 +845,10 @@ ZX Spectrum Next. Нужен модуль QSPI (butter) PSRAM от 2 МБ (бе�
 SD-карты — **что и откуда на неё записать**, а также клавиши, запуск `.nex` и
 ограничения описаны на отдельной странице [Spectrum-Next](Spectrum-Next).
 
+*С 1.1.4 (в разработке)* под строкой появляется подменю **Options → Board**
+(`KS1 (Issue 2)` / `KS2 (Issue 4)` / `KS3 (Issue 5)`) — ревизия платы Next, см.
+[Spectrum-Next](Spectrum-Next#плата-ks1--ks2--ks3).
+
 ## SAM Coupé
 
 *Новое в 1.1.1.* Строка **SAM Coupé** — эмуляция MGT SAM Coupé;
