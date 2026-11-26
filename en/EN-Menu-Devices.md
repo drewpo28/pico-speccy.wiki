@@ -20,7 +20,7 @@ greyed, so you can see what depends on what.
 | **+3DOS** › | `Drives A-B`, `Fast disk`, `Speedlock protection` | the Spectrum +3 |
 | **SAM drives** | drives 1 / 2 | the SAM Coupé, see [EN-SAM-Coupe](EN-SAM-Coupe#disks) |
 | **Enterprise drives** | drives A: / B: (EXDOS) | the Enterprise, see [EN-Enterprise](EN-Enterprise#disks-exdos) |
-| **esxDOS** › | `Interface` (`Off`, `DivMMC`, `DivIDE`, `DivSD`), `Disks hd0 / hd1` | 48K/128K machines, Pentagon, Scorpion, Byte, Spectrum Next; not on the Profi, +3, TS-Conf, ATM or TC2068 |
+| **esxDOS** › | `Interface` (`Off`, `DivMMC`, `DivIDE`, `DivSD`), `Disks hd0 / hd1` | 48K/128K machines, Pentagon, Scorpion, Byte, Spectrum Next; not on the Profi, +3, TS-Conf, ATM, TC2068, Quorum, Navigator 256 or Hobbit |
 | **MB-02+** › | `MB-02+` (`Yes` / `No`), `Drives 1-4`, `Sound and LED` | 48K/128K machines without a built-in Betadisk |
 | **Plus D** › | `Plus D` (`Yes` / `No`), `Drives 1-2` | 48K and 128K / +2, not +2A / +3, TC2068, Hobbit or Quorum 64; see [EN-Plus-D-Opus](EN-Plus-D-Opus) |
 | **Opus Discovery** › | `Opus Discovery` (`Yes` / `No`), `Drives 1-2` | 48K only; see [EN-Plus-D-Opus](EN-Plus-D-Opus) |

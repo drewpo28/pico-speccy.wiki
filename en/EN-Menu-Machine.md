@@ -545,6 +545,28 @@ one Scorpion [GMX](https://speccy.info/GMX) 640×200 and Timex hi-res use. Three
 The DS80 sync generator runs 192 T-states per line (not 224 as in the normal
 mode); cycle-exact border effects depend on that.
 
+**Palette per row** *(from 1.1.4, in development)*. A `#7E` palette write in the middle
+of the frame changes the colours from the screen row it lands on — as on the real board,
+not for the whole frame at once. Palette raster effects and ROMain's Test&Tools
+*Palette Test* rely on it. It works on HDMI and VGA; with the CRT filter, dithering or
+the big video modes on VGA and HSTX the palette stays one per frame, as before.
+
+### Options › DS80 edges
+
+*From 1.1.4 (in development).* The **Profi** and **Karabas** rows get an *Options*
+level with one row — **DS80 edges**: what the 720×576 window shows at its edges in DS80
+mode, where a Karabas-Pro blanks the picture.
+
+| Option | What it is |
+|---|---|
+| `Timed (as output)` | the default: the Profi raster — the whole 288-line × 180 T border as the machine outputs it, paper from line 48 |
+| `Black (as Karabas)` | the Karabas-Pro raster: a 152 T × 272-line visible window, paper from line 55, black around it, as a Karabas shows it |
+
+Applies at once.
+
+The `Karabas → Main` set is updated to **ROMain 2.A1**; its *Palette Test* is patched
+to paint all 288 rows of the window.
+
 ### CP/M, PQ-DOS and disks
 
 CP/M mode is bit 5 of the same `#DFFD` port. While it is on the machine changes
@@ -906,6 +928,16 @@ Emulated: port `#00` (shadow RAM over the ROM, the system ROM, write protect, th
 TR-DOS ROM), the WD1793 on `#80`-`#83`/`#85`, the extended keyboard on `#7E` (keys the
 Spectrum matrix lacks), up to 1 MB via `#7FFD`, and the Gluk clock with CMOS and NVRAM —
 turned on by *Devices → CMOS + NVRAM*. The Betadisk is built in on the Quorum.
+
+* **esxDOS is forced off on the Quorum, the Navigator 256 and the Hobbit** *(from 1.1.4,
+  in development)*, and there is no *Devices → esxDOS* row there: the Quorum disk board
+  owns port `#E3`, the bottom memory window belongs to the shadow ROM and the NMI to the
+  machine's own ROM. With esxDOS on, the Quorum booted to a black screen and the
+  Navigator never booted esxDOS.
+* With the **ZXM-MoonSound** on, `#7E` reads on a Quorum go to the extended keyboard;
+  `#7F` reads and all writes stay the card's *(from 1.1.4, in development)*. Before,
+  ROM-MENU read the OPL status as pressed keys and F11 → ROM-MENU landed in the BASIC-48
+  menu.
 
 * The Quorum 64 and 128 have a raster of their own — 312 lines; on the Quorum 1024
   bit D2 of port `#00` switches it to the Pentagon raster on the fly (ROM-MENU picks it).

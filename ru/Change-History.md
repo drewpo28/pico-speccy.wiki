@@ -8,7 +8,7 @@
 
 | Версия | Дата | |
 |---|---|---|
-| [1.1.4](#v114) | в разработке | eLeMeNt ZX, Plus D, Opus Discovery, esxDOS 0.9.0, лента по Bluetooth, Frame skip, Olimex RP2350pc |
+| [1.1.4](#v114) | в разработке | eLeMeNt ZX, Plus D, Opus Discovery, esxDOS 0.9.0, лента по Bluetooth, Frame skip, Olimex RP2350pc, палитра DS80 по строкам |
 | [1.1.3](#v113) | 18 ноября 2026 | ПК «Хоббит», Navigator 256, образы CP/M, ускорение Next |
 | [1.1.2](#v112) | 5 ноября 2026 | Enterprise 64/128, Quorum, Ленинград, Bluetooth |
 | [1.1.1](#v111) | 27 октября 2026 | SAM Coupé, MoonSound, PI-CARD MUSICA, прошивки 4/16 МБ |
@@ -29,7 +29,7 @@
 
 ## v1.1.4
 
-**в разработке** · изменения `main` после релиза `v1.1.3`, по коммит [`5cfa425`](https://github.com/drewpo28/pico-speccy/commit/5cfa425c70a92bbf328a85f4d2c738176035b208).
+**в разработке** · изменения `main` после релиза `v1.1.3`, по коммит [`edf803c`](https://github.com/drewpo28/pico-speccy/commit/edf803c015861d006c2c987656b5a751745cdbe5).
 Релиза с этими изменениями ещё нет — в прошивках 1.1.3 их нет.
 
 - **Добавлен eLeMeNt ZX** — *Machine → eLeMeNt ZX*: Спектрум на ПЛИС с ZXi-регистрами и восемью личностями платы (ZX Spectrum 48, 128/+2, +2A, Pentagon 128/512/1024/4096, Didaktik Gama 80). URAM (ещё 4 МБ с AA-SRAM), LCU, FastDMA и Z80 DMA, графика HGFX 1–7, HRC, HRXC, KeyLayer, Radastan и HAM8 на втором ядре, SoundDMA на 8 каналов, SID, TurboSound FM, SAA1099, ЦАП, RTC72421, FlashRAM с четырьмя областями ROM и FRAM, кнопка EXTRA (**Win+F11**). Собственная прошивка платы **SetUp** — **F11, удерживаемая дольше 1,5 с**, или **Alt+F11 → SetUp (firmware)**; настройки SetUp и меню следуют друг за другом. divSD с esxDOS (встроенным или MB03+SD платы) и режим «divSD + MB02+». SetUp и esxDOS MB03+SD встроены в прошивку — прошивать их лентами с сайта платы не нужно. Нужна butter PSRAM от 4 МБ и сборка VGA/HDMI. См. [eLeMeNt-ZX](eLeMeNt-ZX).
@@ -54,6 +54,10 @@
 - **Улучшено использование памяти** — на W-модулях состояние Bluetooth переехало в кучу (+11,5 КБ свободной памяти), радио выключается после загрузки, если WiFi выключен; звуковые устройства и FatFs занимают меньше SRAM.
 - **Изменён Pico-Zx-Player** — подменю *Audio → Pico-Zx-Player* убрано: число повторов и затухание меняются клавишами **L** / **F** в самом плеере. См. [Pico-Zx-Player](Pico-Zx-Player).
 - **Обновлена полоса F8** — панель статистики в стиле pico-amiga, выровнена по 8 точек.
+- **Добавлена палитра по строкам на Profi / Karabas** — запись в палитру DS80 `#7E` посреди кадра меняет цвета с её строки экрана, как на реальной плате (растровые эффекты с палитрой, *Palette Test* ROMain); HDMI и VGA. `Karabas → Main` обновлён до ROMain 2.A1. См. [Menu-Machine](Menu-Machine#ds80--512240).
+- **Добавлена настройка DS80 edges** — *Machine → Profi / Karabas → Options → DS80 edges*: `Timed (as output)` (по умолчанию, весь растр Profi) или `Black (as Karabas)` (видимое окно Karabas-Pro, вокруг — чёрное). См. [Menu-Machine](Menu-Machine#options--ds80-edges).
+- **Исправлен esxDOS на Quorum, Navigator 256 и «Хоббите»** — теперь он там выключен принудительно, строка в *Devices* скрыта: с включённым esxDOS Quorum загружался в чёрный экран, а Navigator не грузил esxDOS. См. [Menu-Machine](Menu-Machine#quorum).
+- **Исправлен ROM-MENU Quorum с ZXM-MoonSound** — чтение `#7E` отдаётся расширенной клавиатуре, и F11 → ROM-MENU больше не попадает в меню BASIC-48.
 
 ---
 

@@ -89,6 +89,8 @@ and press **3** in the power-on menu — `a>` appears in a couple of seconds; th
   FORTH resumes right there. See [EN-PSS](EN-PSS).
 * Export to `.szx` / `.z80` / `.sna` drops the configuration and the shadow RAM.
 * F8 (stats), the drive lamp and *Help → Info* know the Hobbit.
+* esxDOS is forced off on the Hobbit *(from 1.1.4, in development)*: the machine takes
+  an NMI into its shadow ROM on every `IN (#FE)`, and DivMMC gets in its way.
 
 ## What is emulated
 

@@ -7,7 +7,7 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.1.4](#v114) | in development | eLeMeNt ZX, Plus D, Opus Discovery, esxDOS 0.9.0, Bluetooth tape in, Frame skip, Olimex RP2350pc |
+| [1.1.4](#v114) | in development | eLeMeNt ZX, Plus D, Opus Discovery, esxDOS 0.9.0, Bluetooth tape in, Frame skip, Olimex RP2350pc, DS80 palette per row |
 | [1.1.3](#v113) | 18 Nov 2026 | PK Hobbit, Navigator 256, CP/M images, faster Next |
 | [1.1.2](#v112) | 5 Nov 2026 | Enterprise 64/128, Quorum, Leningrad, Bluetooth |
 | [1.1.1](#v111) | 27 Oct 2026 | SAM Coupé, MoonSound, PI-CARD MUSICA, 4/16 MB images |
@@ -28,7 +28,7 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ## v1.1.4
 
-**in development** · changes on `main` after the `v1.1.3` release, through commit [`5cfa425`](https://github.com/drewpo28/pico-speccy/commit/5cfa425c70a92bbf328a85f4d2c738176035b208).
+**in development** · changes on `main` after the `v1.1.3` release, through commit [`edf803c`](https://github.com/drewpo28/pico-speccy/commit/edf803c015861d006c2c987656b5a751745cdbe5).
 No release carries them yet — the 1.1.3 firmware does not include them.
 
 - **Added the eLeMeNt ZX** — *Machine → eLeMeNt ZX*: the FPGA Spectrum with its ZXi registers and the board's eight personalities (ZX Spectrum 48, 128/+2, +2A, Pentagon 128/512/1024/4096, Didaktik Gama 80). URAM (4 MB more with AA-SRAM), LCU, FastDMA and the Z80 DMA, HGFX 1–7, HRC, HRXC, KeyLayer, Radastan and HAM8 graphics on the second core, 8-channel SoundDMA, SID, TurboSound FM, SAA1099, the DACs, RTC72421, FlashRAM with four ROM Areas and the FRAM, the EXTRA button (**Win+F11**). The board's own **SetUp** firmware — **F11 held for longer than 1.5 s**, or **Alt+F11 → SetUp (firmware)**; the SetUp options and the menu follow each other. divSD with esxDOS (built-in or the board's MB03+SD build) and the "divSD + MB02+" mode. SetUp and the MB03+SD esxDOS are built into the firmware — no flasher tapes from the board site needed. Needs at least 4 MB of butter PSRAM and a VGA/HDMI build. See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
@@ -53,6 +53,10 @@ No release carries them yet — the 1.1.3 firmware does not include them.
 - **Improved memory use** — on W modules the Bluetooth state moved to the heap (+11.5 KB free), the radio powers off after boot when WiFi is off; sound devices and FatFs take less SRAM.
 - **Changed Pico-Zx-Player** — the *Audio → Pico-Zx-Player* submenu is gone: the loop count and fade are set with **L** / **F** in the player itself. See [EN-Pico-Zx-Player](EN-Pico-Zx-Player).
 - **Refreshed the F8 bar** — the stats panel takes the pico-amiga look, 8-pixel aligned.
+- **Added the Profi / Karabas palette per row** — a DS80 `#7E` palette write mid-frame changes the colours from its screen row on, as on the real board (palette raster effects, ROMain's *Palette Test*); HDMI and VGA. `Karabas → Main` is updated to ROMain 2.A1. See [EN-Menu-Machine](EN-Menu-Machine#ds80--512240).
+- **Added DS80 edges** — *Machine → Profi / Karabas → Options → DS80 edges*: `Timed (as output)` (default, the whole Profi raster) or `Black (as Karabas)` (the Karabas-Pro visible window, black around it). See [EN-Menu-Machine](EN-Menu-Machine#options--ds80-edges).
+- **Fixed esxDOS on the Quorum, Navigator 256 and Hobbit** — esxDOS is now forced off there and its *Devices* row hidden: with it on, the Quorum booted to a black screen and the Navigator never booted esxDOS. See [EN-Menu-Machine](EN-Menu-Machine#quorum).
+- **Fixed Quorum ROM-MENU with ZXM-MoonSound** — `#7E` reads go to the extended keyboard, so F11 → ROM-MENU no longer lands in the BASIC-48 menu.
 
 ---
 

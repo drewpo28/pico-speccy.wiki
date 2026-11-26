@@ -20,7 +20,7 @@ IDE, часы. Раньше это были два раздела (Storage и De
 | **+3DOS** › | `Drives A-B`, `Fast disk`, `Speedlock protection` | Spectrum +3 |
 | **SAM drives** | приводы 1 / 2 | SAM Coupé, см. [SAM-Coupe](SAM-Coupe#диски) |
 | **Enterprise drives** | приводы A: / B: (EXDOS) | Enterprise, см. [Enterprise](Enterprise#диски-exdos) |
-| **esxDOS** › | `Interface` (`Off`, `DivMMC`, `DivIDE`, `DivSD`), `Disks hd0 / hd1` | 48K/128K-машины, Pentagon, Scorpion, Byte, Spectrum Next; нет на Profi, +3, TS-Conf, ATM и TC2068 |
+| **esxDOS** › | `Interface` (`Off`, `DivMMC`, `DivIDE`, `DivSD`), `Disks hd0 / hd1` | 48K/128K-машины, Pentagon, Scorpion, Byte, Spectrum Next; нет на Profi, +3, TS-Conf, ATM, TC2068, Quorum, Navigator 256 и «Хоббите» |
 | **MB-02+** › | `MB-02+` (`Yes` / `No`), `Drives 1-4`, `Sound and LED` | 48K/128K-машины без встроенного Betadisk |
 | **Plus D** › | `Plus D` (`Yes` / `No`), `Drives 1-2` | 48K и 128K / +2, кроме +2A / +3, TC2068, «Хоббита» и Quorum 64; см. [Plus-D-Opus](Plus-D-Opus) |
 | **Opus Discovery** › | `Opus Discovery` (`Yes` / `No`), `Drives 1-2` | только 48K; см. [Plus-D-Opus](Plus-D-Opus) |

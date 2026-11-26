@@ -153,6 +153,10 @@ esxDOS.
 Состояние карты показывает строка `MoonSound` в *Help → Emulator info*: `On (#C4-#C7, #7E/#7F)`,
 `On, ROM from SD`, `No PSRAM` или `No yrw801.rom`.
 
+На **Quorum** `#7E` — ещё и расширенная клавиатура: с 1.1.4 (в разработке) чтение `#7E`
+там отдаётся клавиатуре, а чтение `#7F` и все записи остаются за картой — см.
+[Menu-Machine](Menu-Machine#quorum).
+
 Что запускать: **MoonService** (тест и прошивальщик карты — эмуляция отвечает на
 автоопределение flash AM29F016, сама прошивка в ПЗУ не пишется), плеер **MWM** от
 Mick (`moonsound_14.trd`), на TS-Conf — `VGMPLAY.WMF` из Wild Commander (VGM для

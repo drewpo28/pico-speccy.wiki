@@ -157,6 +157,10 @@ the machine's sound.
 The `MoonSound` line of *Help → Emulator info* shows the state: `On (#C4-#C7, #7E/#7F)`,
 `On, ROM from SD`, `No PSRAM` or `No yrw801.rom`.
 
+On a **Quorum** `#7E` is also the extended keyboard: from 1.1.4 (in development) `#7E`
+reads go to the keyboard there, while `#7F` reads and all writes stay the card's — see
+[EN-Menu-Machine](EN-Menu-Machine#quorum).
+
 What to run: **MoonService** (the card's test and flasher — the emulation answers
 the AM29F016 flash autoselect, but nothing is written to the ROM), Mick's **MWM**
 player (`moonsound_14.trd`), and on TS-Conf `VGMPLAY.WMF` from Wild Commander
