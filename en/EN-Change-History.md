@@ -7,7 +7,8 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.1.4](#v114) | in development | eLeMeNt ZX, Plus D, Opus Discovery, esxDOS 0.9.0, Bluetooth tape in, Frame skip, Olimex RP2350pc, DS80 palette per row |
+| [1.1.5](#v115) | in development | Joystick Setup mode, Alt+F12 power cycle, Opus on 128K + QuickDOS, Auto audio on HDMI + DAC, DS80 at the Karabas-Pro clock |
+| [1.1.4](#v114) | 27 Nov 2026 | eLeMeNt ZX, Plus D, Opus Discovery, esxDOS 0.9.0, Bluetooth tape in, Frame skip, Olimex RP2350pc, DS80 palette per row |
 | [1.1.3](#v113) | 18 Nov 2026 | PK Hobbit, Navigator 256, CP/M images, faster Next |
 | [1.1.2](#v112) | 5 Nov 2026 | Enterprise 64/128, Quorum, Leningrad, Bluetooth |
 | [1.1.1](#v111) | 27 Oct 2026 | SAM Coupé, MoonSound, PI-CARD MUSICA, 4/16 MB images |
@@ -26,37 +27,70 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ---
 
+## v1.1.5
+
+**in development** · changes on `main` after the `v1.1.4` release, through commit [`2c14698`](https://github.com/drewpo28/pico-speccy/commit/2c146983).
+No release carries them yet — the 1.1.4 firmware does not include them.
+
+- **Added Joystick → Setup mode** — every pad press shows the control and its job in the top border (and says when the game does not read the port); holding a control for 1 s pauses the game and lets you give it a new job: a key, another control's job, or the joystick actions in turn. *Setup mode → Off* saves the result as a `PadSetup` profile. See [EN-Menu-Joystick](EN-Menu-Joystick#setup-mode).
+- **Changed Kempston Select** — Select now drives `#1F` bit 6 (it was the pad's X, now unassigned by default); Start and Select follow their own map slots, so a Select mapped to Fire or Up reaches the game from NES, USB and Bluetooth pads. See [EN-Menu-Joystick](EN-Menu-Joystick#kempston-bits).
+- **Added Alt+F12: power-cycle the machine** — a cold start of the emulated machine without rebooting the RP2350 (clocks, PSRAM, video, USB and network keep running). USB firmware update mode moves to **Ctrl+F12**; F12 stays the full reboot. See [EN-Menu-Reset](EN-Menu-Reset).
+- **Faster settings reboots** — a machine switch, a config profile, a `.pss` / `.nex` and the like restart the RP2350 warm when the video mode and overclock did not change: no new voltage / PLL / PSRAM ramp and no "Hold R / Hold S" window.
+- **Added Opus Discovery on the 128K / grey +2 and QuickDOS 2.31** — *Devices → Opus Discovery → ROM version*: `2.22` or `QuickDOS 2.31`; F5 on an `.opd` keeps a 128K. See [EN-Plus-D-Opus](EN-Plus-D-Opus#opus-discovery).
+- **Changed Audio driver Auto on HDMI** — `Auto (DAC or PWM, and HDMI)` plays HDMI and the analog output (PCM5122 / I2S / PWM) at once on an HDMI display. See [EN-Menu-Audio](EN-Menu-Audio#audio-driver).
+- **Fixed HDMI audio dropouts at 720×576** — clock packets (ACR) are also sent during the picture, once every 32 lines; some TVs lost the sound for milliseconds there.
+- **Added HDMI audio session totals to the Speed Test** — bad seconds, underruns, skips and the worst gap since boot, for tracking down rare mutes.
+- **Profi / Karabas DS80 at the Karabas-Pro clock** — in DS80 the CPU runs at 3.0 MHz, the AY at 1.5 MHz, frame 59904 T; palette levels on the linear DAC scale; pictures with 15–16 colours no longer show stray dots with HDMI audio; the F8 stats box is no longer torn. See [EN-Menu-Machine](EN-Menu-Machine#ds80--512240).
+- **Fixed Profi FDD boot and MoonSound under CP/M** — the stock Profi ROM boots `.pro` disks from FDD again; ZXM-MoonSound steps aside under CP/M, where `#7F` is the floppy controller (the CP/M loader hung with the card on).
+- **Fixed eLeMeNt SetUp exit by F11** — F11 inside SetUp leaves it like Shift+R and applies what SetUp saved; the SetUp restart is a light power cycle. See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
+- **Faster eLeMeNt ZX** — NETHER runs without late frames, the PF2026 HAM palette is rebuilt faster.
+- **More heap on the Spectrum Next** — about 19 KB more (Next + NeoGS: 16 → 35 KB); Beta Disk and the Z-Controller are forced off on the Next.
+- **Faster TS-Conf** — busy-wait loops are fast-forwarded (pixeldemo's first screen 35 → 50 FPS); NeoGS reboots in time for borntro12's music, and a game started after a GS title gets its full speed back.
+- **Fixed Pentagon 128 port `#FE` bit 6** — EAR follows the last `OUT #FE` bit 4, as on the real Pentagon (Port Demonstration 3.2); not yet checked on hardware.
+- **Fixed STP modules with absolute pointers** — Pico-Zx-Player plays them as Ay_Emul does ("Voxon – Shockk.stp" was garbled).
+- **Butter PSRAM chip-select found automatically** — the board's candidate pins (GPIO 0, 8, 19, 47) are probed at boot; GPIO0 is tried on Murmulator 2, Pico DV, ZERO2 and PICO-PC (GPIO0 not yet checked on hardware).
+- **F8 IDL the same with and without V-Sync** — the idle figure is taken before the frame's slack is spent.
+
+---
+
 ## v1.1.4
 
-**in development** · changes on `main` after the `v1.1.3` release, through commit [`edf803c`](https://github.com/drewpo28/pico-speccy/commit/edf803c015861d006c2c987656b5a751745cdbe5).
-No release carries them yet — the 1.1.3 firmware does not include them.
+**27 Nov 2026** · pre-release · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.1.4)
 
-- **Added the eLeMeNt ZX** — *Machine → eLeMeNt ZX*: the FPGA Spectrum with its ZXi registers and the board's eight personalities (ZX Spectrum 48, 128/+2, +2A, Pentagon 128/512/1024/4096, Didaktik Gama 80). URAM (4 MB more with AA-SRAM), LCU, FastDMA and the Z80 DMA, HGFX 1–7, HRC, HRXC, KeyLayer, Radastan and HAM8 graphics on the second core, 8-channel SoundDMA, SID, TurboSound FM, SAA1099, the DACs, RTC72421, FlashRAM with four ROM Areas and the FRAM, the EXTRA button (**Win+F11**). The board's own **SetUp** firmware — **F11 held for longer than 1.5 s**, or **Alt+F11 → SetUp (firmware)**; the SetUp options and the menu follow each other. divSD with esxDOS (built-in or the board's MB03+SD build) and the "divSD + MB02+" mode. SetUp and the MB03+SD esxDOS are built into the firmware — no flasher tapes from the board site needed. Needs at least 4 MB of butter PSRAM and a VGA/HDMI build. See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
-- **Added the Plus D and Opus Discovery disk interfaces** — *Devices → Plus D* (G+DOS, `.mgt` images, 48K and 128K / +2) and *Devices → Opus Discovery* (Opus 2.22, `.opd` / `.opu` images, 48K only), two drives each. **Enter** on an image in the F5 browser puts it in drive 1, turns the interface on (Betadisk, esxDOS and MB-02+ off) and resets the machine like a power-on; then type `RUN`. With the interface already on, Enter is just a disk change, no reset. An `.mgt` with Spectrum files goes to the Plus D, others to the SAM Coupé. `.pss` snapshots and an F8 disk line. See [EN-Plus-D-Opus](EN-Plus-D-Opus).
-- **Added the Olimex RP2350pc board** — its own image `PC2p2-speccy-VGA-HDMI-HSTX-16MB-<ver>.uf2` (HDMI over HSTX only, 16 MB flash, 8 MB PSRAM): the ES8311 codec over I2S plus PWM audio, SD, ZiFi on UEXT1 / UEXT2. Ported from Nicolae Muntean's fork; hardware-checked by the fork's author, this build itself not yet. See [EN-Firmware](EN-Firmware#per-board).
-- **Added the Spectrum Next board choice** — *Machine → Spectrum Next → Options → Board*: `KS1 (Issue 2)` (default), `KS2 (Issue 4)`, `KS3 (Issue 5)`. It sets the board id NextZXOS and programs see; KS2 / KS3 add the XADC (temperature from the RP2350 sensor) and DNA, KS3 the 4 MB config-mode RAM (2 MB more butter PSRAM); a change reboots the board. The KS3 factory test (`KS3TEST.NEX`) now runs. See [EN-Spectrum-Next](EN-Spectrum-Next#board-ks1--ks2--ks3).
-- **Fixed FPGA core flashing in TBBLUE.FW** — *Select Core → Flash* no longer stops on a red "Flash timeout!": the flash runs through without storing anything and shows `Flashing FPGA cores is not supported`, and starting a core shows `FPGA core N: not supported` (other FPGA cores cannot run here). See [EN-Spectrum-Next](EN-Spectrum-Next#limitations).
-- **Fixed the Spectrum Next banks 5 and 7 in config mode** — the config pages under banks 5 and 7 are now a separate 32 KB, as on the real board, instead of the same banks (all boards).
-- **Added esxDOS 0.9.0** — the new default ROM; 0.8.9 stays behind *Devices → esxDOS → ROM version* for a card with the old `/SYS` (the 0.9.0 ROM loads `ESXDOS.SYS` of its own release only). See [EN-esxDOS](EN-esxDOS).
-- **Added esxDOS on the TC2068** — Hugo Pinto's 0.9.0 build for the Timex: the esxDOS row is no longer hidden on the TC2068, and the DOCK cartridge and EX-ROM work beside it.
-- **Added tape loading over Bluetooth** — the board takes a phone's audio as an A2DP sink: play a tape recording on the phone and the machine loads it live. *Bluetooth → Tape in* (a list of phones) or *Devices → Tape → Bluetooth (phone)*; F8 shows the phone, the blocks and the level. *Bluetooth → Audio* is renamed *Audio out*. See [EN-Menu-Bluetooth](EN-Menu-Bluetooth#tape-in).
-- **Added Frame skip** — *Video → Frame skip*: a frame that starts late is emulated but not drawn (up to 8 in a row), so sound and game speed hold when drawing cannot keep up. Late frames are now paid back by the following short ones on every machine. The old *Options → Frameskip* row is gone. See [EN-Menu-Video](EN-Menu-Video#frame-skip).
-- **Added TFT backlight brightness** — *Video → TFT panel → Brightness*: 11 PWM steps on the backlight pin, applied live (ILI9341 / ST7789 builds). See [EN-Menu-Video](EN-Menu-Video#tft-panel).
-- **Added SD high speed** — *Options → Overclock → SD card high speed (CMD6)*: the PIO SD path runs at up to ~47 MHz after a CRC self-test; a card that fails it stays at the default speed. On by default. See [EN-Menu-Options](EN-Menu-Options#overclock).
-- **Improved the indicators** — the LED glyphs are colour icons now (*Interface → LED indicators → Icons*: `Classic` / `Colour`), SD card and HDD / CD icons sit in the top-right corner (*Interface → SD / HDD / CD icon*: blue read, red write), and they light only when a sector really moves. See [EN-Menu-Interface](EN-Menu-Interface#led-indicators).
-- **Added a virtual MBR for Z-Controller / IDE windows** — a window that starts on a partition gets a synthetic MBR in front, as Karabas ROMain expects (*D → Change drive*). See [EN-Menu-Devices](EN-Menu-Devices#z-controller).
-- **Fixed Karabas PQDOS** — the clock and the floppy accesses no longer clash in PQDOS mode.
-- **Fixed the joystick test** — *Joystick → Test* lights the D-pad and A/B for Sinclair / Cursor too.
-- **Fixed USB devices behind a hub** — devices that STALL early requests now enumerate behind a hub as well.
-- **Fixed Gigascreen colours** — the Gigascreen blend colours are rebuilt after a palette change in the *Video* menu.
-- **Faster Spectrum Next** — more Z80 opcodes (CB, DD CB / FD CB, the hot DD / FD set, LDI / LDD runs) run inline in the loop, and the raster tick no longer calls code in flash. See [EN-Spectrum-Next](EN-Spectrum-Next).
-- **Improved memory use** — on W modules the Bluetooth state moved to the heap (+11.5 KB free), the radio powers off after boot when WiFi is off; sound devices and FatFs take less SRAM.
-- **Changed Pico-Zx-Player** — the *Audio → Pico-Zx-Player* submenu is gone: the loop count and fade are set with **L** / **F** in the player itself. See [EN-Pico-Zx-Player](EN-Pico-Zx-Player).
-- **Refreshed the F8 bar** — the stats panel takes the pico-amiga look, 8-pixel aligned.
-- **Added the Profi / Karabas palette per row** — a DS80 `#7E` palette write mid-frame changes the colours from its screen row on, as on the real board (palette raster effects, ROMain's *Palette Test*); HDMI and VGA. `Karabas → Main` is updated to ROMain 2.A1. See [EN-Menu-Machine](EN-Menu-Machine#ds80--512240).
-- **Added DS80 edges** — *Machine → Profi / Karabas → Options → DS80 edges*: `Timed (as output)` (default, the whole Profi raster) or `Black (as Karabas)` (the Karabas-Pro visible window, black around it). See [EN-Menu-Machine](EN-Menu-Machine#options--ds80-edges).
-- **Fixed esxDOS on the Quorum, Navigator 256 and Hobbit** — esxDOS is now forced off there and its *Devices* row hidden: with it on, the Quorum booted to a black screen and the Navigator never booted esxDOS. See [EN-Menu-Machine](EN-Menu-Machine#quorum).
-- **Fixed Quorum ROM-MENU with ZXM-MoonSound** — `#7E` reads go to the extended keyboard, so F11 → ROM-MENU no longer lands in the BASIC-48 menu.
+- **Added eLeMeNt ZX** — the FPGA Spectrum with its ZXi registers and eight personalities (48, 128/+2, +2A, Pentagon 128-4096, Gama 80), URAM/AA-SRAM, LCU, FastDMA and Z80 DMA, HGFX/HRC/HRXC/KeyLayer/Radastan/HAM8 graphics, SoundDMA, SID, TurboSound FM, SAA, CPU speed modes, RTC, FlashRAM/FRAM with the board's own SetUp installed in all four Areas (Alt+F11 or F11 held), the EXTRA button (Win+F11), divSD with esxDOS and divSD + MB02+ (4 MB and 16 MB images, needs butter PSRAM). See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
+- **Added Enterprise 64/128** — EXOS boots with Dave sound, Nick video, joysticks, EXDOS disks (WD1770, FAT12 images), tape load/save (EPTE, ep128emu .tap, WAV) with fast loading, .com/.128/.bas launch from F5 and the Web catalog, and .pss snapshots. See [EN-Enterprise](EN-Enterprise).
+- **Added Quorum 64/128/128+/256/1024** — Quorum machines with ROM-MENU V5.0, live raster and the extended keyboard on #7E (also with ZXM-MoonSound). See [EN-Menu-Machine](EN-Menu-Machine#quorum).
+- **Added MGT Plus D and Opus Discovery** — G+DOS and Opus disk interfaces on the 48K/128K/+2; F5 changes the disk without autorun and keeps the running machine, a disk launch turns other disk interfaces off. See [EN-Plus-D-Opus](EN-Plus-D-Opus).
+- **Added Bluetooth on W boards** — A2DP audio out to speakers/headphones, tape in from a phone (play the tape audio on the phone and the guest loads it live), Classic and BLE keyboards, mice and gamepads, with device lists showing live details. See [EN-Menu-Bluetooth](EN-Menu-Bluetooth#tape-in).
+- **Added Raspberry Pi Pico 2 W images** — 4 MB images for the stock Pico 2 W, including Enterprise, ProfROM/ScorpEvo and esxDOS 0.8.9. See [EN-Firmware](EN-Firmware).
+- **Added Olimex RP2350pc board (PC2p2)** — HDMI HSTX images for the Olimex RP2350pc, 16 MB. See [EN-Firmware](EN-Firmware#per-board).
+- **Added HDMI HSTX images for Murmulator 2.0** — HSTX builds for MURM2 boards.
+- **Added Karabas DS80 palette per row** — Profi/Karabas DS80 programs change the palette per row (Karabas Palette Test) on HDMI, VGA and HSTX, with a Karabas raster option, ROMain 2.A1, and border effects lined up with the paper in both Timed and Black edges modes. See [EN-Menu-Machine](EN-Menu-Machine#ds80--512240).
+- **Added Spectrum Next board profile** — KS1/KS2/KS3 board choice; FPGA core flashing reports "not supported" instead of misbehaving. See [EN-Spectrum-Next](EN-Spectrum-Next#board-ks1--ks2--ks3).
+- **Added esxDOS 0.9.0** — new default esxDOS with 0.8.9 kept under Devices → esxDOS → ROM version, plus esxDOS on the TC2068. See [EN-esxDOS](EN-esxDOS).
+- **Added Z-Controller beside esxDOS** — Z-Controller and esxDOS run on one machine as two cards (whole card, partition, window or image), with F2 write protect and F9 window edit; IDE raw SD windows and a virtual MBR for windows starting on a partition. See [EN-Menu-Devices](EN-Menu-Devices#z-controller).
+- **Added other SD partitions in the F5 browser** — the card's other partitions appear as the SD2: volume.
+- **Added Frame skip** — Video → Frame skip draws fewer frames when the renderer is late so sound and game speed hold; late frames are caught up on every machine. See [EN-Menu-Video](EN-Menu-Video#frame-skip).
+- **Added TFT backlight brightness** — Video → TFT panel → Brightness on ILI9341/ST7789 builds. See [EN-Menu-Video](EN-Menu-Video#tft-panel).
+- **Added SD card high speed** — the PIO SD path runs up to ~47 MHz after a CRC self-test, falling back to default speed if the card fails it. See [EN-Menu-Options](EN-Menu-Options#overclock).
+- **Added colour LED indicator icons** — colour icons, corner SD and HDD/CD icons (blue read, red write) lit only when a sector really moves. See [EN-Menu-Interface](EN-Menu-Interface#led-indicators).
+- **Added generic USB gamepads** — pads are decoded from their report descriptor. See [EN-Menu-Joystick](EN-Menu-Joystick).
+- **Improved GM.DLS banks** — a bank picked from the SD loads straight into PSRAM with no reflash and no reboot; 16 MB images keep the built-in bank. See [EN-Menu-Audio](EN-Menu-Audio).
+- **Improved 4 MB images** — the PK Hobbit V2.9 romset, the faster GS Z80 and (on ZERO2 PIO-USB) a separate 48K custom ROM are back on 4 MB modules.
+- **Improved Devices and Machine menus** — Devices shows only the staged machine's interfaces one level per interface; the Machine menu opens on the running machine with a scroll bar, and the Profi/Karabas Options row sits under the active machine only.
+- **Improved eLeMeNt ZX performance** — PF2026, PLANETOS, HAMCOLOR, NETHER and other demos now run at or near 50 FPS.
+- **Improved Spectrum Next performance** — faster Z80 loop and raster path for heavy titles like Fluid. See [EN-Spectrum-Next](EN-Spectrum-Next).
+- **Improved General Sound / NeoGS performance** — faster GS Z80 for smoother module playback.
+- **Improved free memory** — several KB of SRAM freed, giving more heap on every board, especially W boards with Bluetooth.
+- **Improved Pico-Zx-Player** — loop and fade settings live on the player page instead of a separate Audio menu entry. See [EN-Pico-Zx-Player](EN-Pico-Zx-Player).
+- **Improved Test joystick** — the D-pad and A/B light up on Sinclair and Cursor mappings too.
+- **Fixed Gigascreen colours after palette changes** — Gigascreen blends stay correct after the Video menu changes the palette.
+- **Fixed USB devices behind a hub** — devices that stall early requests behind a hub now enumerate.
+- **Fixed Karabas PQDOS** — clock and FDC access work correctly.
+- **Fixed TS-Conf VDAC2 boot panic** — no more out-of-memory panic at boot with a short PSRAM budget.
+- **Fixed HDMI x4 packed-pair modes** — pixels show in the correct L L R R order.
+- **Fixed W boards with WiFi off** — the radio is powered down after the boot LED blink.
+- **Fixed esxDOS on Profi, Quorum, Navigator and Hobbit** — esxDOS is forced off on machines where its ports and ROM window conflict. See [EN-Menu-Machine](EN-Menu-Machine#quorum).
 
 ---
 

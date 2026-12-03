@@ -23,7 +23,7 @@ IDE, часы. Раньше это были два раздела (Storage и De
 | **esxDOS** › | `Interface` (`Off`, `DivMMC`, `DivIDE`, `DivSD`), `Disks hd0 / hd1` | 48K/128K-машины, Pentagon, Scorpion, Byte, Spectrum Next; нет на Profi, +3, TS-Conf, ATM, TC2068, Quorum, Navigator 256 и «Хоббите» |
 | **MB-02+** › | `MB-02+` (`Yes` / `No`), `Drives 1-4`, `Sound and LED` | 48K/128K-машины без встроенного Betadisk |
 | **Plus D** › | `Plus D` (`Yes` / `No`), `Drives 1-2` | 48K и 128K / +2, кроме +2A / +3, TC2068, «Хоббита» и Quorum 64; см. [Plus-D-Opus](Plus-D-Opus) |
-| **Opus Discovery** › | `Opus Discovery` (`Yes` / `No`), `Drives 1-2` | только 48K; см. [Plus-D-Opus](Plus-D-Opus) |
+| **Opus Discovery** › | `Opus Discovery` (`Yes` / `No`), `ROM version` (`2.22` / `QuickDOS 2.31`, 1.1.5), `Drives 1-2` | 48K; 128K / +2 с 1.1.5; см. [Plus-D-Opus](Plus-D-Opus) |
 | **Z-Controller** › | `Z-Controller` (`Yes` / `No`), `SD card / image` | машины на шине Спектрума, кроме +3 |
 | **IDE / HDD** › | `Interface` (схема), `Images hd0 / hd1`, `Create image` | везде, кроме Enterprise и Next; в списке схем — только доступные машине |
 | **CMOS + NVRAM** | `Yes` / `No` | машины с часами (не на 48K/128K и не на Enterprise) |
@@ -165,7 +165,7 @@ CP/M. Образы видны в браузере F5, читаются и пиш
 
 ### ROM version
 
-*С 1.1.4 (в разработке).* Встроенное ПЗУ esxDOS — **0.9.0** (`0.9.0`, по умолчанию) или
+*С 1.1.4.* Встроенное ПЗУ esxDOS — **0.9.0** (`0.9.0`, по умолчанию) или
 прежнее **0.8.9** (`0.8.9 (old /SYS)`). ПЗУ 0.9.0 грузит `ESXDOS.SYS` только своей
 версии, поэтому для карты, где `/SYS` ещё от 0.8.9, выберите `0.8.9` — или обновите
 `/SYS`, см. [esxDOS](esxDOS). Применяется после перезагрузки. На TC2068 строки нет:
@@ -307,7 +307,7 @@ Z-Controller на другом или на образе. Если окна дв�
 но две файловые системы, пишущие в один том, его испортят. Такие строки помечаются
 `shared`.
 
-С 1.1.4 (в разработке) окно Z-Controller или IDE, которое **начинается на разделе**,
+С 1.1.4 окно Z-Controller или IDE, которое **начинается на разделе**,
 получает впереди **виртуальный MBR**: одна запись (тип берётся из загрузочного
 сектора раздела), сектор гостя N+1 = сектор окна N, запись в сектор 0 отбрасывается.
 Так раздел видит Karabas ROMain (*D → Change drive*), которому нужен MBR с разделом

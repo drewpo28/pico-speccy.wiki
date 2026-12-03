@@ -49,7 +49,7 @@ Every board without WiFi ships in two variants:
 | GM.DLS bank for [DLS Wavetable](EN-MIDI) | from the SD card only (`gm_bank.bin`) | built in, the `Built-in GM.DLS` row, works with no card; your own bank from the card still works |
 | Flash region for your own GM.DLS bank | ≈ 1.7 MB | ≈ 14 MB |
 | [PK Hobbit](EN-Hobbit): the `Hobbit (TR-DOS 5.03)` romset | no | yes |
-| [eLeMeNt ZX](EN-eLeMeNt-ZX) (since 1.1.4, in development) | no | yes |
+| [eLeMeNt ZX](EN-eLeMeNt-ZX) (since 1.1.4) | no | yes |
 
 Everything else — machines, video, sound — is the same in both images.
 
@@ -62,7 +62,7 @@ Everything else — machines, video, sound — is the same in both images.
 | Olimex RP2040-PICO-PC + Pi Pico 2 | RP2350A | `PCp2-speccy-VGA-HDMI-<ver>.uf2`, `-VGA-HDMI-HSTX-` |
 | Pimoroni Pico DV Demo Base + Pi Pico 2 / Pico Plus 2 | RP2350A / RP2350B | `DVp2-speccy-VGA-HDMI-<ver>.uf2` |
 | Waveshare RP2350-PiZero | RP2350B | `z0p2-speccy-VGA-HDMI-<ver>.uf2`, `-VGA-HDMI-PIOUSB-` |
-| Olimex RP2350pc (since 1.1.4, in development) | RP2350B, 16 MB flash, 8 MB PSRAM | `PC2p2-speccy-VGA-HDMI-HSTX-16MB-<ver>.uf2` **only** |
+| Olimex RP2350pc (since 1.1.4) | RP2350B, 16 MB flash, 8 MB PSRAM | `PC2p2-speccy-VGA-HDMI-HSTX-16MB-<ver>.uf2` **only** |
 | Murmulator 1.x / 2.0, Pico DV, PICO-PC + Pimoroni Pico Plus 2 W | RP2350B + CYW43439 | `m1p2w-` / `m2p2w-` / `DVp2w-` / `PCp2w-speccy-VGA-HDMI-16MB-<ver>.uf2` (`m2p2w` and `PCp2w` also `-VGA-HDMI-HSTX-16MB-`) |
 | the same + Waveshare RP2350B-Plus-W | RP2350B + CYW43439 | `m1p2ws-` / `m2p2ws-` / `DVp2ws-` / `PCp2ws-speccy-VGA-HDMI-16MB-<ver>.uf2` (`m2p2ws` and `PCp2ws` also `-VGA-HDMI-HSTX-16MB-`) |
 

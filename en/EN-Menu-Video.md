@@ -192,7 +192,7 @@ Two independent effects; together they make a full dot mask.
 
 ## Frame skip
 
-*Since 1.1.4 (in development).* When a frame starts more than 1 ms behind its time,
+*Since 1.1.4.* When a frame starts more than 1 ms behind its time,
 the machine **emulates it but does not draw it** — up to 8 frames in a row. Game
 speed and sound hold when drawing cannot keep up (heavy HGFX demos on the
 [eLeMeNt ZX](EN-eLeMeNt-ZX), the Spectrum Next at a low CPU clock). The F8 window
@@ -393,7 +393,7 @@ the rows are reboot-class.
 | **Flip X** | mirror horizontally |
 | **Flip Y** | mirror vertically |
 | **Restore defaults** | the driver's own starting point: landscape, BGR, no flips |
-| **Brightness** | *since 1.1.4 (in development)* — backlight brightness, `0` … `10` (default `10`): PWM on the panel's backlight pin, applied live |
+| **Brightness** | *since 1.1.4* — backlight brightness, `0` … `10` (default `10`): PWM on the panel's backlight pin, applied live |
 
 Every setter re-asserts landscape orientation, which makes "Restore defaults" a
 guaranteed way back from a panel that came up mirrored or with inverted colours.

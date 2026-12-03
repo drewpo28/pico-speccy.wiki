@@ -35,7 +35,7 @@ NextZXOS.
 
 ### Плата: KS1 / KS2 / KS3
 
-*Новое в 1.1.4 (в разработке).* *Machine → Spectrum Next → Options → Board* —
+*Новое в 1.1.4.* *Machine → Spectrum Next → Options → Board* —
 какую ревизию платы Next видят NextZXOS и программы. Смена перезагружает плату.
 
 | Вариант | Что меняется |

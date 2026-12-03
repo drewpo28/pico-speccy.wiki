@@ -34,14 +34,15 @@ in *Interface → Remap hot keys*, see [EN-Menu-Interface](EN-Menu-Interface).
 | **Alt+F9** | Input poke |
 | **Alt+F10** | NMI (the "magic button") |
 | **Alt+F11** | Reset to… (choose what to reset into; on the eLeMeNt ZX — `SetUp (firmware)`) |
-| **Alt+F12** | USB firmware update mode |
+| **Alt+F12** | Power-cycle the machine without rebooting the RP2350 (since 1.1.5, in development; in 1.1.4 — USB firmware update mode) |
+| **Ctrl+F12** | USB firmware update mode (since 1.1.5, in development) |
 | **Alt+PgUp** | Gigascreen toggle |
 
 These are the **defaults** (F6 in the remap list restores exactly these). Alt and
 Ctrl may be combined; a taken combination is refused until the old one is
 cleared.
 
-The **eLeMeNt ZX** (since 1.1.4, in development) uses F11 as the board's RESET
+The **eLeMeNt ZX** (since 1.1.4) uses F11 as the board's RESET
 button: a short press resets, **holding it for longer than 1.5 seconds enters SetUp**
 (the board settings). **Win+F11** is the EXTRA button. See
 [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX#setup--the-board-settings).

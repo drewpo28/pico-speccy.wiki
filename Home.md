@@ -14,29 +14,32 @@ Navigator 256, Ленинград-1/2, ПК «Хоббит».
 *A ZX Spectrum family emulator for RP2350 boards. English pages are prefixed
 `EN-`; start with [EN-Menu](EN-Menu).*
 
-Документация сверена с `main` на 25 ноября 2026: последний релиз —
-[1.1.3](Change-History#v113) (18 ноября: **ПК «Хоббит»** ([Hobbit](Hobbit)),
-**Navigator 256** ([Menu-Machine](Menu-Machine#quorum)), «сырые» образы дискет CP/M
-([Menu-Devices](Menu-Devices#betadisk)), строка *Browser* в меню и ускорение Spectrum
-Next), **1.1.4 в разработке**, коммит [`c2a6b3a`](https://github.com/drewpo28/pico-speccy/commit/c2a6b3abe2e46cc1dc29230a135f17a13473d401).
-Что нового после 1.1.3 — в [истории](Change-History#v114): **eLeMeNt ZX**
-([eLeMeNt-ZX](eLeMeNt-ZX)), esxDOS 0.9.0 ([Menu-Devices](Menu-Devices#rom-version)),
-загрузка с ленты по Bluetooth с телефона ([Menu-Bluetooth](Menu-Bluetooth#tape-in)),
-*Video → Frame skip*, яркость подсветки TFT и цветные значки индикаторов.
+Документация сверена с `main` на 3 декабря 2026: последний релиз —
+[1.1.4](Change-History#v114) (27 ноября, предварительный: **eLeMeNt ZX**
+([eLeMeNt-ZX](eLeMeNt-ZX)), **Plus D и Opus Discovery** ([Plus-D-Opus](Plus-D-Opus)),
+esxDOS 0.9.0 ([Menu-Devices](Menu-Devices#rom-version)), загрузка с ленты по Bluetooth
+с телефона ([Menu-Bluetooth](Menu-Bluetooth#tape-in)), *Video → Frame skip*, плата
+Olimex RP2350pc), **1.1.5 в разработке**, коммит [`2c14698`](https://github.com/drewpo28/pico-speccy/commit/2c146983).
+Что нового после 1.1.4 — в [истории](Change-History#v115): *Joystick → Setup mode*
+([Menu-Joystick](Menu-Joystick#setup-mode)), **Alt+F12** — выключение питания машины
+без перезагрузки платы ([Menu-Reset](Menu-Reset)), Opus Discovery на 128K и QuickDOS 2.31,
+звук `Auto` сразу на HDMI и аналоговый выход.
 
 Для **Olimex PICO-PC и Murmulator 2.0** (с Pico 2 и с W-модулями: `PCp2w`/`PCp2ws`,
 `m2p2w`/`m2p2ws`) есть образы `…-VGA-HDMI-HSTX-….uf2`: HDMI и VGA используют HSTX RP2350.
 Обычные `…-VGA-HDMI-….uf2` используют PIO. Различия настроек, PWM-цвет VGA и
 ограничения режимов описаны в [Video](Menu-Video) / [EN-Video](EN-Menu-Video).
 
-*Updated for main on 25 November 2026: the latest release is
-[1.1.3](EN-Change-History#v113) (18 November: the **PK Hobbit**
-([EN-Hobbit](EN-Hobbit)), the **Navigator 256**, raw CP/M floppy images, a *Browser*
-menu row and a faster Spectrum Next), 1.1.4 is in development (`c2a6b3a`); see
-[the changes since 1.1.3](EN-Change-History#v114): the **eLeMeNt ZX**
-([EN-eLeMeNt-ZX](EN-eLeMeNt-ZX)), esxDOS 0.9.0, tape loading from a phone over
-Bluetooth ([EN-Menu-Bluetooth](EN-Menu-Bluetooth#tape-in)), *Video → Frame skip*, TFT
-backlight brightness and colour indicator icons.
+*Updated for main on 3 December 2026: the latest release is
+[1.1.4](EN-Change-History#v114) (27 November, pre-release: the **eLeMeNt ZX**
+([EN-eLeMeNt-ZX](EN-eLeMeNt-ZX)), the **Plus D and Opus Discovery**
+([EN-Plus-D-Opus](EN-Plus-D-Opus)), esxDOS 0.9.0, tape loading from a phone over
+Bluetooth ([EN-Menu-Bluetooth](EN-Menu-Bluetooth#tape-in)), *Video → Frame skip*, the
+Olimex RP2350pc board), 1.1.5 is in development (`2c14698`); see
+[the changes since 1.1.4](EN-Change-History#v115): *Joystick → Setup mode*
+([EN-Menu-Joystick](EN-Menu-Joystick#setup-mode)), **Alt+F12** to power-cycle the
+machine without rebooting the board ([EN-Menu-Reset](EN-Menu-Reset)), the Opus Discovery
+on the 128K with QuickDOS 2.31, and `Auto` audio on HDMI and the analog output at once.
 HSTX images are available for PICO_PC, PICO_PC_W/_WS, MURM2 and MURM2_W/_WS; plain
 VGA-HDMI images retain PIO.*
 

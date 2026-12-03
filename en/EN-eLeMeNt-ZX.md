@@ -2,7 +2,7 @@
 
 ← [EN-Menu-Machine](EN-Menu-Machine)
 
-*Since 1.1.4 (in development).* The **eLeMeNt ZX** is a modern FPGA Spectrum (an
+*Since 1.1.4.* The **eLeMeNt ZX** is a modern FPGA Spectrum (an
 Alchitry board with a real Z80) by LMN128. Its classic part is a Pentagon 1024, DivSD
 with esxDOS, ULA+, Timex, TurboSound FM, SAA1099, Z80 DMA and a Z-Controller; on top of
 that comes its own hardware behind the ZXi ports: **HGFX** graphics, URAM extended
@@ -45,7 +45,10 @@ on the hardware:
 
 The SetUp options and the emulator's settings follow each other both ways: what you
 change in SetUp shows in the menu and the other way round. Leaving SetUp restarts the
-machine, as on the board.
+machine, as on the board. Since 1.1.5 (in development) that restart (Shift+R / Shift+L,
+or a personality picked in the menu) is a power cycle of the machine without rebooting
+the RP2350, unless a saved setting needs one; and **F11 pressed inside SetUp** leaves it
+the way Shift+R does — before, what SetUp had saved was not applied.
 
 **Nothing needs to be flashed or downloaded.** The board's SetUp and its esxDOS (the
 MB03+SD build) are **built into the pico-speccy firmware** and write themselves into the

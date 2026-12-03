@@ -28,7 +28,8 @@ one "my" configuration (see [EN-Menu-Options](EN-Menu-Options)).
 | **F12** | reboot the RP2350 |
 | **Alt+F11** | Reset to… (a chooser: TR-DOS, 128K, 48K, service monitor, `+3` / `48 BASIC` on the +3, their own lists on TS-Conf, KAY and ATM-Turbo — depends on the machine; on the Quorum `ROM-MENU` / `TR-DOS` / `128K` / `48K`, on the Quorum 64 `TR-DOS` / `48K`; on the Enterprise and with DivMMC: Soft reset (warm) / Hard reset (cold)) |
 | **Alt+F10** | NMI (the "[magic button](https://en.wikipedia.org/wiki/Multiface)") |
-| **Alt+F12** | reboot into USB firmware update mode |
+| **Alt+F12** | power-cycle the machine without rebooting the RP2350 (since 1.1.5, in development) |
+| **Ctrl+F12** | reboot into USB firmware update mode (before 1.1.5 — **Alt+F12**) |
 
 ## What F11 resets, and what it keeps
 
@@ -45,6 +46,19 @@ page `#78`) would start on the previous machine's data.
 **Hard RP2350 reset** / **F12** now return the clock and core voltage to their boot
 values before rebooting — otherwise the bootrom did not come up on some
 Murmulator 1 + Pico 2 boards and the board needed a power cycle.
+
+**Alt+F12** *(since 1.1.5, in development)* power-cycles the machine without
+rebooting the RP2350: RAM gets the power-on garbage, the ROMs are bound again, esxDOS,
+the Next and the Enterprise start cold, while the clock, core voltage, PSRAM, video, USB
+and network keep running. When the machine needs another memory layout it is a full
+reboot, as F12. USB firmware update mode moved to **Ctrl+F12**; saved settings with the
+old Alt+F12 are moved over by themselves.
+
+**Settings reboots** *(since 1.1.5, in development)* — a machine switch to another
+memory layout, a config profile, a `.pss` / `.nex` and so on — are now warm: unless the
+video mode or overclock changed, the RP2350 restarts without ramping the voltage, PLLs
+and PSRAM again and without the "Hold R / Hold S" window, which now belongs to power-on
+and F12 only.
 
 ## Machine-specific notes
 

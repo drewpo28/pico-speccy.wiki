@@ -5,6 +5,7 @@
 | Row | Values |
 |---|---|
 | **Profile** | a list of 16 joystick profiles, opened right in the right pane |
+| **Setup mode** | `On` / `Off` — set the pad up while the game runs, see [below](#setup-mode) (1.1.5, in development) |
 | **Preferences** › | submenu, see below |
 
 Since 1.0.9 the **Joystick type** and **Keyboard mapping** rows are gone: the
@@ -74,6 +75,41 @@ report their buttons in Android order and are remapped to the usual one.
 The type also has a hot key — on Karabas it is **Menu+J**. The profile stays as it
 is, and the **Profile** row gains an asterisk.
 
+### Kempston bits
+
+The Kempston byte (`#1F`) is `Right Left Down Up Fire Fire2 Select Start`, bits 0…7.
+Since 1.1.5 (in development) **Select** drives bit 6 — it used to be the pad's **X**,
+whose default is now unassigned (a profile that still maps X to `Joy.X` makes it a
+second Select). Start and Select go through their own map slots, so a pad's Select
+mapped to Fire or Up now reaches the game from NES, USB and Bluetooth pads alike.
+
+## Setup mode
+
+*Since 1.1.5 (in development).* **Joystick → Setup mode → On** lets you set the pad up
+while the game runs; it is never saved and is off after a reboot.
+
+* **Every press** shows the control and what it does in the top border for 1.5 s:
+  `A > Fire`, `Down > Q`. When the game does not read the port, the banner says so
+  (`X > Down, game not reading #1F`) — the mapping is right, the game wants another
+  interface.
+* **Hold a pad control for 1 s** to give it a new job. The game pauses and the banner
+  asks `Learn <control>: press a key or button`:
+  * a **keyboard key** — the control now presses that key;
+  * **another pad control** — the control copies its job (a control with no job is
+    refused);
+  * the **same control again** — steps through the joystick actions; the one shown
+    2 s later stays.
+
+  **Esc** or 10 s without a press leaves the control unchanged.
+* The session starts from the **type's default map** (the live pad is put aside and
+  comes back if nothing is learned); if the live profile is already a `PadSetup…`
+  one, it continues that one.
+* Changes are kept in memory. **Setup mode → Off** asks for a profile name
+  (`PadSetup`, `PadSetup2`…) and only then writes `joystick.cfg`; Esc at that
+  prompt drops the changes.
+* Only real pad presses count: WASD / cursor keys acting as a joystick and key
+  auto-repeat neither start a hold nor act as a control.
+
 ### The `joystick.cfg` file
 
 All profiles live in one text file, `/.config/pico-speccy/joystick.cfg` (next to
@@ -81,7 +117,7 @@ All profiles live in one text file, `/.config/pico-speccy/joystick.cfg` (next to
 
 ```
 # name <TAB> type <TAB> 14 assignments, comma-separated
-Kempston pad	Kempston	DPAD_LEFT,DPAD_RIGHT,DPAD_UP,DPAD_DOWN,DPAD_START,DPAD_SELECT,DPAD_FIRE,DPAD_ALTFIRE,NONE,JOY_X,NONE,NONE,NONE,NONE
+Kempston pad	Kempston	DPAD_LEFT,DPAD_RIGHT,DPAD_UP,DPAD_DOWN,DPAD_START,DPAD_SELECT,DPAD_FIRE,DPAD_ALTFIRE,NONE,NONE,NONE,NONE,NONE,NONE
 -
 Q-A-O-P	Cursor	O,P,Q,A,NONE,NONE,SPACE,M,NONE,NONE,NONE,NONE,NONE,NONE
 ```

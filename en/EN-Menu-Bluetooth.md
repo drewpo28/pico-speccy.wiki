@@ -12,7 +12,7 @@ time; at boot Bluetooth starts once WiFi has joined the access point.
 |---|---|
 | **Audio out** › | speakers and headphones: the machine's sound goes to them over A2DP (called *Audio* before 1.1.4) |
 | **Input** › | keyboards, mice and gamepads — Bluetooth Classic and BLE |
-| **Tape in** › | *since 1.1.4 (in development)* — phones: a tape's sound from the phone feeds the tape input, see [below](#tape-in) |
+| **Tape in** › | *since 1.1.4* — phones: a tape's sound from the phone feeds the tape input, see [below](#tape-in) |
 
 ## Device lists
 
@@ -53,7 +53,7 @@ reaction matters the board's own output is the better choice.
 
 ## Tape in
 
-*Since 1.1.4 (in development).* The board becomes a **Bluetooth speaker (A2DP sink)**
+*Since 1.1.4.* The board becomes a **Bluetooth speaker (A2DP sink)**
 for a phone: the phone plays a tape's sound (a WAV / MP3 of a `.tap`) and the emulator
 feeds it to the tape input live — like a real cassette deck, with no file on the SD card.
 

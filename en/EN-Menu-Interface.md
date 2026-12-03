@@ -107,10 +107,10 @@ tape, network (ZiFi TX/RX), sound chips and so on. Also toggled by **Alt+F8**.
   indicators are off: it is reference material, as useful before you turn them on
   as after.
 * **Board LED on SD access** — blink the board's own LED on card access.
-* **Icons** (*since 1.1.4, in development*) — the glyph style: `Classic` is the old
+* **Icons** (*since 1.1.4*) — the glyph style: `Classic` is the old
   one-colour set, `Colour` the colour icons (body in the state colour, an accent per
   icon). Available while the indicators are on.
-* **SD / HDD / CD icon** (*since 1.1.4, in development*) — the SD card and IDE drive
+* **SD / HDD / CD icon** (*since 1.1.4*) — the SD card and IDE drive
   (HDD or CD) icons in the top-right corner of the screen: blue read, red write.
   DivIDE (esxDOS in IDE mode) lights them as well.
 

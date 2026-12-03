@@ -47,7 +47,7 @@
 | Банк GM.DLS для [DLS Wavetable](MIDI) | только с SD-карты (`gm_bank.bin`) | встроенный, строка `Built-in GM.DLS`, работает без карты; свой банк с карты — по-прежнему можно |
 | Раздел flash под свой банк GM.DLS | ≈ 1,7 МБ | ≈ 14 МБ |
 | [ПК «Хоббит»](Hobbit): набор ПЗУ `Hobbit (TR-DOS 5.03)` | нет | есть |
-| [eLeMeNt ZX](eLeMeNt-ZX) (с 1.1.4, в разработке) | нет | есть |
+| [eLeMeNt ZX](eLeMeNt-ZX) (с 1.1.4) | нет | есть |
 
 Всё остальное — машины, видео, звук — в обоих образах одинаково.
 
@@ -60,7 +60,7 @@
 | Olimex RP2040-PICO-PC + Pi Pico 2 | RP2350A | `PCp2-speccy-VGA-HDMI-<ver>.uf2`, `-VGA-HDMI-HSTX-` |
 | Pimoroni Pico DV Demo Base + Pi Pico 2 / Pico Plus 2 | RP2350A / RP2350B | `DVp2-speccy-VGA-HDMI-<ver>.uf2` |
 | Waveshare RP2350-PiZero | RP2350B | `z0p2-speccy-VGA-HDMI-<ver>.uf2`, `-VGA-HDMI-PIOUSB-` |
-| Olimex RP2350pc (с 1.1.4, в разработке) | RP2350B, 16 МБ flash, 8 МБ PSRAM | **только** `PC2p2-speccy-VGA-HDMI-HSTX-16MB-<ver>.uf2` |
+| Olimex RP2350pc (с 1.1.4) | RP2350B, 16 МБ flash, 8 МБ PSRAM | **только** `PC2p2-speccy-VGA-HDMI-HSTX-16MB-<ver>.uf2` |
 | Murmulator 1.x / 2.0, Pico DV, PICO-PC + Pimoroni Pico Plus 2 W | RP2350B + CYW43439 | `m1p2w-` / `m2p2w-` / `DVp2w-` / `PCp2w-speccy-VGA-HDMI-16MB-<ver>.uf2` (у `m2p2w` и `PCp2w` ещё `-VGA-HDMI-HSTX-16MB-`) |
 | те же + Waveshare RP2350B-Plus-W | RP2350B + CYW43439 | `m1p2ws-` / `m2p2ws-` / `DVp2ws-` / `PCp2ws-speccy-VGA-HDMI-16MB-<ver>.uf2` (у `m2p2ws` и `PCp2ws` ещё `-VGA-HDMI-HSTX-16MB-`) |
 

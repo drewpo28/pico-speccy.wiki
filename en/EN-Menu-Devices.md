@@ -23,7 +23,7 @@ greyed, so you can see what depends on what.
 | **esxDOS** › | `Interface` (`Off`, `DivMMC`, `DivIDE`, `DivSD`), `Disks hd0 / hd1` | 48K/128K machines, Pentagon, Scorpion, Byte, Spectrum Next; not on the Profi, +3, TS-Conf, ATM, TC2068, Quorum, Navigator 256 or Hobbit |
 | **MB-02+** › | `MB-02+` (`Yes` / `No`), `Drives 1-4`, `Sound and LED` | 48K/128K machines without a built-in Betadisk |
 | **Plus D** › | `Plus D` (`Yes` / `No`), `Drives 1-2` | 48K and 128K / +2, not +2A / +3, TC2068, Hobbit or Quorum 64; see [EN-Plus-D-Opus](EN-Plus-D-Opus) |
-| **Opus Discovery** › | `Opus Discovery` (`Yes` / `No`), `Drives 1-2` | 48K only; see [EN-Plus-D-Opus](EN-Plus-D-Opus) |
+| **Opus Discovery** › | `Opus Discovery` (`Yes` / `No`), `ROM version` (`2.22` / `QuickDOS 2.31`, 1.1.5), `Drives 1-2` | 48K; 128K / +2 since 1.1.5; see [EN-Plus-D-Opus](EN-Plus-D-Opus) |
 | **Z-Controller** › | `Z-Controller` (`Yes` / `No`), `SD card / image` | machines on the Spectrum bus except the +3 |
 | **IDE / HDD** › | `Interface` (the scheme), `Images hd0 / hd1`, `Create image` | everywhere except the Enterprise and the Next; the scheme list holds only what the machine can reach |
 | **CMOS + NVRAM** | `Yes` / `No` | machines with a clock (not the 48K/128K, not the Enterprise) |
@@ -164,7 +164,7 @@ For [Byte](https://speccy.info/%D0%91%D0%B0%D0%B9%D1%82) 48K the interface is sw
 
 ### ROM version
 
-*Since 1.1.4 (in development).* The built-in esxDOS ROM is **0.9.0** (`0.9.0`, the
+*Since 1.1.4.* The built-in esxDOS ROM is **0.9.0** (`0.9.0`, the
 default) or the older **0.8.9** (`0.8.9 (old /SYS)`). The 0.9.0 ROM loads `ESXDOS.SYS` of
 its own release only, so for a card whose `/SYS` is still 0.8.9 pick `0.8.9` — or update
 `/SYS`, see [EN-esxDOS](EN-esxDOS). Applied after a reboot. The row is not shown on the
@@ -309,7 +309,7 @@ Z-Controller on another or on an image. If the two windows overlap the menu asks
 `One card, two guests` (default No): reading the same sectors is fine, but two file
 systems writing one volume corrupt it. Such rows are tagged `shared`.
 
-Since 1.1.4 (in development) a Z-Controller or IDE window that **starts on a
+Since 1.1.4 a Z-Controller or IDE window that **starts on a
 partition** gets a **virtual MBR** in front: one entry (type taken from the partition's
 boot sector), guest sector N+1 = window sector N, writes to sector 0 are dropped. That is
 how Karabas ROMain (*D → Change drive*) finds the partition — it wants an MBR with a

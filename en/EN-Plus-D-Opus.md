@@ -3,15 +3,16 @@
 ← [Menu](EN-Menu) · [Devices](EN-Menu-Devices)
 
 Two 1980s disk interfaces for the plain Spectrum — the **MGT Plus D** (G+DOS, `.mgt`
-images) and the **Opus Discovery** (Opus 2.22, `.opd` / `.opu` images). New in 1.1.4
-(in development, see [EN-Change-History](EN-Change-History#v114)); both ROMs are
-built into the firmware — the SD card needs nothing but the disk images.
+images) and the **Opus Discovery** (Opus 2.22 or QuickDOS 2.31, `.opd` / `.opu`
+images). New in 1.1.4 (see [EN-Change-History](EN-Change-History#v114)); the Opus on
+the 128K / +2 and QuickDOS 2.31 are in 1.1.5 (in development). All ROMs are built into
+the firmware — the SD card needs nothing but the disk images.
 
 | | Plus D | Opus Discovery |
 |---|---|---|
 | Menu | *Devices → Plus D* | *Devices → Opus Discovery* |
-| Machines | 48K and 128K / +2 (not +2A / +3, TC2068, Hobbit or Quorum 64) | **48K only** (not TC2068, Hobbit or Quorum 64) |
-| ROM | G+DOS, boot ROM 1.A, 8 KB + 8 KB RAM | Opus 2.22, 8 KB + 2 KB RAM |
+| Machines | 48K and 128K / +2 (not +2A / +3, TC2068, Hobbit or Quorum 64) | 48K; 128K / +2 since 1.1.5 (not +2A / +3, TC2068, Hobbit or Quorum 64) |
+| ROM | G+DOS, boot ROM 1.A, 8 KB + 8 KB RAM | Opus 2.22 or QuickDOS 2.31 (*ROM version*), 8 KB + 2 KB RAM |
 | Images | `.mgt` — 819,200 bytes (80 × 2 × 10 × 512) | `.opd` / `.opu` — 180 KB (40 × 1), 360 KB (80 × 1), 720 KB (80 × 2) |
 | Drives | 1 and 2 | 1 and 2 |
 | Boot command | `RUN` — loads `+SYS`, then `AUTO` | `RUN` — loads the file `run` |
@@ -32,7 +33,8 @@ The shortest way is the **F5 browser**:
    off), and resets the machine **like a power-on** — the interface RAM is cleared.
    - If the running machine can carry the interface, it **stays** — so start a
      128K Plus D game from a 128K.
-   - If not, the machine is switched: to a 128K for the Plus D, to a 48K for the Opus.
+   - If not, the machine is switched: to a 128K for the Plus D, to a 48K for the Opus
+     (in 1.1.4 the Opus also switched a 128K to a 48K).
 3. The disk **does not start by itself** — type **`RUN`** and Enter:
    - the **Plus D** loads the G+DOS system (`+SYS`) from the disk, then the file
      `AUTO`. On a 48K that is the `RUN` keyword (the R key); on a 128K, `RUN` in
@@ -85,12 +87,15 @@ printer port and a snapshot button. Modelled on Fuse 1.6.0; the ROM is Fuse's
 ## Opus Discovery
 
 The **Opus Discovery** (Opus Supplies): WD1770 controller, a printer port on a
-6821 PIA, Microdrive-style command syntax. The ROM is Opus 2.22 ("(c) 1984-86 Dave
-Corne").
+6821 PIA, Microdrive-style command syntax.
 
-- **48K only**: on a 128K the Opus ROM trap fires twice and breaks the stack. From a
-  128K, Enter on an `.opd` switches to a 48K (the last chosen 48K romset, if it
-  fits).
+- **ROM version** (*Devices → Opus Discovery → ROM version*, since 1.1.5): `2.22`
+  (default, "(c) 1984-86 Dave Corne") or `QuickDOS 2.31`. A change clears the
+  interface RAM (the two ROMs keep their tables in different places); the choice is
+  saved in `.pss`.
+- **48K, 128K and the grey +2** since 1.1.5 (1.1.4: 48K only). Enter on an `.opd`
+  keeps such a machine; from any other one it switches to a 48K (the last chosen 48K
+  romset, if it fits).
 - Microdrive-style commands, drive `1` / `2`:
 
   | What | Command |

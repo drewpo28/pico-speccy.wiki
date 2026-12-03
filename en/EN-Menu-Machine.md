@@ -45,7 +45,7 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | ↳ **Options** | `CPU cap`, `VDAC2 (FT812)`, `VDAC2 smooth`, `VDAC2 adaptive palette` | shown while TSConf is selected |
 | ↳ **BaseConf options** | `Raster` | shown while BaseConf is selected |
 | **Spectrum Next** | `NextZXOS` | [ZX Spectrum Next](https://www.specnext.com/): needs a QSPI (butter) PSRAM module of 2 MB or more, the system comes from the SD card — see [EN-Spectrum-Next](EN-Spectrum-Next) |
-| **eLeMeNt ZX** | `ZX Spectrum 48`, `ZX Spectrum 128/+2`, `ZX Spectrum +2A`, `Pentagon 128`, `Pentagon 512`, `Pentagon 1024`, `Pentagon 4096`, `Didaktik Gama 80` | [eLeMeNt ZX](https://sites.google.com/view/elementzx/home) (since 1.1.4, in development) — the board's personalities; needs at least 4 MB of butter PSRAM, a VGA/HDMI build and a 16 MB image. The board's SetUp settings — **F11 held for longer than 1.5 s**, see [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX) |
+| **eLeMeNt ZX** | `ZX Spectrum 48`, `ZX Spectrum 128/+2`, `ZX Spectrum +2A`, `Pentagon 128`, `Pentagon 512`, `Pentagon 1024`, `Pentagon 4096`, `Didaktik Gama 80` | [eLeMeNt ZX](https://sites.google.com/view/elementzx/home) (since 1.1.4) — the board's personalities; needs at least 4 MB of butter PSRAM, a VGA/HDMI build and a 16 MB image. The board's SetUp settings — **F11 held for longer than 1.5 s**, see [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX) |
 | **ALF TV GAME** | `ALF cartridge` | [ALF TV Game](https://speccy.info/ALF_TV_Game): cartridges up to 1 MB are loaded from SD into flash |
 | **Pico-Scwong** | — | the built-in game; no machine needed |
 
@@ -501,7 +501,11 @@ framebuffer — 512 pixels per line — does not fit beside the RAM pages withou
 external memory, and the mode itself exists only in the VGA and HDMI drivers: on
 TFT/SOFTTV/TV builds there is no DS80 and therefore neither menu row.
 
-The frame is 69888 T (~50.08 Hz), with no contention.
+The frame is 69888 T (~50.08 Hz), with no contention. In DS80 mode since 1.1.5 (in
+development) the clock is the Karabas-Pro's: the CPU runs at 3.0 MHz, the AY / TurboSound
+at 1.5 MHz, and the frame is 312 lines × 192 T = 59904 T — the same 20 ms, so programs
+timed for the hardware (prof_v11's IM2 sync) line up. Palette levels follow the board's
+linear DAC (n × 255 / 7).
 
 ### ROM sets
 
@@ -545,7 +549,7 @@ one Scorpion [GMX](https://speccy.info/GMX) 640×200 and Timex hi-res use. Three
 The DS80 sync generator runs 192 T-states per line (not 224 as in the normal
 mode); cycle-exact border effects depend on that.
 
-**Palette per row** *(from 1.1.4, in development)*. A `#7E` palette write in the middle
+**Palette per row** *(from 1.1.4)*. A `#7E` palette write in the middle
 of the frame changes the colours from the screen row it lands on — as on the real board,
 not for the whole frame at once. Palette raster effects and ROMain's Test&Tools
 *Palette Test* rely on it. It works on HDMI and VGA; with the CRT filter, dithering or
@@ -553,7 +557,7 @@ the big video modes on VGA and HSTX the palette stays one per frame, as before.
 
 ### Options › DS80 edges
 
-*From 1.1.4 (in development).* The **Profi** and **Karabas** rows get an *Options*
+*From 1.1.4.* The **Profi** and **Karabas** rows get an *Options*
 level with one row — **DS80 edges**: what the 720×576 window shows at its edges in DS80
 mode, where a Karabas-Pro blanks the picture.
 
@@ -564,8 +568,9 @@ mode, where a Karabas-Pro blanks the picture.
 
 Applies at once.
 
-The `Karabas → Main` set is updated to **ROMain 2.A1**; its *Palette Test* is patched
-to paint all 288 rows of the window.
+The `Karabas → Main` set is updated to **ROMain 2.A1**. In 1.1.4 its *Palette Test* was
+patched to paint all 288 rows of the window; since 1.1.5 (in development) it is stock
+again (rows 37…310), as the 59904 T DS80 frame needs.
 
 ### CP/M, PQ-DOS and disks
 
@@ -882,7 +887,7 @@ The Next ROMs and system come from the SD card — **what to put on it and where
 get it**, the keys, running `.nex` files and the limitations are on a page of
 their own: [EN-Spectrum-Next](EN-Spectrum-Next).
 
-*Since 1.1.4 (in development)* an **Options → Board** submenu sits under the row
+*Since 1.1.4* an **Options → Board** submenu sits under the row
 (`KS1 (Issue 2)` / `KS2 (Issue 4)` / `KS3 (Issue 5)`) — the Next board revision, see
 [EN-Spectrum-Next](EN-Spectrum-Next#board-ks1--ks2--ks3).
 
@@ -929,13 +934,13 @@ TR-DOS ROM), the WD1793 on `#80`-`#83`/`#85`, the extended keyboard on `#7E` (ke
 Spectrum matrix lacks), up to 1 MB via `#7FFD`, and the Gluk clock with CMOS and NVRAM —
 turned on by *Devices → CMOS + NVRAM*. The Betadisk is built in on the Quorum.
 
-* **esxDOS is forced off on the Quorum, the Navigator 256 and the Hobbit** *(from 1.1.4,
-  in development)*, and there is no *Devices → esxDOS* row there: the Quorum disk board
+* **esxDOS is forced off on the Quorum, the Navigator 256 and the Hobbit** *(from 1.1.4)*,
+  and there is no *Devices → esxDOS* row there: the Quorum disk board
   owns port `#E3`, the bottom memory window belongs to the shadow ROM and the NMI to the
   machine's own ROM. With esxDOS on, the Quorum booted to a black screen and the
   Navigator never booted esxDOS.
 * With the **ZXM-MoonSound** on, `#7E` reads on a Quorum go to the extended keyboard;
-  `#7F` reads and all writes stay the card's *(from 1.1.4, in development)*. Before,
+  `#7F` reads and all writes stay the card's *(from 1.1.4)*. Before,
   ROM-MENU read the OPL status as pressed keys and F11 → ROM-MENU landed in the BASIC-48
   menu.
 
@@ -970,7 +975,7 @@ by itself. Starting programs, disks, tape and keys are covered on a page of thei
 
 ## eLeMeNt ZX
 
-*New in 1.1.4 (in development).* The **eLeMeNt ZX** row — the FPGA Spectrum with HGFX
+*New in 1.1.4.* The **eLeMeNt ZX** row — the FPGA Spectrum with HGFX
 graphics, URAM, FastDMA, SoundDMA and SID; the row's options are the board's eight
 personalities. It needs a VGA/HDMI build and at least 4 MB of butter PSRAM. The board's
 own settings (**SetUp**) open by **holding F11 for longer than 1.5 seconds** (a short press

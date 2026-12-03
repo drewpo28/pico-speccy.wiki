@@ -14,7 +14,7 @@ NextZXOS, см. [Spectrum-Next](Spectrum-Next#что-положить-на-sd-к
 ## Что уже есть в прошивке
 
 **ПЗУ esxDOS встроено в прошивку** — до 1.1.3 версия **0.8.9** (`v0.8.9-DivMMC` для
-DivMMC и DivSD, `v0.8.9-DivIDE` для DivIDE). С 1.1.4 (в разработке) по умолчанию
+DivMMC и DivSD, `v0.8.9-DivIDE` для DivIDE). С 1.1.4 по умолчанию
 **0.9.0**, а 0.8.9 выбирается в *Devices → esxDOS → ROM version* (см.
 [Menu-Devices](Menu-Devices#rom-version)); на TC2068 — сборка 0.9.0 Hugo Pinto. Прошивать интерфейс, как на
 реальном железе, не нужно, и файлы `ESXMMC.BIN` / `ESXIDE.BIN` / `*.TAP` из

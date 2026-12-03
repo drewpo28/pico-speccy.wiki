@@ -34,7 +34,7 @@ the card first**, as described below.
 
 ### Board: KS1 / KS2 / KS3
 
-*New in 1.1.4 (in development).* *Machine → Spectrum Next → Options → Board* —
+*New in 1.1.4.* *Machine → Spectrum Next → Options → Board* —
 which Next board revision NextZXOS and programs see. A change reboots the board.
 
 | Option | What changes |

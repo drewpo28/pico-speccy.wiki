@@ -31,7 +31,7 @@ and indication moved to [EN-Menu-Interface](EN-Menu-Interface).
 
 The first four values are read **once at start**, so changes need a reboot.
 
-**SD card high speed (CMD6)** (*since 1.1.4, in development*) applies live to the
+**SD card high speed (CMD6)** (*since 1.1.4*) applies live to the
 mounted card: the PIO SD path switches to high speed (up to ~47 MHz), but only if
 the card passes a CRC16 self-test — otherwise it stays at the default speed. `No` is
 for a card that misbehaves in a way the test does not catch.

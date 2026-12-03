@@ -32,6 +32,13 @@ Where sound goes. The list is per board: `HDMI` exists only in VGA/HDMI builds,
 picks the best available, `AY 595` outputs through a 595 shift register. Read
 once at start.
 
+Since 1.1.5 (in development) VGA/HDMI builds name it **`Auto (DAC or PWM, and HDMI)`**:
+on an HDMI display Auto plays the sound over HDMI **and** on the analog output it picks
+(PCM5122 / I2S DAC / PWM) at once — HDMI and headphones together. `HDMI` stays HDMI
+only, and Auto on a VGA display stays analog only. In the same version HDMI audio
+sends its clock packets (ACR) during the picture as well, not only in the blanking:
+some TVs dropped the sound for milliseconds in the 720×576 modes.
+
 ## AY and TurboSound
 
 * **AY-3-8912** — the [AY chip](https://en.wikipedia.org/wiki/General_Instrument_AY-3-8910) itself. 128K/Pentagon always need it; the row
@@ -157,7 +164,7 @@ the machine's sound.
 The `MoonSound` line of *Help → Emulator info* shows the state: `On (#C4-#C7, #7E/#7F)`,
 `On, ROM from SD`, `No PSRAM` or `No yrw801.rom`.
 
-On a **Quorum** `#7E` is also the extended keyboard: from 1.1.4 (in development) `#7E`
+On a **Quorum** `#7E` is also the extended keyboard: from 1.1.4 `#7E`
 reads go to the keyboard there, while `#7F` reads and all writes stay the card's — see
 [EN-Menu-Machine](EN-Menu-Machine#quorum).
 
@@ -269,7 +276,7 @@ Extra amplification, 0…64, for quiet output configurations.
 ## Pico-Zx-Player
 
 The *Audio → Pico-Zx-Player* submenu (`Loop count`, `Fade time`) existed from 1.0.10
-to 1.1.3; since 1.1.4 (in development) it is gone. The loop count and the fade time are
+to 1.1.3; since 1.1.4 it is gone. The loop count and the fade time are
 set with the **L** and **F** keys in the player itself and saved when it closes, see
 [EN-Pico-Zx-Player](EN-Pico-Zx-Player).
 
