@@ -55,7 +55,7 @@ No release carries them yet — the 1.1.4 firmware does not include them.
 
 ## v1.1.4
 
-**27 Nov 2026** · pre-release · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.1.4)
+**27 Nov 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.1.4)
 
 - **Added eLeMeNt ZX** — the FPGA Spectrum with its ZXi registers and eight personalities (48, 128/+2, +2A, Pentagon 128-4096, Gama 80), URAM/AA-SRAM, LCU, FastDMA and Z80 DMA, HGFX/HRC/HRXC/KeyLayer/Radastan/HAM8 graphics, SoundDMA, SID, TurboSound FM, SAA, CPU speed modes, RTC, FlashRAM/FRAM with the board's own SetUp installed in all four Areas (Alt+F11 or F11 held), the EXTRA button (Win+F11), divSD with esxDOS and divSD + MB02+ (4 MB and 16 MB images, needs butter PSRAM). See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
 - **Added MGT Plus D and Opus Discovery** — G+DOS and Opus disk interfaces on the 48K/128K/+2; F5 changes the disk without autorun and keeps the running machine, a disk launch turns other disk interfaces off. See [EN-Plus-D-Opus](EN-Plus-D-Opus).

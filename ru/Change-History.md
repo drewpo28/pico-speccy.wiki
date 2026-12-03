@@ -56,7 +56,7 @@
 
 ## v1.1.4
 
-**27 ноября 2026** · предварительный релиз · [страница релиза](https://github.com/drewpo28/pico-speccy/releases/tag/v1.1.4)
+**27 ноября 2026** · [страница релиза](https://github.com/drewpo28/pico-speccy/releases/tag/v1.1.4)
 
 - **Добавлен eLeMeNt ZX** — Спектрум на ПЛИС с ZXi-регистрами и восемью личностями (48, 128/+2, +2A, Pentagon 128–4096, Gama 80), URAM/AA-SRAM, LCU, FastDMA и Z80 DMA, графика HGFX/HRC/HRXC/KeyLayer/Radastan/HAM8, SoundDMA, SID, TurboSound FM, SAA, режимы скорости CPU, RTC, FlashRAM/FRAM с собственным SetUp платы во всех четырёх областях (Alt+F11 или удержание F11), кнопка EXTRA (Win+F11), divSD с esxDOS и divSD + MB02+ (образы 4 МБ и 16 МБ, нужна butter PSRAM). См. [eLeMeNt-ZX](eLeMeNt-ZX).
 - **Добавлены MGT Plus D и Opus Discovery** — дисковые интерфейсы G+DOS и Opus на 48K/128K/+2; F5 меняет диск без автозапуска и оставляет текущую машину, запуск с диска выключает остальные дисковые интерфейсы. См. [Plus-D-Opus](Plus-D-Opus).

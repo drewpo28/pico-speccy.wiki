@@ -15,7 +15,7 @@ Navigator 256, Ленинград-1/2, ПК «Хоббит».
 `EN-`; start with [EN-Menu](EN-Menu).*
 
 Документация сверена с `main` на 3 декабря 2026: последний релиз —
-[1.1.4](Change-History#v114) (27 ноября, предварительный: **eLeMeNt ZX**
+[1.1.4](Change-History#v114) (27 ноября: **eLeMeNt ZX**
 ([eLeMeNt-ZX](eLeMeNt-ZX)), **Plus D и Opus Discovery** ([Plus-D-Opus](Plus-D-Opus)),
 esxDOS 0.9.0 ([Menu-Devices](Menu-Devices#rom-version)), загрузка с ленты по Bluetooth
 с телефона ([Menu-Bluetooth](Menu-Bluetooth#tape-in)), *Video → Frame skip*, плата
@@ -31,7 +31,7 @@ Olimex RP2350pc), **1.1.5 в разработке**, коммит [`2c14698`](ht
 ограничения режимов описаны в [Video](Menu-Video) / [EN-Video](EN-Menu-Video).
 
 *Updated for main on 3 December 2026: the latest release is
-[1.1.4](EN-Change-History#v114) (27 November, pre-release: the **eLeMeNt ZX**
+[1.1.4](EN-Change-History#v114) (27 November: the **eLeMeNt ZX**
 ([EN-eLeMeNt-ZX](EN-eLeMeNt-ZX)), the **Plus D and Opus Discovery**
 ([EN-Plus-D-Opus](EN-Plus-D-Opus)), esxDOS 0.9.0, tape loading from a phone over
 Bluetooth ([EN-Menu-Bluetooth](EN-Menu-Bluetooth#tape-in)), *Video → Frame skip*, the
