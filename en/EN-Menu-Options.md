@@ -7,6 +7,7 @@ and indication moved to [EN-Menu-Interface](EN-Menu-Interface).
 
 | Row | Values | Applied |
 |---|---|---|
+| **Board** › | submenu, only in the universal `UVp2` / `UVp2w` images (since 1.1.6), see [Board](#board) | reboot |
 | **Overclock** › | submenu | reboot |
 | **Interface** › | submenu, see [EN-Menu-Interface](EN-Menu-Interface) | live |
 | **Config profiles** | 40 slots (needs SD) | loading one reboots |
@@ -16,6 +17,22 @@ and indication moved to [EN-Menu-Interface](EN-Menu-Interface).
 | **48K Issue 2** | `Yes` / `No` | persist only |
 | **Replace ZX rom** › | submenu (needs SD) | immediate (flash write) |
 | **Update firmware** | action | reboots into USB mode |
+
+## Board
+
+*Since 1.1.6 (in development).* Only in the universal `UVp2` / `UVp2w` images (see
+[EN-Firmware](EN-Firmware#universal-images-uvp2--uvp2w)) — which board the firmware
+drives. The pick is written into the firmware's own flash and takes effect after a
+reboot.
+
+| Entry | What it does |
+|---|---|
+| `Autodetect (SD card)` | the SD card tells the board on every cold boot (default) |
+| `Murmulator 1.x`, `Murmulator 2.0`, `Olimex PICO-PC`, `Pimoroni Pico DV` | this board, no probing |
+| `Waveshare RP2350-PiZero`, `Olimex RP2350pc` | `UVp2` only |
+| `Module: autodetect (radio)`, `Module: Pico 2 W / Plus 2 W`, `Module: Waveshare B-Plus-W` | `UVp2w` only: which WiFi module sits on the board (found by probing its radio by default) |
+
+The board and module in use are shown in the *Firmware* line of *Help → Hardware info*.
 
 ## Overclock
 
@@ -106,8 +123,8 @@ Profiles replace the old *Reset → Save my settings / Load my settings* and the
 `default.nvs` file. The consequence, accepted deliberately: settings are stored
 **per firmware version**, so after an update the firmware comes up on factory
 defaults and you load a profile once. The **Hold M** boot key ("revert to my
-Default") is gone with `default.nvs`; **Hold R** (factory reset) and **Hold S**
-(the built-in game) remain.
+Default") is gone with `default.nvs`; **Hold R** (factory reset; since 1.1.6 also **Hold Del**, with no confirmation)
+and **Hold S** (the built-in game) remain.
 
 ## Preferred machine / Preferred rom
 

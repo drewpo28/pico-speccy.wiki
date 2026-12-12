@@ -66,7 +66,8 @@ say) is refused with `PSS: <machine> <ROM> is not available on this board`.
 * **Ports and latches** — border, `#7FFD`, `#1FFD`, `#EFF7`, `#AFF7`, Timex ports,
   the TR-DOS ROM paged state, the CPU multiplier; the machine state of Scorpion,
   Profi, ATM-Turbo and BaseConf (including the ZX-Evo font), TS-Conf.
-* **Sound** — AY, the 2nd AY / TurboSound / TSFM, Covox, the **General Sound /
+* **Sound** — AY, the 2nd AY / TurboSound / TSFM (since 1.1.6 also the YM2203 FM
+  registers — before, the FM channels played blank instruments after a load), Covox, the **General Sound /
   NeoGS** card with its memory.
 * **Video** — ULA+ (when on), the Timex SCLD registers.
 * **DivMMC** — the control register and all sixteen 8 KB banks.
@@ -208,6 +209,7 @@ blocks are skipped, so newer firmware can add its own.
 | `SPCR` | border, `#7FFD`, `#1FFD` / `#EFF7`, the last `#FE` |
 | `PSPT` | paging latches, Timex ports, TR-DOS, the CPU multiplier |
 | `AY\0\0`, `PSAY` | AY; the 2nd AY / TurboSound / TSFM |
+| `PSFM` | the FM registers of both TurboSound FM YM2203s (since 1.1.6; files without it load as before) |
 | `SCLD`, `PLTT`, `COVX` | Timex SCLD, ULA+, Covox |
 | `PSSC`, `PSPR`, `PSAT` (+`PSEF`), `PSTS` / `PSTC` / `PSTF` | Scorpion, Profi, ATM-Turbo and BaseConf (+font), TS-Conf |
 | `DMMC` + 16× `DMRP` | DivMMC: register and RAM banks |

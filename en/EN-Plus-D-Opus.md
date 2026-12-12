@@ -5,7 +5,7 @@
 Two 1980s disk interfaces for the plain Spectrum — the **MGT Plus D** (G+DOS, `.mgt`
 images) and the **Opus Discovery** (Opus 2.22 or QuickDOS 2.31, `.opd` / `.opu`
 images). New in 1.1.4 (see [EN-Change-History](EN-Change-History#v114)); the Opus on
-the 128K / +2 and QuickDOS 2.31 are in 1.1.5 (in development). All ROMs are built into
+the 128K / +2 and QuickDOS 2.31 are in 1.1.5. All ROMs are built into
 the firmware — the SD card needs nothing but the disk images.
 
 | | Plus D | Opus Discovery |

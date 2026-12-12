@@ -28,7 +28,7 @@ one "my" configuration (see [EN-Menu-Options](EN-Menu-Options)).
 | **F12** | reboot the RP2350 |
 | **Alt+F11** | Reset to… (a chooser: TR-DOS, 128K, 48K, service monitor, `+3` / `48 BASIC` on the +3, their own lists on TS-Conf, KAY and ATM-Turbo — depends on the machine; on the Quorum `ROM-MENU` / `TR-DOS` / `128K` / `48K`, on the Quorum 64 `TR-DOS` / `48K`; on the Enterprise and with DivMMC: Soft reset (warm) / Hard reset (cold)) |
 | **Alt+F10** | NMI (the "[magic button](https://en.wikipedia.org/wiki/Multiface)") |
-| **Alt+F12** | power-cycle the machine without rebooting the RP2350 (since 1.1.5, in development) |
+| **Alt+F12** | power-cycle the machine without rebooting the RP2350 (since 1.1.5) |
 | **Ctrl+F12** | reboot into USB firmware update mode (before 1.1.5 — **Alt+F12**) |
 
 ## What F11 resets, and what it keeps
@@ -47,14 +47,14 @@ page `#78`) would start on the previous machine's data.
 values before rebooting — otherwise the bootrom did not come up on some
 Murmulator 1 + Pico 2 boards and the board needed a power cycle.
 
-**Alt+F12** *(since 1.1.5, in development)* power-cycles the machine without
+**Alt+F12** *(since 1.1.5)* power-cycles the machine without
 rebooting the RP2350: RAM gets the power-on garbage, the ROMs are bound again, esxDOS,
 the Next and the Enterprise start cold, while the clock, core voltage, PSRAM, video, USB
 and network keep running. When the machine needs another memory layout it is a full
 reboot, as F12. USB firmware update mode moved to **Ctrl+F12**; saved settings with the
 old Alt+F12 are moved over by themselves.
 
-**Settings reboots** *(since 1.1.5, in development)* — a machine switch to another
+**Settings reboots** *(since 1.1.5)* — a machine switch to another
 memory layout, a config profile, a `.pss` / `.nex` and so on — are now warm: unless the
 video mode or overclock changed, the RP2350 restarts without ramping the voltage, PLLs
 and PSRAM again and without the "Hold R / Hold S" window, which now belongs to power-on
@@ -91,9 +91,14 @@ and F12 only.
 
 ## Factory reset without the menu
 
-Hold **R** while powering the board up — all settings are wiped and replaced with
-the defaults. An on-screen prompt guides the hold window; it works with both PS/2
-and USB keyboards and asks for confirmation.
+Hold **R** or **Del** while powering the board up — all settings are wiped and
+replaced with the defaults. An on-screen prompt guides the hold window; it works
+with both PS/2 and USB keyboards, also with a key held before the keyboard came up.
+
+Since 1.1.6 (in development) the reset asks **no confirmation**: it is there for when
+the screen does not work, and a dialog nobody can see only got in the way. The board
+reboots at once; a key still held does not reset it a second time. Before, only **R**
+worked, and with a confirmation.
 
 Holding **S** in the same window starts the built-in game (see
 [EN-Menu-Machine](EN-Menu-Machine)).

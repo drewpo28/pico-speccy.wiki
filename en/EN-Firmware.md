@@ -11,8 +11,9 @@ built like this:
 ```
 
 * **board** — carrier + module: `m1p2`, `m2p2`, `PCp2`, `DVp2`, `z0p2`, `PC2p2` (since 1.1.4), and with
-  the WiFi modules `…p2w` (Pimoroni Pico Plus 2 W) and `…p2ws` (Waveshare
-  RP2350B-Plus-W);
+  the WiFi modules `…p2w` (Raspberry Pi Pico 2 W / Pimoroni Pico Plus 2 W) and `…p2ws` (Waveshare
+  RP2350B-Plus-W); `UVp2` / `UVp2w` are universal images for several boards (since
+  1.1.6, see [below](#universal-images-uvp2--uvp2w));
 * **output** — `VGA-HDMI`, `VGA-HDMI-HSTX`, `TV-SOFT`, `ILI9341`, `ST7789`,
   `VGA-HDMI-PIOUSB` (video outputs: [EN-Menu-Video](EN-Menu-Video));
 * **`-16MB`** — the image for a module with **16 MB of flash** (from **1.1.1**;
@@ -28,13 +29,15 @@ Every board without WiFi ships in two variants:
 |---|---|---|
 | Raspberry Pi Pico 2, Waveshare RP2350-PiZero | 4 MB | plain: `DVp2-speccy-VGA-HDMI-<ver>.uf2` |
 | Pimoroni Pico Plus 2 | 16 MB | `-16MB`: `DVp2-speccy-VGA-HDMI-16MB-<ver>.uf2` |
-| Pimoroni Pico Plus 2 W, Waveshare RP2350B-Plus-W | 16 MB | `-16MB` **only**: `DVp2w-speccy-VGA-HDMI-16MB-<ver>.uf2` |
+| Raspberry Pi Pico 2 W (since 1.1.4) | 4 MB | plain: `DVp2w-speccy-VGA-HDMI-<ver>.uf2` |
+| Pimoroni Pico Plus 2 W | 16 MB | `-16MB`: `DVp2w-speccy-VGA-HDMI-16MB-<ver>.uf2` |
+| Waveshare RP2350B-Plus-W | 16 MB | `-16MB` **only**: `DVp2ws-speccy-VGA-HDMI-16MB-<ver>.uf2` |
 
 * A **`-16MB` image does not fit a 4 MB module** — do not flash it there.
 * The plain (4 MB) image runs on a 16 MB module, but without the extras of the
   `-16MB` one (below) — take `-16MB`.
-* The W module images are always 16 MB: a plain Raspberry Pi Pico 2 W (4 MB of
-  flash) is not supported. `*p2w` and `*p2ws` are **not interchangeable** — the
+* Since 1.1.4 `*p2w` also comes as a 4 MB image, for a plain Raspberry Pi Pico 2 W
+  (not supported before 1.1.4). `*p2w` and `*p2ws` are **not interchangeable** — the
   two modules wire the radio, audio and LED to different pins (see
   [EN-Network](EN-Network)).
 
@@ -77,6 +80,35 @@ PWM on GP26/27, ZiFi sits on the UEXT1 or UEXT2 connector. The build is ported f
 [Nicolae Muntean's fork](https://github.com/nicolaebizi/OLIMEXRP2350PC-speccy-1.1.3):
 the fork's author checked it on hardware, this build has not been checked on
 hardware yet.
+
+## Universal images UVp2 / UVp2w
+
+*Since 1.1.6 (in development).* One firmware for several boards — the board is found
+at boot, so there is no file to pick per carrier:
+
+| Image | Boards | Files |
+|---|---|---|
+| `UVp2` | Murmulator 1.x / 2.0, Olimex PICO-PC, Pico DV, Waveshare RP2350-PiZero, Olimex RP2350pc — with a module **without** WiFi | `UVp2-speccy-VGA-HDMI-<ver>.uf2`, `-16MB-` |
+| `UVp2w` | Murmulator 1.x / 2.0, Olimex PICO-PC, Pico DV — with a Pico 2 W, Pico Plus 2 W or Waveshare RP2350B-Plus-W module | `UVp2w-speccy-VGA-HDMI-<ver>.uf2`, `-16MB-` |
+
+* **How the board is found.** On every cold boot the firmware probes for the SD card
+  on each board's pins — the one that answers is the board, and it is remembered.
+  Without a card the last board found is used, and before there was one, Murmulator 2.0
+  (there may be no picture: insert a card at least for the first start). In `UVp2w` the
+  module (Pico 2 W or Waveshare) is found by its radio chip's reply.
+* **To pick by hand** — *Options → Board* (see [EN-Menu-Options](EN-Menu-Options#board)):
+  the chosen board is written into the firmware and no longer probed.
+* **HDMI and VGA** run on HSTX on Murmulator 2.0 and PICO-PC, on PIO elsewhere. The
+  TV and TFT builds and ZERO2's PIO-USB are not among the universal ones — they stay
+  separate files.
+* **Settings are shared with the board's own image**: the settings folder is named
+  after the board (`m2p2`, `DVp2`, …), so switching between the per-board and the
+  universal image keeps your profiles.
+* *Help → Hardware info* shows the board in use in its *Firmware* line.
+
+Tested on hardware: Murmulator 1.x, Murmulator 2.0 (HDMI on HSTX), Pico DV and the
+Waveshare module detection; PICO-PC, PiZero, RP2350pc, VGA on HSTX and WiFi/audio in
+`UVp2w` are not tested yet.
 
 ## Flashing
 

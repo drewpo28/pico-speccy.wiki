@@ -34,8 +34,8 @@ in *Interface → Remap hot keys*, see [EN-Menu-Interface](EN-Menu-Interface).
 | **Alt+F9** | Input poke |
 | **Alt+F10** | NMI (the "magic button") |
 | **Alt+F11** | Reset to… (choose what to reset into; on the eLeMeNt ZX — `SetUp (firmware)`) |
-| **Alt+F12** | Power-cycle the machine without rebooting the RP2350 (since 1.1.5, in development; in 1.1.4 — USB firmware update mode) |
-| **Ctrl+F12** | USB firmware update mode (since 1.1.5, in development) |
+| **Alt+F12** | Power-cycle the machine without rebooting the RP2350 (since 1.1.5; in 1.1.4 — USB firmware update mode) |
+| **Ctrl+F12** | USB firmware update mode (since 1.1.5) |
 | **Alt+PgUp** | Gigascreen toggle |
 
 These are the **defaults** (F6 in the remap list restores exactly these). Alt and
@@ -78,7 +78,7 @@ card, say) is drawn dim and cannot be picked, but the row numbers never move.
 | Keys | Action |
 |---|---|
 | **PrtScr** | BMP screen capture to SD (`/pico-speccy/screenshots`) |
-| **ScrollLock** | Cursor keys as joystick (toggle), announced in the border. On ZX Evolution **BaseConf** it switches the raster, as on the real board (see [EN-Menu-Machine](EN-Menu-Machine#baseconf)) |
+| **ScrollLock** / **Ctrl+J** | Keyboard joystick game mode (toggle): the keys of the overlays in *Joystick → Preferences* become pad controls, announced in the border (see [EN-Menu-Joystick](EN-Menu-Joystick#game-mode-keyboard-joystick)). **Ctrl+J** is for keyboards without ScrollLock. On ZX Evolution **BaseConf** ScrollLock switches the raster instead, as on the real board (see [EN-Menu-Machine](EN-Menu-Machine#baseconf)) |
 
 On **Profi/Karabas** plain **PrtScr** toggles the XT keyboard (which is the only
 way to reach that setting — it has no menu row), so screen capture moves to

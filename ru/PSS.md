@@ -65,7 +65,8 @@ QSPI PSRAM нет ATM-Turbo), загрузка откажет:
 * **Порты и защёлки** — бордюр, `#7FFD`, `#1FFD`, `#EFF7`, `#AFF7`, порты Timex,
   включённое ПЗУ TR-DOS, множитель частоты CPU; собственное состояние Scorpion,
   Profi, ATM-Turbo и BaseConf (включая шрифт ZX-Evo), TS-Conf.
-* **Звук** — AY, второй AY / TurboSound / TSFM, Covox, карта **General Sound /
+* **Звук** — AY, второй AY / TurboSound / TSFM (с 1.1.6 — и регистры FM-части
+  YM2203, иначе после загрузки FM-каналы играли «пустыми» инструментами), Covox, карта **General Sound /
   NeoGS** вместе с её памятью.
 * **Видео** — ULA+ (если включена), регистры Timex SCLD.
 * **DivMMC** — управляющий регистр и все 16 банков по 8 КБ.
@@ -209,6 +210,7 @@ General Sound / NeoGS не выгружается ни в один формат.
 | `SPCR` | бордюр, `#7FFD`, `#1FFD` / `#EFF7`, последний `#FE` |
 | `PSPT` | защёлки страниц, порты Timex, TR-DOS, множитель CPU |
 | `AY\0\0`, `PSAY` | AY; второй AY / TurboSound / TSFM |
+| `PSFM` | регистры FM обоих YM2203 TurboSound FM (с 1.1.6; файлы без блока грузятся как раньше) |
 | `SCLD`, `PLTT`, `COVX` | Timex SCLD, ULA+, Covox |
 | `PSSC`, `PSPR`, `PSAT` (+`PSEF`), `PSTS` / `PSTC` / `PSTF` | Scorpion, Profi, ATM-Turbo и BaseConf (+шрифт), TS-Conf |
 | `DMMC` + `DMRP` ×16 | DivMMC: регистр и банки ОЗУ |

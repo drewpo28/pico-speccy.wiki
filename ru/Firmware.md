@@ -11,8 +11,9 @@
 ```
 
 * **плата** — несущая плата + модуль: `m1p2`, `m2p2`, `PCp2`, `DVp2`, `z0p2`, `PC2p2` (с 1.1.4), а с
-  WiFi-модулями — `…p2w` (Pimoroni Pico Plus 2 W) и `…p2ws` (Waveshare
-  RP2350B-Plus-W);
+  WiFi-модулями — `…p2w` (Raspberry Pi Pico 2 W / Pimoroni Pico Plus 2 W) и `…p2ws` (Waveshare
+  RP2350B-Plus-W); `UVp2` / `UVp2w` — универсальные прошивки для нескольких плат
+  (с 1.1.6, см. [ниже](#универсальные-прошивки-uvp2--uvp2w));
 * **вывод** — `VGA-HDMI`, `VGA-HDMI-HSTX`, `TV-SOFT`, `ILI9341`, `ST7789`,
   `VGA-HDMI-PIOUSB` (о выводе изображения — [Menu-Video](Menu-Video));
 * **`-16MB`** — образ для модуля с **16 МБ flash** (с версии **1.1.1**;
@@ -28,13 +29,15 @@
 |---|---|---|
 | Raspberry Pi Pico 2, Waveshare RP2350-PiZero | 4 МБ | обычный: `DVp2-speccy-VGA-HDMI-<ver>.uf2` |
 | Pimoroni Pico Plus 2 | 16 МБ | `-16MB`: `DVp2-speccy-VGA-HDMI-16MB-<ver>.uf2` |
-| Pimoroni Pico Plus 2 W, Waveshare RP2350B-Plus-W | 16 МБ | **только** `-16MB`: `DVp2w-speccy-VGA-HDMI-16MB-<ver>.uf2` |
+| Raspberry Pi Pico 2 W (с 1.1.4) | 4 МБ | обычный: `DVp2w-speccy-VGA-HDMI-<ver>.uf2` |
+| Pimoroni Pico Plus 2 W | 16 МБ | `-16MB`: `DVp2w-speccy-VGA-HDMI-16MB-<ver>.uf2` |
+| Waveshare RP2350B-Plus-W | 16 МБ | **только** `-16MB`: `DVp2ws-speccy-VGA-HDMI-16MB-<ver>.uf2` |
 
 * Образ **`-16MB` в модуль на 4 МБ не помещается** — прошивать его туда нельзя.
 * Обычный (4 МБ) образ на модуле с 16 МБ работает, но без того, что есть только
   в `-16MB` (см. ниже) — лучше брать `-16MB`.
-* Образы W-модулей всегда 16 МБ: обычный Raspberry Pi Pico 2 W (4 МБ flash) не
-  поддерживается. `*p2w` и `*p2ws` **не взаимозаменяемы** — радио, звук и
+* С 1.1.4 у `*p2w` есть и образ на 4 МБ — для обычного Raspberry Pi Pico 2 W
+  (до 1.1.4 он не поддерживался). `*p2w` и `*p2ws` **не взаимозаменяемы** — радио, звук и
   светодиод у этих модулей на разных выводах (см. [Network](Network)).
 
 Сколько flash на модуле, видно в *Help → Board info* (см. [Menu-Help](Menu-Help)).
@@ -73,6 +76,35 @@
 GP26/27, ZiFi — на разъёме UEXT1 или UEXT2. Сборка перенесена из
 [форка Nicolae Muntean](https://github.com/nicolaebizi/OLIMEXRP2350PC-speccy-1.1.3):
 автор форка проверил его на железе, эту сборку на железе ещё не проверяли.
+
+## Универсальные прошивки UVp2 / UVp2w
+
+*С 1.1.6 (в разработке).* Одна прошивка на несколько плат — плата определяется при
+загрузке, поэтому не нужно выбирать файл под свою несущую плату:
+
+| Образ | Платы | Файлы |
+|---|---|---|
+| `UVp2` | Murmulator 1.x / 2.0, Olimex PICO-PC, Pico DV, Waveshare RP2350-PiZero, Olimex RP2350pc — с модулем **без** WiFi | `UVp2-speccy-VGA-HDMI-<ver>.uf2`, `-16MB-` |
+| `UVp2w` | Murmulator 1.x / 2.0, Olimex PICO-PC, Pico DV — с модулем Pico 2 W, Pico Plus 2 W или Waveshare RP2350B-Plus-W | `UVp2w-speccy-VGA-HDMI-<ver>.uf2`, `-16MB-` |
+
+* **Как определяется плата.** При каждом холодном старте прошивка опрашивает SD-карту
+  на выводах каждой платы — какая ответила, та и плата; результат запоминается.
+  Без карты берётся последняя найденная плата, а если её ещё не было — Murmulator 2.0
+  (картинки может не быть: вставьте карту хотя бы на первый запуск). В `UVp2w` модуль
+  (Pico 2 W или Waveshare) находится по ответу его радиочипа.
+* **Выбрать вручную** — *Options → Board* (см. [Menu-Options](Menu-Options#board)):
+  выбранная плата записывается в прошивку и больше не опрашивается.
+* **HDMI и VGA** на Murmulator 2.0 и PICO-PC идут через HSTX, на остальных — через PIO.
+  ТВ- и TFT-сборок и PIO-USB у ZERO2 среди универсальных нет — они остаются
+  отдельными файлами.
+* **Настройки общие с обычной прошивкой** той же платы: каталог настроек называется
+  по плате (`m2p2`, `DVp2`, …), так что переход между обычным и универсальным образом
+  профили не теряет.
+* Какая плата выбрана, видно в строке *Firmware* в *Help → Hardware info*.
+
+На железе проверены Murmulator 1.x, Murmulator 2.0 (HDMI на HSTX), Pico DV и
+определение модуля Waveshare; PICO-PC, PiZero, RP2350pc, VGA на HSTX и WiFi/звук в
+`UVp2w` ещё не проверялись.
 
 ## Как прошить
 

@@ -7,7 +7,8 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.1.5](#v115) | in development | Joystick Setup mode, Alt+F12 power cycle, Opus on 128K + QuickDOS, Auto audio on HDMI + DAC, DS80 at the Karabas-Pro clock |
+| [1.1.6](#v116) | in development | UVp2 / UVp2w universal images, keyboard joystick game mode, Del factory reset, Auto audio on HDMI rolled back |
+| [1.1.5](#v115) | 3 Dec 2026 | Joystick Setup mode, Alt+F12 power cycle, fast settings restart, Opus on 128K + QuickDOS, DS80 at the Karabas-Pro clock |
 | [1.1.4](#v114) | 27 Nov 2026 | eLeMeNt ZX, Plus D, Opus Discovery, esxDOS 0.9.0, Bluetooth tape in, Frame skip, Olimex RP2350pc, DS80 palette per row |
 | [1.1.3](#v113) | 18 Nov 2026 | PK Hobbit, Navigator 256, CP/M images, faster Next |
 | [1.1.2](#v112) | 5 Nov 2026 | Enterprise 64/128, Quorum, Leningrad, Bluetooth |
@@ -27,29 +28,51 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ---
 
+## v1.1.6
+
+**in development** · changes on `main` after the `v1.1.5` release, through commit [`e9c9563`](https://github.com/drewpo28/pico-speccy/commit/e9c95633).
+No release carries them yet — the 1.1.5 firmware does not include them.
+
+- **Added the UVp2 and UVp2w universal images** — one firmware for several boards, the board found at boot through the SD card: `UVp2` for Murmulator 1.x / 2.0, Olimex PICO-PC, Pico DV, Waveshare RP2350-PiZero and Olimex RP2350pc with a module without WiFi; `UVp2w` for Murmulator 1.x / 2.0, PICO-PC and Pico DV with a Pico 2 W, Pico Plus 2 W or Waveshare RP2350B-Plus-W module (the module found by its radio chip). *Options → Board* picks the board by hand. See [EN-Firmware](EN-Firmware#universal-images-uvp2--uvp2w), [EN-Menu-Options](EN-Menu-Options#board).
+- **Added the keyboard joystick game mode** — *Joystick → Preferences → Keyboard joystick* (ScrollLock or **Ctrl+J**) with the *Arrows + Ctrl*, *WASD + K/L*, *Numpad* and *TAB as fire* overlays: in game mode those keys are pad controls only and go through the joystick profile like a real pad; out of it the keyboard is just a keyboard (a profile with pad buttons on keys no longer presses them from WASD and the numpad). In the menu W/A/S/D are the arrows, L is Enter, K is Esc. The *Joy to cursor* row is renamed *NES Joy to cursor*. See [EN-Menu-Joystick](EN-Menu-Joystick#game-mode-keyboard-joystick).
+- **Changed the factory reset** — hold **R** or **Del** at power-on, with no confirmation (the screen may be what is broken), also with a key held before the USB keyboard came up. See [EN-Menu-Reset](EN-Menu-Reset#factory-reset-without-the-menu).
+- **Fixed an endless black screen after a video mode change** — when the new mode crashes or hangs the boot before its confirm dialog, the next boot restores the old mode. See [EN-Menu-Video](EN-Menu-Video#mode).
+- **Rolled back Auto audio on HDMI** — `Auto` is analog only again, sound over HDMI only with *Audio driver* = `HDMI`: a DVI monitor goes dark with audio packets on, and the board cannot tell DVI from HDMI. See [EN-Menu-Audio](EN-Menu-Audio#audio-driver).
+- **Removed Video → HDMI → Dithering** — the ULA+ dither on HDMI also turned eLeMeNt HGFX colours and Gigascreen blends into a checkerboard. See [EN-Menu-Video](EN-Menu-Video#ula).
+- **More eLeMeNt HGFX colours on HSTX** — 222 palette slots instead of 168; with more colours in the picture the slots go to the most used ones (the NETHER EARTH menu no longer changes colour depending on what was shown before). See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
+- **TurboSound FM in `.pss`** — the FM registers of both YM2203s are saved and restored (before, the FM channels played blank instruments after a load). See [EN-PSS](EN-PSS).
+- **Faster TurboSound FM** — FM synthesis 36–42 % cheaper with identical output; TheLink's dragon gets 55–57 of 60 frames on time.
+- **Faster General Sound** — the `#BB` port poll runs from RAM and the GS pacing follows the guest's frame (TheLink on P1024 + NeoGS: 47 → 48.7 FPS).
+- **Fixed stuck PS/2 keys** — a full receive buffer resyncs the keyboard and releases the held keys (before: endless auto-repeat in BASIC).
+- **Fixed stuck keys after ScrollLock or the menu** — the release of a key mapped to a pad control is never lost (128 BASIC no longer types "8888…").
+- **UVp2w: the Waveshare module's LED** — the LED on GPIO23 works.
+
+---
+
 ## v1.1.5
 
-**in development** · changes on `main` after the `v1.1.4` release, through commit [`2c14698`](https://github.com/drewpo28/pico-speccy/commit/2c146983).
-No release carries them yet — the 1.1.4 firmware does not include them.
+**3 Dec 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.1.5)
 
-- **Added Joystick → Setup mode** — every pad press shows the control and its job in the top border (and says when the game does not read the port); holding a control for 1 s pauses the game and lets you give it a new job: a key, another control's job, or the joystick actions in turn. *Setup mode → Off* saves the result as a `PadSetup` profile. See [EN-Menu-Joystick](EN-Menu-Joystick#setup-mode).
-- **Changed Kempston Select** — Select now drives `#1F` bit 6 (it was the pad's X, now unassigned by default); Start and Select follow their own map slots, so a Select mapped to Fire or Up reaches the game from NES, USB and Bluetooth pads. See [EN-Menu-Joystick](EN-Menu-Joystick#kempston-bits).
-- **Added Alt+F12: power-cycle the machine** — a cold start of the emulated machine without rebooting the RP2350 (clocks, PSRAM, video, USB and network keep running). USB firmware update mode moves to **Ctrl+F12**; F12 stays the full reboot. See [EN-Menu-Reset](EN-Menu-Reset).
-- **Faster settings reboots** — a machine switch, a config profile, a `.pss` / `.nex` and the like restart the RP2350 warm when the video mode and overclock did not change: no new voltage / PLL / PSRAM ramp and no "Hold R / Hold S" window.
-- **Added Opus Discovery on the 128K / grey +2 and QuickDOS 2.31** — *Devices → Opus Discovery → ROM version*: `2.22` or `QuickDOS 2.31`; F5 on an `.opd` keeps a 128K. See [EN-Plus-D-Opus](EN-Plus-D-Opus#opus-discovery).
-- **Changed Audio driver Auto on HDMI** — `Auto (DAC or PWM, and HDMI)` plays HDMI and the analog output (PCM5122 / I2S / PWM) at once on an HDMI display. See [EN-Menu-Audio](EN-Menu-Audio#audio-driver).
-- **Fixed HDMI audio dropouts at 720×576** — clock packets (ACR) are also sent during the picture, once every 32 lines; some TVs lost the sound for milliseconds there.
-- **Added HDMI audio session totals to the Speed Test** — bad seconds, underruns, skips and the worst gap since boot, for tracking down rare mutes.
-- **Profi / Karabas DS80 at the Karabas-Pro clock** — in DS80 the CPU runs at 3.0 MHz, the AY at 1.5 MHz, frame 59904 T; palette levels on the linear DAC scale; pictures with 15–16 colours no longer show stray dots with HDMI audio; the F8 stats box is no longer torn. See [EN-Menu-Machine](EN-Menu-Machine#ds80--512240).
-- **Fixed Profi FDD boot and MoonSound under CP/M** — the stock Profi ROM boots `.pro` disks from FDD again; ZXM-MoonSound steps aside under CP/M, where `#7F` is the floppy controller (the CP/M loader hung with the card on).
-- **Fixed eLeMeNt SetUp exit by F11** — F11 inside SetUp leaves it like Shift+R and applies what SetUp saved; the SetUp restart is a light power cycle. See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
-- **Faster eLeMeNt ZX** — NETHER runs without late frames, the PF2026 HAM palette is rebuilt faster.
-- **More heap on the Spectrum Next** — about 19 KB more (Next + NeoGS: 16 → 35 KB); Beta Disk and the Z-Controller are forced off on the Next.
-- **Faster TS-Conf** — busy-wait loops are fast-forwarded (pixeldemo's first screen 35 → 50 FPS); NeoGS reboots in time for borntro12's music, and a game started after a GS title gets its full speed back.
-- **Fixed Pentagon 128 port `#FE` bit 6** — EAR follows the last `OUT #FE` bit 4, as on the real Pentagon (Port Demonstration 3.2); not yet checked on hardware.
-- **Fixed STP modules with absolute pointers** — Pico-Zx-Player plays them as Ay_Emul does ("Voxon – Shockk.stp" was garbled).
-- **Butter PSRAM chip-select found automatically** — the board's candidate pins (GPIO 0, 8, 19, 47) are probed at boot; GPIO0 is tried on Murmulator 2, Pico DV, ZERO2 and PICO-PC (GPIO0 not yet checked on hardware).
-- **F8 IDL the same with and without V-Sync** — the idle figure is taken before the frame's slack is spent.
+- **Added Fast settings restart** — changing settings that need a restart no longer does a full board reboot: clocks, video and PSRAM stay up, the "Hold R / Hold S" window is skipped, and the picture comes back right away on HDMI.
+- **Added Machine power cycle (Alt+F12)** — restarts the emulated machine from power-on without rebooting the board; F12 is still the full reboot and USB boot moves to **Ctrl+F12** (saved hotkeys are migrated). See [EN-Menu-Reset](EN-Menu-Reset).
+- **Added Joystick Setup mode** — shows what each pad control does in the game, and holding a control for one second lets you assign it a key, another control's job or a joystick action, saved as a named `PadSetup` profile. See [EN-Menu-Joystick](EN-Menu-Joystick#setup-mode).
+- **Added Opus Discovery ROM choice and 128K** — Opus Discovery now works on 128K and grey +2 machines, with a choice between ROM 2.22 and QuickDOS 2.31. See [EN-Plus-D-Opus](EN-Plus-D-Opus#opus-discovery).
+- **Added HDMI audio session totals in Speed Test** — the Speed Test shows HDMI audio counters for the whole session, so rare dropouts during play can be seen.
+- **Improved Auto audio output on HDMI** — Auto now plays sound through HDMI and the analog output (DAC or PWM) at the same time. *Rolled back in 1.1.6*, see [EN-Menu-Audio](EN-Menu-Audio#audio-driver).
+- **Fixed HDMI audio dropouts on some TVs at 720x576** — audio clock packets are now also sent during the visible picture, as real HDMI sources do.
+- **Fixed Kempston Start/Select buttons** — Select now drives `#1F` bit 6 and Start/Select mappings from NES, USB and Bluetooth pads reach the game. See [EN-Menu-Joystick](EN-Menu-Joystick#kempston-bits).
+- **Improved Profi DS80 accuracy** — DS80 mode runs at the Karabas-Pro clock (3.0 MHz CPU, 1.5 MHz AY, correct frame length), with a corrected border position and linear palette levels. See [EN-Menu-Machine](EN-Menu-Machine#ds80--512240).
+- **Fixed Profi DS80 picture with HDMI audio** — no more stray dots or stripes on colourful pictures and slide shows, and the F8 stats box is no longer torn.
+- **Fixed Profi FDD boot and CP/M with MoonSound** — the stock Profi ROM boots `.pro` disks from FDD again, and the CP/M loader no longer hangs with MoonSound enabled.
+- **Fixed Pentagon 128 EAR bit** — reading port `#FE` now returns bit 6 as a real Pentagon 128 does, fixing port test programs.
+- **Improved TS-Conf speed in busy-wait loops** — programs that wait for an interrupt without HALT run at full speed (pixeldemo 35 → 50 FPS).
+- **Fixed NeoGS on TS-Conf** — demos that reset the General Sound card themselves (borntro12) get their music, and TS-Conf speed returns to normal right after a GS title.
+- **Improved Spectrum Next memory** — about 19 KB more free memory on the Next, and Beta Disk / Z-Controller are switched off there so a previous machine's setting no longer stays active.
+- **Improved eLeMeNt ZX performance** — NETHER plays without late frames and HAM palette pictures (PF2026) render faster.
+- **Fixed eLeMeNt SetUp restart** — settings saved in the SetUp are now applied when leaving it with RESET (F11). See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
+- **Fixed Player STP modules** — STP modules with absolute pointers (e.g. "Voxon - Shockk") now play correctly.
+- **Improved Butter PSRAM detection** — the PSRAM chip-select pin is now detected automatically, including GPIO0 on boards that allow it.
+- **Fixed F8 idle time** — the F8 stats show the same idle value with and without V-Sync.
 
 ---
 

@@ -56,7 +56,10 @@ when applying settings.
 Two safety nets:
 
 * **Black-screen rollback.** A rollback record is written before the change: if
-  the new mode produces no picture, the firmware reverts to the previous one.
+  the new mode produces no picture, the firmware reverts to the previous one. Since
+  1.1.6 (in development) this also holds when the new mode crashes or hangs the boot
+  before its confirm dialog: the next boot restores the old mode before video starts
+  (before, every boot retried the new one — an endless black screen).
 * **Memory check.** The main framebuffer of `720x576` is 104,040 bytes **in one
   contiguous block** (against 77,120 for `640x480`). If that does not fit, the
   menu first offers to give up Gigascreen (which frees its previous-frame buffer),
@@ -228,7 +231,6 @@ goes out over HDMI: on VGA and in the TV and TFT builds there is no link, so no 
 
 | Row | Values | What it does |
 |---|---|---|
-| **Dithering** | `Yes` / `No` | Bayer-look palette dithering applied in the ISR; smooths ULA+ gradients (the former "HDMI dither" row) |
 | **Clock drive** | `Normal (12 mA, fast edge)`, `Soft (8 mA, slow edge)` | drive strength and slew of the TMDS clock pair |
 | **Capture card compatibility** | `Yes` / `No` | snaps every colour channel to the nearest TMDS level that encodes as a single symbol |
 
@@ -284,8 +286,10 @@ to the nearest DAC colour. In this mode the standard 16 ZX colours stay solid.
 
 ## ULA+
 
-**[ULA+](https://sinclair.wiki.zxnet.co.uk/wiki/ULAplus)** is the extended palette (64 colours out of 256); the dithering
-for its gradients is in *HDMI → Dithering* above.
+**[ULA+](https://sinclair.wiki.zxnet.co.uk/wiki/ULAplus)** is the extended palette (64 colours out of 256). HDMI shows it
+without dithering: the *HDMI → Dithering* row is gone in 1.1.6 (in development) — the
+dither hit not only ULA+ but also eLeMeNt HGFX colours and Gigascreen blends (a
+checkerboard). The VGA dither (*Colour depth*) stays.
 
 ## Timex Gfx mode
 

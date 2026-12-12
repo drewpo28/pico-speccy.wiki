@@ -14,32 +14,34 @@ Navigator 256, Ленинград-1/2, ПК «Хоббит».
 *A ZX Spectrum family emulator for RP2350 boards. English pages are prefixed
 `EN-`; start with [EN-Menu](EN-Menu).*
 
-Документация сверена с `main` на 3 декабря 2026: последний релиз —
-[1.1.4](Change-History#v114) (27 ноября: **eLeMeNt ZX**
-([eLeMeNt-ZX](eLeMeNt-ZX)), **Plus D и Opus Discovery** ([Plus-D-Opus](Plus-D-Opus)),
-esxDOS 0.9.0 ([Menu-Devices](Menu-Devices#rom-version)), загрузка с ленты по Bluetooth
-с телефона ([Menu-Bluetooth](Menu-Bluetooth#tape-in)), *Video → Frame skip*, плата
-Olimex RP2350pc), **1.1.5 в разработке**, коммит [`2c14698`](https://github.com/drewpo28/pico-speccy/commit/2c146983).
-Что нового после 1.1.4 — в [истории](Change-History#v115): *Joystick → Setup mode*
+Документация сверена с `main` на 12 декабря 2026: последний релиз —
+[1.1.5](Change-History#v115) (3 декабря: *Joystick → Setup mode*
 ([Menu-Joystick](Menu-Joystick#setup-mode)), **Alt+F12** — выключение питания машины
-без перезагрузки платы ([Menu-Reset](Menu-Reset)), Opus Discovery на 128K и QuickDOS 2.31,
-звук `Auto` сразу на HDMI и аналоговый выход.
+без перезагрузки платы ([Menu-Reset](Menu-Reset)), быстрый перезапуск после настроек,
+Opus Discovery на 128K и QuickDOS 2.31, DS80 на частоте Karabas-Pro), **1.1.6 в
+разработке**, коммит [`e9c9563`](https://github.com/drewpo28/pico-speccy/commit/e9c95633).
+Что нового после 1.1.5 — в [истории](Change-History#v116): универсальные прошивки
+`UVp2` / `UVp2w` — одна на несколько плат ([Firmware](Firmware#универсальные-прошивки-uvp2--uvp2w)),
+игровой режим клавиатурного джойстика (ScrollLock / Ctrl+J,
+[Menu-Joystick](Menu-Joystick#игровой-режим-keyboard-joystick)), заводской сброс по
+**Del**, а звук `Auto` снова только на аналоговый выход.
 
 Для **Olimex PICO-PC и Murmulator 2.0** (с Pico 2 и с W-модулями: `PCp2w`/`PCp2ws`,
 `m2p2w`/`m2p2ws`) есть образы `…-VGA-HDMI-HSTX-….uf2`: HDMI и VGA используют HSTX RP2350.
 Обычные `…-VGA-HDMI-….uf2` используют PIO. Различия настроек, PWM-цвет VGA и
 ограничения режимов описаны в [Video](Menu-Video) / [EN-Video](EN-Menu-Video).
 
-*Updated for main on 3 December 2026: the latest release is
-[1.1.4](EN-Change-History#v114) (27 November: the **eLeMeNt ZX**
-([EN-eLeMeNt-ZX](EN-eLeMeNt-ZX)), the **Plus D and Opus Discovery**
-([EN-Plus-D-Opus](EN-Plus-D-Opus)), esxDOS 0.9.0, tape loading from a phone over
-Bluetooth ([EN-Menu-Bluetooth](EN-Menu-Bluetooth#tape-in)), *Video → Frame skip*, the
-Olimex RP2350pc board), 1.1.5 is in development (`2c14698`); see
-[the changes since 1.1.4](EN-Change-History#v115): *Joystick → Setup mode*
+*Updated for main on 12 December 2026: the latest release is
+[1.1.5](EN-Change-History#v115) (3 December: *Joystick → Setup mode*
 ([EN-Menu-Joystick](EN-Menu-Joystick#setup-mode)), **Alt+F12** to power-cycle the
-machine without rebooting the board ([EN-Menu-Reset](EN-Menu-Reset)), the Opus Discovery
-on the 128K with QuickDOS 2.31, and `Auto` audio on HDMI and the analog output at once.
+machine without rebooting the board ([EN-Menu-Reset](EN-Menu-Reset)), fast settings
+restarts, the Opus Discovery on the 128K with QuickDOS 2.31, DS80 at the Karabas-Pro
+clock), 1.1.6 is in development (`e9c9563`); see
+[the changes since 1.1.5](EN-Change-History#v116): the `UVp2` / `UVp2w` universal
+images, one firmware for several boards ([EN-Firmware](EN-Firmware#universal-images-uvp2--uvp2w)),
+the keyboard joystick game mode (ScrollLock / Ctrl+J,
+[EN-Menu-Joystick](EN-Menu-Joystick#game-mode-keyboard-joystick)), the factory reset on
+**Del**, and `Auto` audio back to the analog output only.
 HSTX images are available for PICO_PC, PICO_PC_W/_WS, MURM2 and MURM2_W/_WS; plain
 VGA-HDMI images retain PIO.*
 

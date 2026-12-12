@@ -45,7 +45,7 @@ on the hardware:
 
 The SetUp options and the emulator's settings follow each other both ways: what you
 change in SetUp shows in the menu and the other way round. Leaving SetUp restarts the
-machine, as on the board. Since 1.1.5 (in development) that restart (Shift+R / Shift+L,
+machine, as on the board. Since 1.1.5 that restart (Shift+R / Shift+L,
 or a personality picked in the menu) is a power cycle of the machine without rebooting
 the RP2350, unless a saved setting needs one; and **F11 pressed inside SetUp** leaves it
 the way Shift+R does — before, what SetUp had saved was not applied.
@@ -91,7 +91,9 @@ Z-Controller.
 
 Missing or approximate: there are no FPGA core sources, so the references are the
 documentation, LnxSpectrum and the programs themselves. 256-colour modes are shown with a
-limited palette (per frame, as many colours as the video output gives), HGFX 3 (512×384)
+limited palette (per frame, as many colours as the video output gives: 168 on PIO HDMI, since 1.1.6
+222 on HSTX HDMI; with more colours than that, the most used in the picture get their
+own slots and the rest take the nearest), HGFX 3 (512×384)
 with skipped lines. Heavy HGFX demos (HAMCOLOR, PLANETOS, NETHER EARTH) hold 48.8 frames/s;
 if frames run late, turn on *Video → Frame skip* (see [EN-Menu-Video](EN-Menu-Video)).
 

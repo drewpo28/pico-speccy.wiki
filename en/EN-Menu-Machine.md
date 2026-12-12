@@ -569,7 +569,7 @@ mode, where a Karabas-Pro blanks the picture.
 Applies at once.
 
 The `Karabas → Main` set is updated to **ROMain 2.A1**. In 1.1.4 its *Palette Test* was
-patched to paint all 288 rows of the window; since 1.1.5 (in development) it is stock
+patched to paint all 288 rows of the window; since 1.1.5 it is stock
 again (rows 37…310), as the 59904 T DS80 frame needs.
 
 ### CP/M, PQ-DOS and disks

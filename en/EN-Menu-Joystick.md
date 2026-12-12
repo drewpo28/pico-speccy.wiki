@@ -5,7 +5,7 @@
 | Row | Values |
 |---|---|
 | **Profile** | a list of 16 joystick profiles, opened right in the right pane |
-| **Setup mode** | `On` / `Off` — set the pad up while the game runs, see [below](#setup-mode) (1.1.5, in development) |
+| **Setup mode** | `On` / `Off` — set the pad up while the game runs, see [below](#setup-mode) (1.1.5) |
 | **Preferences** › | submenu, see below |
 
 Since 1.0.9 the **Joystick type** and **Keyboard mapping** rows are gone: the
@@ -78,14 +78,14 @@ is, and the **Profile** row gains an asterisk.
 ### Kempston bits
 
 The Kempston byte (`#1F`) is `Right Left Down Up Fire Fire2 Select Start`, bits 0…7.
-Since 1.1.5 (in development) **Select** drives bit 6 — it used to be the pad's **X**,
+Since 1.1.5 **Select** drives bit 6 — it used to be the pad's **X**,
 whose default is now unassigned (a profile that still maps X to `Joy.X` makes it a
 second Select). Start and Select go through their own map slots, so a pad's Select
 mapped to Fire or Up now reaches the game from NES, USB and Bluetooth pads alike.
 
 ## Setup mode
 
-*Since 1.1.5 (in development).* **Joystick → Setup mode → On** lets you set the pad up
+*Since 1.1.5.* **Joystick → Setup mode → On** lets you set the pad up
 while the game runs; it is never saved and is off after a reboot.
 
 * **Every press** shows the control and what it does in the top border for 1.5 s:
@@ -107,7 +107,7 @@ while the game runs; it is never saved and is off after a reboot.
 * Changes are kept in memory. **Setup mode → Off** asks for a profile name
   (`PadSetup`, `PadSetup2`…) and only then writes `joystick.cfg`; Esc at that
   prompt drops the changes.
-* Only real pad presses count: WASD / cursor keys acting as a joystick and key
+* Only real pad presses count: keys acting as a joystick and key
   auto-repeat neither start a hold nor act as a control.
 
 ### The `joystick.cfg` file
@@ -152,21 +152,40 @@ the joystick comes along with the snapshot. The F5 browser shows a
 
 | Row | Values | What it does |
 |---|---|---|
-| **Cursor as joy** | `Yes` / `No` | the cursor keys act as a joystick. Toggled live by **ScrollLock** |
-| **Joy to cursor** | `Yes` / `No` | the reverse: the joystick emits cursor keypresses |
-| **TAB as Fire 1** | `Yes` / `No` | TAB as the first button |
+| **Keyboard joystick** | `Yes` / `No` | **game mode**: the keys of the overlays enabled below become pad controls. Toggled live by **ScrollLock** or **Ctrl+J**, remembered; off by default |
+| ↳ **Arrows + Ctrl** | `Yes` / `No` | the cursor keys are the directions, left Ctrl fire, right Ctrl fire 2 (default off) |
+| ↳ **WASD + K/L** | `Yes` / `No` | W/A/S/D are the directions, L fire, K fire 2 (default on) |
+| ↳ **Numpad** | `Yes` / `No` | the numeric keypad is the directions (1, 3, 7, 9 diagonals), `+` / `.` fire, `0` fire 2 (default on) |
+| ↳ **TAB as fire** | `Yes` / `No` | TAB is fire |
+| **NES Joy to cursor** | `Yes` / `No` | the NES pad emits cursor keypresses (the NES/SNES connector only; USB and Bluetooth pads are not affected) |
 | **R.Enter as Space** | `Yes` / `No` | the keypad Enter as Space |
-| **WASD as Kempston** | `Yes` / `No` | WASD as a Kempston joystick |
 | **Second joystick** | `DPAD #1`, `DPAD #2`, `NUMPAD` | what counts as the second joystick |
 | **Kempston port** | `0x1F`, `0x37`, `0x5F` | the Kempston port |
 
-### About WASD as Kempston
+### Game mode (Keyboard joystick)
 
-The option emits **joystick events only**, never menu-navigation keys. That is
-deliberate: in the new UI letters are letters (text fields, search, first-letter
-jump), and previously, with the option on, typing "ma" into a password field came
-out as "am" — the `a` moved the cursor left first. Arrows and gamepads of course
-still navigate the menu.
+Since 1.1.6 (in development) the keyboard is either a keyboard or a joystick, never
+both at once. The old *Cursor as joy*, *WASD as Kempston* and *TAB as Fire 1* rows are
+gathered under **Keyboard joystick**: the four overlay rows are greyed while it is off.
+
+* **Game mode on** (ScrollLock / Ctrl+J, announced in the border and by the Scroll Lock
+  LED): a key of an enabled overlay is **only** a pad control. It goes through the
+  joystick profile like a real pad: with *Down* = `8` in the profile, both the Down arrow
+  and S give `8`. Its own meaning is gone — W is Up, not the letter `w`, the arrow does
+  not give CS+5…8, Ctrl is fire, not Symbol Shift.
+* **Game mode off**: the keyboard is just a keyboard and the profile does not touch it.
+  Before, a profile with pad buttons on keys (Goblins on the ATM) made K, L, WASD and the
+  numpad press those keys as well.
+* **In the menu**, with game mode and the *WASD + K/L* overlay on, W/A/S/D walk the menu
+  like the arrows, L is Enter and K is Esc (never in a text field or the debugger).
+  Without game mode letters stay letters: search and first-letter jump work.
+* Hot keys read the physical keys. With *Arrows + Ctrl* on, Ctrl is fire in game mode,
+  so other Ctrl hot keys do not work there; **Ctrl+J** always does (fire gets pressed
+  first).
+* *Second joystick* = `NUMPAD` is a setting of its own: the numpad is then always
+  joystick 2, whatever the game mode.
+* The old *Cursor as joy* setting is not carried over — game mode is off after the
+  update.
 
 ### About the Kempston port
 

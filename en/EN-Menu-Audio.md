@@ -32,12 +32,15 @@ Where sound goes. The list is per board: `HDMI` exists only in VGA/HDMI builds,
 picks the best available, `AY 595` outputs through a 595 shift register. Read
 once at start.
 
-Since 1.1.5 (in development) VGA/HDMI builds name it **`Auto (DAC or PWM, and HDMI)`**:
-on an HDMI display Auto plays the sound over HDMI **and** on the analog output it picks
-(PCM5122 / I2S DAC / PWM) at once — HDMI and headphones together. `HDMI` stays HDMI
-only, and Auto on a VGA display stays analog only. In the same version HDMI audio
-sends its clock packets (ACR) during the picture as well, not only in the blanking:
-some TVs dropped the sound for milliseconds in the 720×576 modes.
+**Sound over HDMI only with `HDMI`.** `Auto` plays on the analog output (PCM5122 /
+I2S DAC / PWM), on an HDMI display too. In 1.1.5 Auto was named
+`Auto (DAC or PWM, and HDMI)` in VGA/HDMI builds and on an HDMI display played over
+HDMI and the analog output at once; 1.1.6 (in development) rolls that back: a DVI
+monitor goes dark once audio packets are sent, and the board cannot tell DVI from
+HDMI.
+
+Since 1.1.5 HDMI audio sends its clock packets (ACR) during the picture as well, not
+only in the blanking: some TVs dropped the sound for milliseconds in the 720×576 modes.
 
 ## AY and TurboSound
 
