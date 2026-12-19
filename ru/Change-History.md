@@ -57,7 +57,7 @@
 
 **13 декабря 2026** · [страница релиза](https://github.com/drewpo28/pico-speccy/releases/tag/v1.1.6)
 
-С этого релиза прошивки VGA/HDMI выходят только универсальными — `UVp2` и `UVp2w` (4 и 16 МБ); отдельно остались TFT и ТВ для Murmulator 1.x / 2.0 (`m1p2` / `m2p2` `-ILI9341-`, `-ST7789-`, `-TV-SOFT-`). Образы под отдельные платы (`PCp2`, `DVp2`, `z0p2`, `PC2p2`, `…p2w`, `-HSTX`) собираются из исходников. См. [Firmware](Firmware).
+С этого релиза прошивки VGA/HDMI выходят только универсальными — `UVp2` и `UVp2w` (4 и 16 МБ); отдельно остались TFT и ТВ для Murmulator 1.x / 2.0 (`m1p2` / `m2p2` `-ILI9341-`, `-ST7789-`, `-TV-SOFT-`). Образы под отдельные платы (`PCp2`, `DVp2`, `z0p2`, `PC2p2`, `…p2w`, `-HSTX`) — только из исходников или по заказу. См. [Firmware](Firmware).
 
 - **Добавлена универсальная прошивка UVp2** — один образ для MURM1, MURM2, PICO_PC, PICO_DV, PiZero 2 и Olimex RP2350pc: плата определяется при загрузке по разводке SD-карты, сменить её можно в *Options → Board*. См. [Firmware](Firmware#универсальные-прошивки-uvp2--uvp2w), [Menu-Options](Menu-Options#board).
 - **Добавлена универсальная прошивка UVp2w** — один образ для MURM1, MURM2, PICO_PC и PICO_DV с модулем Pico 2 W / Pico Plus 2 W или Waveshare RP2350B-Plus-W; модуль определяется при загрузке.

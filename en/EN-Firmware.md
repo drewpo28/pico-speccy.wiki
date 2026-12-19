@@ -24,10 +24,10 @@ built like this:
 universal VGA/HDMI images — [`UVp2` and `UVp2w`](#universal-images-uvp2--uvp2w),
 4 and 16 MB each — and TFT/TV for Murmulator 1.x / 2.0 (`m1p2` / `m2p2` `-ILI9341-`,
 `-ST7789-`, `-TV-SOFT-`). The per-board images from the tables below (`PCp2`, `DVp2`,
-`z0p2`, `PC2p2`, `…p2w`, `…p2ws`, `-HSTX`, `-PIOUSB`) are no longer released — build
-them from source (the build options are in the
-[README](https://github.com/drewpo28/pico-speccy#readme)) or take them from the 1.1.5
-release.
+`z0p2`, `PC2p2`, `…p2w`, `…p2ws`, `-HSTX`, `-PIOUSB`) are no longer released — they come
+only from source (the build options are in the
+[README](https://github.com/drewpo28/pico-speccy#readme)) or on request. The last
+per-board images published are in the 1.1.5 release.
 
 ![Which image to flash: 4 MB, 16 MB, W module](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/firmware/flash-4mb-16mb-en.svg)
 
@@ -115,7 +115,7 @@ at boot, so there is no file to pick per carrier:
   TV and TFT builds are not among the universal ones — they stay separate files.
 * **The second USB on the Waveshare RP2350-PiZero** (PIO-USB, port J2) — since 1.1.7
   in the 16 MB `UVp2`; the 4 MB `UVp2` and `UVp2w` do not have it (for those there is
-  the separate `z0p2-…-PIOUSB` image, built from source).
+  the separate `z0p2-…-PIOUSB` image, from source or on request).
 * **Settings are shared with the board's own image**: the settings folder is named
   after the board (`m2p2`, `DVp2`, …), so switching between the per-board and the
   universal image keeps your profiles.

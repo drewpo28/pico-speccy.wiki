@@ -56,7 +56,7 @@ No release carries them yet — the 1.1.6 firmware does not include them.
 
 **13 Dec 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.1.6)
 
-From this release on the VGA/HDMI firmware ships only as the universal `UVp2` and `UVp2w` images (4 and 16 MB); TFT and TV stay separate for Murmulator 1.x / 2.0 (`m1p2` / `m2p2` `-ILI9341-`, `-ST7789-`, `-TV-SOFT-`). The per-board images (`PCp2`, `DVp2`, `z0p2`, `PC2p2`, `…p2w`, `-HSTX`) are built from source. See [EN-Firmware](EN-Firmware).
+From this release on the VGA/HDMI firmware ships only as the universal `UVp2` and `UVp2w` images (4 and 16 MB); TFT and TV stay separate for Murmulator 1.x / 2.0 (`m1p2` / `m2p2` `-ILI9341-`, `-ST7789-`, `-TV-SOFT-`). The per-board images (`PCp2`, `DVp2`, `z0p2`, `PC2p2`, `…p2w`, `-HSTX`) come only from source or on request. See [EN-Firmware](EN-Firmware).
 
 - **Added universal firmware UVp2** — one image for MURM1, MURM2, PICO_PC, PICO_DV, PiZero 2 and the Olimex RP2350pc: the board is detected at boot from the SD card wiring and can be changed in *Options → Board*. See [EN-Firmware](EN-Firmware#universal-images-uvp2--uvp2w), [EN-Menu-Options](EN-Menu-Options#board).
 - **Added universal firmware UVp2w** — one image for MURM1, MURM2, PICO_PC and PICO_DV with a Pico 2 W / Pico Plus 2 W or a Waveshare RP2350B-Plus-W module; the module is detected at boot.

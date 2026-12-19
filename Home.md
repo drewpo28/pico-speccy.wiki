@@ -28,8 +28,9 @@ Clash fix* и фильтры *Remaster* / *De-dither* / *TV soft*
 настройки из `.pss` без перезагрузки.
 
 На **Olimex PICO-PC и Murmulator 2.0** универсальные `UVp2` / `UVp2w` выводят HDMI и
-VGA через HSTX RP2350, на остальных платах — через PIO (из исходников по-прежнему
-собираются отдельные `…-VGA-HDMI-HSTX-…` и PIO-образы `…-VGA-HDMI-…`). Различия настроек, PWM-цвет VGA и
+VGA через HSTX RP2350, на остальных платах — через PIO. Отдельные
+образы `…-VGA-HDMI-HSTX-…` и `…-VGA-HDMI-…` под конкретную плату — только из исходников
+или по заказу. Различия настроек, PWM-цвет VGA и
 ограничения режимов описаны в [Video](Menu-Video) / [EN-Video](EN-Menu-Video).
 
 *Updated for main on 19 December 2026: the latest release is
@@ -44,8 +45,8 @@ in development (`5833301`); see [the changes since 1.1.6](EN-Change-History#v117
 PIO HDMI, crash recovery ([EN-Menu-Debug](EN-Menu-Debug#crash-test-and-panic-test)),
 `.pss` settings applied without a reboot.
 On PICO_PC and MURM2 the universal images drive HDMI and VGA through HSTX, on the
-other boards through PIO (the per-board `-HSTX` and plain PIO images still build
-from source).*
+other boards through PIO (the per-board `-HSTX` and plain PIO images come only
+from source or on request).*
 
 ## История изменений
 
