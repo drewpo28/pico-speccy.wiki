@@ -35,7 +35,7 @@ once at start.
 **Sound over HDMI only with `HDMI`.** `Auto` plays on the analog output (PCM5122 /
 I2S DAC / PWM), on an HDMI display too. In 1.1.5 Auto was named
 `Auto (DAC or PWM, and HDMI)` in VGA/HDMI builds and on an HDMI display played over
-HDMI and the analog output at once; 1.1.6 (in development) rolls that back: a DVI
+HDMI and the analog output at once; 1.1.6 rolls that back: a DVI
 monitor goes dark once audio packets are sent, and the board cannot tell DVI from
 HDMI.
 

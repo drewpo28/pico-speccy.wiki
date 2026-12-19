@@ -161,7 +161,7 @@ Q-A-O-P	Cursor	O,P,Q,A,NONE,NONE,SPACE,M,NONE,NONE,NONE,NONE,NONE,NONE
 
 ### Игровой режим (Keyboard joystick)
 
-С 1.1.6 (в разработке) клавиатура — либо клавиатура, либо джойстик, но не то и другое
+С 1.1.6 клавиатура — либо клавиатура, либо джойстик, но не то и другое
 сразу. Прежние строки *Cursor as joy*, *WASD as Kempston* и *TAB as Fire 1*
 собраны под **Keyboard joystick**: четыре строки наборов серые, пока он выключен.
 

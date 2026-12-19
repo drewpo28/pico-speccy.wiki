@@ -11,6 +11,8 @@
 | **Config folders** | action (needs SD) | — |
 | **PSRAM** | `Yes` / `No` | reboot |
 | **Chip temp offset** | `-60 C` … `+75 C` | persist only |
+| **Crash test** | action (since 1.1.7) | — |
+| **Panic test** | action (since 1.1.7) | — |
 
 The **Render paper** row moved to [EN-Menu-Video](EN-Menu-Video#render-paper).
 
@@ -122,6 +124,18 @@ Rules:
   lost: "just press F12".
 * An idle console costs nothing; an enabled one takes 4 KB of heap for its ring
   buffer and never blocks the emulation.
+
+## Crash test and Panic test
+
+*Since 1.1.7.* Checks the crash recovery. On a HardFault (SIGBUS) or a `panic()`
+the firmware writes the crash log to the [UART console](#uart-console), reboots the
+board at once and, after the restart, shows `Restarted after a crash (#N): …` for
+5 seconds (N counts the crashes since power-on). Before, the board just hung.
+
+* **Crash test** — a real fault (an undefined instruction);
+* **Panic test** — the `panic()` path (as on running out of memory).
+
+Both ask `Crash now? The board reboots` first.
 
 ---
 

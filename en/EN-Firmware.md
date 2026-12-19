@@ -7,7 +7,7 @@ Prebuilt firmware is on the
 built like this:
 
 ```
-<board>-speccy-<output>[-16MB]-<version>.uf2
+<board>-speccy-<output>[-4MB|-16MB]-<version>.uf2
 ```
 
 * **board** — carrier + module: `m1p2`, `m2p2`, `PCp2`, `DVp2`, `z0p2`, `PC2p2` (since 1.1.4), and with
@@ -17,7 +17,17 @@ built like this:
 * **output** — `VGA-HDMI`, `VGA-HDMI-HSTX`, `TV-SOFT`, `ILI9341`, `ST7789`,
   `VGA-HDMI-PIOUSB` (video outputs: [EN-Menu-Video](EN-Menu-Video));
 * **`-16MB`** — the image for a module with **16 MB of flash** (from **1.1.1**;
-  1.1.0 and older had one image per board).
+  1.1.0 and older had one image per board); since 1.1.6 the release marks the 4 MB
+  image `-4MB`, before it had no mark.
+
+**What the release holds.** Since 1.1.6 the release page carries only the
+universal VGA/HDMI images — [`UVp2` and `UVp2w`](#universal-images-uvp2--uvp2w),
+4 and 16 MB each — and TFT/TV for Murmulator 1.x / 2.0 (`m1p2` / `m2p2` `-ILI9341-`,
+`-ST7789-`, `-TV-SOFT-`). The per-board images from the tables below (`PCp2`, `DVp2`,
+`z0p2`, `PC2p2`, `…p2w`, `…p2ws`, `-HSTX`, `-PIOUSB`) are no longer released — build
+them from source (the build options are in the
+[README](https://github.com/drewpo28/pico-speccy#readme)) or take them from the 1.1.5
+release.
 
 ![Which image to flash: 4 MB, 16 MB, W module](https://raw.githubusercontent.com/wiki/drewpo28/pico-speccy/files/firmware/flash-4mb-16mb-en.svg)
 
@@ -27,11 +37,14 @@ Every board without WiFi ships in two variants:
 
 | Module | Flash | Image |
 |---|---|---|
-| Raspberry Pi Pico 2, Waveshare RP2350-PiZero | 4 MB | plain: `DVp2-speccy-VGA-HDMI-<ver>.uf2` |
-| Pimoroni Pico Plus 2 | 16 MB | `-16MB`: `DVp2-speccy-VGA-HDMI-16MB-<ver>.uf2` |
-| Raspberry Pi Pico 2 W (since 1.1.4) | 4 MB | plain: `DVp2w-speccy-VGA-HDMI-<ver>.uf2` |
-| Pimoroni Pico Plus 2 W | 16 MB | `-16MB`: `DVp2w-speccy-VGA-HDMI-16MB-<ver>.uf2` |
-| Waveshare RP2350B-Plus-W | 16 MB | `-16MB` **only**: `DVp2ws-speccy-VGA-HDMI-16MB-<ver>.uf2` |
+| Raspberry Pi Pico 2, Waveshare RP2350-PiZero | 4 MB | plain: `UVp2-speccy-VGA-HDMI-4MB-<ver>.uf2` |
+| Pimoroni Pico Plus 2 | 16 MB | `-16MB`: `UVp2-speccy-VGA-HDMI-16MB-<ver>.uf2` |
+| Raspberry Pi Pico 2 W (since 1.1.4) | 4 MB | plain: `UVp2w-speccy-VGA-HDMI-4MB-<ver>.uf2` |
+| Pimoroni Pico Plus 2 W | 16 MB | `-16MB`: `UVp2w-speccy-VGA-HDMI-16MB-<ver>.uf2` |
+| Waveshare RP2350B-Plus-W | 16 MB | `-16MB` **only**: `UVp2w-speccy-VGA-HDMI-16MB-<ver>.uf2` |
+
+(Releases before 1.1.6: the same with the board's name instead of `UVp2`, e.g.
+`DVp2-speccy-VGA-HDMI-16MB-<ver>.uf2`; the plain image had no `-4MB`.)
 
 * A **`-16MB` image does not fit a 4 MB module** — do not flash it there.
 * The plain (4 MB) image runs on a 16 MB module, but without the extras of the
@@ -83,7 +96,7 @@ hardware yet.
 
 ## Universal images UVp2 / UVp2w
 
-*Since 1.1.6 (in development).* One firmware for several boards — the board is found
+*Since 1.1.6.* One firmware for several boards — the board is found
 at boot, so there is no file to pick per carrier:
 
 | Image | Boards | Files |
@@ -99,8 +112,10 @@ at boot, so there is no file to pick per carrier:
 * **To pick by hand** — *Options → Board* (see [EN-Menu-Options](EN-Menu-Options#board)):
   the chosen board is written into the firmware and no longer probed.
 * **HDMI and VGA** run on HSTX on Murmulator 2.0 and PICO-PC, on PIO elsewhere. The
-  TV and TFT builds and ZERO2's PIO-USB are not among the universal ones — they stay
-  separate files.
+  TV and TFT builds are not among the universal ones — they stay separate files.
+* **The second USB on the Waveshare RP2350-PiZero** (PIO-USB, port J2) — since 1.1.7
+  in the 16 MB `UVp2`; the 4 MB `UVp2` and `UVp2w` do not have it (for those there is
+  the separate `z0p2-…-PIOUSB` image, built from source).
 * **Settings are shared with the board's own image**: the settings folder is named
   after the board (`m2p2`, `DVp2`, …), so switching between the per-board and the
   universal image keeps your profiles.

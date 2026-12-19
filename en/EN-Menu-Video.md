@@ -2,26 +2,39 @@
 
 ← [EN-Menu](EN-Menu)
 
+The output rows come first, then the rest sits indented under green group
+headings (*Rendering*, *Picture*, *Display effects*, *Extended modes*). They are
+headings, not submenus: every value shows at once (since 1.1.7; before, one flat
+list).
+
 | Row | Values | Applied |
 |---|---|---|
 | **Mode** | `640x480`, `720x480`, `720x576` at 50/60 Hz, at 378 MHz also at 90/75 Hz; `800x600`, `1024x768` and the 16:9 modes at the CPU clocks that can produce them (see below) | reboot |
 | **HDMI** › | submenu (only while the output is HDMI) | live, with preview |
 | **VGA** › | submenu (only while the output is VGA) | Colour: reboot; PWM phase and Colour depth: live preview |
+| **TFT panel** › | submenu (TFT builds only) | reboot; *Brightness* — immediate |
 | **Screen position** | `Even (48/192/48)`, `Middle (60/192/36)`, `Full top (64/192/32)` (288-line modes on Pentagon-raster machines) | live |
-| **Render border** | `Yes` / `No` | live |
-| **Render paper** | `Yes` / `No` | live |
-| **Palette** | `Pulsar`, `Alone`, `Grayscale`, `Mars`, `Ocean` | live, with preview |
-| **Render type** | `Standard`, `Snow effect` | live |
-| **Scanlines** | `Off`, `1 Darkest` … `4 Lightest` | live, with preview |
-| **CRT filter** | `Off`, `Soft`, `Medium`, `Strong`, `Grille soft`, `Grille med`, `Grille hard` | live, with preview |
 | **V-Sync** | `Yes` / `No` | persist only |
 | **Frame skip** | `Yes` / `No` (default `No`) | immediate |
+| *Rendering* | | |
+| **Render type** | `Standard`, `Snow effect` | live |
+| **Render border** | `Yes` / `No` | live |
+| **Render paper** | `Yes` / `No` | live |
+| *Picture* | | |
+| **Palette** | `Pulsar`, `Alone`, `Grayscale`, `Mars`, `Ocean` | live, with preview |
+| **Clash fix** | `Yes` / `No` (since 1.1.7) | live, with preview |
+| **Remaster** | `Off`, `Tones` (since 1.1.7) | live, with preview |
+| **De-dither** | `Yes` / `No` (since 1.1.7) | live, with preview |
+| **TV soft** | `Yes` / `No` (since 1.1.7) | live, with preview |
+| *Display effects* | | |
+| **Scanlines** | `Off`, `1 Darkest` … `4 Lightest` | live, with preview |
+| **CRT filter** | `Off`, `Soft`, `Medium`, `Strong`, `Grille soft`, `Grille med`, `Grille hard` | live, with preview |
+| *Extended modes* | | |
 | **Gigascreen** | `Off`, `On`, `Auto` | needs memory |
 | **ULA+** | `Yes` / `No` | live |
 | **Timex Gfx mode** | `Yes` / `No` | live |
 | **DMA** | `Off`, `Z80 DMA`, `zxnDMA` | needs memory |
 | **16col (Pentagon)** | `Yes` / `No` | live |
-| **TFT panel** › | submenu (TFT builds only) | reboot; *Brightness* — immediate |
 
 ## Mode
 
@@ -57,7 +70,7 @@ Two safety nets:
 
 * **Black-screen rollback.** A rollback record is written before the change: if
   the new mode produces no picture, the firmware reverts to the previous one. Since
-  1.1.6 (in development) this also holds when the new mode crashes or hangs the boot
+  1.1.6 this also holds when the new mode crashes or hangs the boot
   before its confirm dialog: the next boot restores the old mode before video starts
   (before, every boot retried the new one — an endless black screen).
 * **Memory check.** The main framebuffer of `720x576` is 104,040 bytes **in one
@@ -180,6 +193,44 @@ applied, before it is picked. There is no preview on the Profi DS80 screen.
 `Snow effect` emulates the "snow" the real machine shows in certain bus states
 (the model described by Weiv and MartianGirl).
 
+## Clash fix
+
+*Since 1.1.7.* Removes attribute clash: a sprite keeps its own colour where it
+crosses a cell whose attribute belongs to the background (Willy's head under the
+red ledge in Manic Miner), and the background keeps its colour where the game
+painted the cell for the sprite (the ladder under a hen in Chuckie Egg).
+
+How it works: the background is learned per 8×8 cell; whatever is drawn over it
+is a sprite, touching sprite cells form one sprite, and its ink is picked by a
+pixel vote. Masked sprites (that clear the background around them) are painted by
+the pixels that changed, so the wall around the hero keeps its own colour; the
+background is not relearned under a sprite and comes back as soon as it moves
+away.
+
+Classic ZX screen only (48K/128K, Pentagon and the like); on the Next, TS-Conf and
+other machines the row does nothing and gives the memory back. About 31 KB of
+memory, taken only while the row is on.
+
+## Remaster, De-dither, TV soft
+
+*Since 1.1.7.* Three picture filters for the plain ZX screen, in any combination:
+
+* **Remaster** = `Tones` — every paper pixel gets one of five tones of its own
+  colour from its diagonal neighbours: lighter on the upper-left edge of a shape,
+  darker on the lower-right, a drop shadow under a brighter shape. (The PC build
+  also offers `Scale2x`.)
+* **De-dither** — a checkerboard of two ZX colours (at least 3×2 or 2×3 pixels)
+  becomes their mean — the colour the artist was faking with the dither.
+* **TV soft** — a pixel whose left neighbour is another colour becomes the mean of
+  the two: the horizontal smear of a composite picture.
+
+Where several apply to a pixel the order is De-dither, TV soft, then Tones. The
+filters work on each line before it reaches the framebuffer, so HDMI never shows
+an unfiltered line.
+
+The tones and means take palette slots shared with the [Gigascreen](#gigascreen)
+blend, so Gigascreen is suspended while any of the filters is on.
+
 ## Scanlines and CRT filter
 
 Two independent effects; together they make a full dot mask.
@@ -287,7 +338,7 @@ to the nearest DAC colour. In this mode the standard 16 ZX colours stay solid.
 ## ULA+
 
 **[ULA+](https://sinclair.wiki.zxnet.co.uk/wiki/ULAplus)** is the extended palette (64 colours out of 256). HDMI shows it
-without dithering: the *HDMI → Dithering* row is gone in 1.1.6 (in development) — the
+without dithering: the *HDMI → Dithering* row is gone in 1.1.6 — the
 dither hit not only ULA+ but also eLeMeNt HGFX colours and Gigascreen blends (a
 checkerboard). The VGA dither (*Colour depth*) stays.
 

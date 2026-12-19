@@ -164,7 +164,7 @@ the joystick comes along with the snapshot. The F5 browser shows a
 
 ### Game mode (Keyboard joystick)
 
-Since 1.1.6 (in development) the keyboard is either a keyboard or a joystick, never
+Since 1.1.6 the keyboard is either a keyboard or a joystick, never
 both at once. The old *Cursor as joy*, *WASD as Kempston* and *TAB as Fire 1* rows are
 gathered under **Keyboard joystick**: the four overlay rows are greyed while it is off.
 

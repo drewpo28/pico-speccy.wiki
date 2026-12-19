@@ -101,9 +101,12 @@ state beyond its WD1793. A WAV / MP3 tape is not remounted by a load.
 1. If the snapshot's settings differ from the current ones, the firmware asks
    **"Snapshot settings"**: the differences (up to six menu row names, then
    `and N more`) and `Apply them?`.
-   * **Yes** (the default) — take the snapshot's settings; if they need a reboot,
-     `Snapshot hardware differs - restarting` appears and the snapshot loads after
-     it.
+   * **Yes** (the default) — take the snapshot's settings. Since 1.1.7 the ones
+     the menu changes live (Z-Controller, SAA, TurboSound/TSFM, Covox, TR-DOS ROM,
+     Timex, ULA+…) are applied at once, without a reboot. Only when boot-class
+     settings are among them (video mode, overclock, esxDOS, GS, Murmuzavr, audio
+     driver…) does `Snapshot hardware differs - restarting` appear and the
+     snapshot load after the reboot. A load from the Quick slots asks once.
    * **No** — load the state on the current settings. The machine still switches
      to the snapshot's one.
    * **Esc** — do not load.

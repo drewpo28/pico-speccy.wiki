@@ -95,7 +95,7 @@ Hold **R** or **Del** while powering the board up — all settings are wiped and
 replaced with the defaults. An on-screen prompt guides the hold window; it works
 with both PS/2 and USB keyboards, also with a key held before the keyboard came up.
 
-Since 1.1.6 (in development) the reset asks **no confirmation**: it is there for when
+Since 1.1.6 the reset asks **no confirmation**: it is there for when
 the screen does not work, and a dialog nobody can see only got in the way. The board
 reboots at once; a key still held does not reset it a second time. Before, only **R**
 worked, and with a confirmation.

@@ -20,7 +20,7 @@ and indication moved to [EN-Menu-Interface](EN-Menu-Interface).
 
 ## Board
 
-*Since 1.1.6 (in development).* Only in the universal `UVp2` / `UVp2w` images (see
+*Since 1.1.6.* Only in the universal `UVp2` / `UVp2w` images (see
 [EN-Firmware](EN-Firmware#universal-images-uvp2--uvp2w)) — which board the firmware
 drives. The pick is written into the firmware's own flash and takes effect after a
 reboot.

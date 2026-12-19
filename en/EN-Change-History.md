@@ -7,7 +7,8 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.1.6](#v116) | in development | UVp2 / UVp2w universal images, keyboard joystick game mode, Del factory reset, Auto audio on HDMI rolled back |
+| [1.1.7](#v117) | in development | Clash fix, Remaster / De-dither / TV soft, grouped Video menu, 222/240 colours on PIO HDMI, crash recovery |
+| [1.1.6](#v116) | 13 Dec 2026 | UVp2 / UVp2w universal images, keyboard joystick game mode, Del factory reset, Auto audio on HDMI rolled back |
 | [1.1.5](#v115) | 3 Dec 2026 | Joystick Setup mode, Alt+F12 power cycle, fast settings restart, Opus on 128K + QuickDOS, DS80 at the Karabas-Pro clock |
 | [1.1.4](#v114) | 27 Nov 2026 | eLeMeNt ZX, Plus D, Opus Discovery, esxDOS 0.9.0, Bluetooth tape in, Frame skip, Olimex RP2350pc, DS80 palette per row |
 | [1.1.3](#v113) | 18 Nov 2026 | PK Hobbit, Navigator 256, CP/M images, faster Next |
@@ -28,24 +29,49 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ---
 
+## v1.1.7
+
+**in development** · changes on `main` after the `v1.1.6` release, through commit [`5833301`](https://github.com/drewpo28/pico-speccy/commit/58333010).
+No release carries them yet — the 1.1.6 firmware does not include them.
+
+- **Added Video → Picture → Clash fix** — a sprite keeps its own colour where it crosses a cell whose attribute belongs to the background, and the background keeps its colour where the game painted the cell for the sprite (Manic Miner, Chuckie Egg, Dizzy); masked sprites too. Classic ZX machines only; about 31 KB of memory, taken only while the row is on. See [EN-Menu-Video](EN-Menu-Video#clash-fix).
+- **Added Video → Picture → Remaster = Tones** — five light and shade tones per ZX colour from the diagonal neighbours: light on the upper-left edge of a shape, shade on the lower-right. See [EN-Menu-Video](EN-Menu-Video#remaster-de-dither-tv-soft).
+- **Added Video → Picture → De-dither and TV soft** — a checkerboard of two colours becomes their mean, and *TV soft* mixes a pixel with a left neighbour of another colour, like a composite signal; both combine with *Remaster*. See [EN-Menu-Video](EN-Menu-Video#remaster-de-dither-tv-soft).
+- **The Video menu is grouped** — the output rows first (Mode, HDMI, VGA, TFT panel, Screen position, V-Sync, Frame skip), then the *Rendering*, *Picture*, *Display effects* and *Extended modes* headings with their rows under them; every value shows without entering a submenu. See [EN-Menu-Video](EN-Menu-Video).
+- **More colours on PIO HDMI** — 222 palette slots for eLeMeNt HGFX and 240 for TS-Conf 256c, as on HSTX (was 168). See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
+- **DS80 row palette works with Scanlines on PIO HDMI** — the Karabas-Pro Palette Test runs with scanlines and comes back without F11 once they are off; the F9/F10 volume box no longer flickers on DS80 and the pads around the picture no longer go striped.
+- **Better eLeMeNt HAM pictures** — slot colours are the mean of the true colours rather than of bin centres, the dither grain is halved, and a new slideshow picture no longer keeps the previous one's colours (HGFXHAM8: colour error 396 → 136).
+- **Faster eLeMeNt ZX** — WOWDEMO copies the whole frame far less often (2.3 → 0.9 ms), the OnTime counter no longer writes the FRAM to SD every minute; IDL in the F8 box shows the mean over the frames rather than a random one.
+- **Fixed clicks in the music with V-Sync off** — frames ran 35–85 µs long, and about every 10 s the audio buffer ran dry: a gap and a click on every machine.
+- **Faster TS-Conf palette** — the 256c palette is reduced once per change, not 3–4 times a frame (3BM invitro).
+- **`.pss` settings applied without a reboot** — differing settings the menu can change live (Z-Controller, SAA, TurboSound/TSFM, Covox, TR-DOS ROM, Timex, ULA+…) are applied at once; a reboot only for boot-class settings (video mode, overclock, esxDOS, GS, audio driver…). A load from the Quick slots asks one question, not two. See [EN-PSS](EN-PSS#loading).
+- **Added crash recovery** — a HardFault or `panic()` dumps its log to the UART console, reboots the board at once and shows `Restarted after a crash (#N)` at boot (5 s); try it with *Debug → Crash test* / *Panic test*. See [EN-Menu-Debug](EN-Menu-Debug#crash-test-and-panic-test).
+- **More accurate Scorpion** — the Yellow board's (ZS-256 Turbo) M1 alignment now in every opcode fetch path (the children.scl border no longer drifts), INT on the Green boards (Turbo+, 1024, ProfROM, GMX) is 32 T.
+- **UVp2 16 MB: the second USB on the Waveshare RP2350-PiZero** — the PIO-USB port, as in the `z0p2-…-PIOUSB` image, plus PIO-USB fixes from murr (hubs, hung string requests). UVp2 4 MB and UVp2w do not have it. See [EN-Firmware](EN-Firmware#universal-images-uvp2--uvp2w).
+- **UVp2: Murmulator 1.x with PSRAM on GP19** — the board no longer hangs at boot before the LED: probing the other boards' SD pins leaves the PSRAM chip-select pins alone.
+
+---
+
 ## v1.1.6
 
-**in development** · changes on `main` after the `v1.1.5` release, through commit [`e9c9563`](https://github.com/drewpo28/pico-speccy/commit/e9c95633).
-No release carries them yet — the 1.1.5 firmware does not include them.
+**13 Dec 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.1.6)
 
-- **Added the UVp2 and UVp2w universal images** — one firmware for several boards, the board found at boot through the SD card: `UVp2` for Murmulator 1.x / 2.0, Olimex PICO-PC, Pico DV, Waveshare RP2350-PiZero and Olimex RP2350pc with a module without WiFi; `UVp2w` for Murmulator 1.x / 2.0, PICO-PC and Pico DV with a Pico 2 W, Pico Plus 2 W or Waveshare RP2350B-Plus-W module (the module found by its radio chip). *Options → Board* picks the board by hand. See [EN-Firmware](EN-Firmware#universal-images-uvp2--uvp2w), [EN-Menu-Options](EN-Menu-Options#board).
-- **Added the keyboard joystick game mode** — *Joystick → Preferences → Keyboard joystick* (ScrollLock or **Ctrl+J**) with the *Arrows + Ctrl*, *WASD + K/L*, *Numpad* and *TAB as fire* overlays: in game mode those keys are pad controls only and go through the joystick profile like a real pad; out of it the keyboard is just a keyboard (a profile with pad buttons on keys no longer presses them from WASD and the numpad). In the menu W/A/S/D are the arrows, L is Enter, K is Esc. The *Joy to cursor* row is renamed *NES Joy to cursor*. See [EN-Menu-Joystick](EN-Menu-Joystick#game-mode-keyboard-joystick).
-- **Changed the factory reset** — hold **R** or **Del** at power-on, with no confirmation (the screen may be what is broken), also with a key held before the USB keyboard came up. See [EN-Menu-Reset](EN-Menu-Reset#factory-reset-without-the-menu).
-- **Fixed an endless black screen after a video mode change** — when the new mode crashes or hangs the boot before its confirm dialog, the next boot restores the old mode. See [EN-Menu-Video](EN-Menu-Video#mode).
-- **Rolled back Auto audio on HDMI** — `Auto` is analog only again, sound over HDMI only with *Audio driver* = `HDMI`: a DVI monitor goes dark with audio packets on, and the board cannot tell DVI from HDMI. See [EN-Menu-Audio](EN-Menu-Audio#audio-driver).
-- **Removed Video → HDMI → Dithering** — the ULA+ dither on HDMI also turned eLeMeNt HGFX colours and Gigascreen blends into a checkerboard. See [EN-Menu-Video](EN-Menu-Video#ula).
-- **More eLeMeNt HGFX colours on HSTX** — 222 palette slots instead of 168; with more colours in the picture the slots go to the most used ones (the NETHER EARTH menu no longer changes colour depending on what was shown before). See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
-- **TurboSound FM in `.pss`** — the FM registers of both YM2203s are saved and restored (before, the FM channels played blank instruments after a load). See [EN-PSS](EN-PSS).
-- **Faster TurboSound FM** — FM synthesis 36–42 % cheaper with identical output; TheLink's dragon gets 55–57 of 60 frames on time.
-- **Faster General Sound** — the `#BB` port poll runs from RAM and the GS pacing follows the guest's frame (TheLink on P1024 + NeoGS: 47 → 48.7 FPS).
-- **Fixed stuck PS/2 keys** — a full receive buffer resyncs the keyboard and releases the held keys (before: endless auto-repeat in BASIC).
-- **Fixed stuck keys after ScrollLock or the menu** — the release of a key mapped to a pad control is never lost (128 BASIC no longer types "8888…").
-- **UVp2w: the Waveshare module's LED** — the LED on GPIO23 works.
+From this release on the VGA/HDMI firmware ships only as the universal `UVp2` and `UVp2w` images (4 and 16 MB); TFT and TV stay separate for Murmulator 1.x / 2.0 (`m1p2` / `m2p2` `-ILI9341-`, `-ST7789-`, `-TV-SOFT-`). The per-board images (`PCp2`, `DVp2`, `z0p2`, `PC2p2`, `…p2w`, `-HSTX`) are built from source. See [EN-Firmware](EN-Firmware).
+
+- **Added universal firmware UVp2** — one image for MURM1, MURM2, PICO_PC, PICO_DV, PiZero 2 and the Olimex RP2350pc: the board is detected at boot from the SD card wiring and can be changed in *Options → Board*. See [EN-Firmware](EN-Firmware#universal-images-uvp2--uvp2w), [EN-Menu-Options](EN-Menu-Options#board).
+- **Added universal firmware UVp2w** — one image for MURM1, MURM2, PICO_PC and PICO_DV with a Pico 2 W / Pico Plus 2 W or a Waveshare RP2350B-Plus-W module; the module is detected at boot.
+- **Added HSTX HDMI and VGA in the universal image** — MURM2 and PICO_PC get the HSTX video output in the same firmware.
+- **Added keyboard joystick game mode** — Scroll Lock or Ctrl+J turns the arrows + Ctrl, WASD + K/L, the numpad and Tab into a joystick that goes through the pad profile; out of game mode the keyboard stays a keyboard. See [EN-Menu-Joystick](EN-Menu-Joystick#game-mode-keyboard-joystick).
+- **Improved menu in game mode** — W/A/S/D move through the menu, L is Enter and K is Esc while the keyboard joystick is on.
+- **Fixed stuck keys** — a mapped key no longer stays pressed after Scroll Lock or the menu is toggled while it is held, and a PS/2 keyboard no longer repeats a key forever after an input overflow.
+- **Improved factory reset** — holding R or Del at power-on wipes the settings and reboots without a confirmation dialog, also with a USB keyboard that was already pressed at power-on. See [EN-Menu-Reset](EN-Menu-Reset#factory-reset-without-the-menu).
+- **Fixed video mode rollback** — a video mode that crashes or hangs before the confirm dialog is reverted on the next boot instead of a black screen on every boot. See [EN-Menu-Video](EN-Menu-Video#mode).
+- **Improved eLeMeNt HGFX colours** — pictures with more colours than palette slots keep their main colours correctly, and HSTX HDMI offers 222 palette slots instead of 168. See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
+- **Fixed HDMI palette checkerboard** — the ULA+ dither option is removed; it showed checkerboards in eLeMeNt HGFX and Gigascreen modes. See [EN-Menu-Video](EN-Menu-Video#ula).
+- **Improved HDMI audio** — *Audio → Driver* = `Auto` plays the analog output only again; select the `HDMI` driver for sound over HDMI. See [EN-Menu-Audio](EN-Menu-Audio#audio-driver).
+- **Fixed TurboSound FM in snapshots** — `.pss` files save and restore the YM2203 FM registers, so FM music plays with the right instruments after loading. See [EN-PSS](EN-PSS).
+- **Improved TurboSound FM speed** — FM synthesis needs about 40% less CPU, with identical output.
+- **Improved General Sound timing** — programs that poll the GS status port heavily (TheLink) run at full speed.
 
 ---
 

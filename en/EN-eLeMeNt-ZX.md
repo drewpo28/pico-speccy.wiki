@@ -91,8 +91,8 @@ Z-Controller.
 
 Missing or approximate: there are no FPGA core sources, so the references are the
 documentation, LnxSpectrum and the programs themselves. 256-colour modes are shown with a
-limited palette (per frame, as many colours as the video output gives: 168 on PIO HDMI, since 1.1.6
-222 on HSTX HDMI; with more colours than that, the most used in the picture get their
+limited palette (per frame, as many colours as the video output gives: 222 on HDMI, through HSTX
+since 1.1.6 and through PIO since 1.1.7, 168 before; with more colours than that, the most used in the picture get their
 own slots and the rest take the nearest), HGFX 3 (512×384)
 with skipped lines. Heavy HGFX demos (HAMCOLOR, PLANETOS, NETHER EARTH) hold 48.8 frames/s;
 if frames run late, turn on *Video → Frame skip* (see [EN-Menu-Video](EN-Menu-Video)).
