@@ -2,25 +2,32 @@
 
 ← [Menu](Menu)
 
+С 1.1.8 строки стоят под четырьмя заголовками: *Output*, *AY / FM*, *Sound cards* и
+*DAC / MIDI*.
+
 | Строка | Значения | Когда применяется |
 |---|---|---|
+| ***Output*** | | |
 | **Audio driver** | `Auto`, `PWM`, `I2S`, `AY 595`, `HDMI`, `PCM5122` | перезагрузка |
+| **Volume boost** | `+0` … `+64` | только сохранение |
+| ***AY / FM*** | | |
 | **AY-3-8912** | `Yes` / `No` | сразу |
 | **AY stereo mode** | `ABC`, `ACB`, `BAC`, `CBA`, `Mono` | сразу |
 | **TurboSound** | `Off`, `On` | требует памяти |
-| **TurboSound FM(2xYM2203)** | `Yes` / `No` | требует памяти |
+| **TurboSound FM** | `Yes` / `No` | требует памяти |
+| ***Sound cards*** | | |
+| **General Sound** | `Off`, `General Sound`, `NeoGS` | перезагрузка |
+| ↳ Clock | `12` … `24 MHz` (только классический GS) | сразу |
+| ↳ RAM | `512 KB`, `2 MB`, `4 MB` | перезагрузка |
+| **MoonSound (OPL4)** | `Yes` / `No` | перезагрузка |
+| **PI-CARD MUSICA** | `Yes` / `No` | перезагрузка |
 | **SAA1099** | `Yes` / `No` | требует памяти |
 | **VGM chips** › | подменю | требует памяти |
-| **ZXM-MoonSound (OPL4)** | `Yes` / `No` | перезагрузка |
-| **PI-CARD MUSICA** | `Yes` / `No` | перезагрузка |
+| ***DAC / MIDI*** | | |
 | **Covox port** | `Off`, `#FB`, `#DD` | требует памяти |
 | **SounDrive** | `Auto (Profi only)`, `On`, `Off` | требует памяти |
 | **MIDI** | `Off`, `AY`, `ShamaZX`, `DLS Wavetable` | сразу |
 | ↳ Bank set | список банков | сразу |
-| **General Sound** | `Off`, `General Sound`, `NeoGS` | перезагрузка |
-| ↳ Clock | `12` … `24 MHz` (только классический GS) | сразу |
-| ↳ RAM | `512 KB`, `2 MB`, `4 MB` | перезагрузка |
-| **Volume boost** | `+0` … `+64` | только сохранение |
 
 Общая громкость — строка **Volume** в корне меню (диапазон −16…0) или клавиши
 **F9 / F10**.
@@ -49,7 +56,7 @@ PiZero). `Auto` выбирает лучший доступный вариант,
   Буквы задают порядок каналов слева направо; `CBA` зеркалит `ABC`.
   `BAC` и `CBA` добавлены в main после 1.0.7.
 * **TurboSound** — [второй AY](https://speccy.info/Turbo_Sound) (два чипа, выбор через `#FFFD`).
-* **TurboSound FM(2xYM2203)** (до 1.0.10 строка называлась *TurboSound FM*) — [плата TSFM](https://speccy.info/TurboSound_FM): **два [YM2203](https://ru.wikipedia.org/wiki/Yamaha_YM2203)**, то есть две пары «AY + FM».
+* **TurboSound FM** (с 1.0.10 по 1.1.7 строка называлась *TurboSound FM(2xYM2203)*) — [плата TSFM](https://speccy.info/TurboSound_FM): **два [YM2203](https://ru.wikipedia.org/wiki/Yamaha_YM2203)**, то есть две пары «AY + FM».
   Выбор чипа и режима идёт через псевдорегистры NedoPC `%11111frc` (`#F8`…`#FF`),
   плюс `#F0`/`#F1` — схема выбора, которую использует VGM-плагин.
 
@@ -136,6 +143,8 @@ esxDOS.
 подборка [flash_pentadiv.rar](https://zxaaa.net/ARHIVE/flash_pentadiv.rar).
 
 ## ZXM-MoonSound (OPL4)
+
+Строка называется *MoonSound (OPL4)* (до 1.1.8 — *ZXM-MoonSound (OPL4)*).
 
 *С 1.1.1.* Эмуляция карты [ZXM-MoonSound](http://micklab.ru/My%20Soundcard/ZXMMoonSound.htm)
 (Mick) на чипе [YMF278B (OPL4)](https://en.wikipedia.org/wiki/Yamaha_YMF278). Чип

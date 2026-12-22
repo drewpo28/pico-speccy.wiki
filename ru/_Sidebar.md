@@ -23,6 +23,8 @@
 - [ZX Spectrum Next — SD-карта](Spectrum-Next)
 - [SAM Coupé](SAM-Coupe)
 - [Enterprise 64/128](Enterprise)
+- [Camputers Lynx](Lynx)
+- [Spec256 — игры в 256 цветах](Spec256)
 - [ПК «Хоббит»](Hobbit)
 - [eLeMeNt ZX](eLeMeNt-ZX)
 - [esxDOS — SD-карта, LFN Browser](esxDOS)

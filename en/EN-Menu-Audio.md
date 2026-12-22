@@ -2,25 +2,32 @@
 
 ← [EN-Menu](EN-Menu)
 
+Since 1.1.8 the rows sit under four headings: *Output*, *AY / FM*, *Sound cards* and
+*DAC / MIDI*.
+
 | Row | Values | Applied |
 |---|---|---|
+| ***Output*** | | |
 | **Audio driver** | `Auto`, `PWM`, `I2S`, `AY 595`, `HDMI`, `PCM5122` | reboot |
+| **Volume boost** | `+0` … `+64` | persist only |
+| ***AY / FM*** | | |
 | **AY-3-8912** | `Yes` / `No` | live |
 | **AY stereo mode** | `ABC`, `ACB`, `BAC`, `CBA`, `Mono` | live |
 | **TurboSound** | `Off`, `On` | needs memory |
-| **TurboSound FM(2xYM2203)** | `Yes` / `No` | needs memory |
+| **TurboSound FM** | `Yes` / `No` | needs memory |
+| ***Sound cards*** | | |
+| **General Sound** | `Off`, `General Sound`, `NeoGS` | reboot |
+| ↳ Clock | `12` … `24 MHz` (classic GS only) | live |
+| ↳ RAM | `512 KB`, `2 MB`, `4 MB` | reboot |
+| **MoonSound (OPL4)** | `Yes` / `No` | reboot |
+| **PI-CARD MUSICA** | `Yes` / `No` | reboot |
 | **SAA1099** | `Yes` / `No` | needs memory |
 | **VGM chips** › | submenu | needs memory |
-| **ZXM-MoonSound (OPL4)** | `Yes` / `No` | reboot |
-| **PI-CARD MUSICA** | `Yes` / `No` | reboot |
+| ***DAC / MIDI*** | | |
 | **Covox port** | `Off`, `#FB`, `#DD` | needs memory |
 | **SounDrive** | `Auto (Profi only)`, `On`, `Off` | needs memory |
 | **MIDI** | `Off`, `AY`, `ShamaZX`, `DLS Wavetable` | live |
 | ↳ Bank set | bank list | live |
-| **General Sound** | `Off`, `General Sound`, `NeoGS` | reboot |
-| ↳ Clock | `12` … `24 MHz` (classic GS only) | live |
-| ↳ RAM | `512 KB`, `2 MB`, `4 MB` | reboot |
-| **Volume boost** | `+0` … `+64` | persist only |
 
 Master volume is the **Volume** row in the root menu (range −16…0) or the
 **F9 / F10** keys.
@@ -50,7 +57,7 @@ only in the blanking: some TVs dropped the sound for milliseconds in the 720×57
   The letters give the channel order from left to right; `CBA` mirrors `ABC`.
   `BAC` and `CBA` were added to main after 1.0.7.
 * **TurboSound** — [a second AY](https://speccy.info/Turbo_Sound) (two chips, selected through `#FFFD`).
-* **TurboSound FM(2xYM2203)** (the row was *TurboSound FM* before 1.0.10) — the [TSFM board](https://speccy.info/TurboSound_FM): **two [YM2203](https://en.wikipedia.org/wiki/Yamaha_YM2203)**, i.e. two "AY + FM" pairs.
+* **TurboSound FM** (the row was *TurboSound FM(2xYM2203)* from 1.0.10 to 1.1.7) — the [TSFM board](https://speccy.info/TurboSound_FM): **two [YM2203](https://en.wikipedia.org/wiki/Yamaha_YM2203)**, i.e. two "AY + FM" pairs.
   Chip and mode selection go through the NedoPC `%11111frc` pseudo-registers
   (`#F8`…`#FF`), plus `#F0`/`#F1`, the scheme the VGM plugin uses.
 
@@ -140,6 +147,8 @@ ready-made [flash_pentadiv.rar](https://zxaaa.net/ARHIVE/flash_pentadiv.rar)
 collection.
 
 ## ZXM-MoonSound (OPL4)
+
+The row is *MoonSound (OPL4)* (*ZXM-MoonSound (OPL4)* before 1.1.8).
 
 *From 1.1.1.* Emulates Mick's
 [ZXM-MoonSound](http://micklab.ru/My%20Soundcard/ZXMMoonSound.htm) card built on the

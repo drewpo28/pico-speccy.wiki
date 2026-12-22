@@ -66,8 +66,11 @@ Every board without WiFi ships in two variants:
 | Flash region for your own GM.DLS bank | ≈ 1.7 MB | ≈ 14 MB |
 | [PK Hobbit](EN-Hobbit): the `Hobbit (TR-DOS 5.03)` romset | no | yes |
 | [eLeMeNt ZX](EN-eLeMeNt-ZX) (since 1.1.4) | no | yes |
+| Scorpion `ZS-1024 + ProfROM` and ZX Evolution `ScorpEvo` (since 1.1.8) | no | yes |
+| [Spec256](EN-Spec256) games (since 1.1.8) | no | yes |
 
-Everything else — machines, video, sound — is the same in both images.
+Everything else — machines, video, sound — is the same in both images. The
+[Camputers Lynx](EN-Lynx) (since 1.1.8) is in both.
 
 ## Per board
 

@@ -48,6 +48,13 @@ The board and module in use are shown in the *Firmware* line of *Help → Hardwa
 
 The first four values are read **once at start**, so changes need a reboot.
 
+Since 1.1.8 the **Flash frequency** and **PSRAM frequency** rows show the clock the chip
+really gets (SCK). The stored value is a limit, and the RP2350 divides its system clock by
+a whole number, so the SCK depends on the CPU clock picked above: at 504 MHz the `100`
+limit gives 84 MHz, at 378 MHz the `84` limit gives 75.6 MHz. Limits that give the same
+SCK are one row. **Alt+F1** and *Help → Chip Info* add the running SCK to the flash size
+and the PSRAM line.
+
 **SD card high speed (CMD6)** (*since 1.1.4*) applies live to the
 mounted card: the PIO SD path switches to high speed (up to ~47 MHz), but only if
 the card passes a CRC16 self-test — otherwise it stays at the default speed. `No` is

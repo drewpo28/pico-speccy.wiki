@@ -23,6 +23,8 @@ Topics
 - [ZX Spectrum Next — SD card](EN-Spectrum-Next)
 - [SAM Coupé](EN-SAM-Coupe)
 - [Enterprise 64/128](EN-Enterprise)
+- [Camputers Lynx](EN-Lynx)
+- [Spec256 — games in 256 colours](EN-Spec256)
 - [PK Hobbit](EN-Hobbit)
 - [eLeMeNt ZX](EN-eLeMeNt-ZX)
 - [esxDOS — SD card, LFN Browser](EN-esxDOS)

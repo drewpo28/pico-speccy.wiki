@@ -13,6 +13,9 @@ IDE, часы. Раньше это были два раздела (Storage и De
 **сама функция — первая строка, её настройки — ниже**; пока функция выключена,
 настройки серые, так что видно, от чего они зависят.
 
+С 1.1.8 строки стоят под заголовками групп: *Disk interfaces*, *SD / HDD*,
+*Cartridge / Interface* и *Other* (часы и мышь); лента — первой.
+
 | Строка | Что внутри | Где есть |
 |---|---|---|
 | **Tape** › | лента, см. ниже | везде |
@@ -20,12 +23,16 @@ IDE, часы. Раньше это были два раздела (Storage и De
 | **+3DOS** › | `Drives A-B`, `Fast disk`, `Speedlock protection` | Spectrum +3 |
 | **SAM drives** | приводы 1 / 2 | SAM Coupé, см. [SAM-Coupe](SAM-Coupe#диски) |
 | **Enterprise drives** | приводы A: / B: (EXDOS) | Enterprise, см. [Enterprise](Enterprise#диски-exdos) |
+| **Lynx drives** | приводы 0 / 1 (Lynx DOS, CP/M) | Camputers Lynx 96K / 128K (1.1.8), см. [Lynx](Lynx#диски-lynx-dos-и-cpm) |
+| **ZX Interface 1** › | `ZX Interface 1` (`Yes` / `No`), `Microdrives 1-8`, `New cartridge` | 48K, 128K и серый +2 (1.1.8), см. [ниже](#zx-interface-1-и-microdrive) |
 | **esxDOS** › | `Interface` (`Off`, `DivMMC`, `DivIDE`, `DivSD`), `Disks hd0 / hd1` | 48K/128K-машины, Pentagon, Scorpion, Byte, Spectrum Next; нет на Profi, +3, TS-Conf, ATM, TC2068, Quorum, Navigator 256 и «Хоббите» |
 | **MB-02+** › | `MB-02+` (`Yes` / `No`), `Drives 1-4`, `Sound and LED` | 48K/128K-машины без встроенного Betadisk |
 | **Plus D** › | `Plus D` (`Yes` / `No`), `Drives 1-2` | 48K и 128K / +2, кроме +2A / +3, TC2068, «Хоббита» и Quorum 64; см. [Plus-D-Opus](Plus-D-Opus) |
 | **Opus Discovery** › | `Opus Discovery` (`Yes` / `No`), `ROM version` (`2.22` / `QuickDOS 2.31`, 1.1.5), `Drives 1-2` | 48K; 128K / +2 с 1.1.5; см. [Plus-D-Opus](Plus-D-Opus) |
 | **Z-Controller** › | `Z-Controller` (`Yes` / `No`), `SD card / image` | машины на шине Спектрума, кроме +3 |
 | **IDE / HDD** › | `Interface` (схема), `Images hd0 / hd1`, `Create image` | везде, кроме Enterprise и Next; в списке схем — только доступные машине |
+| **ZX Interface 2** › | `Insert cartridge` / `Eject cartridge` | обычный 48K (1.1.8; раньше — *Machine → Interface 2 cartridge*), см. [Menu-Machine](Menu-Machine#interface-2-cartridge) |
+| **Multiface 128** | `Yes` / `No` | 48K, 128K и +2 (1.1.8), см. [ниже](#multiface-128) |
 | **CMOS + NVRAM** | `Yes` / `No` | машины с часами (не на 48K/128K и не на Enterprise) |
 | **Mouse** › | `Swap buttons`, `Sensitivity` | везде |
 
@@ -69,6 +76,11 @@ settings`. Если настроек для этой версии прошивк
 | **R.G. ROM timings** | поддержка быстрых процедур ROM Родольфо Гуэрры с трансляцией стандартных блоков «на лету» |
 | **Auto-start** | автоматически стартовать ленту после загрузки файла |
 | **Tape wear (for fun)** | износ ленты: `Off`, `Light`, `Medium`, `Heavy` — см. ниже |
+
+**SAVE** на ленту (с 1.1.8) дописывает каждый сохранённый блок в `/saved.tap` в корне
+SD-карты; лента в магнитофоне не меняется. Раньше каждый блок перезаписывал файл `none`,
+и оставался только последний. (Enterprise и Lynx сохраняют в новые файлы в
+`/pico-speccy/tapes`.)
 
 ### Real sound input
 
@@ -250,6 +262,44 @@ esxDOS также нужен для **плагина VGM-плеера** (NMI-б�
 Одновременно работает один дисковый интерфейс: включение Plus D или Opus выключает
 Betadisk, esxDOS и MB-02+. Проще всего запускать диск **Enter в браузере F5** и
 затем набрать `RUN` — подробно в [Plus-D-Opus](Plus-D-Opus).
+
+## ZX Interface 1 и Microdrive
+
+*Новое в 1.1.8.* [ZX Interface 1](https://en.wikipedia.org/wiki/ZX_Interface_1) от Sinclair с
+до восьми [Microdrive](https://ru.wikipedia.org/wiki/ZX_Microdrive) на 48K, 128K и сером
++2 (ПЗУ edition 2). На уровне — `ZX Interface 1` (вкл. / выкл.), `Microdrives 1-8` и
+`New cartridge`, который создаёт пустой картридж.
+
+* Картриджи — образы `.mdr`, чтение и запись, со своим язычком защиты от записи:
+  **Enter** — вставить, **F2** — защита от записи, **F8** — извлечь.
+* Команды BASIC — свои у Interface 1: `FORMAT`, `SAVE`, `LOAD`, `CAT`, `MOVE`, `ERASE` с
+  `*"m";1;...`.
+* **Enter в браузере F5** на `.mdr` включает интерфейс и перезапускает машину; если он
+  уже включён — только меняет картридж, как на настоящем. `RUN` автоматически грузит
+  программу `run` только первым действием после сброса, как это делает ПЗУ.
+* **F1** на `.mdr` показывает файлы картриджа (и на дисках `.opd` / `.opu`); **F8** —
+  строку состояния привода.
+* Сохраняется в снимках `.pss`. Одновременно работает одна дисковая система: Interface 1
+  несовместим с esxDOS, MB-02+, Betadisk, Plus D и Opus. Порты RS-232 и сети не
+  подключены.
+* Со вставленным картриджем Interface 2 ПЗУ Interface 1 не подключается, как на железе.
+
+## Multiface 128
+
+*Новое в 1.1.8.* [Multiface 128](https://en.wikipedia.org/wiki/Multiface) от Romantic Robot (ПЗУ
+87.2) на 48K, 128K и +2: **Alt+F10** — его красная кнопка. Останавливает программу и
+сохраняет её на ленту, Microdrive, Opus Discovery или Plus D, позволяет делать PEEK и
+POKE.
+
+* Работает поверх Opus Discovery и Plus D. При включённом Plus D **Alt+F10** спрашивает,
+  какая кнопка имеется в виду: Multiface или собственная кнопка Plus D.
+* Несовместим с esxDOS и MB-02+.
+* Недоступен, пока идёт запись RZX или игра Spec256
+  (`Multiface: not during RZX / .256`).
+* Поверх картриджа Interface 2 ему нужно ПЗУ 48K: он отключает себя и выполняет следующие
+  байты ПЗУ Спектрума, поэтому поверх игрового картриджа (JetPac) кнопка может подвесить
+  машину, как на железе.
+* Сохраняется в снимках `.pss`.
 
 ## +3DOS (дисковод Spectrum +3)
 

@@ -28,8 +28,11 @@ ZX Evolution, память Murmuzavr, General Sound. В `.pss` снимок хр
 В `.pss` сохраняются все машины: Spectrum 48K / 128K / +2 / +3 / +3e / +3 DivIDE,
 Timex TC2048 / TC2068, Didaktik, Byte, Pentagon 128 / 512 / 1024 (с Murmuzavr), Quorum 64 / 128 / 256 / 1024, Navigator 256, ПК «Хоббит»,
 Scorpion (все ревизии, GMX, ProfROM, ScorpEvo), Nemo KAY, ZXM-Phoenix, Profi и
-Karabas-Pro, ATM-Turbo 1 / 2 / 2+ / 3, ZX Evolution (BaseConf, TS-Conf) и ALF TV
-Game.
+Karabas-Pro, ATM-Turbo 1 / 2 / 2+ / 3, ZX Evolution (BaseConf, TS-Conf), Camputers Lynx
+(1.1.8) и ALF TV Game.
+
+С 1.1.8 снимок сохраняет также ZX Interface 1 с Microdrive, Multiface 128 и цвета
+запущенной игры [Spec256](Spec256#снимки).
 
 На **ALF TV Game** снимок хранит ещё выбранный банк ПЗУ (системное ПЗУ или банк
 картриджа) и скрытое ОЗУ картриджа. Сам картридж в файл не копируется: снимок
@@ -228,6 +231,9 @@ General Sound / NeoGS не выгружается ни в один формат.
 | `PSID` | IDE / ATAPI: регистры и буфер сектора |
 | `PSSD`, `PSNS` | состояние SPI SD-карты DivMMC / Z-Controller; SD-интерфейс NeoGS |
 | `PSMD` | путь, размер и дата каждого смонтированного образа |
+| `PSI1`, `PSMF` | ZX Interface 1; Multiface 128 (с 1.1.8) |
+| `PSLF` | дисковый контроллер Camputers Lynx (с 1.1.8) |
+| `PS2S`, `PS2P`, `PS2B`, `PS2R` | Spec256: настройки отрисовки, правила сцен, регистры плоскостей и палитра; плоскости банка; фон; цвета ПЗУ (с 1.1.8) |
 
 Страницы пишутся без сжатия. Файл сначала записывается во временный `.tmp` и
 только потом переименовывается, так что сбой питания при сохранении не портит

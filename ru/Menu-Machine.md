@@ -22,7 +22,6 @@
 | Строка | Варианты ROM | Примечание |
 |---|---|---|
 | **Spectrum** | `48K`, `48K Spanish`, `128K`, `128K Spanish`, `+2`, `+2 Spanish`, `+3`, `+3 IDEDOS`, `+3 DivIDE`, `ZX81+`, `Custom 48K`, `Custom 128K` | [Sinclair 48K](https://speccy.info/ZX_Spectrum) и [128K](https://speccy.info/ZX_Spectrum_128K); `ZX81+` — IF2-ROM Пола Фэрроу для [ZX81](https://speccy.info/Sinclair_ZX81), грузит файлы `.P`; три варианта `+3` — см. ниже |
-| ↳ **Interface 2 cartridge** | `Insert cartridge` / `Eject cartridge` | видна, когда запущен 48K; картриджи ZX Interface 2 до 16 КБ, см. ниже |
 | **Timex** | `TC2048`, `TC2068` | машины Timex с ULA [SCLD](https://ru.wikipedia.org/wiki/Timex_Sinclair_2068); режим Timex на них включён всегда, см. ниже |
 | ↳ **Cartridge (DOCK)** | `Insert` / `Eject` | видна, когда выбран TC2068 |
 | **Didaktik** | `48K (Gama 89)` | [Didaktik Gama](https://ru.wikipedia.org/wiki/Didaktik) — чехословацкая 48K со своим ПЗУ: чешский знакогенератор и драйвер принтера, см. ниже |
@@ -33,7 +32,9 @@
 | ↳ **Murmuzavr mode** | см. ниже | только для Pentagon (не для Quorum 128 / 256 / 1024 и Navigator 256) и только при наличии SD |
 | **SAM Coupé** | `256K`, `512K`, `512K + 1 MB`, `512K + 2 MB`, `512K + 4 MB` | [MGT SAM Coupé](https://www.worldofsam.org/) (с 1.1.1): нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI — см. [SAM-Coupe](SAM-Coupe) |
 | **Enterprise** | `EP64`, `EP128` | [Enterprise • Elan](https://www.ep128.hu/) (с 1.1.2): сборка VGA/HDMI, PSRAM не нужна — см. [Enterprise](Enterprise) |
-| **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://speccy.info/Scorpion): ROM v2.95 либо прошивка ProfROM; нужна PSRAM или SD |
+| **Camputers Lynx** | `48K`, `96K`, `128K` | [Camputers Lynx](https://ru.wikipedia.org/wiki/Camputers_Lynx) (с 1.1.8): во всех образах, PSRAM не нужна — см. [Lynx](Lynx) |
+| ↳ **Options** | `CAS dashes (48K/96K)`, `CRT aspect` | видна, когда выбран Lynx |
+| **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://speccy.info/Scorpion): ROM v2.95 либо прошивка ProfROM; нужна PSRAM или SD; `ZS-1024 + ProfROM` — только в образах 16 МБ (с 1.1.8) |
 | **Kay** | `KAY256 Turbo`, `KAY1024`, `KAY1024 v2010/v2018` | петербургские Nemo KAY — семейство Scorpion с другой схемой страниц; нужна PSRAM или SD, см. ниже |
 | **ZXM-Phoenix** | `ZXM-Phoenix 2MB` | плата ZXM-Phoenix на 2 МБ — та же схема страниц, что у KAY; нужна PSRAM или SD, см. раздел о KAY ниже |
 | **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [«Байт»](https://zxbyte.org/) (БЭМЗ, Брест) — не отдельная архитектура, а набор ROM и особенности портов поверх 48K/128K, см. ниже |
@@ -41,7 +42,7 @@
 | **Profi** | `Original` | [Profi](https://speccy.info/Profi): нужна PSRAM **и** сборка VGA/HDMI (режим DS80), см. ниже |
 | **Karabas** | `Main`, `PQDOS`, `Flash Tool`, `FDImage` | то же железо Profi, но четыре ROMSET-слота реальной платы [Karabas-Pro](https://github.com/andykarpov/karabas-pro), см. ниже |
 | **ATM-Turbo** | `ATM-Turbo 1 (BIOS 1.04rs)`, `ATM-Turbo 2 (BIOS 1.06.02)`, `ATM-Turbo 2+ (BIOS 1.07.13)`, `ATM-Turbo 2+ (xBIOS 1.37)`, `ATM-Turbo 3 (BIOS 1.07.13EC)`, `ATM-Turbo 3 (xBIOS 1.37)` | ATM-Turbo с диспетчером памяти, видеорежимами EGA/hires/текст и CP/M: нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI, см. ниже |
-| **ZX Evolution** | `BaseConf`, `TSConf: TS-BIOS`, `TSConf: TS-BIOS + Mr Gluk`, `ScorpEvo` | [ZX Evolution](http://nedopc.com/zxevo/zxevo.php) с тремя конфигурациями ПЛИС: нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI, см. ниже |
+| **ZX Evolution** | `BaseConf`, `TSConf: TS-BIOS`, `TSConf: TS-BIOS + Mr Gluk`, `ScorpEvo` | [ZX Evolution](http://nedopc.com/zxevo/zxevo.php) с тремя конфигурациями ПЛИС: нужен модуль с QSPI (butter) PSRAM от 1 МБ и сборка VGA/HDMI, см. ниже; `ScorpEvo` — только в образах 16 МБ (с 1.1.8) |
 | ↳ **Options** | `CPU cap`, `VDAC2 (FT812)`, `VDAC2 smooth`, `VDAC2 adaptive palette` | видна, когда выбран TSConf |
 | ↳ **BaseConf options** | `Raster` | видна, когда выбран BaseConf |
 | **Spectrum Next** | `NextZXOS` | [ZX Spectrum Next](https://www.specnext.com/): нужен модуль с QSPI (butter) PSRAM от 2 МБ, система берётся с SD-карты — см. [Spectrum-Next](Spectrum-Next) |
@@ -135,7 +136,9 @@ IDEDOS **`.hdf`** в *Devices → IDE / HDD*: при выборе +3e схема
 — приставка Sinclair с двумя джойстиками и разъёмом для картриджей: 16-КБ ПЗУ
 картриджа подменяет ПЗУ 48K, и игра стартует сразу при включении.
 
-Строка *Machine → Interface 2 cartridge* видна, когда запущен (или выбран) 48K:
+С 1.1.8 картридж вставляется через *Devices → ZX Interface 2* (раньше — строка
+*Machine → Interface 2 cartridge*). Строка видна, когда запущен (или выбран) 48K, под
+заголовком *Cartridge / Interface*:
 
 | Строка | Что делает |
 |---|---|
@@ -954,6 +957,20 @@ CMOS и NVRAM — включаются строкой *Devices → CMOS + NVRAM*
 в *Devices → Enterprise drives*, Enter на `.com` / `.128` / `.bas` / ленте / образе в
 браузере F5 сам переключает машину и набирает `LOAD`. Всё о запуске программ, дисках,
 ленте и клавишах — на отдельной странице [Enterprise](Enterprise).
+
+## Camputers Lynx
+
+*Новое в 1.1.8.* Строка **Camputers Lynx** — `48K`, `96K` и `128K`: Lynx BASIC, ленты
+`.tap`, а на 96K / 128K — диски `.ldf` с Lynx DOS и CP/M 2.2 (*Devices → Lynx drives*).
+Есть во всех образах, PSRAM не нужна, ПЗУ встроены в прошивку. В *Options* под строкой —
+*CAS dashes (48K/96K)* и *CRT aspect*. Клавиши, ленты, диски и джойстики — на отдельной
+странице [Lynx](Lynx).
+
+## Игры Spec256
+
+*Новое в 1.1.8.* Отдельной строки нет: игра Spec256 (`.256`, `.ezx` или `.SNA` со своим
+`.GFX`), открытая из браузера F5, стартует на 48K или 128K в 256 цветах. Только образы
+16 МБ с butter PSRAM. См. [Spec256](Spec256).
 
 ## eLeMeNt ZX
 

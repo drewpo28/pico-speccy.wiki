@@ -32,7 +32,7 @@ in *Interface → Remap hot keys*, see [EN-Menu-Interface](EN-Menu-Interface).
 | **Alt+F7** | [Fast menu](#fast-menu-altf7) — quick access to the common sections (1.0.9) |
 | **Alt+F8** | LED indicators toggle |
 | **Alt+F9** | Input poke |
-| **Alt+F10** | NMI (the "magic button") |
+| **Alt+F10** | NMI (the "magic button"); with *Devices → Multiface 128* on, its red button (1.1.8, see [EN-Menu-Devices](EN-Menu-Devices#multiface-128)) |
 | **Alt+F11** | Reset to… (choose what to reset into; on the eLeMeNt ZX — `SetUp (firmware)`) |
 | **Alt+F12** | Power-cycle the machine without rebooting the RP2350 (since 1.1.5; in 1.1.4 — USB firmware update mode) |
 | **Ctrl+F12** | USB firmware update mode (since 1.1.5) |

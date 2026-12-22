@@ -29,8 +29,11 @@ drive A.
 Every machine is saved as `.pss`: Spectrum 48K / 128K / +2 / +3 / +3e / +3 DivIDE,
 Timex TC2048 / TC2068, Didaktik, Byte, Pentagon 128 / 512 / 1024 (with Murmuzavr), Quorum 64 / 128 / 256 / 1024, Navigator 256, PK Hobbit,
 Scorpion (every revision, GMX, ProfROM, ScorpEvo), Nemo KAY, ZXM-Phoenix, Profi and
-Karabas-Pro, ATM-Turbo 1 / 2 / 2+ / 3, ZX Evolution (BaseConf, TS-Conf) and ALF TV
-Game.
+Karabas-Pro, ATM-Turbo 1 / 2 / 2+ / 3, ZX Evolution (BaseConf, TS-Conf), Camputers Lynx
+(1.1.8) and ALF TV Game.
+
+Since 1.1.8 the snapshot also keeps the ZX Interface 1 with its Microdrives, the Multiface
+128, and the colours of a running [Spec256](EN-Spec256#snapshots) game.
 
 On **ALF TV Game** the snapshot also keeps the selected ROM bank (the system ROM or
 a cartridge bank) and the cartridge's hidden RAM. The cartridge itself is not copied
@@ -226,6 +229,9 @@ blocks are skipped, so newer firmware can add its own.
 | `PSID` | IDE / ATAPI: register file and sector buffer |
 | `PSSD`, `PSNS` | the DivMMC / Z-Controller SD card SPI state; the NeoGS SD interface |
 | `PSMD` | path, size and date of every mounted image |
+| `PSI1`, `PSMF` | ZX Interface 1; Multiface 128 (since 1.1.8) |
+| `PSLF` | the Camputers Lynx disk controller (since 1.1.8) |
+| `PS2S`, `PS2P`, `PS2B`, `PS2R` | Spec256: drawing settings, scene rules, plane registers and palette; the planes of a bank; a background; the ROM colours (since 1.1.8) |
 
 Pages are stored uncompressed. The file is first written to a temporary `.tmp`
 and renamed afterwards, so a power cut during a save does not damage the previous

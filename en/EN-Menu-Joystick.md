@@ -12,6 +12,11 @@ Since 1.0.9 the **Joystick type** and **Keyboard mapping** rows are gone: the
 joystick type and the button map make up a **profile**, and both are edited on
 one page.
 
+**The menu from a pad** (since 1.1.8): **Select + Start** together, in either order, on any
+pad (USB, XInput, Bluetooth, NES/SNES) opens the menu, and closes it when it is open. In
+the menu **B** is Esc: a level up, a dialog cancelled (not in the game, the debugger or
+*Test joystick* on the [mapping page](#the-mapping-page), where B lights its own cell).
+
 ## Profile
 
 A joystick profile is an **interface type** plus the **map of the pad's 14
@@ -161,6 +166,7 @@ the joystick comes along with the snapshot. The F5 browser shows a
 | **R.Enter as Space** | `Yes` / `No` | the keypad Enter as Space |
 | **Second joystick** | `DPAD #1`, `DPAD #2`, `NUMPAD` | what counts as the second joystick |
 | **Kempston port** | `0x1F`, `0x37`, `0x5F` | the Kempston port |
+| **Lynx socket** | `Left (7A)`, `Right (7B)` | Camputers Lynx only (1.1.8): the socket pad 1 goes to, pad 2 gets the other; see [EN-Lynx](EN-Lynx#joysticks) |
 
 ### Game mode (Keyboard joystick)
 

@@ -7,25 +7,24 @@ Pentagon 128/512/1024, Scorpion ZS-256/ZS-1024/GMX/ProfROM, ZX Evolution
 (BaseConf, TS-Conf, ScorpEvo),
 ATM-Turbo 1/2/2+/3, Nemo KAY 256/1024, ZXM-Phoenix, Timex TC2048/TC2068,
 Didaktik Gama 89, Profi, Karabas-Pro, Byte, ALF TV Game, ZX Spectrum Next, SAM Coupé, Enterprise 64/128, eLeMeNt ZX, Quorum,
-Navigator 256, Ленинград-1/2, ПК «Хоббит».
+Navigator 256, Ленинград-1/2, ПК «Хоббит», Camputers Lynx 48K/96K/128K; игры Spec256 в 256 цветах.
 Исходники и прошивки — [drewpo28/pico-speccy](https://github.com/drewpo28/pico-speccy),
 готовые сборки — на странице [Releases](https://github.com/drewpo28/pico-speccy/releases).
 
 *A ZX Spectrum family emulator for RP2350 boards. English pages are prefixed
 `EN-`; start with [EN-Menu](EN-Menu).*
 
-Документация сверена с `main` на 19 декабря 2026: последний релиз —
-[1.1.6](Change-History#v116) (13 декабря: универсальные прошивки `UVp2` / `UVp2w` —
-одна на несколько плат, теперь в релизе только они и TFT/ТВ для Murmulator
-([Firmware](Firmware)); игровой режим клавиатурного джойстика (ScrollLock / Ctrl+J,
-[Menu-Joystick](Menu-Joystick#игровой-режим-keyboard-joystick)); заводской сброс по
-**Del**; звук `Auto` снова только на аналоговый выход), **1.1.7 в разработке**,
-коммит [`5833301`](https://github.com/drewpo28/pico-speccy/commit/58333010).
-Что нового после 1.1.6 — в [истории](Change-History#v117): *Video → Picture →
-Clash fix* и фильтры *Remaster* / *De-dither* / *TV soft*
-([Menu-Video](Menu-Video#clash-fix)), меню Video по группам, 222/240 цветов на HDMI
-через PIO, восстановление после сбоя ([Menu-Debug](Menu-Debug#crash-test-и-panic-test)),
-настройки из `.pss` без перезагрузки.
+Документация сверена с `main` на 22 декабря 2026: последний релиз —
+[1.1.7](Change-History#v117) (19 декабря: *Video → Picture → Clash fix* и фильтры
+*Remaster* / *De-dither* / *TV soft* ([Menu-Video](Menu-Video#clash-fix)), меню Video
+по группам, 222/240 цветов на HDMI через PIO, восстановление после сбоя
+([Menu-Debug](Menu-Debug#crash-test-и-panic-test)), настройки из `.pss` без
+перезагрузки), **1.1.8 в разработке**, коммит
+[`6a88ee9`](https://github.com/drewpo28/pico-speccy/commit/6a88ee95). Что нового после
+1.1.7 — в [истории](Change-History#v118): машина [Camputers Lynx](Lynx) 48K / 96K / 128K,
+игры [Spec256](Spec256) в 256 цветах, ZX Interface 1 с Microdrive и Multiface 128
+([Menu-Devices](Menu-Devices#zx-interface-1-и-microdrive)), меню с геймпада по
+Select + Start.
 
 На **Olimex PICO-PC и Murmulator 2.0** универсальные `UVp2` / `UVp2w` выводят HDMI и
 VGA через HSTX RP2350, на остальных платах — через PIO. Отдельные
@@ -33,17 +32,17 @@ VGA через HSTX RP2350, на остальных платах — через 
 или по заказу. Различия настроек, PWM-цвет VGA и
 ограничения режимов описаны в [Video](Menu-Video) / [EN-Video](EN-Menu-Video).
 
-*Updated for main on 19 December 2026: the latest release is
-[1.1.6](EN-Change-History#v116) (13 December: the `UVp2` / `UVp2w` universal images,
-one firmware for several boards, now the only VGA/HDMI images in the release beside
-TFT/TV for the Murmulators ([EN-Firmware](EN-Firmware)); the keyboard joystick game
-mode (ScrollLock / Ctrl+J, [EN-Menu-Joystick](EN-Menu-Joystick#game-mode-keyboard-joystick));
-the factory reset on **Del**; `Auto` audio back to the analog output only), 1.1.7 is
-in development (`5833301`); see [the changes since 1.1.6](EN-Change-History#v117):
-*Video → Picture → Clash fix* and the *Remaster* / *De-dither* / *TV soft* filters
-([EN-Menu-Video](EN-Menu-Video#clash-fix)), the grouped Video menu, 222/240 colours on
-PIO HDMI, crash recovery ([EN-Menu-Debug](EN-Menu-Debug#crash-test-and-panic-test)),
-`.pss` settings applied without a reboot.
+*Updated for main on 22 December 2026: the latest release is
+[1.1.7](EN-Change-History#v117) (19 December: *Video → Picture → Clash fix* and the
+*Remaster* / *De-dither* / *TV soft* filters ([EN-Menu-Video](EN-Menu-Video#clash-fix)),
+the grouped Video menu, 222/240 colours on PIO HDMI, crash recovery
+([EN-Menu-Debug](EN-Menu-Debug#crash-test-and-panic-test)), `.pss` settings applied
+without a reboot), 1.1.8 is in development (`6a88ee9`); see
+[the changes since 1.1.7](EN-Change-History#v118): the [Camputers Lynx](EN-Lynx)
+48K / 96K / 128K, [Spec256](EN-Spec256) games in 256 colours, the ZX Interface 1 with
+Microdrives and the Multiface 128
+([EN-Menu-Devices](EN-Menu-Devices#zx-interface-1-and-microdrives)), the menu from a pad
+by Select + Start.
 On PICO_PC and MURM2 the universal images drive HDMI and VGA through HSTX, on the
 other boards through PIO (the per-board `-HSTX` and plain PIO images come only
 from source or on request).*
@@ -64,6 +63,8 @@ from source or on request).*
 | ZX Spectrum Next: что и откуда записать на SD-карту, запуск, клавиши | [Spectrum-Next](Spectrum-Next) | [EN-Spectrum-Next](EN-Spectrum-Next) |
 | SAM Coupé: память, диски, лента, клавиши, периферия | [SAM-Coupe](SAM-Coupe) | [EN-SAM-Coupe](EN-SAM-Coupe) |
 | Enterprise 64/128: EXOS, запуск программ, диски EXDOS, лента | [Enterprise](Enterprise) | [EN-Enterprise](EN-Enterprise) |
+| Camputers Lynx 48K/96K/128K: клавиатура, ленты, диски и CP/M, джойстики | [Lynx](Lynx) | [EN-Lynx](EN-Lynx) |
+| Spec256: игры в 256 цветах — форматы, что нужно, где взять | [Spec256](Spec256) | [EN-Spec256](EN-Spec256) |
 | ПК «Хоббит»: наборы ПЗУ, клавиатура, CP/M, файлы | [Hobbit](Hobbit) | [EN-Hobbit](EN-Hobbit) |
 | eLeMeNt ZX: личности, SetUp (долгое F11), HGFX, esxDOS, ссылки | [eLeMeNt-ZX](eLeMeNt-ZX) | [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX) |
 | esxDOS: что и откуда скопировать на SD-карту, LFN Browser | [esxDOS](esxDOS) | [EN-esxDOS](EN-esxDOS) |
@@ -80,7 +81,7 @@ from source or on request).*
 |---|---|---|
 | Machine — машины и ROM | [Menu-Machine](Menu-Machine) | [EN-Menu-Machine](EN-Menu-Machine) |
 | Snapshots — снимки и быстрые слоты | [Menu-Snapshots](Menu-Snapshots) | [EN-Menu-Snapshots](EN-Menu-Snapshots) |
-| Devices — лента, диски, IDE, часы | [Menu-Devices](Menu-Devices) | [EN-Menu-Devices](EN-Menu-Devices) |
+| Devices — лента, диски, IDE, Interface 1, Multiface, часы | [Menu-Devices](Menu-Devices) | [EN-Menu-Devices](EN-Menu-Devices) |
 | Video | [Menu-Video](Menu-Video) | [EN-Menu-Video](EN-Menu-Video) |
 | Audio | [Menu-Audio](Menu-Audio) | [EN-Menu-Audio](EN-Menu-Audio) |
 | Joystick | [Menu-Joystick](Menu-Joystick) | [EN-Menu-Joystick](EN-Menu-Joystick) |

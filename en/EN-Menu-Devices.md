@@ -13,6 +13,9 @@ interfaces it does not have are absent rather than greyed. Each disk interface i
 first row and its settings sit below**; while the feature is off its settings stay
 greyed, so you can see what depends on what.
 
+Since 1.1.8 the rows sit under group headings: *Disk interfaces*, *SD / HDD*,
+*Cartridge / Interface* and *Other* (the clock and the mouse); the tape comes first.
+
 | Row | What is inside | Where |
 |---|---|---|
 | **Tape** › | the tape, see below | everywhere |
@@ -20,12 +23,16 @@ greyed, so you can see what depends on what.
 | **+3DOS** › | `Drives A-B`, `Fast disk`, `Speedlock protection` | the Spectrum +3 |
 | **SAM drives** | drives 1 / 2 | the SAM Coupé, see [EN-SAM-Coupe](EN-SAM-Coupe#disks) |
 | **Enterprise drives** | drives A: / B: (EXDOS) | the Enterprise, see [EN-Enterprise](EN-Enterprise#disks-exdos) |
+| **Lynx drives** | drives 0 / 1 (Lynx DOS, CP/M) | the Camputers Lynx 96K / 128K (1.1.8), see [EN-Lynx](EN-Lynx#disks-lynx-dos-and-cpm) |
+| **ZX Interface 1** › | `ZX Interface 1` (`Yes` / `No`), `Microdrives 1-8`, `New cartridge` | 48K, 128K and the grey +2 (1.1.8), see [below](#zx-interface-1-and-microdrives) |
 | **esxDOS** › | `Interface` (`Off`, `DivMMC`, `DivIDE`, `DivSD`), `Disks hd0 / hd1` | 48K/128K machines, Pentagon, Scorpion, Byte, Spectrum Next; not on the Profi, +3, TS-Conf, ATM, TC2068, Quorum, Navigator 256 or Hobbit |
 | **MB-02+** › | `MB-02+` (`Yes` / `No`), `Drives 1-4`, `Sound and LED` | 48K/128K machines without a built-in Betadisk |
 | **Plus D** › | `Plus D` (`Yes` / `No`), `Drives 1-2` | 48K and 128K / +2, not +2A / +3, TC2068, Hobbit or Quorum 64; see [EN-Plus-D-Opus](EN-Plus-D-Opus) |
 | **Opus Discovery** › | `Opus Discovery` (`Yes` / `No`), `ROM version` (`2.22` / `QuickDOS 2.31`, 1.1.5), `Drives 1-2` | 48K; 128K / +2 since 1.1.5; see [EN-Plus-D-Opus](EN-Plus-D-Opus) |
 | **Z-Controller** › | `Z-Controller` (`Yes` / `No`), `SD card / image` | machines on the Spectrum bus except the +3 |
 | **IDE / HDD** › | `Interface` (the scheme), `Images hd0 / hd1`, `Create image` | everywhere except the Enterprise and the Next; the scheme list holds only what the machine can reach |
+| **ZX Interface 2** › | `Insert cartridge` / `Eject cartridge` | a stock 48K (1.1.8; before, *Machine → Interface 2 cartridge*), see [EN-Menu-Machine](EN-Menu-Machine#interface-2-cartridge) |
+| **Multiface 128** | `Yes` / `No` | 48K, 128K and +2 (1.1.8), see [below](#multiface-128) |
 | **CMOS + NVRAM** | `Yes` / `No` | machines with a clock (not the 48K/128K, not the Enterprise) |
 | **Mouse** › | `Swap buttons`, `Sensitivity` | everywhere |
 
@@ -68,6 +75,11 @@ A card always wins over a stick.
 | **R.G. ROM timings** | Rodolfo Guerra's fast ROM routines, with on-the-fly translation of standard-speed blocks |
 | **Auto-start** | start the tape automatically after loading a file |
 | **Tape wear (for fun)** | a worn cassette: `Off`, `Light`, `Medium`, `Heavy` — see below |
+
+**SAVE** to tape (since 1.1.8) appends every saved block to `/saved.tap` in the root of
+the SD card; the tape in the deck is not touched. Before, each block overwrote a file
+called `none`, so only the last one survived. (The Enterprise and the Lynx save to
+new files in `/pico-speccy/tapes`.)
 
 ### Real sound input
 
@@ -254,6 +266,45 @@ on, the second is `Drives 1-2`: **Enter** mounts, **F2** toggles write protectio
 **F8** ejects. One disk interface runs at a time: turning the Plus D or the Opus on
 turns Betadisk, esxDOS and MB-02+ off. The easiest way to start a disk is **Enter in
 the F5 browser**, then type `RUN` — the details are in [EN-Plus-D-Opus](EN-Plus-D-Opus).
+
+## ZX Interface 1 and Microdrives
+
+*New in 1.1.8.* Sinclair's [ZX Interface 1](https://en.wikipedia.org/wiki/ZX_Interface_1)
+with up to eight [Microdrives](https://en.wikipedia.org/wiki/ZX_Microdrive), on the 48K,
+128K and grey +2 (ROM edition 2). The level holds `ZX Interface 1` (on / off), `Microdrives
+1-8` and `New cartridge`, which makes an empty cartridge.
+
+* Cartridges are `.mdr` images, read and write, with the cartridge's own write-protect tab:
+  **Enter** inserts, **F2** toggles write protection, **F8** ejects.
+* The BASIC commands are the Interface 1's own: `FORMAT`, `SAVE`, `LOAD`, `CAT`, `MOVE`,
+  `ERASE` with `*"m";1;...`.
+* **Enter in the F5 browser** on an `.mdr` switches the interface on and restarts the
+  machine; with it already on, it only changes the cartridge, as on the real one. `RUN`
+  autoloads the program `run` only as the first thing after a reset, as the ROM does.
+* **F1** on an `.mdr` lists the cartridge's files (also on `.opd` / `.opu` disks); **F8**
+  shows the drive line.
+* Saved in `.pss` snapshots. One disk system at a time: the Interface 1 is exclusive with
+  esxDOS, MB-02+, Betadisk, the Plus D and the Opus. The RS-232 and network ports are not
+  connected.
+* With an Interface 2 cartridge in, the Interface 1 ROM stays off the bus, as on the
+  hardware.
+
+## Multiface 128
+
+*New in 1.1.8.* The Romantic Robot
+[Multiface 128](https://en.wikipedia.org/wiki/Multiface) (ROM 87.2) on the
+48K, 128K and +2: **Alt+F10** is its red button. It stops the running program and saves it
+to tape, Microdrive, Opus Discovery or Plus D, and lets you peek and poke.
+
+* It works over the Opus Discovery and the Plus D. With the Plus D on, **Alt+F10** asks
+  which button is meant: the Multiface's or the Plus D's own.
+* Exclusive with esxDOS and MB-02+.
+* Not available while an RZX recording or a Spec256 game runs
+  (`Multiface: not during RZX / .256`).
+* Over an Interface 2 cartridge it needs the 48K ROM: it pages itself out and runs the next
+  bytes of the Spectrum ROM, so over a game cartridge (JetPac) the button may hang the
+  machine, as on the hardware.
+* Saved in `.pss` snapshots.
 
 ## +3DOS (the Spectrum +3 disk drive)
 
@@ -500,6 +551,7 @@ the rest stay in boot protocol, which has no wheel at all. What happened is on t
 - [DivIDE](https://sinclair.wiki.zxnet.co.uk/wiki/DivIDE) — the interface the esxDOS `DivIDE` mode emulates
 - [IDEDOS](https://sinclair.wiki.zxnet.co.uk/wiki/IDEDOS) — the partitioning scheme used on Spectrum hard disks
 - [Spectrum tape interface](https://sinclair.wiki.zxnet.co.uk/wiki/Spectrum_tape_interface) — the ROM save/load pulse format
+- [ZX Interface 1](https://sinclair.wiki.zxnet.co.uk/wiki/ZX_Interface_1) — the interface, its ROM editions and the Microdrive commands
 
 <!-- Add links for this section here. One line each:
      - [Title](URL) — what it is, briefly.

@@ -7,7 +7,8 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 | Version | Date | |
 |---|---|---|
-| [1.1.7](#v117) | in development | Clash fix, Remaster / De-dither / TV soft, grouped Video menu, 222/240 colours on PIO HDMI, crash recovery |
+| [1.1.8](#v118) | in development | Camputers Lynx, Spec256 games, ZX Interface 1 + Microdrives, Multiface 128, menu from any pad |
+| [1.1.7](#v117) | 19 Dec 2026 | Clash fix, Remaster / De-dither / TV soft, grouped Video menu, 222/240 colours on PIO HDMI, crash recovery |
 | [1.1.6](#v116) | 13 Dec 2026 | UVp2 / UVp2w universal images, keyboard joystick game mode, Del factory reset, Auto audio on HDMI rolled back |
 | [1.1.5](#v115) | 3 Dec 2026 | Joystick Setup mode, Alt+F12 power cycle, fast settings restart, Opus on 128K + QuickDOS, DS80 at the Karabas-Pro clock |
 | [1.1.4](#v114) | 27 Nov 2026 | eLeMeNt ZX, Plus D, Opus Discovery, esxDOS 0.9.0, Bluetooth tape in, Frame skip, Olimex RP2350pc, DS80 palette per row |
@@ -29,26 +30,45 @@ each [release](https://github.com/drewpo28/pico-speccy/releases).
 
 ---
 
+## v1.1.8
+
+**in development** · changes on `main` after the `v1.1.7` release, through commit [`6a88ee9`](https://github.com/drewpo28/pico-speccy/commit/6a88ee95).
+No release carries them yet — the 1.1.7 firmware does not include them.
+
+- **Added Camputers Lynx 48K / 96K / 128K** — *Machine → Camputers Lynx*: Lynx BASIC, the keyboard by position, the 6-bit DAC and both joystick sockets; `.tap` tapes with fast load, SAVE and autostart from F5; `.ldf` disks with Lynx DOS and CP/M 2.2 in two drives (*Devices → Lynx drives*); *Options → CAS dashes* and *CRT aspect*. In every image, 4 MB included. See [EN-Lynx](EN-Lynx).
+- **Added Spec256 games** — ZX games recoloured by hand in 256 colours, with background pictures by scene and the coloured ROM font: `.256` (MiSTer and Karabas Go), `.ezx` (EmuZWin) and the original `NAME.SNA` + `NAME.GFX` sets open from F5; F1 describes them; `.pss` snapshots keep the colours. 16 MB images with butter PSRAM. See [EN-Spec256](EN-Spec256).
+- **Added ZX Interface 1 with eight Microdrives** — *Devices → ZX Interface 1* on the 48K / 128K / grey +2 (ROM edition 2): `.mdr` cartridges, FORMAT / SAVE / LOAD / CAT / MOVE, write protect, *New cartridge*; F5 on an `.mdr` switches the interface on, F1 lists the cartridge's files. Also in the 4 MB images. See [EN-Menu-Devices](EN-Menu-Devices#zx-interface-1-and-microdrives).
+- **Added Multiface 128** — *Devices → Multiface 128* on the 48K / 128K / +2 (ROM 87.2): **Alt+F10** is its red button; it works over the Opus Discovery and the Plus D (with the Plus D on, the key asks which button is meant). See [EN-Menu-Devices](EN-Menu-Devices#multiface-128).
+- **The Interface 2 cartridge moved to Devices** — the *Machine → Interface 2 cartridge* row is now *Devices → ZX Interface 2*. A cartridge holds the ROM line as on the real one: the Interface 1, Opus, Plus D and MB-02+ ROMs no longer page in over it (JetPac hung with the Interface 1 on). See [EN-Menu-Machine](EN-Menu-Machine#interface-2-cartridge).
+- **Devices and Audio menus in groups** — *Disk interfaces*, *SD / HDD*, *Cartridge / Interface*, *Other*; *Output*, *AY / FM*, *Sound cards*, *DAC / MIDI*. The rows are now called *TurboSound FM* and *MoonSound (OPL4)*. See [EN-Menu-Devices](EN-Menu-Devices), [EN-Menu-Audio](EN-Menu-Audio).
+- **Tape SAVE to `/saved.tap`** — every saved block is appended to `/saved.tap` on the SD card; before, each block overwrote a file called `none`, so only the last one survived.
+- **Pads open the menu** — **Select + Start** on any pad (USB, XInput, Bluetooth) opens and closes the menu, **B** goes back a level in it; before, only the NES pad had a way in. A Bluetooth DS4-style "Wireless Controller" no longer leaves Alt + Win held. See [EN-Menu-Joystick](EN-Menu-Joystick).
+- **Overclock shows the real flash and PSRAM clock** — the *Flash frequency* / *PSRAM frequency* rows show the SCK each limit gives at the chosen CPU clock (at 504 MHz "100" was 84 MHz), limits with the same SCK are one row; **Alt+F1** and *Chip Info* show the running SCK. See [EN-Menu-Options](EN-Menu-Options#overclock).
+- **DS80 row palette in the big modes** — the Karabas-Pro Palette Test works in the x2 / x3 / x4 modes on HSTX, VGA and PIO HDMI, not only at x1.
+- **No doubled strokes in hi-res text in the big modes** — DS80, GMX, ATM, TS-Conf text and Timex hi-res showed every glyph stroke twice in the x3 / x4 modes on VGA and the x3 modes on HSTX HDMI.
+- **Scorpion ProfROM and ScorpEvo only in the 16 MB images** — they make room for the Lynx and the Interface 1 in the 4 MB ones; a stored ProfROM pick boots the ZS-1024 there with a notice. See [EN-Firmware](EN-Firmware#only-in-the--16mb-image).
+- **Fixed** — Opus / Plus D switched on from the menu kept their disks; `..` in the F5 browser after a launch lands on the folder it left; `.z80` v2/v3 snapshots and the `.rzx` files with one inside load on the PC build again.
+
+---
+
 ## v1.1.7
 
-**in development** · changes on `main` after the `v1.1.6` release, through commit [`5833301`](https://github.com/drewpo28/pico-speccy/commit/58333010).
-No release carries them yet — the 1.1.6 firmware does not include them.
+**19 Dec 2026** · [release page](https://github.com/drewpo28/pico-speccy/releases/tag/v1.1.7)
 
-- **Added Video → Picture → Clash fix** — a sprite keeps its own colour where it crosses a cell whose attribute belongs to the background, and the background keeps its colour where the game painted the cell for the sprite (Manic Miner, Chuckie Egg, Dizzy); masked sprites too. Classic ZX machines only; about 31 KB of memory, taken only while the row is on. See [EN-Menu-Video](EN-Menu-Video#clash-fix).
-- **Added Video → Picture → Remaster = Tones** — five light and shade tones per ZX colour from the diagonal neighbours: light on the upper-left edge of a shape, shade on the lower-right. See [EN-Menu-Video](EN-Menu-Video#remaster-de-dither-tv-soft).
-- **Added Video → Picture → De-dither and TV soft** — a checkerboard of two colours becomes their mean, and *TV soft* mixes a pixel with a left neighbour of another colour, like a composite signal; both combine with *Remaster*. See [EN-Menu-Video](EN-Menu-Video#remaster-de-dither-tv-soft).
-- **The Video menu is grouped** — the output rows first (Mode, HDMI, VGA, TFT panel, Screen position, V-Sync, Frame skip), then the *Rendering*, *Picture*, *Display effects* and *Extended modes* headings with their rows under them; every value shows without entering a submenu. See [EN-Menu-Video](EN-Menu-Video).
-- **More colours on PIO HDMI** — 222 palette slots for eLeMeNt HGFX and 240 for TS-Conf 256c, as on HSTX (was 168). See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
-- **DS80 row palette works with Scanlines on PIO HDMI** — the Karabas-Pro Palette Test runs with scanlines and comes back without F11 once they are off; the F9/F10 volume box no longer flickers on DS80 and the pads around the picture no longer go striped.
-- **Better eLeMeNt HAM pictures** — slot colours are the mean of the true colours rather than of bin centres, the dither grain is halved, and a new slideshow picture no longer keeps the previous one's colours (HGFXHAM8: colour error 396 → 136).
-- **Faster eLeMeNt ZX** — WOWDEMO copies the whole frame far less often (2.3 → 0.9 ms), the OnTime counter no longer writes the FRAM to SD every minute; IDL in the F8 box shows the mean over the frames rather than a random one.
-- **Fixed clicks in the music with V-Sync off** — frames ran 35–85 µs long, and about every 10 s the audio buffer ran dry: a gap and a click on every machine.
-- **Faster TS-Conf palette** — the 256c palette is reduced once per change, not 3–4 times a frame (3BM invitro).
-- **`.pss` settings applied without a reboot** — differing settings the menu can change live (Z-Controller, SAA, TurboSound/TSFM, Covox, TR-DOS ROM, Timex, ULA+…) are applied at once; a reboot only for boot-class settings (video mode, overclock, esxDOS, GS, audio driver…). A load from the Quick slots asks one question, not two. See [EN-PSS](EN-PSS#loading).
-- **Added crash recovery** — a HardFault or `panic()` dumps its log to the UART console, reboots the board at once and shows `Restarted after a crash (#N)` at boot (5 s); try it with *Debug → Crash test* / *Panic test*. See [EN-Menu-Debug](EN-Menu-Debug#crash-test-and-panic-test).
-- **More accurate Scorpion** — the Yellow board's (ZS-256 Turbo) M1 alignment now in every opcode fetch path (the children.scl border no longer drifts), INT on the Green boards (Turbo+, 1024, ProfROM, GMX) is 32 T.
-- **UVp2 16 MB: the second USB on the Waveshare RP2350-PiZero** — the PIO-USB port, as in the `z0p2-…-PIOUSB` image, plus PIO-USB fixes from murr (hubs, hung string requests). UVp2 4 MB and UVp2w do not have it. See [EN-Firmware](EN-Firmware#universal-images-uvp2--uvp2w).
-- **UVp2: Murmulator 1.x with PSRAM on GP19** — the board no longer hangs at boot before the LED: probing the other boards' SD pins leaves the PSRAM chip-select pins alone.
+- **Added Clash fix** — *Video → Picture → Clash fix* keeps sprites in their own colour instead of the attribute of the cell they cross, while the scenery under them keeps its colours (masked sprites, solid bodies over scenery and sprites the game never colours included). See [EN-Menu-Video](EN-Menu-Video#clash-fix).
+- **Added Remaster, De-dither and TV soft** — *Video → Picture → Remaster = Tones* adds five light/shade tones per ZX colour, *De-dither* turns two-colour checkerboards into their mean, and *TV soft* blends a pixel with a different-coloured left neighbour; the three combine freely, and the PC version adds Scale2x. See [EN-Menu-Video](EN-Menu-Video#remaster-de-dither-tv-soft).
+- **Improved Video menu** — settings are grouped under headings (*Rendering*, *Picture*, *Display effects*, *Extended modes*) with every value visible without opening a submenu. See [EN-Menu-Video](EN-Menu-Video).
+- **Improved HDMI palette** — the PIO HDMI output now offers 240 free palette slots for TS-Conf 256c and 222 for eLeMeNt HGFX, the same as HSTX. See [EN-eLeMeNt-ZX](EN-eLeMeNt-ZX).
+- **Improved eLeMeNt HAM8** — HAM pictures have truer colours, finer dither and one palette refresh per picture.
+- **Fixed Profi DS80 row palette** — the per-row palette (Palette Test) now works with Scanlines on, comes back after Scanlines is turned off without a reset, and the borders no longer flicker in stripes when the volume keys are pressed.
+- **Improved .pss snapshot loading** — settings that differ from the current ones are applied live where possible, with a reboot only for boot-level settings such as video mode, overclock or esxDOS. See [EN-PSS](EN-PSS#loading).
+- **Added crash recovery** — after a crash or hard fault the board logs it to the UART console, reboots at once and shows a "Restarted after a crash" notice; *Debug → Crash test* / *Panic test* try it. See [EN-Menu-Debug](EN-Menu-Debug#crash-test-and-panic-test).
+- **Fixed audio clicks** — a short silence and click in the music about every 10 seconds, with V-Sync off, is gone on all machines.
+- **Fixed Scorpion timing** — the Yellow board's even-M1 timing now applies everywhere, so border effects no longer drift, and Green boards use the correct 32 T interrupt length.
+- **Added Waveshare PiZero second USB port to the UVp2 16 MB image** — the PIO-USB host now comes with the universal image too, uses half the memory and works more reliably with hubs and slow devices. See [EN-Firmware](EN-Firmware#universal-images-uvp2--uvp2w).
+- **Fixed UVp2 on some Murmulator 1.x boards** — boards with the PSRAM chip-select on GP19 no longer die at boot before the LED lights.
+- **Improved eLeMeNt demo smoothness** — demos that change many memory blocks per frame (WOWDEMO) run steadier, and the onboard FRAM is no longer written to the SD card every minute during a demo.
+- **Fixed eLeMeNt F8 idle reading** — the F8 statistics box now shows the average idle time instead of a value that jumped between frames.
 
 ---
 

@@ -22,7 +22,6 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | Row | ROM options | Notes |
 |---|---|---|
 | **Spectrum** | `48K`, `48K Spanish`, `128K`, `128K Spanish`, `+2`, `+2 Spanish`, `+3`, `+3 IDEDOS`, `+3 DivIDE`, `ZX81+`, `Custom 48K`, `Custom 128K` | [Sinclair 48K](https://en.wikipedia.org/wiki/ZX_Spectrum) and [128K](https://en.wikipedia.org/wiki/ZX_Spectrum#ZX_Spectrum_128); `ZX81+` is Paul Farrow's IF2 ROM for the [ZX81](https://en.wikipedia.org/wiki/ZX81), loads `.P` files; the three `+3` romsets are described below |
-| ↳ **Interface 2 cartridge** | `Insert cartridge` / `Eject cartridge` | shown while a 48K is running; ZX Interface 2 cartridges up to 16 KB, see below |
 | **Timex** | `TC2048`, `TC2068` | the Timex machines, whose ULA is the [SCLD](https://en.wikipedia.org/wiki/Timex_Sinclair_2068); Timex video is forced on there, see below |
 | ↳ **Cartridge (DOCK)** | `Insert` / `Eject` | shown while the TC2068 is selected |
 | **Didaktik** | `48K (Gama 89)` | [Didaktik Gama](https://en.wikipedia.org/wiki/Didaktik) — the Czechoslovak 48K with its own ROM: the Czech character set and a printer driver, see below |
@@ -33,7 +32,9 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | ↳ **Murmuzavr mode** | see below | Pentagon family only (not the Quorum 128 / 256 / 1024 or the Navigator 256), and only with an SD card |
 | **SAM Coupé** | `256K`, `512K`, `512K + 1 MB`, `512K + 2 MB`, `512K + 4 MB` | [MGT SAM Coupé](https://www.worldofsam.org/) (from 1.1.1): needs a QSPI (butter) PSRAM module of 1 MB or more and a VGA/HDMI build — see [EN-SAM-Coupe](EN-SAM-Coupe) |
 | **Enterprise** | `EP64`, `EP128` | [Enterprise • Elan](https://www.ep128.hu/) (from 1.1.2): a VGA/HDMI build, no PSRAM needed — see [EN-Enterprise](EN-Enterprise) |
-| **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://en.wikipedia.org/wiki/Scorpion_ZS-256): v2.95 ROM or the ProfROM firmware; needs PSRAM or SD |
+| **Camputers Lynx** | `48K`, `96K`, `128K` | [Camputers Lynx](https://en.wikipedia.org/wiki/Camputers_Lynx) (from 1.1.8): in every image, no PSRAM needed — see [EN-Lynx](EN-Lynx) |
+| ↳ **Options** | `CAS dashes (48K/96K)`, `CRT aspect` | shown while the Lynx is selected |
+| **Scorpion** | `ZS-256 Turbo (Yellow)`, `ZS-256 Turbo+ (Green)`, `ZS-256 Turbo+ & GMX`, `ZS-1024 Turbo+`, `ZS-1024 + ProfROM` | [Scorpion ZS-256](https://en.wikipedia.org/wiki/Scorpion_ZS-256): v2.95 ROM or the ProfROM firmware; needs PSRAM or SD; `ZS-1024 + ProfROM` only in the 16 MB images (since 1.1.8) |
 | **Kay** | `KAY256 Turbo`, `KAY1024`, `KAY1024 v2010/v2018` | the St. Petersburg Nemo KAY boards — a Scorpion-family machine with its own paging; needs PSRAM or SD, see below |
 | **ZXM-Phoenix** | `ZXM-Phoenix 2MB` | the 2 MB ZXM-Phoenix board — the KAY paging scheme; needs PSRAM or SD, see the KAY section below |
 | **Byte** | `48K`, `128K`, `128K + Mr Gluk` | [Byte («Байт»)](https://zxbyte.org/) (BEMZ, Brest) is not an architecture of its own — a ROM set and port quirks over 48K/128K, see below |
@@ -41,7 +42,7 @@ Changing the machine restarts the emulated computer, like a power cycle.
 | **Profi** | `Original` | [Profi](https://speccy.info/Profi): needs PSRAM **and** a VGA/HDMI build (DS80 mode), see below |
 | **Karabas** | `Main`, `PQDOS`, `Flash Tool`, `FDImage` | same Profi hardware, but the four ROMSET slots of the real [Karabas-Pro](https://github.com/andykarpov/karabas-pro) board, see below |
 | **ATM-Turbo** | `ATM-Turbo 1 (BIOS 1.04rs)`, `ATM-Turbo 2 (BIOS 1.06.02)`, `ATM-Turbo 2+ (BIOS 1.07.13)`, `ATM-Turbo 2+ (xBIOS 1.37)`, `ATM-Turbo 3 (BIOS 1.07.13EC)`, `ATM-Turbo 3 (xBIOS 1.37)` | the ATM-Turbo with its memory manager, EGA/hires/text video modes and CP/M: needs a module with QSPI (butter) PSRAM of 1 MB or more and a VGA/HDMI build, see below |
-| **ZX Evolution** | `BaseConf`, `TSConf: TS-BIOS`, `TSConf: TS-BIOS + Mr Gluk`, `ScorpEvo` | [ZX Evolution](http://nedopc.com/zxevo/zxevo_eng.php) with three FPGA configurations: needs a module with at least 1 MB of QSPI (butter) PSRAM and a VGA/HDMI build, see below |
+| **ZX Evolution** | `BaseConf`, `TSConf: TS-BIOS`, `TSConf: TS-BIOS + Mr Gluk`, `ScorpEvo` | [ZX Evolution](http://nedopc.com/zxevo/zxevo_eng.php) with three FPGA configurations: needs a module with at least 1 MB of QSPI (butter) PSRAM and a VGA/HDMI build, see below; `ScorpEvo` only in the 16 MB images (since 1.1.8) |
 | ↳ **Options** | `CPU cap`, `VDAC2 (FT812)`, `VDAC2 smooth`, `VDAC2 adaptive palette` | shown while TSConf is selected |
 | ↳ **BaseConf options** | `Raster` | shown while BaseConf is selected |
 | **Spectrum Next** | `NextZXOS` | [ZX Spectrum Next](https://www.specnext.com/): needs a QSPI (butter) PSRAM module of 2 MB or more, the system comes from the SD card — see [EN-Spectrum-Next](EN-Spectrum-Next) |
@@ -140,8 +141,9 @@ advance, is in the "HDF images from spectrum3.es" section of
 is Sinclair's add-on with two joystick ports and a cartridge slot: the cartridge's
 16 KB ROM replaces the 48K ROM, and the game starts right at power-on.
 
-The *Machine → Interface 2 cartridge* row is shown while a 48K is running (or
-staged):
+Since 1.1.8 the cartridge goes in through *Devices → ZX Interface 2* (before, the
+*Machine → Interface 2 cartridge* row). The row is shown while a 48K is running (or
+staged), under the *Cartridge / Interface* heading:
 
 | Row | What it does |
 |---|---|
@@ -972,6 +974,20 @@ firmware. EXDOS disks go in *Devices → Enterprise drives*, and Enter on a `.co
 `.128` / `.bas` / tape / image in the F5 browser switches the machine and types `LOAD`
 by itself. Starting programs, disks, tape and keys are covered on a page of their own:
 [EN-Enterprise](EN-Enterprise).
+
+## Camputers Lynx
+
+*New in 1.1.8.* The **Camputers Lynx** row — `48K`, `96K` and `128K`: Lynx BASIC,
+`.tap` tapes, and on the 96K / 128K `.ldf` disks with Lynx DOS and CP/M 2.2
+(*Devices → Lynx drives*). It is in every image and needs no PSRAM; the ROMs are built
+into the firmware. *Options* under the row holds *CAS dashes (48K/96K)* and *CRT aspect*.
+Keys, tapes, disks and joysticks are on a page of their own: [EN-Lynx](EN-Lynx).
+
+## Spec256 games
+
+*New in 1.1.8.* Not a row of its own: a Spec256 game (`.256`, `.ezx`, or a `.SNA` with its
+`.GFX`) opened from the F5 browser starts on a 48K or 128K in 256 colours. 16 MB images
+with butter PSRAM only. See [EN-Spec256](EN-Spec256).
 
 ## eLeMeNt ZX
 
