@@ -36,7 +36,7 @@ Master volume is the **Volume** row in the root menu (range −16…0) or the
 
 Where sound goes. The list is per board: `HDMI` exists only in VGA/HDMI builds,
 `PCM5122` only where that I2S DAC is wired (Waveshare PiZero boards). `Auto`
-picks the best available, `AY 595` outputs through a 595 shift register. Read
+picks the best available, `AY 595` outputs through a 595 shift register (Murmulator 1.x and 2.0 only). Read
 once at start.
 
 **Sound over HDMI only with `HDMI`.** `Auto` plays on the analog output (PCM5122 /
