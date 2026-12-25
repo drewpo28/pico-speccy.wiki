@@ -63,7 +63,8 @@ The manual **Sync time (SNTP)** action is untouched — it runs when you press i
 
 How the firmware reaches the ESP:
 
-* **`Off`** — no UART is claimed at all, only the FIFO interface works;
+* **`Off`** — no UART is claimed at all, only the FIFO interface works. The default
+  (except in the W-module images);
 * **`USB (CH340)`** — the module is attached through a USB serial dongle
   (CH340 / CP210x / FTDI);
 * **`GPIO x/y`** — a specific pin pair of this board. The list is built per board
@@ -78,6 +79,10 @@ If the chosen pair shares pins with another peripheral, ZiFi has priority: the
 displaced peripheral simply does not initialise at boot — which is why such a
 pick asks for a reboot. Releasing works only the other way round, through a
 reboot ("Freed pins: peripheral returns after reboot").
+
+While such a pair is selected the firmware reminds you at every start, for example
+`ESP on GPIO 20/21: NESPAD off`, or `ESP GPIO 20/21 conflicts with NESPAD` with WiFi
+and the ZiFi NIC off.
 
 ## Baud rate
 
