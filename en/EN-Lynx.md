@@ -67,6 +67,9 @@ taken as a Lynx one only while the machine is a Lynx (on another machine:
   the real machine.
 * **Multi-part programs**: a second part the program asks for with the motor off is started
   with a reset like any other. Turn *Devices → Tape → Auto-start* off for it.
+* **Tape sound**: the speaker of a real Lynx is silent while it loads and saves. *Devices →
+  Tape → Tape sound* (off by default, shown only on the Lynx) lets you hear the tape quietly
+  in `LOAD` and `SAVE`. A fast load has nothing to hear: turn *Fast tape load* off.
 * **SAVE** writes a new file, `/pico-speccy/tapes/LYNXnnnn.tap`. All three models write the
   same format.
 
